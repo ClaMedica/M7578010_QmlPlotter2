@@ -13,8 +13,14 @@ QML_IMPORT_PATH =
 
 # The .cpp file which was generated for your project. Feel free to hack it.
 SOURCES += main.cpp \
-    Oscilloscope.cpp \
-    WaveFormTest.cpp
+    WaveFormTest.cpp \
+    SimpleTCPChannel.cpp \
+    SimpleTCPClient.cpp \
+    Graph2D.cpp \
+    AxisSettings.cpp \
+    Plot2D.cpp \
+    PlotGeometries.cpp \
+    PlotTransforms.cpp
 
 # Installation path
 # target.path =
@@ -24,8 +30,15 @@ include(qtquick2applicationviewer/qtquick2applicationviewer.pri)
 qtcAddDeployment()
 
 HEADERS += \
-    Oscilloscope.h \
     WaveFormTest.h \
-    Vect.h
+    Vect.h \
+    SimpleTCPChannel.h \
+    SimpleTCPClient.h \
+    Graph2D.h \
+    AxisSettings.h \
+    Plot2D.h \
+    PlotGeometries.h \
+    PlotTransforms.h
 
-OTHER_FILES +=
+OTHER_FILES += \
+    qml/QmlPlotter2/Plot2D.qml

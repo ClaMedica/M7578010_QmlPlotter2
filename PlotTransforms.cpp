@@ -1,0 +1,486 @@
+#include "PlotTransforms.h"
+
+Plot2DBaseTransformNode::Plot2DBaseTransformNode():
+    m_width(1.0),
+    m_height(1.0),
+    m_xScaling(1.0),
+    m_yScaling(1.0),
+    m_xMax(100),
+    m_xMin(0),
+    m_yMax(100),
+    m_yMin(0)
+{}
+bool Plot2DBaseTransformNode::setSize( qreal __width, qreal __height )
+{
+    if (__width == m_width && __height == m_height)
+        return false;
+    m_width = __width;
+    m_height = __height;
+    updateTransform();
+    return true;
+}
+
+bool Plot2DBaseTransformNode::setScaling( qreal __xScaling, qreal __yScaling )
+{
+    if(m_xScaling == __xScaling && m_yScaling == __yScaling)
+        return false;
+    m_xScaling = __xScaling;
+    m_yScaling = __yScaling;
+    updateTransform();
+    return true;
+}
+
+bool Plot2DBaseTransformNode::setLimitsX( qreal __max, qreal __min )
+{
+    if( m_xMax == __max &&  m_xMin == __min)
+        return false;
+    m_xMax = __max;
+    m_xMin = __min;
+    updateTransform();
+    return true;
+}
+bool Plot2DBaseTransformNode::setLimitsY( qreal __max, qreal __min )
+{
+    if(m_yMax == __max && m_yMin == __min)
+        return false;
+    m_yMax = __max;
+    m_yMin = __min;
+    updateTransform();
+    return true;
+}
+
+void Plot2DBaseTransformNode::updateTransform()
+{
+    QMatrix4x4 matrix;
+
+    m_xScaling = m_width/ (m_xMax - m_xMin);
+    m_yScaling = m_height /(m_yMax - m_yMin);
+
+    m_xOffset = -1.f*m_xMin * m_xScaling;
+    m_yOffset = m_yMax * m_yScaling;
+    matrix.translate(m_xOffset,
+                     m_yOffset);
+    matrix.scale(m_xScaling,
+                 -1.f*m_yScaling); // flip y axis!
+    setMatrix(matrix);
+}
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+MultiTrackPlotter::MultiTrackPlotter():
+    Plot2DBaseTransformNode(),
+    m_frame_count(0),
+    m_channel_count(0),
+    m_overlay(false),
+    m_scaling(1.0)
+{}
+
+bool MultiTrackPlotter::setDataFormat( int __channels, int __frames )
+{
+    if (__channels == m_channel_count && __frames == m_frame_count)
+        return false;
+
+    m_frame_count = __frames;
+
+    if (__channels != m_channel_count)
+    {
+        m_channel_count = __channels;
+
+        removeAllChildNodes();
+
+        for (int idx = 0; idx < m_channel_count; ++idx)
+        {
+            PlotNode1D *pPlotNode = new PlotNode1D;
+            QSGTransformNode *pTransformNode = new QSGTransformNode;
+            pTransformNode->appendChildNode(pPlotNode);
+            this->appendChildNode(pTransformNode);
+        }
+    }
+
+    updateTransform();
+    return true;
+}
+
+bool MultiTrackPlotter::setChannelData( int __channel, float *__pData, float* )
+{
+    Q_ASSERT(__channel >= 0 && __channel < m_channel_count);
+
+    QSGNode *transformNode = childAtIndex(__channel);
+    PlotNode1D *plotNode = static_cast<PlotNode1D*>( transformNode->childAtIndex(0) );
+    plotNode->setData(__pData, m_frame_count);
+    return true;
+}
+
+bool MultiTrackPlotter::setOverlay( bool __overlay )
+{
+    if (m_overlay == __overlay)
+        return false;
+    m_overlay = __overlay;
+    updateTransform();
+    return true;
+}
+
+
+bool MultiTrackPlotter::setScaling( qreal __scaling, qreal )
+{
+    if (__scaling == m_scaling)
+        return false;
+    m_scaling = __scaling;
+    updateTransform();
+    return true;
+}
+
+bool MultiTrackPlotter::setColor( const QColor & __color )
+{
+    for (int idx = 0; idx < m_channel_count; ++idx)
+    {
+        setChannelColor(idx, __color);
+    }
+    return true;
+}
+
+bool MultiTrackPlotter::setChannelColor( int __channel, const QColor & __color )
+{
+    QSGNode *transformNode = childAtIndex(__channel);
+    PlotNode1D *plotNode = static_cast<PlotNode1D*>( transformNode->childAtIndex(0) );
+    return plotNode->setColor(__color);
+}
+
+bool MultiTrackPlotter::setLineWidth( float __width )
+{
+    for (int idx = 0; idx < m_channel_count; ++idx)
+    {
+        setChannelLineWidth(idx, __width);
+    }
+    return true;
+}
+
+bool MultiTrackPlotter::setChannelLineWidth(int __channel, float __width)
+{
+    QSGNode *transformNode = childAtIndex(__channel);
+    PlotNode1D *plotNode = static_cast<PlotNode1D*>( transformNode->childAtIndex(0) );
+    return plotNode->setLineWidth(__width);
+}
+
+void MultiTrackPlotter::updateTransform()
+{
+    /*
+    qreal y_scaling = 1.0;
+    y_scaling *= m_height * 0.5;
+    if (!m_overlay && m_channel_count > 1)
+        y_scaling /= m_channel_count;
+
+    qreal x_scaling = m_width;
+    if (m_frame_count > 1)
+        x_scaling /= (m_frame_count - 1);
+
+    for (int idx = 0; idx < m_channel_count; ++idx)
+    {
+        qreal y_translation = 1.0;
+        if (!m_overlay)
+            y_translation += idx * 2.0;
+
+        QMatrix4x4 matrix;
+        matrix.scale(x_scaling, y_scaling);
+        matrix.translate(0.0, y_translation);
+        matrix.scale(1.0, -m_scaling); // flip y axis!
+
+        QSGTransformNode *transformNode = static_cast<QSGTransformNode*>( childAtIndex(idx) );;
+        transformNode->setMatrix(matrix);
+    }*/
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+XYPlotter::XYPlotter():
+    Plot2DBaseTransformNode()
+{
+    m_pGeomNode = new PlotNode2D;
+    appendChildNode( m_pGeomNode );
+}
+
+XYPlotter::~XYPlotter()
+{
+     delete m_pGeomNode;
+}
+
+bool XYPlotter::setColor( const QColor & __color )
+{
+    return m_pGeomNode->setColor(__color);
+}
+
+void XYPlotter::setData( float * __pxData, float * __pyData, int __count )
+{
+    m_pGeomNode->setData(__pxData, __pyData, __count);
+}
+
+bool XYPlotter::setLineWidth(float __width)
+{
+    return m_pGeomNode->setLineWidth(__width);
+}
+
+bool XYPlotter::stippleEnable(bool __en, uint __factor)
+{
+    return m_pGeomNode->stippleEnable(__en, __factor);
+}
+
+void XYPlotter::updateTransform()
+{
+    /*qreal size_scale = qMin(m_width, m_height);
+
+    QMatrix4x4 matrix;
+    matrix.translate(m_width * 0.5,
+                     m_height * 0.5);
+    matrix.scale(0.5 * size_scale * m_xScaling,
+                 -0.5 * size_scale * m_yScaling); // flip y axis!
+    setMatrix(matrix);*/
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+XYGridPlotter::XYGridPlotter():
+    Plot2DBaseTransformNode(),
+    m_numXlines(4),
+    m_numYlines(3)
+{
+    m_pGeomNodeX = new PlotGrid2DGeometry();
+    appendChildNode( m_pGeomNodeX );
+    m_pGeomNodeY = new PlotGrid2DGeometry();
+    appendChildNode( m_pGeomNodeY );
+}
+
+XYGridPlotter::~XYGridPlotter()
+{
+    delete m_pGeomNodeX;
+    delete m_pGeomNodeY;
+}
+
+bool XYGridPlotter::setSize( qreal __width, qreal __height )
+{
+    if(Plot2DBaseTransformNode::setSize(__width, __height))
+    {
+        updateData();
+        return true;
+    }
+    return false;
+}
+
+bool XYGridPlotter::setLimitsX( qreal __max, qreal __min )
+{
+    if(Plot2DBaseTransformNode::setLimitsX(__max, __min))
+    {
+        updateData();
+        return true;
+    }
+    return false;
+}
+
+bool XYGridPlotter::setLimitsY( qreal __max, qreal __min )
+{
+    if(Plot2DBaseTransformNode::setLimitsY(__max, __min))
+    {
+        updateData();
+        return true;
+    }
+    return false;
+}
+
+bool XYGridPlotter::setColor( const QColor &__color )
+{
+    return (m_pGeomNodeX->setColor(__color) ||m_pGeomNodeY->setColor(__color));
+}
+
+bool XYGridPlotter::setLineWidth(float __width)
+{
+    return (m_pGeomNodeX->setLineWidth(__width) ||m_pGeomNodeY->setLineWidth(__width));
+}
+
+bool XYGridPlotter::stippleEnable(bool __en, uint __factor)
+{
+    return (m_pGeomNodeX->stippleEnable(__en, __factor) ||m_pGeomNodeY->stippleEnable(__en, __factor));
+}
+
+bool XYGridPlotter::setGridNumXlines(int __num)
+{
+    if(__num < 0)
+        __num = 0;
+    if(__num > MAX_GRID_LINES)
+        __num = MAX_GRID_LINES;
+    if(__num == m_numXlines)
+        return false;
+    m_numXlines = __num;
+    updateTransform();
+    updateData();
+    return true;
+}
+
+bool XYGridPlotter::setGridNumYlines(int __num)
+{
+    if(__num < 0)
+        __num = 0;
+    if(__num > MAX_GRID_LINES)
+        __num = MAX_GRID_LINES;
+    if(__num == m_numYlines)
+        return false;
+    m_numYlines = __num;
+    updateTransform();
+    updateData();
+    return true;
+}
+
+void XYGridPlotter::updateData()
+{
+    float pDataXx[MAX_GRID_LINES*2];
+    float pDataXy[MAX_GRID_LINES*2];
+    float pDataYx[MAX_GRID_LINES*2];
+    float pDataYy[MAX_GRID_LINES*2];
+    float dist;
+    float val;
+    int k;
+    float pix;
+    if((m_numXlines-1) > 0)
+    {
+        dist = (m_xMax - m_xMin) / (m_numXlines-1);
+        k = 0;
+        for (int i = 0; i< m_numXlines; i++)
+        {
+            val = dist*i + m_xMin;
+            pDataXx[k] = val;
+            pDataXy[k] = m_yMin;
+            k++;
+            pDataXx[k] = val;
+            pDataXy[k] = m_yMax;
+            k++;
+        }
+        //-- Adjust fist and last lines --
+        pix = m_pGeomNodeX->lineWidth()-1.f == 0.f ? 1.f : m_pGeomNodeX->lineWidth()/2;
+        pDataXx[0] += (pix)/m_xScaling; //add pixels
+        pDataXx[1] += (pix)/m_xScaling; //add pixels
+        pDataXx[m_numXlines*2-1] -= (m_pGeomNodeX->lineWidth()/2.f)/m_xScaling; //add pixels
+        pDataXx[m_numXlines*2-2] -= (m_pGeomNodeX->lineWidth()/2.f)/m_xScaling; //add pixels
+        m_pGeomNodeX->setData(pDataXx, pDataXy, m_numXlines*2);
+    }
+
+    if((m_numYlines-1) > 0)
+    {
+        dist = (m_yMax - m_yMin) / (m_numYlines-1);
+        k = 0;
+        for (int i = 0; i< m_numYlines; i++)
+        {
+            val = dist*i + m_yMin;
+            pDataYx[k] = m_xMin;
+            pDataYy[k] = val;
+            k++;
+            pDataYx[k] = m_xMax;
+            pDataYy[k] = val;
+            k++;
+        }
+        //-- Adjust fist and last lines --
+        pix = m_pGeomNodeY->lineWidth()-1.f == 0.f ? 1.f : m_pGeomNodeY->lineWidth()/2;
+        pDataYy[0] += (pix)/m_yScaling; //add a pixel
+        pDataYy[1] += (pix)/m_yScaling; //add a pixel
+        pDataYy[m_numYlines*2-1] -= (m_pGeomNodeY->lineWidth()/2.f)/m_yScaling; //add pixels
+        pDataYy[m_numYlines*2-2] -= (m_pGeomNodeY->lineWidth()/2.f)/m_yScaling; //add pixels
+        m_pGeomNodeY->setData(pDataYx, pDataYy, m_numYlines*2);
+    }
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+XYSubGridPlotter::XYSubGridPlotter():
+    XYGridPlotter(),
+    m_numXsubLines(1),
+    m_numYsubLines(2)
+{
+}
+
+bool XYSubGridPlotter::setSubGridNumXlines(int __num)
+{
+    if(__num < 0)
+        __num = 0;
+    if(__num > MAX_GRID_LINES)
+        __num = MAX_GRID_LINES;
+    if(__num == m_numXsubLines)
+        return false;
+    m_numXsubLines = __num;
+    updateTransform();
+    updateData();
+    return true;
+}
+
+bool XYSubGridPlotter::setSubGridNumYlines(int __num)
+{
+    if(__num < 0)
+        __num = 0;
+    if(__num > MAX_GRID_LINES)
+        __num = MAX_GRID_LINES;
+    if(__num == m_numYsubLines)
+        return false;
+    m_numYsubLines = __num;
+    updateTransform();
+    updateData();
+    return true;
+}
+
+void XYSubGridPlotter::updateData()
+{
+    float pDataXx[MAX_GRID_LINES*2];
+    float pDataXy[MAX_GRID_LINES*2];
+    float pDataYx[MAX_GRID_LINES*2];
+    float pDataYy[MAX_GRID_LINES*2];
+    float dist;
+    float distSub;
+    float val;
+    float valSub;
+    int k;
+
+    if((m_numXlines-1) > 0 && m_numXsubLines > 0)
+    {
+        dist = (m_xMax - m_xMin) / (m_numXlines-1);
+        k = 0;
+        distSub = dist / (m_numXsubLines +1);
+        for (int i = 0; i< m_numXlines-1; i++)
+        {
+
+            val = dist*i + m_xMin;
+            for(int j = 0; j < m_numXsubLines; j++)
+            {
+                valSub = val + distSub*(j+1);
+                pDataXx[k] = valSub;
+                pDataXy[k] = m_yMin;
+                k++;
+                pDataXx[k] = valSub;
+                pDataXy[k] = m_yMax;
+                k++;
+            }
+        }
+        m_pGeomNodeX->setData(pDataXx, pDataXy, m_numXsubLines*(m_numXlines-1)*2);
+    }
+
+    if((m_numYlines-1) > 0 && m_numYsubLines > 0)
+    {
+        dist = (m_yMax - m_yMin) / (m_numYlines-1);
+        k = 0;
+        distSub = dist / (m_numYsubLines +1);
+        for (int i = 0; i< m_numYlines-1; i++)
+        {
+
+            val = dist*i + m_yMin;
+            for(int j = 0; j < m_numYsubLines; j++)
+            {
+                valSub = val + distSub*(j+1);
+                pDataYx[k] = m_xMin;
+                pDataYy[k] = valSub;
+                k++;
+                pDataYx[k] = m_xMax;
+                pDataYy[k] = valSub;
+                k++;
+            }
+        }
+        m_pGeomNodeY->setData(pDataYx, pDataYy, m_numYsubLines*(m_numYlines-1)*2);
+    }
+}
+

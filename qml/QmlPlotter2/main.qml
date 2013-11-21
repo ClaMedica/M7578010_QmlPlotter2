@@ -4,7 +4,7 @@ Rectangle {
     width: 360
     height: 360
 
-    Oscilloscope{
+    Plot2D{
         id: scope
         anchors.fill: parent
     }
