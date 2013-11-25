@@ -17,6 +17,7 @@ class Plot2D : public QQuickItem
     Q_ENUMS( Mode_t )
     Q_PROPERTY( int serverPort READ serverPort WRITE setServerPort NOTIFY serverChanged)
     Q_PROPERTY( QString serverAddress READ serverAddress WRITE setServerAddress NOTIFY serverChanged)
+    Q_PROPERTY(float samplingFrq READ samplingFrq WRITE setSamplingFrq NOTIFY samplingFrqChanged)
     Q_PROPERTY( float xMax READ xMax WRITE setXMax NOTIFY limitsChanged)
     Q_PROPERTY( float xMin READ xMin WRITE setXMin NOTIFY limitsChanged)
     Q_PROPERTY( float yMax READ yMax WRITE setYMax NOTIFY limitsChanged)
@@ -41,6 +42,9 @@ public:
 
     void setServerAddress( QString __address );
     QString serverAddress() const { return m_pTcpClient->hostAddress().toString(); }
+
+    float samplingFrq();
+    void setSamplingFrq(float __frq);
 
     float xMax() const { return m_xMax; }
     void setXMax( float __f ) { if(__f != m_xMax){m_xMax = __f; emit limitsChanged();}}
@@ -79,7 +83,7 @@ signals:
     void updateIntervalChanged();
     void serverChanged();
     void modeChanged();
-
+    void samplingFrqChanged();
 protected:
     QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
 
@@ -90,9 +94,9 @@ private Q_SLOTS:
 
 private:
     bool m_running;
-    float *m_pxData[MAX_TRACKS];
-    float *m_pyData[MAX_TRACKS];
-    int m_dataLenght[MAX_TRACKS];
+    float *m_pxData;//[MAX_TRACKS];
+    float *m_pyData;//[MAX_TRACKS];
+    int m_dataLenght;//[MAX_TRACKS];
 
     QTimer *m_pTimer;
     qreal m_xMax;

@@ -40,9 +40,9 @@ Plot2D::Plot2D( QQuickItem * __pParent) :
 
     for (int i = 0; i < MAX_TRACKS; i++)
     {
-        m_pxData[i] = NULL;
-        m_pyData[i] = NULL;
-        m_dataLenght[i] = 0;
+        m_pxData = NULL;
+        m_pyData = NULL;
+        m_dataLenght = 0;
     }
     m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, MAX_TRACKS);
     m_pTimer = new QTimer( this );
@@ -76,6 +76,23 @@ void Plot2D::setServerAddress( QString __address )
     emit serverChanged();
 }
 
+float Plot2D::samplingFrq()
+{
+    return m_pTcpClient->sampledSignal(0)->frq();
+}
+
+void Plot2D::setSamplingFrq(float __frq)
+{
+    if(m_pTcpClient->sampledSignal(0)->frq() != __frq)
+    {
+        for (int i = 0; i < MAX_TRACKS; i++)
+        {
+            m_pTcpClient->sampledSignal(i)->setFrq(__frq);
+            m_pTcpClient->sampledSignal(i)->clear();
+        }
+        emit samplingFrqChanged();
+    }
+}
 void Plot2D::setTrackColors( const QVariantList & __colors )
 {
     m_colors =__colors;
@@ -154,14 +171,15 @@ void Plot2D::pullData()
         //m_pTcpClient->requestData();
         for(int i= 0; i < MAX_TRACKS; i++)
         {
-            if (m_pTcpClient->sampledSignal(i) != NULL)
+            SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
+            if ( pS != NULL)
             {
-                m_pTcpClient->sampledSignal(i)->getLastMsec(lastTime, m_pxData[i], m_pyData[i], m_dataLenght[i]);
+                pS->getLastMsec(lastTime, m_pxData, m_pyData, m_dataLenght);
             }else
             {
-                m_pxData[i] = NULL;
-                m_pyData[i] = NULL;
-                m_dataLenght[i] = 0;
+                m_pxData = NULL;
+                m_pyData = NULL;
+                m_dataLenght = 0;
             }
         }
         update();
@@ -225,11 +243,11 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
 
             for(int i = 0; i < MAX_TRACKS; i++)
             {
-                if(m_dataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL)
+                if(m_dataLenght  != 0 && m_pxData != NULL && m_pyData != NULL)
                 {
-                    node->setData( m_pxData[i],
-                                    m_pyData[i],
-                                    m_dataLenght[i] );
+                    node->setData( m_pxData,
+                                    m_pyData,
+                                    m_dataLenght );
                 }
              }
 

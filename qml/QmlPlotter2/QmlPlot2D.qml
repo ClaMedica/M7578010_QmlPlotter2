@@ -7,6 +7,7 @@ Item {
     property alias running: plotter.running
     property alias updateInterval: plotter.updateInterval
     property alias mode: plotter.mode
+    property alias samplingFrq: plotter.samplingFrq
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
     property alias yMax: plotter.yMax

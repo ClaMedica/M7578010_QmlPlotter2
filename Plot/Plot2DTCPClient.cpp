@@ -58,7 +58,6 @@ void Plot2DTCPClient:: onDataReady()
     {
         in >> currChan;
         in >> numChanData;
-        numChanData*= sizeof(float);
 
         if(currChan < m_maxNumChan)
         {

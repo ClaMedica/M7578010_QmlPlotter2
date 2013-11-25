@@ -28,6 +28,7 @@ Rectangle {
         running: false
         updateInterval: 20 //msec
         mode: Plot2D.XYMode
+        samplingFrq: waveFormTester.samplingFrq
         xMax: 30000 //msec
         xMin: 0
         yMax: 200
