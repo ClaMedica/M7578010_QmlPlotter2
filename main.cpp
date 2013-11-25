@@ -1,0 +1,29 @@
+#include <QtGui/QGuiApplication>
+#include "qtquick2applicationviewer.h"
+#include "Plot2D.h"
+#include "Vect.h"
+#include "WaveFormTest.h"
+
+int main(int argc, char *argv[])
+{
+    QGuiApplication app(argc, argv);
+
+    qRegisterMetaType<FloatVect>();
+    qRegisterMetaType<DoubleVect>();
+    qRegisterMetaType<PointFVect>();
+
+    qmlRegisterType<PointFVect>("QmlPlotter", 1, 0, "PointFVect");
+    qmlRegisterType<DoubleVect>("QmlPlotter", 1, 0, "DoubleVect");
+    qmlRegisterType<DoubleVect>("QmlPlotter", 1, 0, "FloatVect");
+    qmlRegisterType<Plot2D>("QuickRealTimeGraph", 1, 0, "Plot2D");
+    qmlRegisterType<PlotGrid2D>("QuickRealTimeGraph", 1, 0, "PlotGrid2D");
+    qmlRegisterType<PlotSubGrid2D>("QuickRealTimeGraph", 1, 0, "PlotSubGrid2D");
+
+    qmlRegisterType<WaveFormTest>("QuickRealTimeGraph", 1, 0, "WaveFormTest");
+
+    QtQuick2ApplicationViewer viewer;
+    viewer.setMainQmlFile(QStringLiteral("qml/QmlPlotter2/main.qml"));
+    viewer.showExpanded();
+
+    return app.exec();
+}
