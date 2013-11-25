@@ -30,6 +30,16 @@ bool Plot2DBaseTransformNode::setScaling( qreal __xScaling, qreal __yScaling )
     return true;
 }
 
+bool Plot2DBaseTransformNode::setOffset(qreal __xOffset, qreal __yOffset)
+{
+    if(m_xOffset == __xOffset && m_yOffset ==__yOffset )
+        return false;
+    m_xOffset = __xOffset,
+    m_yOffset =__yOffset;
+    updateTransform();
+    return true;
+}
+
 bool Plot2DBaseTransformNode::setLimitsX( qreal __max, qreal __min )
 {
     if( m_xMax == __max &&  m_xMin == __min)

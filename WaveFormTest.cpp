@@ -15,6 +15,7 @@
 WaveFormTest::WaveFormTest(QObject *parent) :
     QObject(parent)
 {
+    m_pTCPServer = new SimpleTCPChannel(QHostAddress::LocalHost, 2000);
     m_type = EWAVEFORM_SINE;
     m_frq = 10.0;
     m_period = 0.1;
@@ -54,6 +55,16 @@ void WaveFormTest::onTimeout()
 
     if(entWhile)
     {
+        QByteArray block;
+        QDataStream out(&block, QIODevice::WriteOnly);
+
+        out << (qint32)1;
+        out << (qint32)0;
+        out << (qint32)m_sample.vect.count();
+        for(int i = 0; i < m_sample.vect.count(); i++)
+            out << m_sample.vect.data()[i];
+        m_pTCPServer->sendData(block.data(), block.length());
+
         emit sampleChanged();
         emit newSample(m_sample);
     }

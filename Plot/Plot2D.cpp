@@ -28,20 +28,23 @@
 
 Plot2D::Plot2D( QQuickItem * __pParent) :
     QQuickItem(__pParent),
-    m_srvPort(-1),
-    m_scopeIndex(-1),
     m_running(false),
-    m_pData(0),
-    m_availableFrames(0),
-    m_xOffset( 0.f ),
-    m_yOffset( 0.f ),
-    m_xZoom( 1.f ),
-    m_yZoom( 1.f ),
-    m_mode( TrackMode ),
+    m_xMax( 100.f ),
+    m_xMin( -50.f ),
+    m_yMax( 200.f ),
+    m_yMin( 1.f ),
+    m_mode( XYMode ),
     m_lineWidth(1.f)
 {
     setFlag( QQuickItem::ItemHasContents, true );
 
+    for (int i = 0; i < MAX_TRACKS; i++)
+    {
+        m_pxData[i] = NULL;
+        m_pyData[i] = NULL;
+        m_dataLenght[i] = 0;
+    }
+    m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, MAX_TRACKS);
     m_pTimer = new QTimer( this );
     m_pTimer->setInterval( 50 );
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
@@ -58,17 +61,39 @@ void Plot2D::setServerPort( int __port )
         qWarning( "Plot2D: Can not change server port while running!" );
         return;
     }
-
-    m_srvPort = __port;
+    m_pTcpClient->setHostPort(__port);
+    emit serverChanged();
 }
 
-void Plot2D::setBufferNumber( int __n )
+void Plot2D::setServerAddress( QString __address )
 {
     if( m_running ) {
-        // TODO: release used reader?
-        //initScopeReader( m_shm, n );
+        qWarning( "Plot2D: Can not change server address while running!" );
+        return;
     }
-    m_scopeIndex = __n;
+    QHostAddress addr = QHostAddress(__address);
+    m_pTcpClient->setHostAddress(addr);
+    emit serverChanged();
+}
+
+void Plot2D::setTrackColors( const QVariantList & __colors )
+{
+    m_colors =__colors;
+    m_dirty_colors = true;
+    emit appearanceChanged();
+    update();
+}
+
+void Plot2D::setLineWidth(float __width)
+{
+    if(__width <= 0.0)
+        __width = 1.0;
+    if(__width != m_lineWidth)
+    {
+        m_lineWidth = __width;
+        emit appearanceChanged();
+        update();
+    }
 }
 
 int Plot2D::updateInterval() const {
@@ -77,23 +102,31 @@ int Plot2D::updateInterval() const {
 
 void Plot2D::setUpdateInterval( int interval ) {
     m_pTimer->setInterval( qMax(0, interval) );
+    emit updateIntervalChanged();
+}
+
+void Plot2D::setRunning( bool __running )
+{
+    if (__running)
+        start();
+    else
+        stop();
+    emit runningChanged(__running);
 }
 
 void Plot2D::start()
 {
     if( m_running ) return;
-    if( m_srvPort < 0 || m_scopeIndex < 0 ) return;
 
-    connectSharedMemory( m_srvPort );
-    if( 0/*!m_shm->client*/ ) {
+    m_pTcpClient->connectToHost();
+    if(!m_pTcpClient->waitForConnected())
+    {
+        qDebug( "Plot2D: start(), can NOT connect to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
         stop();
         return;
     }
 
-    //initScopeReader( m_shm, m_scopeIndex );
-
     m_pTimer->start();
-
     m_running = true;
 
     emit runningChanged(m_running);
@@ -101,11 +134,12 @@ void Plot2D::start()
 
 void Plot2D::stop()
 {
-    // TODO: release used reader?
 
-    //delete m_shm->client;
-    //m_shm->client = 0;
-
+    m_pTcpClient->disconnectToHost();
+    if(!m_pTcpClient->waitForDisconnected())
+    {
+        qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+    }
     m_pTimer->stop();
 
     m_running = false;
@@ -115,28 +149,32 @@ void Plot2D::stop()
 
 void Plot2D::pullData()
 {
-    //bool valid = m_shm->reader.valid();
-    //qcDebugMsg(1, tr("valid = %1").arg(valid));
-    //if(!valid) return;
+        float lastTime = 30000;
 
-    //bool ok = m_shm->reader.pull( _availableFrames );
-    //qcDebugMsg(1, tr("Got %1 frames").arg(_availableFrames) );
-    //if(ok) {
-        //_data = m_shm->reader.data();
+        //m_pTcpClient->requestData();
+        for(int i= 0; i < MAX_TRACKS; i++)
+        {
+            if (m_pTcpClient->sampledSignal(i) != NULL)
+            {
+                m_pTcpClient->sampledSignal(i)->getLastMsec(lastTime, m_pxData[i], m_pyData[i], m_dataLenght[i]);
+            }else
+            {
+                m_pxData[i] = NULL;
+                m_pyData[i] = NULL;
+                m_dataLenght[i] = 0;
+            }
+        }
         update();
-    //}
+
 }
 
 QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
                                          UpdatePaintNodeData *)
 {
-    if (!m_running || m_availableFrames < 1) {
+    if (!m_running) {
         delete __oldNode;
         return 0;
     }
-
-    int channel_count = 1;//m_shm->reader.channels();
-    int max_frame_count = 1;//m_shm->reader.max_frames();
 
     if (m_dirty_top_node) {
         delete __oldNode;
@@ -149,13 +187,13 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
         case TrackMode:
         case OverlayMode:
         {
-            MultiTrackPlotter *node = static_cast<MultiTrackPlotter*>(__oldNode);
+            /*MultiTrackPlotter *node = static_cast<MultiTrackPlotter*>(__oldNode);
             if (!node)
                 node = new MultiTrackPlotter;
 
             node->setDataFormat( channel_count, m_availableFrames );
             node->setSize( width(), height() );
-            node->setScaling(m_yZoom);
+            //node->setScaling(m_yZoom);
             node->setOverlay(m_mode == OverlayMode);
             node->setLineWidth(m_lineWidth);
 
@@ -172,8 +210,7 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
                     node->setChannelColor( ch, m_colors[color_idx].value<QColor>() );
                 }
             }
-
-            return node;
+            return node;*/
         }
         case XYMode:
         {
@@ -182,15 +219,20 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
                 node = new XYPlotter;
 
             node->setSize( width(), height() );
-            node->setScaling(m_xZoom, m_yZoom);
+            node->setLimitsX(m_xMax, m_xMin);
+            node->setLimitsY(m_yMax, m_yMin);
             node->setLineWidth(m_lineWidth);
 
-            if ( channel_count >= 2)
+            for(int i = 0; i < MAX_TRACKS; i++)
             {
-                node->setData( m_pData,
-                               m_pData + max_frame_count,
-                               m_availableFrames );
-            }
+                if(m_dataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL)
+                {
+                    node->setData( m_pxData[i],
+                                    m_pyData[i],
+                                    m_dataLenght[i] );
+                }
+             }
+
 
             if (m_dirty_colors && m_colors.count())
                 node->setColor( m_colors[0].value<QColor>() );
@@ -200,24 +242,7 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
         default:
             return __oldNode;
         }
-}
-
-void Plot2D::connectSharedMemory( int __port )
-{
-    try {
-        //server_shared_memory_client * client = new server_shared_memory_client(port);
-        //m_shm->client = client;
-        qDebug("Plot2D: Shared memory connected");
-    } catch (std::exception & e) {
-        //m_shm->client = 0;
-        qWarning() << "Plot2D: Cannot connect to shared memory:" << e.what();
-    }
-}
-
-void Plot2D::initScopeReader( /*Plot2DShm *__shm,*/ int __index )
-{
-    //shm->reader = shm->client->get_scope_buffer_reader( index );
-    qDebug() << "Plot2D: Initialized scope buffer reader for index:" << __index;
+    return __oldNode;
 }
 
 //-------------------------------------------------------------------------------------------------------------------
@@ -250,6 +275,7 @@ void PlotGrid2D::setNumXlines(int __numLines)
     if(__numLines == m_numXlines)
         return;
     m_numXlines = __numLines;
+    emit appearanceChanged();
     update();
 }
 
@@ -258,6 +284,7 @@ void PlotGrid2D::setNumYlines(int __numLines)
     if(__numLines == m_numYlines)
         return;
     m_numYlines = __numLines;
+    emit appearanceChanged();
     update();
 }
 
@@ -266,6 +293,7 @@ void PlotGrid2D::setXmax(qreal __max)
     if(__max == m_xMax)
         return;
     m_xMax = __max;
+    emit limitsChanged();
     update();
 }
 
@@ -274,6 +302,7 @@ void PlotGrid2D::setXmin(qreal __min)
     if(__min == m_xMin)
         return;
     m_xMin = __min;
+    emit limitsChanged();
     update();
 }
 
@@ -282,6 +311,7 @@ void PlotGrid2D::setYmax(qreal __max)
     if(__max == m_yMax)
         return;
     m_yMax = __max;
+    emit limitsChanged();
     update();
 }
 
@@ -290,6 +320,7 @@ void PlotGrid2D::setYmin(qreal __min)
     if(__min == m_xMin)
         return;
     m_xMin = __min;
+    emit limitsChanged();
     update();
 }
 
@@ -298,6 +329,7 @@ void PlotGrid2D::setLineWidth(qreal __lWidth)
     if(__lWidth == m_lineWidth)
         return;
     m_lineWidth = __lWidth;
+    emit appearanceChanged();
     update();
 }
 
@@ -306,6 +338,7 @@ void PlotGrid2D::setLineColor(QColor __color)
     if(__color == m_lineColor)
         return;
     m_lineColor = __color;
+    emit appearanceChanged();
     update();
 }
 
@@ -314,6 +347,7 @@ void PlotGrid2D::setStippleEn(bool __en)
     if(__en == m_stippleEn)
         return;
     m_stippleEn = __en;
+    emit appearanceChanged();
     update();
 }
 
@@ -322,6 +356,7 @@ void PlotGrid2D::setStippleFactor(uint __factor)
     if(__factor == m_stippleFactor)
         return;
     m_stippleFactor = __factor;
+    emit appearanceChanged();
     update();
 }
 
@@ -369,6 +404,7 @@ void PlotSubGrid2D::setNumXsubLines(int __numLines)
 {
     if(__numLines == m_numXsubLines)
         return;
+    emit appearanceChanged();
     m_numXsubLines = __numLines;
     update();
 }
@@ -377,6 +413,7 @@ void PlotSubGrid2D::setNumYsubLines(int __numLines)
 {
     if(__numLines == m_numYsubLines)
         return;
+    emit appearanceChanged();
     m_numYsubLines = __numLines;
     update();
 }

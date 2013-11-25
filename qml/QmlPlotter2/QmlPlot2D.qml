@@ -2,13 +2,23 @@ import QtQuick 2.0
 import QuickRealTimeGraph  1.0
 
 Item {
-    property alias server: plotter.server // server port
-    property alias buffer: plotter.buffer // buffer index
+    property alias serverPort: plotter.serverPort // server port
+    property alias serverAddress: plotter.serverAddress // server address
     property alias running: plotter.running
     property alias updateInterval: plotter.updateInterval
     property alias mode: plotter.mode
-    property alias xZoom: plotter.xZoom
-    property alias yZoom: plotter.yZoom
+    property alias xMax: plotter.xMax
+    property alias xMin: plotter.xMin
+    property alias yMax: plotter.yMax
+    property alias yMin: plotter.yMin
+    property alias gridLineColor: plotter_grid.lineColor
+    property alias gridLineWidth: plotter_grid.lineWidth
+    property alias subGridLineColor: plotter_subGrid.lineColor
+    property alias subGridLineWidth: plotter_subGrid.lineWidth
+    property alias xGridLines: plotter_grid.numXlines
+    property alias yGridLines: plotter_grid.numYlines
+    property alias xSubGridLines: plotter_subGrid.numXsubLines
+    property alias ySubGridLines: plotter_subGrid.numYsubLines
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
@@ -32,11 +42,15 @@ Item {
 
         PlotSubGrid2D{
             id: plotter_subGrid
-            visible: true
+            visible: (true && plotter_grid.visible)
             anchors.fill: parent
             anchors.margins: 2
             lineColor: Qt.rgba(0.2,0.2,0.2)
             lineWidth: 1
+            xMax: plotter.xMax
+            xMin: plotter.xMin
+            yMax: plotter.yMax
+            yMin: plotter.yMin
             numXlines: plotter_grid.numXlines
             numYlines: plotter_grid.numYlines
             stippleEn: false
@@ -46,10 +60,15 @@ Item {
 
         PlotGrid2D{
            id: plotter_grid
+           visible: true
            anchors.fill: parent
            anchors.margins: 2
            lineColor: "white"
            lineWidth: 3
+           xMax: plotter.xMax
+           xMin: plotter.xMin
+           yMax: plotter.yMax
+           yMin: plotter.yMin
            stippleEn: false
            clip: true
         }

@@ -16,6 +16,7 @@ public:
     virtual bool setLimitsX( qreal __max, qreal __min );
     virtual bool setLimitsY( qreal __max, qreal __min );
     virtual bool setScaling( qreal __xScaling, qreal __yScaling );
+    virtual bool setOffset(qreal __xOffset, qreal __yOffset);
     virtual bool stippleEnable(bool , uint){return false;}
     virtual bool setColor( const QColor & ){return false;}
     virtual bool setLineWidth(float){return false;}

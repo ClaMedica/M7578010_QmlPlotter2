@@ -9,18 +9,22 @@ QML_IMPORT_PATH =
 # If your application uses the Qt Mobility libraries, uncomment the following
 # lines and add the respective components to the MOBILITY variable.
 # CONFIG += mobility
-# MOBILITY +=
+# MOBILITY +
+INCLUDEPATH +=  Plot \
+                Libcpp
 
 # The .cpp file which was generated for your project. Feel free to hack it.
 SOURCES += main.cpp \
     WaveFormTest.cpp \
-    SimpleTCPChannel.cpp \
-    SimpleTCPClient.cpp \
-    Graph2D.cpp \
-    AxisSettings.cpp \
-    Plot2D.cpp \
-    PlotGeometries.cpp \
-    PlotTransforms.cpp
+    Plot/PlotTransforms.cpp \
+    Plot/PlotGeometries.cpp \
+    Plot/Plot2DTCPClient.cpp \
+    Plot/Plot2D.cpp \
+    Plot/Graph2D.cpp \
+    Plot/AxisSettings.cpp \
+    Libcpp/SimpleTCPClient.cpp \
+    Libcpp/SimpleTCPChannel.cpp \
+    Libcpp/SampledSignals.cpp
 
 # Installation path
 # target.path =
@@ -31,14 +35,21 @@ qtcAddDeployment()
 
 HEADERS += \
     WaveFormTest.h \
-    Vect.h \
-    SimpleTCPChannel.h \
-    SimpleTCPClient.h \
-    Graph2D.h \
-    AxisSettings.h \
-    Plot2D.h \
-    PlotGeometries.h \
-    PlotTransforms.h
+    Plot/PlotGeometries.h \
+    Plot/Plot2DTCPClient.h \
+    Plot/Plot2D.h \
+    Plot/Graph2D.h \
+    Plot/AxisSettings.h \
+    Plot/PlotTransforms.h \
+    Libcpp/Vect.h \
+    Libcpp/SimpleTCPClient.h \
+    Libcpp/SimpleTCPChannel.h \
+    Libcpp/SampledSignals.h
 
 OTHER_FILES += \
-    qml/QmlPlotter2/Plot2D.qml
+    qml/QmlPlotter2/QmlPlot2D.qml
+
+
+
+
+

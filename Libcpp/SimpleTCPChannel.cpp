@@ -5,7 +5,7 @@
 //for endianess functions
 
 // DEFINITION OF SimpleTCPChannel class - begin //
-SimpleTCPChannel::SimpleTCPChannel(int __currentPort){
+SimpleTCPChannel::SimpleTCPChannel(QHostAddress __address, int __currentPort){
 
     // Initializing socket
     m_channelTcpSocket = NULL;
@@ -15,14 +15,10 @@ SimpleTCPChannel::SimpleTCPChannel(int __currentPort){
     m_channelTcpServer = new QTcpServer();
 
     // To be defined, for example, in a config file.
-    QHostAddress address = QHostAddress::LocalHost;
-    qint16 port = __currentPort;
+    m_address = __address;
+    m_port = __currentPort;
 
-    if(m_channelTcpServer->listen(address , port)){
-        qDebug("Server listening on address: %s and port: %d",address.toString().toUtf8().data(),port);
-    }else{
-        qDebug("Problems on listen operation. address: %s and port: %d",address.toString().toUtf8().data(),port);
-    }
+
 
     connect(m_channelTcpServer,SIGNAL(newConnection()),this,SLOT(manageIncomingConnection()));
 }
@@ -39,6 +35,21 @@ SimpleTCPChannel::~SimpleTCPChannel(){
     delete m_channelTcpServer;
 }
 
+void SimpleTCPChannel::listen()
+{
+    if(this->m_channelInUse)
+    {
+        qDebug("SimpleTCPChannel: Channel in use can not perform listen operation");
+        return;
+    }
+    if(m_channelTcpServer->listen(m_address , m_port))
+    {
+        qDebug("SimpleTCPChannel: Server listening on address: %s and port: %d",m_address.toString().toUtf8().data(),m_port);
+    }else
+    {
+        qDebug("SimpleTCPChannel: Problems on listen operation. address: %s and port: %d",m_address.toString().toUtf8().data(),m_port);
+    }
+}
 /**
  * It sends given message. Dimension of msg is put at the head of stream, in a
  * quint32 variable.
@@ -83,7 +94,7 @@ void SimpleTCPChannel::manageIncomingConnection(){
     QTcpSocket *clientConnection = m_channelTcpServer->nextPendingConnection();
     connect(clientConnection, SIGNAL(disconnected()), clientConnection, SLOT(deleteLater()));
 
-    qDebug("Incoming connection to manage. Address: %s - port: %d",
+    qDebug("SimpleTCPChannel: Incoming connection to manage. Address: %s - port: %d",
            m_channelTcpServer->serverAddress().toString().toUtf8().data(),m_channelTcpServer->serverPort());
     fflush(stdout);
     if(!m_channelInUse){
@@ -91,7 +102,7 @@ void SimpleTCPChannel::manageIncomingConnection(){
         m_channelTcpSocket = clientConnection;
         connect(m_channelTcpSocket, SIGNAL(disconnected()), this, SLOT(managechannelOneDisconnection()));
         m_channelInUse=true;
-        qDebug() << "New connection established";
+        qDebug() << "SimpleTCPChannel: New connection established";
         fflush(stdout);
 
         emit signal_clientConnected();
@@ -99,7 +110,7 @@ void SimpleTCPChannel::manageIncomingConnection(){
         //connection for current channel is already established.
         // further request are just ignored.
         clientConnection->disconnectFromHost();
-        qDebug() << "Port already binded. This request is ignored.";
+        qDebug() << "SimpleTCPChannel: Port already binded. This request is ignored.";
         fflush(stdout);
     }
 }

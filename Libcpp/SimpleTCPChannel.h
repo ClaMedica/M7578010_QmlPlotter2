@@ -25,6 +25,8 @@ private:
     // already in use
     bool m_channelInUse;
 
+    QHostAddress m_address;
+    int m_port;
     //// information for channel - END////
 
 public slots:
@@ -43,7 +45,7 @@ public:
     /**
      * Basic constructor. It sets TCP server to be listening on currentPort.
      */
-    SimpleTCPChannel(int __currentPort);
+    SimpleTCPChannel(QHostAddress __address = QHostAddress::LocalHost, int __currentPort = 2000);
 
     ~SimpleTCPChannel();
 
@@ -65,6 +67,11 @@ public:
      * it returns TCP-socket object used for current channel
      */
     QTcpSocket* getQTcpSocket();
+
+    QHostAddress serverAddress(){return m_address;}
+    int serverPort(){return m_port;}
+
+    void listen();
 
 signals:
 
