@@ -13,10 +13,20 @@ public:
     ~Plot2DBaseTransformNode(){}
 
     virtual bool setSize( qreal __width, qreal __height );
+    qreal width(){return m_width;}
+    qreal height(){return m_height;}
     virtual bool setLimitsX( qreal __max, qreal __min );
+    qreal xMax(){return m_xMax;}
+    qreal xMin(){return m_xMin;}
     virtual bool setLimitsY( qreal __max, qreal __min );
+    qreal yMax(){return m_yMax;}
+    qreal yMin(){return m_yMin;}
     virtual bool setScaling( qreal __xScaling, qreal __yScaling );
+    qreal xScaling(){return m_xScaling;}
+    qreal yScaling(){return m_yScaling;}
     virtual bool setOffset(qreal __xOffset, qreal __yOffset);
+    qreal xOffset(){return m_xOffset;}
+    qreal yOffset(){return m_yOffset;}
     virtual bool stippleEnable(bool , uint){return false;}
     virtual bool setColor( const QColor & ){return false;}
     virtual bool setLineWidth(float){return false;}

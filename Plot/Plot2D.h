@@ -22,11 +22,13 @@ class Plot2D : public QQuickItem
     Q_PROPERTY( float xMin READ xMin WRITE setXMin NOTIFY limitsChanged)
     Q_PROPERTY( float yMax READ yMax WRITE setYMax NOTIFY limitsChanged)
     Q_PROPERTY( float yMin READ yMin WRITE setYMin NOTIFY limitsChanged)
+    Q_PROPERTY( float pageTime READ pageTime WRITE setPageTime NOTIFY pageTimeChanged)
     Q_PROPERTY( Mode_t mode READ mode WRITE setMode NOTIFY modeChanged)
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( float lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
     Q_PROPERTY( int updateInterval READ updateInterval WRITE setUpdateInterval  NOTIFY updateIntervalChanged)
     Q_PROPERTY( bool running READ running WRITE setRunning NOTIFY runningChanged )
+    Q_PROPERTY(qreal time READ time NOTIFY timeChanged())
 
 public:
     enum Mode_t {
@@ -47,16 +49,21 @@ public:
     void setSamplingFrq(float __frq);
 
     float xMax() const { return m_xMax; }
-    void setXMax( float __f ) { if(__f != m_xMax){m_xMax = __f; emit limitsChanged();}}
+    void setXMax( float __f );
 
     float yMax() const { return m_yMax; }
-    void setYMax( float __f ) { if(__f != m_yMax){m_yMax = __f; emit limitsChanged();}}
+    void setYMax( float __f );
 
     float xMin() const { return m_xMin; }
-    void setXMin( float __f ) { if(__f != m_xMin){m_xMin = __f; emit limitsChanged();}}
+    void setXMin( float __f );
 
     float yMin() const { return m_yMin; }
-    void setYMin( float __f ) { if(__f != m_yMin){m_yMin = __f; emit limitsChanged();}}
+    void setYMin( float __f );
+
+    float pageTime(){return m_pageTime;}
+    void setPageTime(float __pageTime);
+
+    float time(){return m_pTcpClient->time();}
 
     Mode_t mode() const { return m_mode; }
     void setMode( Mode_t mode ) { m_mode = mode; m_dirty_top_node = true; emit modeChanged();}
@@ -84,8 +91,12 @@ signals:
     void serverChanged();
     void modeChanged();
     void samplingFrqChanged();
+    void pageTimeChanged();
+    void timeChanged();
+
 protected:
     QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
+    void geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry);
 
     Plot2DTCPClient *m_pTcpClient;
 
@@ -103,6 +114,7 @@ private:
     qreal m_xMin;
     qreal m_yMax;
     qreal m_yMin;
+    qreal m_pageTime;
     Mode_t m_mode;
     QVariantList m_colors;
 
@@ -110,6 +122,8 @@ private:
     bool m_dirty_colors;
 
     float m_lineWidth;
+
+    Plot2DBaseTransformNode m_transform;
 };
 
 /**

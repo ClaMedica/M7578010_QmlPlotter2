@@ -10,8 +10,10 @@ Item {
     property alias samplingFrq: plotter.samplingFrq
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
+    property alias pageTime: plotter.pageTime
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
+    property alias time: plotter.time
     property alias gridLineColor: plotter_grid.lineColor
     property alias gridLineWidth: plotter_grid.lineWidth
     property alias subGridLineColor: plotter_subGrid.lineColor
@@ -23,6 +25,9 @@ Item {
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
+    property real topMargin: 10
+    property real bottomMargin: 50
+    property real rightMargin: 50
 
     function start() { plotter.start() }
     function stop() { plotter.stop() }
@@ -34,44 +39,82 @@ Item {
         border.color: borderColor
         border.width: 1
 
-        Plot2D {
-            id: plotter
-            anchors.fill: parent
-            anchors.margins: 2
-            clip: true
+        Rectangle{
+            id: rTopMargin
+            color: backgroundColor
+            height: topMargin
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.left
         }
 
-        PlotSubGrid2D{
-            id: plotter_subGrid
-            visible: (true && plotter_grid.visible)
-            anchors.fill: parent
-            anchors.margins: 2
-            lineColor: Qt.rgba(0.2,0.2,0.2)
-            lineWidth: 1
-            xMax: plotter.xMax
-            xMin: plotter.xMin
-            yMax: plotter.yMax
-            yMin: plotter.yMin
-            numXlines: plotter_grid.numXlines
-            numYlines: plotter_grid.numYlines
-            stippleEn: false
-            stippleFactor: 4
-            clip: true
+        Rectangle{
+            id: rRightMargin
+            color: backgroundColor
+            width: rightMargin
+            anchors.bottom: parent.bottom
+            anchors.top: parent.top
+            anchors.left: parent.left
         }
 
-        PlotGrid2D{
-           id: plotter_grid
-           visible: true
-           anchors.fill: parent
-           anchors.margins: 2
-           lineColor: "white"
-           lineWidth: 3
-           xMax: plotter.xMax
-           xMin: plotter.xMin
-           yMax: plotter.yMax
-           yMin: plotter.yMin
-           stippleEn: false
-           clip: true
+        Rectangle{
+            id: rBottomMargin
+            color: backgroundColor
+            height: bottomMargin
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+        }
+
+        Rectangle{
+            id: rCenter
+            color: backgroundColor
+            anchors.bottom: rBottomMargin.top
+            anchors.top: rTopMargin.bottom
+            anchors.left: rRightMargin.right
+            anchors.right: parent.right
+
+            PlotSubGrid2D{
+                id: plotter_subGrid
+                visible: (true && plotter_grid.visible)
+                anchors.fill: parent
+                anchors.margins: 2
+                lineColor: Qt.rgba(0.2,0.2,0.2)
+                lineWidth: 1
+                xMax: plotter.xMax
+                xMin: plotter.xMin
+                yMax: plotter.yMax
+                yMin: plotter.yMin
+                numXlines: plotter_grid.numXlines
+                numYlines: plotter_grid.numYlines
+                stippleEn: false
+                stippleFactor: 4
+                clip: true
+            }
+
+            PlotGrid2D{
+               id: plotter_grid
+               visible: true
+               anchors.fill: parent
+               anchors.margins: 2
+               lineColor: "white"
+               lineWidth: 3
+               xMax: plotter.xMax
+               xMin: plotter.xMin
+               yMax: plotter.yMax
+               yMin: plotter.yMin
+               stippleEn: false
+               clip: true
+
+            }
+
+
+            Plot2D {
+                id: plotter
+                anchors.fill: parent
+                anchors.margins: 2
+                clip: true
+            }
         }
     }
 }

@@ -129,7 +129,7 @@ SampledSignalT<T>::SampledSignalT():
     m_period(1),
     m_time(0),
     m_maxNumOfSamplesIsLimited(true),
-    m_maxNumOfSamples(10000)
+    m_maxNumOfSamples(100000)
 
 {
     m_xData.reserve(m_maxNumOfSamples);
@@ -137,25 +137,20 @@ SampledSignalT<T>::SampledSignalT():
 }
 
 template <class T>
-void SampledSignalT<T>::getLastMsec(float &__msec, T *__pxData, T *__pyData, int &__count)
+void SampledSignalT<T>::getLastMsec(float &__msec, T *&__pxData, T *&__pyData, int &__count)
 {
     __count = __msec*m_frq;
-    T *test;
     if(__count > dataLenght())
     {
         __count = dataLenght();
         __msec = __count*m_period;
     }
     __pxData = &m_xData.data()[dataLenght() - __count];
-    test = m_yData.data();
-    *test += 1;
-    __pyData = test;
-    *__pyData += 1;
-    __pyData = m_yData.data();//&m_yData.data()[dataLenght() - __count];
+    __pyData = &m_yData.data()[dataLenght() - __count];
 }
 
 template <class T>
-void SampledSignalT<T>::getFromToMsec(float &__msecStart, float &__msecEnd,  T *__pxData, T *__pyData, int &__count)
+void SampledSignalT<T>::getFromToMsec(float &__msecStart, float &__msecEnd,  T *&__pxData, T *&__pyData, int &__count)
 {
     int countStart, countEnd;
 
@@ -185,7 +180,7 @@ void SampledSignalT<T>::getFromToMsec(float &__msecStart, float &__msecEnd,  T *
 }
 
 template <class T>
-void SampledSignalT<T>::getLastNSamples(int &__n, T *__pxData, T *__pyData)
+void SampledSignalT<T>::getLastNSamples(int &__n, T *&__pxData, T *&__pyData)
 {
     if(__n > dataLenght())
         __n = dataLenght();
@@ -201,6 +196,7 @@ void SampledSignalT<T>::setFrq(float __frq)
     {
         m_frq = __frq;
         m_period = 1.f/m_frq;
+        clear();
     }
 }
 
@@ -211,6 +207,7 @@ void SampledSignalT<T>::setPeriod(float __period)
     {
         m_period = __period;
         m_frq = 1.f/m_period;
+        clear();
     }
 }
 

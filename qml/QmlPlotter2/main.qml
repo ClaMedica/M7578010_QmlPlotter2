@@ -13,24 +13,41 @@ Rectangle {
     WaveFormTest{
         id: waveFormTester
         type: WaveFormTest.EWAVEFORM_SINE
-        samplingFrq: 10
-        waveformFrq: 0.2
-        amplitudine: 100
+        samplingFrq: 10000
+        waveformFrq: 1
+        amplitudine: 200
         offset: 0
+    }
+    Rectangle{
+        id: rightMargin
+        height: 30
+        anchors.bottom: plot.top
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+        Text{
+            anchors.fill: parent
+            text: plot.time
+        }
     }
 
     QmlPlot2D{
         id: plot
-        anchors.fill: parent
+        anchors.bottom: parent.bottom
+        anchors.top: rightMargin.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
 
-        //serverPort: waveFormTester.serverPort // server port
-        //serverAddress: waveFormTester.serverAddress // server address
+        serverPort: waveFormTester.serverPort // server port
+        serverAddress: waveFormTester.serverAddress // server address
         running: false
-        updateInterval: 20 //msec
+        updateInterval: 100 //msec
         mode: Plot2D.XYMode
         samplingFrq: waveFormTester.samplingFrq
-        xMax: 30000 //msec
+        xMax: 30//sec
         xMin: 0
+        pageTime: 30//sec
         yMax: 200
         yMin: -200
         gridLineColor: Qt.rgba(1,1,1)
@@ -43,7 +60,7 @@ Rectangle {
         ySubGridLines: 1
         backgroundColor: Qt.rgba(0.1,0.1,0.1)
         borderColor: "black"
-        //plotColors: plotter.trackColors
+       // plotColors:  {var s = "red"}
 
     }
 

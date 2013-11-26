@@ -52,15 +52,15 @@ public:
     bool maxNumOfSamplesIsLimited(){return m_maxNumOfSamplesIsLimited;}
     int maxNumOfSamles(){return m_maxNumOfSamples;}
 
-    void getLastMsec(float &__msec, T *__pxData, T *__pyData, int &__count);
-    void getFromToMsec(float &__msecStart, float &__msecEnd, T *__pxData, T *__pyData, int &__count);
-    void getLastNSamples(int &__n, T *__pxData, T *__pyData);
+    void getLastMsec(float &__msec, T *&__pxData, T *&__pyData, int &__count);
+    void getFromToMsec(float &__msecStart, float &__msecEnd, T *&__pxData, T *&__pyData, int &__count);
+    void getLastNSamples(int &__n, T *&__pxData, T *&__pyData);
 
     void setMaxNumOfSamplesIsLimited(bool __isLimit){m_maxNumOfSamplesIsLimited = __isLimit;}
     void setMaxNumOfSamles(int __max);
 
     virtual void appendY(T *__pyData, int __count);
-
+    virtual void incTime(){m_time += m_period;}
 public slots:
     void clear(){m_xData.clear(); m_yData.clear(); m_time = 0;}
     void setFrq(float __frq);

@@ -10,6 +10,10 @@ Plot2DTCPClient::Plot2DTCPClient(QHostAddress __address, int __currentPort, int 
     m_pChan = new SampledSignal*[m_maxNumChan];
     for (int i = 0; i < m_maxNumChan; i++)
         m_pChan[i] = new SampledSignal();
+
+    m_pTransform = NULL;
+    m_currX = 0;
+    m_prevX = -1;
 }
 
 Plot2DTCPClient::~Plot2DTCPClient()
@@ -44,7 +48,6 @@ void Plot2DTCPClient:: onDataReady()
     qint32 currChan;
     qint32 numChanData;
     float sample;
-
     in >> numBytes;
     //Chan number
     in >> numChan;
@@ -58,13 +61,23 @@ void Plot2DTCPClient:: onDataReady()
     {
         in >> currChan;
         in >> numChanData;
-
         if(currChan < m_maxNumChan)
         {
             for(int i = 0; i < numChanData; i++)
             {
                 in >> sample;
-                m_pChan[currChan]->appendY( &sample, 1);
+                if(m_pTransform != NULL)
+                {
+                    m_currX = m_pChan[currChan]->time()*m_pTransform->xScaling();
+                    if(m_currX != m_prevX)
+                        m_pChan[currChan]->appendY( &sample, 1);
+                    else
+                        m_pChan[currChan]->incTime();
+                    m_prevX = m_currX;
+                }else
+                {
+                    m_pChan[currChan]->appendY( &sample, 1);
+                }
             }
         }
         else
@@ -73,6 +86,7 @@ void Plot2DTCPClient:: onDataReady()
         }
     }
 
+    m_time = m_pChan[0]->time();
     SimpleTCPClient::onDataReady();
 }
 

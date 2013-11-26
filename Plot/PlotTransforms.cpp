@@ -237,6 +237,7 @@ bool XYPlotter::stippleEnable(bool __en, uint __factor)
 
 void XYPlotter::updateTransform()
 {
+    Plot2DBaseTransformNode::updateTransform();
     /*qreal size_scale = qMin(m_width, m_height);
 
     QMatrix4x4 matrix;

@@ -33,6 +33,7 @@ Plot2D::Plot2D( QQuickItem * __pParent) :
     m_xMin( -50.f ),
     m_yMax( 200.f ),
     m_yMin( 1.f ),
+    m_pageTime(30),//sec
     m_mode( XYMode ),
     m_lineWidth(1.f)
 {
@@ -45,6 +46,7 @@ Plot2D::Plot2D( QQuickItem * __pParent) :
         m_dataLenght = 0;
     }
     m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, MAX_TRACKS);
+    m_pTcpClient->setTransform(&m_transform);
     m_pTimer = new QTimer( this );
     m_pTimer->setInterval( 50 );
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
@@ -93,6 +95,56 @@ void Plot2D::setSamplingFrq(float __frq)
         emit samplingFrqChanged();
     }
 }
+
+void Plot2D::setXMax( float __f )
+{
+    if(__f != m_xMax)
+    {
+        m_xMax = __f;
+        m_transform.setLimitsX(m_xMax, m_xMin);
+        emit limitsChanged();
+    }
+}
+
+void Plot2D::setYMax( float __f )
+{
+    if(__f != m_yMax)
+    {
+        m_yMax = __f;
+        m_transform.setLimitsY(m_yMax, m_yMin);
+        emit limitsChanged();
+    }
+}
+
+void Plot2D::setXMin( float __f )
+{
+    if(__f != m_xMin)
+    {
+        m_xMin = __f;
+        m_transform.setLimitsX(m_xMax, m_xMin);
+        emit limitsChanged();
+    }
+}
+
+void Plot2D::setYMin( float __f )
+{
+    if(__f != m_yMin)
+    {
+        m_yMin = __f;
+        m_transform.setLimitsY(m_yMax, m_yMin);
+        emit limitsChanged();
+    }
+}
+
+void Plot2D::setPageTime(float __pageTime)
+{
+    if(__pageTime != m_pageTime)
+    {
+         m_pageTime = __pageTime;
+         emit pageTimeChanged();
+    }
+}
+
 void Plot2D::setTrackColors( const QVariantList & __colors )
 {
     m_colors =__colors;
@@ -166,15 +218,14 @@ void Plot2D::stop()
 
 void Plot2D::pullData()
 {
-        float lastTime = 30000;
+        float  locPageTime = m_pageTime*1000;
 
-        //m_pTcpClient->requestData();
         for(int i= 0; i < MAX_TRACKS; i++)
         {
             SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
             if ( pS != NULL)
             {
-                pS->getLastMsec(lastTime, m_pxData, m_pyData, m_dataLenght);
+                pS->getLastMsec(locPageTime, m_pxData, m_pyData, m_dataLenght);
             }else
             {
                 m_pxData = NULL;
@@ -183,7 +234,7 @@ void Plot2D::pullData()
             }
         }
         update();
-
+        emit timeChanged();
 }
 
 QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
@@ -237,7 +288,11 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
                 node = new XYPlotter;
 
             node->setSize( width(), height() );
-            node->setLimitsX(m_xMax, m_xMin);
+            if(m_pTcpClient->time() < m_pageTime)
+                node->setLimitsX(m_pageTime, 0.f);
+            else
+                node->setLimitsX(m_pTcpClient->time(), m_pTcpClient->time() - m_pageTime);
+
             node->setLimitsY(m_yMax, m_yMin);
             node->setLineWidth(m_lineWidth);
 
@@ -252,9 +307,8 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
              }
 
 
-            if (m_dirty_colors && m_colors.count())
-                node->setColor( m_colors[0].value<QColor>() );
-
+            //if (m_dirty_colors && m_colors.count())
+            node->setColor("red");//(m_colors[0].value<QColor>() );
             return node;
         }
         default:
@@ -263,6 +317,12 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
     return __oldNode;
 }
 
+
+void Plot2D::geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry)
+{
+    m_transform.setSize( width(), height() );
+    QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
+}
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
