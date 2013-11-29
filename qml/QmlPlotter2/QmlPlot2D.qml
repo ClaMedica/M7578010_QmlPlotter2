@@ -96,7 +96,7 @@ Item {
                id: plotter_grid
                visible: true
                anchors.fill: parent
-               anchors.margins: 2
+               anchors.margins:2
                lineColor: "white"
                lineWidth: 3
                xMax: plotter.xMax

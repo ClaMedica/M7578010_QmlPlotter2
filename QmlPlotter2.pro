@@ -20,7 +20,6 @@ SOURCES += main.cpp \
     Plot/PlotGeometries.cpp \
     Plot/Plot2DTCPClient.cpp \
     Plot/Plot2D.cpp \
-    Plot/Graph2D.cpp \
     Plot/AxisSettings.cpp \
     Libcpp/SimpleTCPClient.cpp \
     Libcpp/SimpleTCPChannel.cpp \
@@ -38,7 +37,6 @@ HEADERS += \
     Plot/PlotGeometries.h \
     Plot/Plot2DTCPClient.h \
     Plot/Plot2D.h \
-    Plot/Graph2D.h \
     Plot/AxisSettings.h \
     Plot/PlotTransforms.h \
     Libcpp/Vect.h \

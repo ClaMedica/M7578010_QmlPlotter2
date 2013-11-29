@@ -33,6 +33,9 @@ WaveFormTest::WaveFormTest(QObject *parent) :
 void WaveFormTest::onTimeout()
 {
     bool entWhile = false;
+
+    m_timer.start(TIMER_TIMEOUT_TIME_MS);
+
     m_sample.vect.clear();
     m_endTime += TIMER_TIMEOUT_TIME_MS/1000.0;
 
@@ -68,7 +71,7 @@ void WaveFormTest::onTimeout()
         emit sampleChanged();
         emit newSample(m_sample);
     }
-    m_timer.start(TIMER_TIMEOUT_TIME_MS);
+
 }
 
 void WaveFormTest::setType(waveforms_t __type)

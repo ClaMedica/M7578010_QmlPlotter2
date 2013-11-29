@@ -60,7 +60,9 @@ public:
     void setMaxNumOfSamles(int __max);
 
     virtual void appendY(T *__pyData, int __count);
-    virtual void incTime(){m_time += m_period;}
+    virtual void appendY(T __yData);
+    virtual void incTime(int __i = 1){m_time += m_period*__i;}
+
 public slots:
     void clear(){m_xData.clear(); m_yData.clear(); m_time = 0;}
     void setFrq(float __frq);

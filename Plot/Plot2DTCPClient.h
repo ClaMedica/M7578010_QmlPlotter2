@@ -32,6 +32,7 @@ protected:
     long m_currX;
     long m_prevX;
     float m_time;
+
 };
 
 #endif // PLOT2DTCPCLIENT_H

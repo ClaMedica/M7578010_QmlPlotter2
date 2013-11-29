@@ -129,7 +129,7 @@ SampledSignalT<T>::SampledSignalT():
     m_period(1),
     m_time(0),
     m_maxNumOfSamplesIsLimited(true),
-    m_maxNumOfSamples(100000)
+    m_maxNumOfSamples(10000)
 
 {
     m_xData.reserve(m_maxNumOfSamples);
@@ -242,7 +242,22 @@ void SampledSignalT<T>::appendY(T *__pyData, int __count)
     }
 }
 
+template <class T>
+void SampledSignalT<T>::appendY(T __yData)
+{
+    if(m_maxNumOfSamplesIsLimited)
+    {
+        if(dataLenght() + 1 >= m_maxNumOfSamples)
+        {
+            m_yData.remove(0, 1);
+            m_xData.remove(0, 1);
+        }
+    }
 
+    m_yData.append(__yData);
+    m_xData.append(m_time);
+    m_time+=m_period;
+}
 
 
 
