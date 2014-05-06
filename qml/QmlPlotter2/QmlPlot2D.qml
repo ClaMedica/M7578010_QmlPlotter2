@@ -2,6 +2,7 @@ import QtQuick 2.0
 import QuickRealTimeGraph  1.0
 
 Item {
+
     property alias serverPort: plotter.serverPort // server port
     property alias serverAddress: plotter.serverAddress // server address
     property alias running: plotter.running
@@ -25,10 +26,10 @@ Item {
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
-    property real topMargin: 10
-    property real bottomMargin: 50
-    property real rightMargin: 50
-
+    property int topMargin: 50
+    property int bottomMargin: 50
+    property int leftMargin: 50
+    property int rightMargin: 50
     function start() { plotter.start() }
     function stop() { plotter.stop() }
 
@@ -40,30 +41,53 @@ Item {
         border.width: 1
 
         Rectangle{
-            id: rTopMargin
-            color: backgroundColor
-            height: topMargin
+            id: rRightMargin
+            color: "transparent"
+            width: rightMargin
             anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.left
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
         }
 
         Rectangle{
-            id: rRightMargin
-            color: backgroundColor
-            width: rightMargin
+            id: rTopMargin
+            color: "transparent"
+            height: topMargin
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.left            
+        }
+
+        Rectangle{
+            id: rLeftMargin
+            color: "transparent"
+            width: leftMargin
             anchors.bottom: parent.bottom
             anchors.top: parent.top
             anchors.left: parent.left
+            DVAxes{
+                anchors.fill:rLeftMargin
+                mayor:yGridLines
+                minor:ySubGridLines
+                max:100
+                min:0
+            }
         }
 
         Rectangle{
             id: rBottomMargin
-            color: backgroundColor
+            color: "transparent"
             height: bottomMargin
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
+            DHAxes{
+                anchors.fill:rBottomMargin
+                mayor:xGridLines
+                minor:xSubGridLines
+                max:100
+                min:0
+            }
         }
 
         Rectangle{
@@ -71,8 +95,8 @@ Item {
             color: backgroundColor
             anchors.bottom: rBottomMargin.top
             anchors.top: rTopMargin.bottom
-            anchors.left: rRightMargin.right
-            anchors.right: parent.right
+            anchors.left: rLeftMargin.right
+            anchors.right: rRightMargin.left
 
             PlotSubGrid2D{
                 id: plotter_subGrid

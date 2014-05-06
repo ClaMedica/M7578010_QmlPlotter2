@@ -1,9 +1,11 @@
-import QtQuick 2.0
+import QtQuick 2.2
+import QtQuick.Window 2.1
 import QuickRealTimeGraph  1.0
 
-Rectangle {
-    width: 360
-    height: 360
+Rectangle{
+    id:window
+    width: 800
+    height: 600
 
     Component.onCompleted: {
         waveFormTester.start()
@@ -13,18 +15,18 @@ Rectangle {
     WaveFormTest{
         id: waveFormTester
         type: WaveFormTest.EWAVEFORM_SINE
-        samplingFrq: 10000
+        samplingFrq: 20000
         waveformFrq: 1
         amplitudine: 200
         offset: 0
     }
     Rectangle{
-        id: rightMargin
-        height: 30
+        id: header
+        height: window.height/15
         anchors.bottom: plot.top
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
+        anchors.top: window.top
+        anchors.left: window.left
+        anchors.right: window.right
 
         Text{
             anchors.fill: parent
@@ -35,14 +37,14 @@ Rectangle {
     QmlPlot2D{
         id: plot
         anchors.bottom: parent.bottom
-        anchors.top: rightMargin.bottom
+        anchors.top: header.bottom
         anchors.left: parent.left
         anchors.right: parent.right
 
         serverPort: waveFormTester.serverPort // server port
         serverAddress: waveFormTester.serverAddress // server address
         running: false
-        updateInterval: 100 //msec
+        updateInterval: 200 //msec
         mode: Plot2D.XYMode
         samplingFrq: waveFormTester.samplingFrq
         xMax: 30//sec
@@ -55,11 +57,15 @@ Rectangle {
         subGridLineColor: Qt.rgba(0.2,0.2,0.2)
         subGridLineWidth: 1
         xGridLines: 4
-        yGridLines: 9
-        xSubGridLines: 1
-        ySubGridLines: 1
+        yGridLines: 4
+        xSubGridLines: 2
+        ySubGridLines: 2
         backgroundColor: Qt.rgba(0.1,0.1,0.1)
         borderColor: "black"
+        topMargin: window.height/15
+        bottomMargin: window.height/15
+        leftMargin: window.width/15
+        rightMargin: window.width/15
        // plotColors:  {var s = "red"}
 
     }
@@ -70,4 +76,5 @@ Rectangle {
             Qt.quit();
         }
     }
+
 }
