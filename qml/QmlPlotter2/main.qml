@@ -2,8 +2,9 @@ import QtQuick 2.0
 import QuickRealTimeGraph  1.0
 
 Rectangle {
-    width: 360
-    height: 360
+    id: window
+    width: 560
+    height: 560
 
     Component.onCompleted: {
         waveFormTester.start()
@@ -12,14 +13,15 @@ Rectangle {
 
     WaveFormTest{
         id: waveFormTester
-        type: WaveFormTest.EWAVEFORM_SINE
-        samplingFrq: 10000
-        waveformFrq: 1
-        amplitudine: 200
-        offset: 0
+        samplingFrq: 5000
+                    //[enable, frq, amplitudine, offset, phase]
+        waveformSin0: [true, 1.0, 200.0, 0.0, 0.0]
+        waveformSin1: [true, 0.5, 100.0, 0.0, 0.0]
+        waveformSin2: [true, 0.25, 50.0, 50.0, 0.0]
+        waveformSin3: [true, 0.125, 50.0, -50.0, 0.0]
     }
     Rectangle{
-        id: rightMargin
+        id: rTopMargin
         height: 30
         anchors.bottom: plot.top
         anchors.top: parent.top
@@ -35,7 +37,7 @@ Rectangle {
     QmlPlot2D{
         id: plot
         anchors.bottom: parent.bottom
-        anchors.top: rightMargin.bottom
+        anchors.top: rTopMargin.bottom
         anchors.left: parent.left
         anchors.right: parent.right
 
@@ -43,7 +45,6 @@ Rectangle {
         serverAddress: waveFormTester.serverAddress // server address
         running: false
         updateInterval: 100 //msec
-        mode: Plot2D.XYMode
         samplingFrq: waveFormTester.samplingFrq
         xMax: 30//sec
         xMin: 0
@@ -60,8 +61,11 @@ Rectangle {
         ySubGridLines: 1
         backgroundColor: Qt.rgba(0.1,0.1,0.1)
         borderColor: "black"
-       // plotColors:  {var s = "red"}
-
+        plotColors: ["red", "blue", "green", "yellow"]
+        topMargin: 50
+        bottomMargin: 50
+        leftMargin: 50
+        rightMargin: 50
     }
 
     MouseArea {

@@ -51,50 +51,57 @@ protected:
 };
 
 /**
- * @brief The MultiTrackPlotter class
- */
-class MultiTrackPlotter : public Plot2DBaseTransformNode
-{
-public:
-    MultiTrackPlotter();
-    ~MultiTrackPlotter(){}
-    bool setOverlay( bool __overlay );
-    bool setDataFormat( int __channels, int __frames );
-    bool setChannelData( int __channel, float *__pData, float  *__pData2 = NULL);
-    bool setColor( const QColor &__color );
-    bool setChannelColor( int __channel, const QColor &__color );
-    bool setScaling( qreal __scaling, qreal __scaling2 = 1 );
-    bool setLineWidth(float __width);
-    bool setChannelLineWidth(int __channel, float __width);
-
-protected:
-    void updateTransform();
-
-private:
-    int m_frame_count;
-    int m_channel_count;
-    bool m_overlay;
-    qreal m_scaling;
-};
-
-/**
  * @brief The XYPlotter class
  */
 class XYPlotter : public Plot2DBaseTransformNode
 {
 public:
-    XYPlotter();
+    XYPlotter(uint __maxTracks = 1);
     ~XYPlotter();
-    bool setColor( const QColor &__color );
-    void setData( float * __pxData, float * __pyData, int __count );
-    bool setLineWidth(float __width);
-    bool stippleEnable(bool __en, uint __factor = 3);
+    bool setChannelColor( uint __track, const QColor &__color );
+    void setChannelData(  uint __track, float * __pxData, float * __pyData, int __count );
+    bool setChannelLineWidth( uint __track, float __width);
+    bool stippleEnable( uint __track, bool __en, uint __factor = 3);
 
 protected:
     void updateTransform();
-
+    uint m_maxTraks;
 private:
-    PlotNode2D *m_pGeomNode;
+    PlotNode2D **m_pGeomNode;
+};
+
+class XAxesNotchesGrid : public Plot2DBaseTransformNode
+{
+public:
+    XAxesNotchesGrid();
+    ~XAxesNotchesGrid();
+    bool setSize( qreal __width, qreal __height );
+    bool setLimitsX( qreal __max, qreal __min );
+    bool setColor( const QColor &__color );
+    bool setLineWidth(float __width);
+    bool stippleEnable(bool __en, uint __factor = 3);
+    bool setGridNumNotches(int __num);
+
+protected:
+    virtual void updateData();
+
+   PlotGrid2DGeometry *m_pGeomNodeX;
+   int m_numNotches;
+};
+
+class XAxesNotchesSubGrid : public XAxesNotchesGrid
+{
+public:
+    XAxesNotchesSubGrid();
+    ~XAxesNotchesSubGrid(){}
+
+     bool setSubGridNumNotches(int __num);
+
+protected:
+    virtual void updateData();
+
+   PlotGrid2DGeometry *m_pGeomNodeX;
+   int m_numSubNotches;
 };
 
 /**
@@ -113,15 +120,21 @@ public:
     bool stippleEnable(bool __en, uint __factor = 3);
     bool setGridNumXlines(int __num);
     bool setGridNumYlines(int __num);
+    bool setSubGridNumXlines(int __num);
+    bool setSubGridNumYlines(int __num);
 
 protected:
     virtual void updateData();
 
    PlotGrid2DGeometry *m_pGeomNodeX;
    PlotGrid2DGeometry *m_pGeomNodeY;
+   PlotGrid2DGeometry *m_pGeomNodeXSub;
+   PlotGrid2DGeometry *m_pGeomNodeYSub;
 
    int m_numXlines;
    int m_numYlines;
+   int m_numXsubLines;
+   int m_numYsubLines;
 };
 
 class XYSubGridPlotter : public XYGridPlotter

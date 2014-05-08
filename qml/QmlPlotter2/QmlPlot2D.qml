@@ -6,7 +6,6 @@ Item {
     property alias serverAddress: plotter.serverAddress // server address
     property alias running: plotter.running
     property alias updateInterval: plotter.updateInterval
-    property alias mode: plotter.mode
     property alias samplingFrq: plotter.samplingFrq
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
@@ -25,8 +24,9 @@ Item {
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
-    property real topMargin: 10
+    property real topMargin: 50
     property real bottomMargin: 50
+    property int leftMargin: 50
     property real rightMargin: 50
 
     function start() { plotter.start() }
@@ -40,30 +40,57 @@ Item {
         border.width: 1
 
         Rectangle{
-            id: rTopMargin
-            color: backgroundColor
-            height: topMargin
+            id: rRightMargin
+            color: "transparent"
+            width: rightMargin
             anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.left
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
         }
 
         Rectangle{
-            id: rRightMargin
-            color: backgroundColor
-            width: rightMargin
+            id: rTopMargin
+            color: "transparent"
+            height: topMargin
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+        }
+
+        Rectangle{
+            id: rLeftMargin
+            color: "transparent"
+            width: leftMargin
             anchors.bottom: parent.bottom
             anchors.top: parent.top
             anchors.left: parent.left
+
+            DVAxes{
+                anchors.bottom: parent.bottom
+                anchors.top: parent.top
+                anchors.right: parent.right
+                anchors.left: parent.left
+                mayor:yGridLines
+                minor:ySubGridLines
+                max:plotter.yMax
+                min:plotter.yMin
+            }
         }
 
         Rectangle{
             id: rBottomMargin
-            color: backgroundColor
+            color: "transparent"
             height: bottomMargin
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
+            DHAxes{
+                anchors.fill:rBottomMargin
+                mayor:xGridLines
+                minor:xSubGridLines
+                max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
+                min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+            }
         }
 
         Rectangle{
@@ -71,8 +98,8 @@ Item {
             color: backgroundColor
             anchors.bottom: rBottomMargin.top
             anchors.top: rTopMargin.bottom
-            anchors.left: rRightMargin.right
-            anchors.right: parent.right
+            anchors.left: rLeftMargin.right
+            anchors.right: rRightMargin.left
 
             PlotSubGrid2D{
                 id: plotter_subGrid
@@ -108,8 +135,7 @@ Item {
 
             }
 
-
-            Plot2D {
+            Plot2DRealTime {
                 id: plotter
                 anchors.fill: parent
                 anchors.margins: 2

@@ -7,46 +7,25 @@
 #include "PlotTransforms.h"
 #include "Plot2DTCPClient.h"
 
-#define MAX_TRACKS  1
+#define DEFAULT_MAX_TRACKS  4
 /**
  * @brief The Plot2D class
  */
-class Plot2D : public QQuickItem
+class Plot2DAbstarct : public QQuickItem
 {
     Q_OBJECT
-    Q_ENUMS( Mode_t )
-    Q_PROPERTY( int serverPort READ serverPort WRITE setServerPort NOTIFY serverChanged)
-    Q_PROPERTY( QString serverAddress READ serverAddress WRITE setServerAddress NOTIFY serverChanged)
-    Q_PROPERTY(float samplingFrq READ samplingFrq WRITE setSamplingFrq NOTIFY samplingFrqChanged)
+
     Q_PROPERTY( float xMax READ xMax WRITE setXMax NOTIFY limitsChanged)
     Q_PROPERTY( float xMin READ xMin WRITE setXMin NOTIFY limitsChanged)
     Q_PROPERTY( float yMax READ yMax WRITE setYMax NOTIFY limitsChanged)
     Q_PROPERTY( float yMin READ yMin WRITE setYMin NOTIFY limitsChanged)
-    Q_PROPERTY( float pageTime READ pageTime WRITE setPageTime NOTIFY pageTimeChanged)
-    Q_PROPERTY( Mode_t mode READ mode WRITE setMode NOTIFY modeChanged)
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( float lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
-    Q_PROPERTY( int updateInterval READ updateInterval WRITE setUpdateInterval  NOTIFY updateIntervalChanged)
-    Q_PROPERTY( bool running READ running WRITE setRunning NOTIFY runningChanged )
-    Q_PROPERTY(qreal time READ time NOTIFY timeChanged())
+    Q_PROPERTY( float maxTracks READ maxTracks)
 
 public:
-    enum Mode_t {
-        TrackMode,
-        OverlayMode,
-        XYMode
-    };
-
-    Plot2D( QQuickItem * __pParent = 0 );
-    ~Plot2D();
-    int serverPort() const { return m_pTcpClient->hostPort(); }
-    void setServerPort( int );
-
-    void setServerAddress( QString __address );
-    QString serverAddress() const { return m_pTcpClient->hostAddress().toString(); }
-
-    float samplingFrq();
-    void setSamplingFrq(float __frq);
+    Plot2DAbstarct( uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
+    ~Plot2DAbstarct();
 
     float xMax() const { return m_xMax; }
     void setXMax( float __f );
@@ -60,19 +39,70 @@ public:
     float yMin() const { return m_yMin; }
     void setYMin( float __f );
 
-    float pageTime(){return m_pageTime;}
-    void setPageTime(float __pageTime);
-
-    float time(){return m_pTcpClient->time();}
-
-    Mode_t mode() const { return m_mode; }
-    void setMode( Mode_t mode ) { m_mode = mode; m_dirty_top_node = true; emit modeChanged();}
-
     QVariantList trackColors() const { return m_colors; }
     void setTrackColors( const QVariantList & __colors );
 
     float lineWidth(){return m_lineWidth;}
     void setLineWidth(float __width);
+
+    uint maxTracks(){return m_maxTracks;}
+
+    Q_INVOKABLE void enableTrack(uint __track, bool __en){if (__track >= m_maxTracks) return;  m_pEnTrack[__track] = __en;}
+    Q_INVOKABLE bool isTrackEnabled(uint __track){if (__track >= m_maxTracks) return false; return m_pEnTrack[__track];}
+
+signals:
+    void appearanceChanged();
+    void limitsChanged();
+
+protected:
+    virtual QSGNode * updatePaintNode(QSGNode * , UpdatePaintNodeData *){return NULL;}
+    virtual void geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry);
+
+    uint m_maxTracks;
+    float **m_pxData;
+    float **m_pyData;
+    int *m_pDataLenght;
+    bool *m_pEnTrack;
+
+    qreal m_xMax;
+    qreal m_xMin;
+    qreal m_yMax;
+    qreal m_yMin;
+    QVariantList m_colors;
+    float m_lineWidth;
+    Plot2DBaseTransformNode m_transform;
+    bool m_dirty_top_node;
+    bool m_dirty_colors;
+
+};
+
+
+/**
+ * @brief The Plot2DRealTime class
+ */
+class Plot2DRealTime : public Plot2DAbstarct
+{
+    Q_OBJECT
+    Q_PROPERTY( int serverPort READ serverPort WRITE setServerPort NOTIFY serverChanged)
+    Q_PROPERTY( QString serverAddress READ serverAddress WRITE setServerAddress NOTIFY serverChanged)
+    Q_PROPERTY(float samplingFrq READ samplingFrq WRITE setSamplingFrq NOTIFY samplingFrqChanged)
+    Q_PROPERTY( int updateInterval READ updateInterval WRITE setUpdateInterval  NOTIFY updateIntervalChanged)
+    Q_PROPERTY( bool running READ running WRITE setRunning NOTIFY runningChanged )
+    Q_PROPERTY(qreal time READ time NOTIFY timeChanged())
+    Q_PROPERTY( float pageTime READ pageTime WRITE setPageTime NOTIFY pageTimeChanged)
+
+public:
+    Plot2DRealTime(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
+    ~Plot2DRealTime();
+
+    int serverPort() const { return m_pTcpClient->hostPort(); }
+    void setServerPort( int );
+
+    void setServerAddress( QString __address );
+    QString serverAddress() const { return m_pTcpClient->hostAddress().toString(); }
+
+    float samplingFrq();
+    void setSamplingFrq(float __frq);
 
     int updateInterval() const;
     void setUpdateInterval( int __i );
@@ -80,50 +110,50 @@ public:
     bool running() const { return m_running; }
     void setRunning( bool __running );
 
+    float pageTime(){return m_pageTime;}
+    void setPageTime(float __pageTime);
+
+    float time(){return m_pTcpClient->time();}
+
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
 
 signals:
-    void runningChanged( bool __running );
-    void appearanceChanged();
-    void limitsChanged();
-    void updateIntervalChanged();
     void serverChanged();
-    void modeChanged();
+    void runningChanged( bool __running );
     void samplingFrqChanged();
     void pageTimeChanged();
     void timeChanged();
+    void updateIntervalChanged();
+
+protected Q_SLOTS:
+    void pullData();
 
 protected:
-    QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
-    void geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry);
+    virtual QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
 
     Plot2DTCPClient *m_pTcpClient;
 
-private Q_SLOTS:
-    void pullData();
-
-private:
     bool m_running;
-    float *m_pxData;//[MAX_TRACKS];
-    float *m_pyData;//[MAX_TRACKS];
-    int m_dataLenght;//[MAX_TRACKS];
-
     QTimer *m_pTimer;
-    qreal m_xMax;
-    qreal m_xMin;
-    qreal m_yMax;
-    qreal m_yMin;
     qreal m_pageTime;
-    Mode_t m_mode;
-    QVariantList m_colors;
+};
 
-    bool m_dirty_top_node;
-    bool m_dirty_colors;
 
-    float m_lineWidth;
+/**
+ * @brief The Plot2DStationary class
+ */
+class Plot2DStationary : public Plot2DAbstarct
+{
+    Q_OBJECT
 
-    Plot2DBaseTransformNode m_transform;
+public:
+    Plot2DStationary(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
+    ~Plot2DStationary();
+
+public Q_SLOTS:
+    void draw( uint __track, float *__pxData, float *__pyData, uint __dataLenght);
+
 };
 
 /**

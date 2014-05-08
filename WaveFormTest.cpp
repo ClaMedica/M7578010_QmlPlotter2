@@ -8,7 +8,7 @@
 */
 #include "WaveFormTest.h"
 
-#define TIMER_TIMEOUT_TIME_MS   50
+#define TIMER_TIMEOUT_TIME_MS   25
 
 #define PI 3.14159265
 
@@ -16,16 +16,21 @@ WaveFormTest::WaveFormTest(QObject *parent) :
     QObject(parent)
 {
     m_pTCPServer = new SimpleTCPChannel(QHostAddress::LocalHost, 2000);
-    m_type = EWAVEFORM_SINE;
     m_frq = 10.0;
     m_period = 0.1;
-    m_amplitudine = 10;
-    m_offset = 0;
-    m_frqWaveform = 1;
+
     m_currTime = 0;
     m_startTime = 0;
     m_endTime = 0;
-    m_sample.vect.clear();
+
+    for(int i = 0; i < EWAVEFORM_NUM; i++)
+    {
+        m_sample[i].vect.clear();
+        m_amplitudine[i] = 10;
+        m_offset[i] = 0;
+        m_frqWaveform[i] = 1;
+        m_enable[i] = true;
+    }
     connect(&m_timer, SIGNAL(timeout()), this, SLOT(onTimeout()));
     m_timer.start(TIMER_TIMEOUT_TIME_MS);
 }
@@ -36,22 +41,18 @@ void WaveFormTest::onTimeout()
 
     m_timer.start(TIMER_TIMEOUT_TIME_MS);
 
-    m_sample.vect.clear();
+    for(int i = 0; i < EWAVEFORM_NUM; i++)
+        m_sample[i].vect.clear();
     m_endTime += TIMER_TIMEOUT_TIME_MS/1000.0;
 
     while(m_startTime <= m_endTime)
     {
         entWhile = true;
-        switch(m_type)
-        {
-            case EWAVEFORM_SINE:
-                m_sample.vect.append(m_amplitudine*sin(2*PI*m_frqWaveform*m_currTime) + m_offset);
-                break;
-            case EWAVEFORM_SQUARE:
-                break;
-            case EWAVEFORM_TRIANGLE:
-                break;
-        }
+        m_sample[EWAVEFORM_SINE_0].vect.append(m_amplitudine[EWAVEFORM_SINE_0]*sin(2*PI*m_frqWaveform[EWAVEFORM_SINE_0]*m_currTime + m_phase[EWAVEFORM_SINE_0]) + m_offset[EWAVEFORM_SINE_0]);
+        m_sample[EWAVEFORM_SINE_1].vect.append(m_amplitudine[EWAVEFORM_SINE_1]*sin(2*PI*m_frqWaveform[EWAVEFORM_SINE_1]*m_currTime + m_phase[EWAVEFORM_SINE_1]) + m_offset[EWAVEFORM_SINE_1]);
+        m_sample[EWAVEFORM_SINE_2].vect.append(m_amplitudine[EWAVEFORM_SINE_2]*sin(2*PI*m_frqWaveform[EWAVEFORM_SINE_2]*m_currTime + m_phase[EWAVEFORM_SINE_2]) + m_offset[EWAVEFORM_SINE_2]);
+        m_sample[EWAVEFORM_SINE_3].vect.append(m_amplitudine[EWAVEFORM_SINE_3]*sin(2*PI*m_frqWaveform[EWAVEFORM_SINE_3]*m_currTime + m_phase[EWAVEFORM_SINE_3]) + m_offset[EWAVEFORM_SINE_3]);
+
         m_currTime += m_period;
         m_startTime += m_period;
     }
@@ -61,42 +62,79 @@ void WaveFormTest::onTimeout()
         QByteArray block;
         QDataStream out(&block, QIODevice::WriteOnly);
 
-        out << (qint32)1;
-        out << (qint32)0;
-        out << (qint32)m_sample.vect.count();
-        for(int i = 0; i < m_sample.vect.count(); i++)
-            out << m_sample.vect.data()[i];
+        qint32 numChanEn = 0;
+        if(m_enable[EWAVEFORM_SINE_0])
+            numChanEn++;
+        if(m_enable[EWAVEFORM_SINE_1])
+            numChanEn++;
+        if(m_enable[EWAVEFORM_SINE_2])
+            numChanEn++;
+        if(m_enable[EWAVEFORM_SINE_3])
+            numChanEn++;
+
+        out << (qint32)numChanEn;
+        qint32 numData;
+        for(int n = 0; n < EWAVEFORM_NUM; n++)
+        {
+            if(m_enable[n])
+            {
+                out << (qint32)n;
+                numData = (qint32)m_sample[n].vect.count();
+                out << numData;
+                for(int i = 0; i < m_sample[n].vect.count(); i++)
+                    out << m_sample[n].vect.data()[i];
+            }
+        }
         m_pTCPServer->sendData(block.data(), block.length());
-
-        emit sampleChanged();
-        emit newSample(m_sample);
     }
 
 }
 
-void WaveFormTest::setType(waveforms_t __type)
+void WaveFormTest::setWaveformSin0(QVariantList __setting)
 {
-    if(m_type != __type)
+    if(__setting != m_waveformSetting[EWAVEFORM_SINE_0])
     {
-        m_type = __type;
-        emit typeChanged();
+        setWaveform(EWAVEFORM_SINE_0, __setting);
+        emit waveformChanged();
     }
 }
-void WaveFormTest::setWaveformFrq(qreal __frq)
-{
-    if(__frq <= 0)
-        __frq = 1;
-    if(__frq > 50000)
-        __frq = 50000;
 
-    if(m_frqWaveform != __frq)
+void WaveFormTest::setWaveformSin1(QVariantList __setting)
+{
+    if(__setting != m_waveformSetting[EWAVEFORM_SINE_1])
     {
-        m_frqWaveform = __frq;
-        m_currTime = 0;
-        m_startTime = 0;
-        m_endTime = 0;
-        emit waveformFrqChanged();
+        setWaveform(EWAVEFORM_SINE_1, __setting);
+        emit waveformChanged();
     }
+}
+
+void WaveFormTest::setWaveformSin2(QVariantList __setting)
+{
+    if(__setting != m_waveformSetting[EWAVEFORM_SINE_2])
+    {
+        setWaveform(EWAVEFORM_SINE_2, __setting);
+        emit waveformChanged();
+    }
+}
+
+void WaveFormTest::setWaveformSin3(QVariantList __setting)
+{
+    if(__setting != m_waveformSetting[EWAVEFORM_SINE_3])
+    {
+        setWaveform(EWAVEFORM_SINE_3, __setting);
+        emit waveformChanged();
+    }
+}
+
+void WaveFormTest::setWaveform(waveforms_t __type, QVariantList __setting)
+{
+    if(__setting.count() < 5)
+        return;
+    m_enable[__type] = __setting.at(0).toBool();
+    m_frqWaveform[__type] = __setting.at(1).toFloat();
+    m_amplitudine[__type] = __setting.at(2).toFloat();
+    m_offset[__type] = __setting.at(3).toFloat();
+    m_phase[__type] = __setting.at(4).toFloat();
 }
 
 void WaveFormTest::setFrq(qreal __frq)
@@ -134,22 +172,4 @@ void WaveFormTest::setPeriod(qreal __period)
         emit frqChanged();
     }
 
-}
-
-void WaveFormTest::setAmplitudine(qreal __amplitudine)
-{
-    if(m_amplitudine != __amplitudine)
-    {
-        m_amplitudine = __amplitudine;
-        emit amplitudineChanged();
-    }
-}
-
-void WaveFormTest::setOffset(qreal __offset)
-{
-    if(m_offset != __offset)
-    {
-        m_offset = __offset;
-        emit offsetChanged();
-    }
 }

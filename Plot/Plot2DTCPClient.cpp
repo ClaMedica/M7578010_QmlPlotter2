@@ -4,17 +4,21 @@ Plot2DTCPClient::Plot2DTCPClient(QHostAddress __address, int __currentPort, int 
     SimpleTCPClient(__address, __currentPort)
 {
     if(__maxNumChan <= 0)
-        __maxNumChan = 0;
+        __maxNumChan = 1;
     m_maxNumChan = __maxNumChan;
 
     m_pChan = new SampledSignal*[m_maxNumChan];
+    m_pCurrX = new long[m_maxNumChan];
+    m_pPrevX = new long[m_maxNumChan];
+    m_pDataChanSamplesNum = new int[m_maxNumChan];
+
     for (int i = 0; i < m_maxNumChan; i++)
+    {
         m_pChan[i] = new SampledSignal();
-
+        m_pCurrX[i] = 0;
+        m_pPrevX[i] = -1;
+    }
     m_pTransform = NULL;
-    m_currX = 0;
-    m_prevX = -1;
-
 }
 
 Plot2DTCPClient::~Plot2DTCPClient()
@@ -23,6 +27,9 @@ Plot2DTCPClient::~Plot2DTCPClient()
         delete m_pChan[i];
 
     delete m_pChan;
+    delete m_pCurrX;
+    delete m_pPrevX;
+    delete m_pDataChanSamplesNum;
 }
 
 void Plot2DTCPClient::requestData()
@@ -36,21 +43,25 @@ void Plot2DTCPClient:: onDataReady()
     /**
      * TCP PACKET:
      * - numChan, type qint32. Number on channel present into the packet. It has to be between 0 and m_maxNumChan
-     * - the following data are repeated numChan times
+     * The following data are repeated numChan times
      * - currChan, type qint32. Current channel has to be a value between 0 and m_maxNumChan
      * - numChanData, type qint32. Number of samples (float) for the current channel
-     * - samplles, thype float, lenght numChanData. Channel's samples
+     * - samples, type qreal, lenght numChanData. Channel's samples
      */
     QByteArray block;
     QDataStream in(&block, QIODevice::ReadOnly);
     block = m_channelTcpSocket->readAll();
-    qint32 numChan;
-    qint32 numBytes;
-    qint32 currChan;
-    qint32 numChanData;
-    float sample;
-    int i, inc;
+
+    qint32 numChan = 0;
+    qint32 numBytes = 0;
+    qint32 currChan = 0;
+    qint32 numChanData = 0;
     int currPos = 0;
+    int inc;
+    int tinc;
+    qreal sample;
+    int i;
+
     in >> numBytes;
     currPos +=sizeof(qint32);
     //Chan number
@@ -68,47 +79,66 @@ void Plot2DTCPClient:: onDataReady()
         currPos +=sizeof(qint32);
         in >> numChanData;
         currPos +=sizeof(qint32);
+        m_pDataChanSamplesNum[k] = numChanData;
+
         if(currChan < m_maxNumChan)
         {
-            i = 0;
-            if(m_pTransform != NULL)
-            {
+            if(m_pTransform->xScaling() == 0)
+                inc = 0;
+            else
                 inc = (1.f/m_pTransform->xScaling())*m_pChan[currChan]->frq();
-                inc--;
-                if(inc > numChanData)
-                    inc = numChanData/2;
-                else
-                    inc -= inc % numChanData;
-                if(inc <= 0) inc = 1;
-                inc = 1;
-            }else
+
+            if(inc >= numChanData)
             {
-               inc = 1;
+                inc = (float)numChanData/2.0;
+            }else if (inc > 1)
+            {
+                int div = numChanData / inc + 1;
+                inc = (float)numChanData/ (float)div;
             }
+
+            if(inc < 1)
+                inc = 1;
+
+            i = 0;
             while( i < numChanData)
             {
                 in >> sample;
-                currPos +=sizeof(float);
+                //currPos +=sizeof(float);
                 if(m_pTransform != NULL)
                 {
-                    m_currX = m_pChan[currChan]->time()*m_pTransform->xScaling();
-                    if(m_currX != m_prevX)
+                    m_pCurrX[currChan] = m_pChan[currChan]->time()*m_pTransform->xScaling();
+                    if(m_pCurrX[currChan] != m_pPrevX[currChan])
                     {
                         m_pChan[currChan]->appendY(sample);
-                        m_pChan[currChan]->incTime(inc-1);
+                        m_pPrevX[currChan] = m_pCurrX[currChan];
+                        tinc = inc -1;
                     }else
-                        m_pChan[currChan]->incTime(inc);
-                    m_prevX = m_currX;
+                    {
+                       tinc = inc;
+                    }
                 }else
                 {
                     m_pChan[currChan]->appendY(sample);
+                    tinc = 0;
                 }
                 i += inc;
-                if(inc-1 > 0)
+                if(i < numChanData)
+                    currPos += inc*sizeof(qreal);
+                else
                 {
-                    currPos +=(inc-1)*sizeof(float);
-                    in.device()->seek(currPos);
+                    currPos = 8;
+                    for(int m = 0; m < k+1; m++)
+                        currPos += (8 + m_pDataChanSamplesNum[m]*sizeof(qreal));
+                    tinc = numChanData+inc-i;
                 }
+                m_pChan[currChan]->incTime(tinc);
+                if(inc > 1)
+                    if(!in.device()->seek(currPos))
+                    {
+                        qDebug( "Plot2DTCPClient: ERROR, seek error currPos (%d) out of range", currPos);
+                        break;
+                    }
             }
         }
         else

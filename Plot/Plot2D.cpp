@@ -26,126 +26,93 @@
 #include <QSGFlatColorMaterial>
 #include <QDebug>
 
-Plot2D::Plot2D( QQuickItem * __pParent) :
+
+//------------------------------------------------------------------------------------
+//------------------------------------------------------------------------------------
+//------------------------------------------------------------------------------------
+/**
+ * @brief Plot2DAbstarct::Plot2DAbstarct
+ * @param __pParent
+ */
+Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
     QQuickItem(__pParent),
-    m_running(false),
     m_xMax( 100.f ),
     m_xMin( -50.f ),
     m_yMax( 200.f ),
     m_yMin( 1.f ),
-    m_pageTime(30),//sec
-    m_mode( XYMode ),
     m_lineWidth(1.f)
 {
     setFlag( QQuickItem::ItemHasContents, true );
+    QVariantList colorList;
+    if(__maxTracks <= 0)
+        __maxTracks = 1;
 
-    for (int i = 0; i < MAX_TRACKS; i++)
+    m_maxTracks =__maxTracks;
+
+    m_pxData = new float*[m_maxTracks];
+    m_pyData = new float*[m_maxTracks];
+    m_pDataLenght = new int[m_maxTracks];
+    m_pEnTrack = new bool[m_maxTracks];
+    for (uint i = 0; i < m_maxTracks; i++)
     {
-        m_pxData = NULL;
-        m_pyData = NULL;
-        m_dataLenght = 0;
+        enableTrack(i, true);
+        m_pxData[i] = NULL;
+        m_pyData[i] = NULL;
+        m_pDataLenght[i] = 0;
+        colorList.append(QColor(50-i*5,100-i*10,200-i*20));
     }
-    m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, MAX_TRACKS);
-    m_pTcpClient->setTransform(&m_transform);
-    m_pTimer = new QTimer( this );
-    m_pTimer->setInterval( 50 );
-    connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
+    setTrackColors(colorList);
 }
 
-Plot2D::~Plot2D()
+Plot2DAbstarct::~Plot2DAbstarct()
 {
-    stop();
+    delete m_pxData;
+    delete m_pyData;
+    delete m_pDataLenght;
+    delete m_pEnTrack;
 }
 
-void Plot2D::setServerPort( int __port )
-{
-    if( m_running ) {
-        qWarning( "Plot2D: Can not change server port while running!" );
-        return;
-    }
-    m_pTcpClient->setHostPort(__port);
-    emit serverChanged();
-}
-
-void Plot2D::setServerAddress( QString __address )
-{
-    if( m_running ) {
-        qWarning( "Plot2D: Can not change server address while running!" );
-        return;
-    }
-    QHostAddress addr = QHostAddress(__address);
-    m_pTcpClient->setHostAddress(addr);
-    emit serverChanged();
-}
-
-float Plot2D::samplingFrq()
-{
-    return m_pTcpClient->sampledSignal(0)->frq();
-}
-
-void Plot2D::setSamplingFrq(float __frq)
-{
-    if(m_pTcpClient->sampledSignal(0)->frq() != __frq)
-    {
-        for (int i = 0; i < MAX_TRACKS; i++)
-        {
-            m_pTcpClient->sampledSignal(i)->setFrq(__frq);
-            m_pTcpClient->sampledSignal(i)->clear();
-        }
-        emit samplingFrqChanged();
-    }
-}
-
-void Plot2D::setXMax( float __f )
+void Plot2DAbstarct::setXMax( float __f )
 {
     if(__f != m_xMax)
     {
         m_xMax = __f;
-        m_transform.setLimitsX(m_xMax, m_xMin);
+        //m_transform.setLimitsX(m_xMax, m_xMin);
         emit limitsChanged();
     }
 }
 
-void Plot2D::setYMax( float __f )
+void Plot2DAbstarct::setYMax( float __f )
 {
     if(__f != m_yMax)
     {
         m_yMax = __f;
-        m_transform.setLimitsY(m_yMax, m_yMin);
+        //m_transform.setLimitsY(m_yMax, m_yMin);
         emit limitsChanged();
     }
 }
 
-void Plot2D::setXMin( float __f )
+void Plot2DAbstarct::setXMin( float __f )
 {
     if(__f != m_xMin)
     {
         m_xMin = __f;
-        m_transform.setLimitsX(m_xMax, m_xMin);
+        //m_transform.setLimitsX(m_xMax, m_xMin);
         emit limitsChanged();
     }
 }
 
-void Plot2D::setYMin( float __f )
+void Plot2DAbstarct::setYMin( float __f )
 {
     if(__f != m_yMin)
     {
         m_yMin = __f;
-        m_transform.setLimitsY(m_yMax, m_yMin);
+        //m_transform.setLimitsY(m_yMax, m_yMin);
         emit limitsChanged();
     }
 }
 
-void Plot2D::setPageTime(float __pageTime)
-{
-    if(__pageTime != m_pageTime)
-    {
-         m_pageTime = __pageTime;
-         emit pageTimeChanged();
-    }
-}
-
-void Plot2D::setTrackColors( const QVariantList & __colors )
+void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
 {
     m_colors =__colors;
     m_dirty_colors = true;
@@ -153,7 +120,7 @@ void Plot2D::setTrackColors( const QVariantList & __colors )
     update();
 }
 
-void Plot2D::setLineWidth(float __width)
+void Plot2DAbstarct::setLineWidth(float __width)
 {
     if(__width <= 0.0)
         __width = 1.0;
@@ -165,16 +132,95 @@ void Plot2D::setLineWidth(float __width)
     }
 }
 
-int Plot2D::updateInterval() const {
+void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry)
+{
+    m_transform.setSize( width(), height() );
+    QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief Plot2DRealTime::Plot2DRealTime
+ * @param __pParent
+ */
+Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
+    Plot2DAbstarct(__maxTracks, __pParent),
+    m_running(false),
+    m_pageTime(30)//sec
+{
+    setFlag( QQuickItem::ItemHasContents, true );
+
+    m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, __maxTracks);
+    m_pTcpClient->setTransform(&m_transform);
+    m_pTimer = new QTimer( this );
+    m_pTimer->setInterval( 50 );
+    connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
+}
+
+Plot2DRealTime::~Plot2DRealTime()
+{
+    stop();
+}
+
+void Plot2DRealTime::setServerPort( int __port )
+{
+    if( m_running ) {
+        qWarning( "Plot2D: Can not change server port while running!" );
+        return;
+    }
+    m_pTcpClient->setHostPort(__port);
+    emit serverChanged();
+}
+
+void Plot2DRealTime::setServerAddress( QString __address )
+{
+    if( m_running ) {
+        qWarning( "Plot2D: Can not change server address while running!" );
+        return;
+    }
+    QHostAddress addr = QHostAddress(__address);
+    m_pTcpClient->setHostAddress(addr);
+    emit serverChanged();
+}
+
+float Plot2DRealTime::samplingFrq()
+{
+    return m_pTcpClient->sampledSignal(0)->frq();
+}
+
+void Plot2DRealTime::setSamplingFrq(float __frq)
+{
+    if(m_pTcpClient->sampledSignal(0)->frq() != __frq)
+    {
+        for (uint i = 0; i < m_maxTracks; i++)
+        {
+            m_pTcpClient->sampledSignal(i)->setFrq(__frq);
+            m_pTcpClient->sampledSignal(i)->clear();
+        }
+        emit samplingFrqChanged();
+    }
+}
+void Plot2DRealTime::setPageTime(float __pageTime)
+{
+    if(__pageTime != m_pageTime)
+    {
+         m_pageTime = __pageTime;
+         emit pageTimeChanged();
+    }
+}
+
+int Plot2DRealTime::updateInterval() const {
     return m_pTimer->interval();
 }
 
-void Plot2D::setUpdateInterval( int interval ) {
+void Plot2DRealTime::setUpdateInterval( int interval ) {
     m_pTimer->setInterval( qMax(0, interval) );
     emit updateIntervalChanged();
 }
 
-void Plot2D::setRunning( bool __running )
+void Plot2DRealTime::setRunning( bool __running )
 {
     if (__running)
         start();
@@ -183,7 +229,7 @@ void Plot2D::setRunning( bool __running )
     emit runningChanged(__running);
 }
 
-void Plot2D::start()
+void Plot2DRealTime::start()
 {
     if( m_running ) return;
 
@@ -201,7 +247,7 @@ void Plot2D::start()
     emit runningChanged(m_running);
 }
 
-void Plot2D::stop()
+void Plot2DRealTime::stop()
 {
 
     m_pTcpClient->disconnectToHost();
@@ -216,28 +262,28 @@ void Plot2D::stop()
     emit runningChanged(m_running);
 }
 
-void Plot2D::pullData()
+void Plot2DRealTime::pullData()
 {
         float  locPageTime = m_pageTime*1000;
 
-        for(int i= 0; i < MAX_TRACKS; i++)
+        for(uint i= 0; i < m_maxTracks; i++)
         {
             SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
             if ( pS != NULL)
             {
-                pS->getLastMsec(locPageTime, m_pxData, m_pyData, m_dataLenght);
+                pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
             }else
             {
-                m_pxData = NULL;
-                m_pyData = NULL;
-                m_dataLenght = 0;
+                m_pxData[i] = NULL;
+                m_pyData[i] = NULL;
+                m_pDataLenght[i] = 0;
             }
         }
         update();
         emit timeChanged();
 }
 
-QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
+QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
                                          UpdatePaintNodeData *)
 {
     if (!m_running) {
@@ -251,78 +297,70 @@ QSGNode * Plot2D::updatePaintNode(QSGNode * __oldNode,
         m_dirty_top_node = false;
     }
 
-    switch (m_mode)
-    {
-        case TrackMode:
-        case OverlayMode:
-        {
-            /*MultiTrackPlotter *node = static_cast<MultiTrackPlotter*>(__oldNode);
-            if (!node)
-                node = new MultiTrackPlotter;
 
-            node->setDataFormat( channel_count, m_availableFrames );
-            node->setSize( width(), height() );
-            //node->setScaling(m_yZoom);
-            node->setOverlay(m_mode == OverlayMode);
-            node->setLineWidth(m_lineWidth);
+    XYPlotter *node = static_cast<XYPlotter*>(__oldNode);
+    if (!node)
+        node = new XYPlotter(m_maxTracks);
 
-            for( int ch = 0; ch < channel_count; ++ch ) {
-                float *channel_data = m_pData + (ch * max_frame_count); //frame vector
-                node->setChannelData(ch, channel_data);
-            }
-
-            if (m_dirty_colors && m_colors.count())
-            {
-                int colors_count = m_colors.count();
-                for (int ch = 0; ch < channel_count; ++ch) {
-                    int color_idx = ch % colors_count;
-                    node->setChannelColor( ch, m_colors[color_idx].value<QColor>() );
-                }
-            }
-            return node;*/
-        }
-        case XYMode:
-        {
-            XYPlotter *node = static_cast<XYPlotter*>(__oldNode);
-            if (!node)
-                node = new XYPlotter;
-
-            node->setSize( width(), height() );
-            if(m_pTcpClient->time() < m_pageTime)
-                node->setLimitsX(m_pageTime, 0.f);
-            else
-                node->setLimitsX(m_pTcpClient->time(), m_pTcpClient->time() - m_pageTime);
-
-            node->setLimitsY(m_yMax, m_yMin);
-            node->setLineWidth(m_lineWidth);
-
-            for(int i = 0; i < MAX_TRACKS; i++)
-            {
-                if(m_dataLenght  != 0 && m_pxData != NULL && m_pyData != NULL)
-                {
-                    node->setData( m_pxData,
-                                    m_pyData,
-                                    m_dataLenght );
-                }
-             }
-
-
-            //if (m_dirty_colors && m_colors.count())
-            node->setColor("red");//(m_colors[0].value<QColor>() );
-            return node;
-        }
-        default:
-            return __oldNode;
-        }
-    return __oldNode;
-}
-
-
-void Plot2D::geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry)
-{
+    node->setSize( width(), height() );
     m_transform.setSize( width(), height() );
-    QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
+    if(m_pTcpClient->time() < m_pageTime)
+    {
+        node->setLimitsX(m_pageTime, 0.f);
+        m_transform.setLimitsX(m_pageTime, 0.f);
+    }else
+    {
+        node->setLimitsX(m_pTcpClient->time(), m_pTcpClient->time() - m_pageTime);
+        m_transform.setLimitsX(m_pTcpClient->time(), m_pTcpClient->time() - m_pageTime);
+    }
+    node->setLimitsY(m_yMax, m_yMin);
+    m_transform.setLimitsY(m_yMax, m_yMin);
+
+    for(uint i = 0; i < m_maxTracks; i++)
+    {
+        if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
+        {
+            node->setChannelLineWidth(i, lineWidth());
+            node->setChannelData(  i,
+                            m_pxData[i],
+                            m_pyData[i],
+                            m_pDataLenght[i] );
+
+            if (m_dirty_colors && ((int)i < m_colors.count()))
+                node->setChannelColor(i, m_colors[i].value<QColor>() );
+        }
+
+     }
+    return node;
 }
+
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+Plot2DStationary::Plot2DStationary(uint __maxTracks, QQuickItem *__pParent) :
+    Plot2DAbstarct(__maxTracks, __pParent)
+{
+
+}
+
+Plot2DStationary::~Plot2DStationary()
+{
+
+}
+
+void Plot2DStationary::draw( uint __track, float *__pxData, float *__pyData, uint __dataLenght)
+{
+    if(__track >= m_maxTracks)
+        return;
+
+    m_pxData[__track] = __pxData;
+    m_pyData[__track] = __pyData;
+    m_pDataLenght[__track] = __dataLenght;
+
+    if(m_pEnTrack[__track])
+        update();
+}
+
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------

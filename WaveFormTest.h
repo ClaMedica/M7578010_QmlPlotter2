@@ -19,16 +19,16 @@
 class WaveFormTest : public QObject
 {
     Q_OBJECT
-    Q_ENUMS(waveforms_t)
     Q_PROPERTY( int serverPort READ serverPort )
     Q_PROPERTY( QString serverAddress READ serverAddress)
-    Q_PROPERTY(waveforms_t type READ getType WRITE setType NOTIFY typeChanged)
-    Q_PROPERTY(qreal waveformFrq READ getWaveformFrq WRITE setWaveformFrq NOTIFY waveformFrqChanged)
+
+    Q_PROPERTY(QVariantList waveformSin0 READ getWaveformSin0 WRITE setWaveformSin0 NOTIFY waveformChanged)
+    Q_PROPERTY(QVariantList waveformSin1 READ getWaveformSin1 WRITE setWaveformSin1 NOTIFY waveformChanged)
+    Q_PROPERTY(QVariantList waveformSin2 READ getWaveformSin2 WRITE setWaveformSin2 NOTIFY waveformChanged)
+    Q_PROPERTY(QVariantList waveformSin3 READ getWaveformSin3 WRITE setWaveformSin3 NOTIFY waveformChanged)
+
     Q_PROPERTY(qreal samplingFrq READ getFrq WRITE setFrq NOTIFY frqChanged)
     Q_PROPERTY(qreal samplingPeriod READ getPeriod WRITE setPeriod NOTIFY frqChanged)
-    Q_PROPERTY(qreal amplitudine READ getAmplitudine WRITE setAmplitudine NOTIFY amplitudineChanged)
-    Q_PROPERTY(qreal offset READ getOffset WRITE setOffset NOTIFY offsetChanged)
-    Q_PROPERTY(FloatVect sample READ sample NOTIFY sampleChanged)
 
 public:
     explicit WaveFormTest(QObject *parent = 0);
@@ -36,57 +36,63 @@ public:
 
     enum waveforms_t
     {
-        EWAVEFORM_SINE = 0,
-        EWAVEFORM_SQUARE,
-        EWAVEFORM_TRIANGLE
+        EWAVEFORM_SINE_0 = 0,
+        EWAVEFORM_SINE_1,
+        EWAVEFORM_SINE_2,
+        EWAVEFORM_SINE_3,
+        EWAVEFORM_NUM
     };
 
     int serverPort() const { return m_pTCPServer->serverPort(); }
     QString serverAddress() const { return m_pTCPServer->serverAddress().toString(); }
 
-    waveforms_t getType(){return m_type;}
-    qreal getWaveformFrq(){return m_frqWaveform;}
     qreal getFrq(){return m_frq;}
     qreal getPeriod(){return m_period;}
-    qreal getAmplitudine(){return m_amplitudine;}
-    qreal getOffset(){return m_offset;}
-    FloatVect sample(){return m_sample;}
+
+    QVariantList getWaveformSin0(){return m_waveformSetting[EWAVEFORM_SINE_0];}
+    QVariantList getWaveformSin1(){return m_waveformSetting[EWAVEFORM_SINE_1];}
+    QVariantList getWaveformSin2(){return m_waveformSetting[EWAVEFORM_SINE_2];}
+    QVariantList getWaveformSin3(){return m_waveformSetting[EWAVEFORM_SINE_3];}
 
     Q_INVOKABLE void start(){m_pTCPServer->listen();}
 
 signals:
-    void newSample(FloatVect __sample);
-    void typeChanged();
-    void waveformFrqChanged();
+    void waveformChanged();
     void frqChanged();
-    void amplitudineChanged();
-    void offsetChanged();
-    void sampleChanged();
 
 public slots:
-    void setType(waveforms_t __type);
-    void setWaveformFrq(qreal __frq);
     void setFrq(qreal __frq);
     void setPeriod(qreal __period);
-    void setAmplitudine(qreal __amplitudine);
-    void setOffset(qreal __offset);
+
+    void setWaveformSin0(QVariantList __setting);
+    void setWaveformSin1(QVariantList __setting);
+    void setWaveformSin2(QVariantList __setting);
+    void setWaveformSin3(QVariantList __setting);
 
 protected slots:
     void onTimeout();
 
 protected:
+    void setWaveform(waveforms_t __type, QVariantList __setting);
+
     SimpleTCPChannel *m_pTCPServer;
-    waveforms_t m_type;
-    qreal m_frqWaveform;
-    qreal m_frq;
-    qreal m_period;
-    qreal m_amplitudine;
-    qreal m_offset;
+
+    qreal m_frq;    //sampling frq
+    qreal m_period; //period
+
+    qreal m_frqWaveform[EWAVEFORM_NUM];
+    qreal m_amplitudine[EWAVEFORM_NUM];
+    qreal m_offset[EWAVEFORM_NUM];
+    qreal m_phase[EWAVEFORM_NUM];
+    bool m_enable[EWAVEFORM_NUM];
+
+    QVariantList m_waveformSetting[EWAVEFORM_NUM];
+
     QTimer m_timer;
     qreal m_currTime;
     qreal m_startTime;
     qreal m_endTime;
-    FloatVect m_sample;
+    FloatVect m_sample[EWAVEFORM_NUM];
 };
 
 #endif // WAVEFORMTEST_H

@@ -74,178 +74,218 @@ void Plot2DBaseTransformNode::updateTransform()
                  -1.f*m_yScaling); // flip y axis!
     setMatrix(matrix);
 }
-//-------------------------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------------------------
-MultiTrackPlotter::MultiTrackPlotter():
-    Plot2DBaseTransformNode(),
-    m_frame_count(0),
-    m_channel_count(0),
-    m_overlay(false),
-    m_scaling(1.0)
-{}
-
-bool MultiTrackPlotter::setDataFormat( int __channels, int __frames )
-{
-    if (__channels == m_channel_count && __frames == m_frame_count)
-        return false;
-
-    m_frame_count = __frames;
-
-    if (__channels != m_channel_count)
-    {
-        m_channel_count = __channels;
-
-        removeAllChildNodes();
-
-        for (int idx = 0; idx < m_channel_count; ++idx)
-        {
-            PlotNode1D *pPlotNode = new PlotNode1D;
-            QSGTransformNode *pTransformNode = new QSGTransformNode;
-            pTransformNode->appendChildNode(pPlotNode);
-            this->appendChildNode(pTransformNode);
-        }
-    }
-
-    updateTransform();
-    return true;
-}
-
-bool MultiTrackPlotter::setChannelData( int __channel, float *__pData, float* )
-{
-    Q_ASSERT(__channel >= 0 && __channel < m_channel_count);
-
-    QSGNode *transformNode = childAtIndex(__channel);
-    PlotNode1D *plotNode = static_cast<PlotNode1D*>( transformNode->childAtIndex(0) );
-    plotNode->setData(__pData, m_frame_count);
-    return true;
-}
-
-bool MultiTrackPlotter::setOverlay( bool __overlay )
-{
-    if (m_overlay == __overlay)
-        return false;
-    m_overlay = __overlay;
-    updateTransform();
-    return true;
-}
-
-
-bool MultiTrackPlotter::setScaling( qreal __scaling, qreal )
-{
-    if (__scaling == m_scaling)
-        return false;
-    m_scaling = __scaling;
-    updateTransform();
-    return true;
-}
-
-bool MultiTrackPlotter::setColor( const QColor & __color )
-{
-    for (int idx = 0; idx < m_channel_count; ++idx)
-    {
-        setChannelColor(idx, __color);
-    }
-    return true;
-}
-
-bool MultiTrackPlotter::setChannelColor( int __channel, const QColor & __color )
-{
-    QSGNode *transformNode = childAtIndex(__channel);
-    PlotNode1D *plotNode = static_cast<PlotNode1D*>( transformNode->childAtIndex(0) );
-    return plotNode->setColor(__color);
-}
-
-bool MultiTrackPlotter::setLineWidth( float __width )
-{
-    for (int idx = 0; idx < m_channel_count; ++idx)
-    {
-        setChannelLineWidth(idx, __width);
-    }
-    return true;
-}
-
-bool MultiTrackPlotter::setChannelLineWidth(int __channel, float __width)
-{
-    QSGNode *transformNode = childAtIndex(__channel);
-    PlotNode1D *plotNode = static_cast<PlotNode1D*>( transformNode->childAtIndex(0) );
-    return plotNode->setLineWidth(__width);
-}
-
-void MultiTrackPlotter::updateTransform()
-{
-    /*
-    qreal y_scaling = 1.0;
-    y_scaling *= m_height * 0.5;
-    if (!m_overlay && m_channel_count > 1)
-        y_scaling /= m_channel_count;
-
-    qreal x_scaling = m_width;
-    if (m_frame_count > 1)
-        x_scaling /= (m_frame_count - 1);
-
-    for (int idx = 0; idx < m_channel_count; ++idx)
-    {
-        qreal y_translation = 1.0;
-        if (!m_overlay)
-            y_translation += idx * 2.0;
-
-        QMatrix4x4 matrix;
-        matrix.scale(x_scaling, y_scaling);
-        matrix.translate(0.0, y_translation);
-        matrix.scale(1.0, -m_scaling); // flip y axis!
-
-        QSGTransformNode *transformNode = static_cast<QSGTransformNode*>( childAtIndex(idx) );;
-        transformNode->setMatrix(matrix);
-    }*/
-}
 
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
-XYPlotter::XYPlotter():
+XYPlotter::XYPlotter(uint __maxTracks):
     Plot2DBaseTransformNode()
 {
-    m_pGeomNode = new PlotNode2D;
-    appendChildNode( m_pGeomNode );
+    if (__maxTracks <= 0)
+        __maxTracks = 1;
+    m_maxTraks = __maxTracks;
+    m_pGeomNode = new PlotNode2D*[m_maxTraks];
+    for(uint i = 0; i < m_maxTraks; i++)
+    {
+        m_pGeomNode[i] = new PlotNode2D;
+        appendChildNode( m_pGeomNode[i] );
+    }
 }
 
 XYPlotter::~XYPlotter()
 {
+    for(uint i = 0; i < m_maxTraks; i++)
+    {
+        delete m_pGeomNode[i];
+    }
      delete m_pGeomNode;
 }
 
-bool XYPlotter::setColor( const QColor & __color )
+bool XYPlotter::setChannelColor(uint __track, const QColor & __color )
 {
-    return m_pGeomNode->setColor(__color);
+    if(__track >= m_maxTraks)
+        return false;
+    return m_pGeomNode[__track]->setColor(__color);
 }
 
-void XYPlotter::setData( float * __pxData, float * __pyData, int __count )
+void XYPlotter::setChannelData( uint __track, float * __pxData, float * __pyData, int __count )
 {
-    m_pGeomNode->setData(__pxData, __pyData, __count);
+    if(__track >= m_maxTraks)
+        return;
+    m_pGeomNode[__track]->setData(__pxData, __pyData, __count);
 }
 
-bool XYPlotter::setLineWidth(float __width)
+bool XYPlotter::setChannelLineWidth(uint __track, float __width)
 {
-    return m_pGeomNode->setLineWidth(__width);
+    if(__track >= m_maxTraks)
+        return false;
+    return m_pGeomNode[__track]->setLineWidth(__width);
 }
 
-bool XYPlotter::stippleEnable(bool __en, uint __factor)
+bool XYPlotter::stippleEnable(uint __track, bool __en, uint __factor)
 {
-    return m_pGeomNode->stippleEnable(__en, __factor);
+    if(__track >= m_maxTraks)
+        return false;
+    return m_pGeomNode[__track]->stippleEnable(__en, __factor);
 }
 
 void XYPlotter::updateTransform()
 {
     Plot2DBaseTransformNode::updateTransform();
-    /*qreal size_scale = qMin(m_width, m_height);
+}
 
-    QMatrix4x4 matrix;
-    matrix.translate(m_width * 0.5,
-                     m_height * 0.5);
-    matrix.scale(0.5 * size_scale * m_xScaling,
-                 -0.5 * size_scale * m_yScaling); // flip y axis!
-    setMatrix(matrix);*/
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+XAxesNotchesGrid::XAxesNotchesGrid():
+    Plot2DBaseTransformNode(),
+    m_numNotches(4)
+{
+    m_pGeomNodeX = new PlotGrid2DGeometry();
+    appendChildNode( m_pGeomNodeX );
+}
+
+XAxesNotchesGrid::~XAxesNotchesGrid()
+{
+    delete m_pGeomNodeX;
+}
+
+bool XAxesNotchesGrid::setSize( qreal __width, qreal __height )
+{
+    if(Plot2DBaseTransformNode::setSize(__width, __height))
+    {
+        updateData();
+        return true;
+    }
+    return false;
+}
+
+bool XAxesNotchesGrid::setLimitsX( qreal __max, qreal __min )
+{
+    if(Plot2DBaseTransformNode::setLimitsX(__max, __min))
+    {
+        updateData();
+        return true;
+    }
+    return false;
+}
+
+bool XAxesNotchesGrid::setColor( const QColor &__color )
+{
+    return (m_pGeomNodeX->setColor(__color));
+}
+
+bool XAxesNotchesGrid::setLineWidth(float __width)
+{
+    return (m_pGeomNodeX->setLineWidth(__width));
+}
+
+bool XAxesNotchesGrid::stippleEnable(bool __en, uint __factor)
+{
+    return (m_pGeomNodeX->stippleEnable(__en, __factor));
+}
+
+bool XAxesNotchesGrid::setGridNumNotches(int __num)
+{
+    if(__num < 0)
+        __num = 0;
+    if(__num > MAX_GRID_LINES)
+        __num = MAX_GRID_LINES;
+    if(__num == m_numNotches)
+        return false;
+    m_numNotches = __num;
+    updateTransform();
+    updateData();
+    return true;
+}
+
+void XAxesNotchesGrid::updateData()
+{
+    float pDataXx[MAX_GRID_LINES*2];
+    float pDataXy[MAX_GRID_LINES*2];
+    float dist;
+    float val;
+    int k;
+    float pix;
+    if((m_numNotches-1) > 0)
+    {
+        dist = (m_xMax - m_xMin) / (m_numNotches-1);
+        k = 0;
+        for (int i = 0; i< m_numNotches; i++)
+        {
+            val = dist*i + m_xMin;
+            pDataXx[k] = val;
+            pDataXy[k] = m_yMin;
+            k++;
+            pDataXx[k] = val;
+            pDataXy[k] = m_yMax;
+            k++;
+        }
+        //-- Adjust fist and last lines --
+        pix = m_pGeomNodeX->lineWidth()-1.f == 0.f ? 1.f : m_pGeomNodeX->lineWidth()/2;
+        pDataXx[0] += (pix)/m_xScaling; //add pixels
+        pDataXx[1] += (pix)/m_xScaling; //add pixels
+        pDataXx[m_numNotches*2-1] -= (m_pGeomNodeX->lineWidth()/2.f)/m_xScaling; //add pixels
+        pDataXx[m_numNotches*2-2] -= (m_pGeomNodeX->lineWidth()/2.f)/m_xScaling; //add pixels
+        m_pGeomNodeX->setData(pDataXx, pDataXy, m_numNotches*2);
+    }
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------
+XAxesNotchesSubGrid::XAxesNotchesSubGrid():
+    XAxesNotchesGrid(),
+    m_numSubNotches(1)
+{
+}
+
+bool XAxesNotchesSubGrid::setSubGridNumNotches(int __num)
+{
+    if(__num < 0)
+        __num = 0;
+    if(__num > MAX_GRID_LINES)
+        __num = MAX_GRID_LINES;
+    if(__num == m_numSubNotches)
+        return false;
+    m_numSubNotches = __num;
+    updateTransform();
+    updateData();
+    return true;
+}
+
+void XAxesNotchesSubGrid::updateData()
+{
+    float pDataXx[MAX_GRID_LINES*2];
+    float pDataXy[MAX_GRID_LINES*2];
+    float dist;
+    float distSub;
+    float val;
+    float valSub;
+    int k;
+
+    if((m_numNotches-1) > 0 && m_numSubNotches > 0)
+    {
+        dist = (m_xMax - m_xMin) / (m_numNotches-1);
+        k = 0;
+        distSub = dist / (m_numSubNotches +1);
+        for (int i = 0; i< m_numNotches-1; i++)
+        {
+
+            val = dist*i + m_xMin;
+            for(int j = 0; j < m_numSubNotches; j++)
+            {
+                valSub = val + distSub*(j+1);
+                pDataXx[k] = valSub;
+                pDataXy[k] = m_yMin;
+                k++;
+                pDataXx[k] = valSub;
+                pDataXy[k] = m_yMax;
+                k++;
+            }
+        }
+        m_pGeomNodeX->setData(pDataXx, pDataXy, m_numSubNotches*(m_numNotches-1)*2);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------------------------

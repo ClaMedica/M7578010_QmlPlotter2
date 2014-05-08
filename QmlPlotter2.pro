@@ -39,13 +39,14 @@ HEADERS += \
     Plot/Plot2D.h \
     Plot/AxisSettings.h \
     Plot/PlotTransforms.h \
-    Libcpp/Vect.h \
     Libcpp/SimpleTCPClient.h \
     Libcpp/SimpleTCPChannel.h \
-    Libcpp/SampledSignals.h
+    Libcpp/SampledSignals.h \
+    Libcpp/Vect.h
 
 OTHER_FILES += \
-    qml/QmlPlotter2/QmlPlot2D.qml
+    qml/QmlPlotter2/QmlPlot2D.qml \
+    qml/QmlPlotter2/DVAxes.qml
 
 
 
