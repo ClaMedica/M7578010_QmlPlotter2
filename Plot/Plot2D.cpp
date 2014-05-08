@@ -386,24 +386,6 @@ PlotGrid2D::~PlotGrid2D()
 {
 }
 
-void PlotGrid2D::setNumXlines(int __numLines)
-{
-    if(__numLines == m_numXlines)
-        return;
-    m_numXlines = __numLines;
-    emit appearanceChanged();
-    update();
-}
-
-void PlotGrid2D::setNumYlines(int __numLines)
-{
-    if(__numLines == m_numYlines)
-        return;
-    m_numYlines = __numLines;
-    emit appearanceChanged();
-    update();
-}
-
 void PlotGrid2D::setXmax(qreal __max)
 {
     if(__max == m_xMax)
@@ -437,6 +419,24 @@ void PlotGrid2D::setYmin(qreal __min)
         return;
     m_xMin = __min;
     emit limitsChanged();
+    update();
+}
+
+void PlotGrid2D::setNumXlines(int __numLines)
+{
+    if(__numLines == m_numXlines)
+        return;
+    m_numXlines = __numLines;
+    emit appearanceChanged();
+    update();
+}
+
+void PlotGrid2D::setNumYlines(int __numLines)
+{
+    if(__numLines == m_numYlines)
+        return;
+    m_numYlines = __numLines;
+    emit appearanceChanged();
     update();
 }
 
@@ -476,6 +476,61 @@ void PlotGrid2D::setStippleFactor(uint __factor)
     update();
 }
 
+void PlotGrid2D::setNumXlinesSub(int __numLines)
+{
+    if(__numLines == m_numXlinesSub)
+        return;
+    m_numXlinesSub = __numLines;
+    emit appearanceSubChanged();
+    update();
+}
+
+void PlotGrid2D::setNumYlinesSub(int __numLines)
+{
+    if(__numLines == m_numYlinesSub)
+        return;
+    m_numYlinesSub = __numLines;
+    emit appearanceSubChanged();
+    update();
+}
+
+void PlotGrid2D::setLineWidthSub(qreal __lWidth)
+{
+    if(__lWidth == m_lineWidthSub)
+        return;
+    m_lineWidthSub = __lWidth;
+    emit appearanceSubChanged();
+    update();
+}
+
+void PlotGrid2D::setLineColorSub(QColor __color)
+{
+    if(__color == m_lineColorSub)
+        return;
+    m_lineColorSub = __color;
+    emit appearanceSubChanged();
+    update();
+}
+
+void PlotGrid2D::setStippleEnSub(bool __en)
+{
+    if(__en == m_stippleEnSub)
+        return;
+    m_stippleEnSub = __en;
+    emit appearanceSubChanged();
+    update();
+}
+
+void PlotGrid2D::setStippleFactorSub(uint __factor)
+{
+    if(__factor == m_stippleFactorSub)
+        return;
+    m_stippleFactorSub = __factor;
+    emit appearanceSubChanged();
+    update();
+}
+
+
 QSGNode * PlotGrid2D::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
  {
      if (m_dirty_top_node) {
@@ -485,90 +540,27 @@ QSGNode * PlotGrid2D::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *
      }
 
      XYGridPlotter *node = static_cast<XYGridPlotter*>(__oldNode);
-     if (!node)
-         node = new XYGridPlotter;
+
+     if(!node)
+        node = new XYGridPlotter;
 
      node->setSize( width(), height() );
      node->setLimitsX(m_xMax, m_xMin);
      node->setLimitsY(m_yMax, m_yMin);
+
      node->setColor(m_lineColor);
      node->setLineWidth(m_lineWidth);
      node->setGridNumXlines(m_numXlines);
      node->setGridNumYlines(m_numYlines);
      node->stippleEnable(m_stippleEn, m_stippleFactor);
+
+     node->setColorSub(m_lineColorSub);
+     node->setLineWidthSub(m_lineWidthSub);
+     node->setGridNumXlinesSub(m_numXlinesSub);
+     node->setGridNumYlinesSub(m_numYlinesSub);
+     node->stippleEnableSub(m_stippleEnSub, m_stippleFactorSub);
+
      m_dirty_colors = false;
 
      return node;
  }
-
-//-------------------------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------------------------
-PlotSubGrid2D::PlotSubGrid2D( QQuickItem * __pParent) :
-    PlotGrid2D(__pParent),
-    m_numXsubLines(1),
-    m_numYsubLines(2)
-{
-
-}
-
-PlotSubGrid2D::~PlotSubGrid2D()
-{
-}
-
-void PlotSubGrid2D::setNumXsubLines(int __numLines)
-{
-    if(__numLines == m_numXsubLines)
-        return;
-    emit appearanceChanged();
-    m_numXsubLines = __numLines;
-    update();
-}
-
-void PlotSubGrid2D::setNumYsubLines(int __numLines)
-{
-    if(__numLines == m_numYsubLines)
-        return;
-    emit appearanceChanged();
-    m_numYsubLines = __numLines;
-    update();
-}
-
-QSGNode * PlotSubGrid2D::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
- {
-     if (m_dirty_top_node) {
-         delete __oldNode;
-         __oldNode = 0;
-         m_dirty_top_node = false;
-     }
-
-     XYSubGridPlotter *node = static_cast<XYSubGridPlotter*>(__oldNode);
-     if (!node)
-         node = new XYSubGridPlotter;
-
-     node->setSize( width(), height() );
-     node->setLimitsX(m_xMax, m_xMin);
-     node->setLimitsY(m_yMax, m_yMin);
-     node->setColor(m_lineColor);
-     node->setLineWidth(m_lineWidth);
-     node->setGridNumXlines(m_numXlines);
-     node->setGridNumYlines(m_numYlines);
-     node->setSubGridNumXlines(m_numXsubLines);
-     node->setSubGridNumYlines(m_numYsubLines);
-     node->stippleEnable(m_stippleEn, m_stippleFactor);
-     m_dirty_colors = false;
-
-     return node;
- }
-
-
-
-
-
-
-
-
-
-
-
-

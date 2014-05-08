@@ -24,7 +24,7 @@ Rectangle {
     property int    notchMajThikness:  3           //spessore della tacca
     property color  notchMajColor:     "white"     //colore tacca
     property int    notchMajLength:    10
-    property int    textMajDist:       10
+    property int    textMajDist:       0
     property bool   textMajVisible:    true
     property bool   notchesMajVisible: true
     property real   opacityMaj:        1.0
@@ -82,13 +82,8 @@ Rectangle {
                     color: asse.fontMajColor
                     font.pointSize: fontMajSize
                 }
-
             }
-
-
         }
-
-
     }
 
 }

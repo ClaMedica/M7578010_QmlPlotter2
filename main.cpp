@@ -17,7 +17,6 @@ int main(int argc, char *argv[])
     qmlRegisterType<DoubleVect>("QmlPlotter", 1, 0, "FloatVect");
     qmlRegisterType<Plot2DRealTime>("QuickRealTimeGraph", 1, 0, "Plot2DRealTime");
     qmlRegisterType<PlotGrid2D>("QuickRealTimeGraph", 1, 0, "PlotGrid2D");
-    qmlRegisterType<PlotSubGrid2D>("QuickRealTimeGraph", 1, 0, "PlotSubGrid2D");
 
     qmlRegisterType<WaveFormTest>("QuickRealTimeGraph", 1, 0, "WaveFormTest");
 

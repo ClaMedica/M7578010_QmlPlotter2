@@ -16,7 +16,7 @@ Rectangle {
     property int    notchThikness:  3           //spessore della tacca
     property color  notchColor:     "white"     //colore tacca
     property int    notchLength:    10
-    property int    textDist:       10
+    property int    textDist:       5
     //Proprietà dell'oggetto
     color:"transparent"
 

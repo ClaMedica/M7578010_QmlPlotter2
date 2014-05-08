@@ -20,7 +20,7 @@ Rectangle {
         waveformSin2: [true, 0.25, 50.0, 50.0, 0.0]
         waveformSin3: [true, 0.125, 50.0, -50.0, 0.0]
     }
-    Rectangle{
+    /*Rectangle{
         id: rTopMargin
         height: 30
         anchors.bottom: plot.top
@@ -32,12 +32,12 @@ Rectangle {
             anchors.fill: parent
             text: plot.time
         }
-    }
+    }*/
 
     QmlPlot2D{
         id: plot
         anchors.bottom: parent.bottom
-        anchors.top: rTopMargin.bottom
+        anchors.top: parent.top//rTopMargin.bottom
         anchors.left: parent.left
         anchors.right: parent.right
 
@@ -64,7 +64,7 @@ Rectangle {
         plotColors: ["red", "blue", "green", "yellow"]
         topMargin: 50
         bottomMargin: 50
-        leftMargin: 50
+        leftMargin: 60
         rightMargin: 50
     }
 

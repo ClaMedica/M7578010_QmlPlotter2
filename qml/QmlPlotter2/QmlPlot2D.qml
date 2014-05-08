@@ -13,14 +13,16 @@ Item {
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
     property alias time: plotter.time
+
     property alias gridLineColor: plotter_grid.lineColor
     property alias gridLineWidth: plotter_grid.lineWidth
-    property alias subGridLineColor: plotter_subGrid.lineColor
-    property alias subGridLineWidth: plotter_subGrid.lineWidth
+    property alias subGridLineColor: plotter_grid.lineColorSub
+    property alias subGridLineWidth: plotter_grid.lineWidthSub
     property alias xGridLines: plotter_grid.numXlines
     property alias yGridLines: plotter_grid.numYlines
-    property alias xSubGridLines: plotter_subGrid.numXsubLines
-    property alias ySubGridLines: plotter_subGrid.numYsubLines
+    property alias xSubGridLines: plotter_grid.numXlinesSub
+    property alias ySubGridLines: plotter_grid.numYlinesSub
+
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
@@ -64,17 +66,6 @@ Item {
             anchors.bottom: parent.bottom
             anchors.top: parent.top
             anchors.left: parent.left
-
-            DVAxes{
-                anchors.bottom: parent.bottom
-                anchors.top: parent.top
-                anchors.right: parent.right
-                anchors.left: parent.left
-                mayor:yGridLines
-                minor:ySubGridLines
-                max:plotter.yMax
-                min:plotter.yMin
-            }
         }
 
         Rectangle{
@@ -84,13 +75,88 @@ Item {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            DHAxes{
-                anchors.fill:rBottomMargin
-                mayor:xGridLines
-                minor:xSubGridLines
-                max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-                min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
-            }
+        }
+
+        DVAxes{ //Y AXIS LABELS
+            anchors.bottom: parent.bottom
+            anchors.top: parent.top
+            anchors.right: yAxisNotches.left
+            anchors.left: parent.left
+            mayor:yGridLines
+            minor:ySubGridLines
+            max:plotter.yMax
+            min:plotter.yMin
+        }
+
+        PlotGrid2D{ //Y AXIS NOTECHES
+           id: yAxisNotches
+           visible: true
+           anchors.top: rTopMargin.bottom
+           anchors.bottom: rBottomMargin.top
+           anchors.right: rCenter.left
+           width: 5
+           anchors.margins:0
+
+           lineColor: plotter_grid.lineColor
+           lineWidth: plotter_grid.lineWidth
+           stippleEn: false
+
+           lineColorSub: plotter_grid.lineColorSub
+           lineWidthSub: plotter_grid.lineWidthSub
+           stippleEnSub: false
+
+           xMax: 1
+           xMin: 0
+           yMax: plotter.yMax
+           yMin: plotter.yMin
+
+           numXlines: 0
+           numXlinesSub: 0
+           numYlines: plotter_grid.numYlines
+           numYlinesSub: plotter_grid.numYlinesSub
+
+           clip: true
+        }
+
+       DHAxes{  //X AXIS LABELS
+            anchors.bottom: parent.bottom
+            anchors.top: xAxisNotches.bottom
+            anchors.right: parent.right
+            anchors.left: parent.left
+            mayor:xGridLines
+            minor:xSubGridLines
+            max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
+            min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+        }
+
+        PlotGrid2D{ //X AXIS NOTECHES
+           id: xAxisNotches
+           visible: true
+           anchors.top: rCenter.bottom
+           anchors.right: rRightMargin.left
+           anchors.left: rLeftMargin.right
+           height: 5
+           anchors.margins:0
+
+           lineColor: plotter_grid.lineColor
+           lineWidth: plotter_grid.lineWidth
+           stippleEn: false
+
+           lineColorSub: plotter_grid.lineColorSub
+           lineWidthSub: plotter_grid.lineWidthSub
+           stippleEnSub: false
+
+           xMax: plotter.xMax
+           xMin: plotter.xMin
+           yMax: 1
+           yMin: 0
+
+           numXlines: plotter_grid.numXlines
+           numXlinesSub: plotter_grid.numXlinesSub
+           numYlines: 0
+           numYlinesSub: 0
+
+           clip: true
         }
 
         Rectangle{
@@ -101,38 +167,26 @@ Item {
             anchors.left: rLeftMargin.right
             anchors.right: rRightMargin.left
 
-            PlotSubGrid2D{
-                id: plotter_subGrid
-                visible: (true && plotter_grid.visible)
-                anchors.fill: parent
-                anchors.margins: 2
-                lineColor: Qt.rgba(0.2,0.2,0.2)
-                lineWidth: 1
-                xMax: plotter.xMax
-                xMin: plotter.xMin
-                yMax: plotter.yMax
-                yMin: plotter.yMin
-                numXlines: plotter_grid.numXlines
-                numYlines: plotter_grid.numYlines
-                stippleEn: false
-                stippleFactor: 4
-                clip: true
-            }
-
             PlotGrid2D{
                id: plotter_grid
                visible: true
                anchors.fill: parent
-               anchors.margins:2
+               anchors.margins:0
+
                lineColor: "white"
                lineWidth: 3
+               stippleEn: false
+
+               lineColorSub: Qt.rgba(0.2,0.2,0.2)
+               lineWidthSub: 1
+               stippleEnSub: false
+
                xMax: plotter.xMax
                xMin: plotter.xMin
                yMax: plotter.yMax
                yMin: plotter.yMin
-               stippleEn: false
-               clip: true
 
+               clip: true
             }
 
             Plot2DRealTime {

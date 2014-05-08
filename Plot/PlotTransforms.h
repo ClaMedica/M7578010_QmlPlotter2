@@ -70,40 +70,6 @@ private:
     PlotNode2D **m_pGeomNode;
 };
 
-class XAxesNotchesGrid : public Plot2DBaseTransformNode
-{
-public:
-    XAxesNotchesGrid();
-    ~XAxesNotchesGrid();
-    bool setSize( qreal __width, qreal __height );
-    bool setLimitsX( qreal __max, qreal __min );
-    bool setColor( const QColor &__color );
-    bool setLineWidth(float __width);
-    bool stippleEnable(bool __en, uint __factor = 3);
-    bool setGridNumNotches(int __num);
-
-protected:
-    virtual void updateData();
-
-   PlotGrid2DGeometry *m_pGeomNodeX;
-   int m_numNotches;
-};
-
-class XAxesNotchesSubGrid : public XAxesNotchesGrid
-{
-public:
-    XAxesNotchesSubGrid();
-    ~XAxesNotchesSubGrid(){}
-
-     bool setSubGridNumNotches(int __num);
-
-protected:
-    virtual void updateData();
-
-   PlotGrid2DGeometry *m_pGeomNodeX;
-   int m_numSubNotches;
-};
-
 /**
  * @brief The XYGridPlotter class
  */
@@ -115,13 +81,18 @@ public:
     bool setSize( qreal __width, qreal __height );
     bool setLimitsX( qreal __max, qreal __min );
     bool setLimitsY( qreal __max, qreal __min );
+
     bool setColor( const QColor &__color );
     bool setLineWidth(float __width);
     bool stippleEnable(bool __en, uint __factor = 3);
     bool setGridNumXlines(int __num);
     bool setGridNumYlines(int __num);
-    bool setSubGridNumXlines(int __num);
-    bool setSubGridNumYlines(int __num);
+
+    bool setColorSub( const QColor &__color );
+    bool setLineWidthSub(float __width);
+    bool stippleEnableSub(bool __en, uint __factor = 3);
+    bool setGridNumXlinesSub(int __num);
+    bool setGridNumYlinesSub(int __num);
 
 protected:
     virtual void updateData();
@@ -133,8 +104,8 @@ protected:
 
    int m_numXlines;
    int m_numYlines;
-   int m_numXsubLines;
-   int m_numYsubLines;
+   int m_numXlinesSub;
+   int m_numYlinesSub;
 };
 
 class XYSubGridPlotter : public XYGridPlotter

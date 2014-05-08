@@ -162,46 +162,73 @@ public Q_SLOTS:
 class PlotGrid2D : public QQuickItem
 {
     Q_OBJECT
-    Q_PROPERTY(int numXlines READ numXlines WRITE setNumXlines NOTIFY appearanceChanged)
-    Q_PROPERTY(int numYlines READ numYlines WRITE setNumYlines NOTIFY appearanceChanged)
     Q_PROPERTY(qreal xMax READ xMax WRITE setXmax NOTIFY limitsChanged)
     Q_PROPERTY(qreal xMin READ xMin WRITE setXmin NOTIFY limitsChanged)
     Q_PROPERTY(qreal yMax READ yMax WRITE setYmax NOTIFY limitsChanged)
     Q_PROPERTY(qreal yMin READ yMin WRITE setYmin NOTIFY limitsChanged)
+
+    // MAIN GRID
+    Q_PROPERTY(int numXlines READ numXlines WRITE setNumXlines NOTIFY appearanceChanged)
+    Q_PROPERTY(int numYlines READ numYlines WRITE setNumYlines NOTIFY appearanceChanged)
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY appearanceChanged)
     Q_PROPERTY(QColor lineColor READ lineColor WRITE setLineColor NOTIFY appearanceChanged)
     Q_PROPERTY(bool stippleEn READ stippleEn WRITE setStippleEn NOTIFY appearanceChanged)
     Q_PROPERTY(uint stippleFactor READ stippleFactor WRITE setStippleFactor NOTIFY appearanceChanged)
 
+    // SUB GRID
+    Q_PROPERTY(int numXlinesSub READ numXlinesSub WRITE setNumXlinesSub NOTIFY appearanceSubChanged)
+    Q_PROPERTY(int numYlinesSub READ numYlinesSub WRITE setNumYlinesSub NOTIFY appearanceSubChanged)
+    Q_PROPERTY(qreal lineWidthSub READ lineWidthSub WRITE setLineWidthSub NOTIFY appearanceSubChanged)
+    Q_PROPERTY(QColor lineColorSub READ lineColorSub WRITE setLineColorSub NOTIFY appearanceSubChanged)
+    Q_PROPERTY(bool stippleEnSub READ stippleEnSub WRITE setStippleEnSub NOTIFY appearanceSubChanged)
+    Q_PROPERTY(uint stippleFactorSub READ stippleFactorSub WRITE setStippleFactorSub NOTIFY appearanceSubChanged)
+
 public:
     PlotGrid2D( QQuickItem * __pParent = 0 );
     ~PlotGrid2D();
 
-    int numXlines(){return m_numXlines;}
-    int numYlines(){return m_numYlines;}
     qreal xMax(){return m_xMax;}
     qreal yMax(){return m_yMax;}
     qreal xMin(){return m_xMin;}
     qreal yMin(){return m_yMin;}
+
+    int numXlines(){return m_numXlines;}
+    int numYlines(){return m_numYlines;}
     qreal lineWidth(){return m_lineWidth;}
     QColor lineColor(){return m_lineColor;}
     bool stippleEn(){return m_stippleEn;}
     uint stippleFactor(){return m_stippleFactor;}
 
+    int numXlinesSub(){return m_numXlinesSub;}
+    int numYlinesSub(){return m_numYlinesSub;}
+    qreal lineWidthSub(){return m_lineWidthSub;}
+    QColor lineColorSub(){return m_lineColorSub;}
+    bool stippleEnSub(){return m_stippleEnSub;}
+    uint stippleFactorSub(){return m_stippleFactorSub;}
+
 public slots:
-    void setNumXlines(int __numLines);
-    void setNumYlines(int __numLines);
     void setXmax(qreal __max);
     void setXmin(qreal __min);
     void setYmax(qreal __max);
     void setYmin(qreal __min);
+
+    void setNumXlines(int __numLines);
+    void setNumYlines(int __numLines);
     void setLineWidth(qreal __lWidth);
     void setLineColor(QColor __color);
     void setStippleEn(bool __en);
     void setStippleFactor(uint __factor);
 
+    void setNumXlinesSub(int __numLines);
+    void setNumYlinesSub(int __numLines);
+    void setLineWidthSub(qreal __lWidth);
+    void setLineColorSub(QColor __color);
+    void setStippleEnSub(bool __en);
+    void setStippleFactorSub(uint __factor);
+
 signals:
     void appearanceChanged();
+    void appearanceSubChanged();
     void limitsChanged();
 
 protected:
@@ -214,40 +241,20 @@ protected:
     qreal m_xMin;
     qreal m_yMax;
     qreal m_yMin;
+
     int m_numXlines;
     int m_numYlines;
-
     QColor m_lineColor;
     float m_lineWidth;
     uint m_stippleFactor;
     bool m_stippleEn;
-};
 
-class PlotSubGrid2D : public PlotGrid2D
-{
-    Q_OBJECT
-    Q_PROPERTY(int numXsubLines READ numXsubLines WRITE setNumXsubLines NOTIFY appearanceChanged)
-    Q_PROPERTY(int numYsubLines READ numYsubLines WRITE setNumYsubLines NOTIFY appearanceChanged)
-
-public:
-    PlotSubGrid2D( QQuickItem * __pParent = 0 );
-    ~PlotSubGrid2D();
-
-    int numXsubLines(){return m_numXsubLines;}
-    int numYsubLines(){return m_numYsubLines;}
-
-public slots:
-    void setNumXsubLines(int __numLines);
-    void setNumYsubLines(int __numLines);
-
-signals:
-    void appearanceChanged();
-
-protected:
-    QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
-
-    int m_numXsubLines;
-    int m_numYsubLines;
+    int m_numXlinesSub;
+    int m_numYlinesSub;
+    QColor m_lineColorSub;
+    float m_lineWidthSub;
+    uint m_stippleFactorSub;
+    bool m_stippleEnSub;
 };
 
 #endif // Plot2D_H

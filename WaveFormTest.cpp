@@ -8,7 +8,7 @@
 */
 #include "WaveFormTest.h"
 
-#define TIMER_TIMEOUT_TIME_MS   25
+#define TIMER_TIMEOUT_TIME_MS   75
 
 #define PI 3.14159265
 
