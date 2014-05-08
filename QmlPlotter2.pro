@@ -45,8 +45,8 @@ HEADERS += \
     Libcpp/Vect.h
 
 OTHER_FILES += \
-    qml/QmlPlotter2/QmlPlot2D.qml \
-    qml/QmlPlotter2/DVAxes.qml
+    qml/QmlPlotter2/DVAxes.qml \
+    qml/QmlPlotter2/QmlPlot2DRealTime.qml
 
 
 

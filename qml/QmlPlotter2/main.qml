@@ -34,7 +34,7 @@ Rectangle {
         }
     }*/
 
-    QmlPlot2D{
+    QmlPlot2DRealTime{
         id: plot
         anchors.bottom: parent.bottom
         anchors.top: parent.top//rTopMargin.bottom
@@ -51,6 +51,7 @@ Rectangle {
         pageTime: 30//sec
         yMax: 200
         yMin: -200
+
         gridLineColor: Qt.rgba(1,1,1)
         gridLineWidth: 3
         subGridLineColor: Qt.rgba(0.2,0.2,0.2)
@@ -59,9 +60,13 @@ Rectangle {
         yGridLines: 9
         xSubGridLines: 1
         ySubGridLines: 1
+        xNotchLenght: 5
+        yNotchLenght: 5
+
         backgroundColor: Qt.rgba(0.1,0.1,0.1)
         borderColor: "black"
         plotColors: ["red", "blue", "green", "yellow"]
+
         topMargin: 50
         bottomMargin: 50
         leftMargin: 60

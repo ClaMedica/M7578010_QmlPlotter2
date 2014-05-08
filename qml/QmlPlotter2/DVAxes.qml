@@ -8,15 +8,21 @@ Rectangle {
     property int    decimals:       1
     property real   max:            10
     property real   min:            0
-    //Proprietà del testo
-    property string fontFamily:     "ubuntu"
-    property color  fontColor:      "white"
-    property int    fontSize:       12
-    //Proprietà della tacchetta
-    property int    notchThikness:  3           //spessore della tacca
-    property color  notchColor:     "white"     //colore tacca
-    property int    notchLength:    10
-    property int    textDist:       5
+    //Proprietà del testo Major
+    property string fontMajFamily:     "ubuntu"
+    property color  fontMajColor:      "white"
+    property int    fontMajSize:       12
+    property int    textMajDist:       10
+    property bool   textMajVisible:    true
+    property real   opacityMaj:        1.0
+    //Proprietà del testo Minor
+    property string fontMinFamily:     "ubuntu"
+    property color  fontMinColor:      "white"
+    property int    fontMinSize:       12
+    property int    textMinDist:       10
+    property bool   textMinVisible:    true
+    property real   opacityMin:        1.0
+
     //Proprietà dell'oggetto
     color:"transparent"
 
@@ -24,7 +30,7 @@ Rectangle {
     function axesEffectiveHeight(){return asse.height-topMargin-bottomMargin}
     Column{
         id:col
-        y: topMargin -( axesEffectiveHeight()/(numNotches()*2)) + notchThikness
+        y: topMargin -( axesEffectiveHeight()/(numNotches()*2))
         Repeater{
             model:numNotches()
             Rectangle{
@@ -33,33 +39,28 @@ Rectangle {
                 height: axesEffectiveHeight()/(numNotches()-1) - 0.5 //0.5 for rounding
                 width:asse.width              
                 Rectangle{
-                    id:tacca
+                    id:spacer
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.right:parent.right
-                    width:notchLength
-                    height:notchThikness
-                    color:"transparent"//notchColor
-                }
-                Rectangle{
-                    id:spacer
-                    anchors.verticalCenter: sample.verticalCenter
-                    anchors.right:tacca.left
-                    width:textDist
-                    height:notchThikness
+                    width:textMajDist
+                    height: parent.height
                     color:"transparent"
                 }
                 Text{
                     id:testo
                     anchors.verticalCenter: sample.verticalCenter
                     anchors.right:spacer.left
+                    font.family: fontMajFamily
+                    color: asse.fontMajColor
+                    font.pointSize: fontMajSize
+                    opacity: opacityMaj
+                    visible: textMajVisible
                     text:
                         if(0!=(Math.round(min+(numNotches()-1-index)*(max-min)/(numNotches()-1))-(min+(numNotches()-1-index)*(max-min)/(numNotches()-1))))
                         {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(decimals)}
                         else
                         {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(0)}
-                    font.family: fontFamily
-                    color: asse.fontColor
-                    font.pointSize: fontSize
+
                 }
 
             }

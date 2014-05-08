@@ -23,6 +23,9 @@ Item {
     property alias xSubGridLines: plotter_grid.numXlinesSub
     property alias ySubGridLines: plotter_grid.numYlinesSub
 
+    property alias xNotchLenght: xAxisNotches.height
+    property alias yNotchLenght: yAxisNotches.width
+
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
@@ -78,6 +81,7 @@ Item {
         }
 
         DVAxes{ //Y AXIS LABELS
+            id: yAxisLabels
             anchors.bottom: parent.bottom
             anchors.top: parent.top
             anchors.right: yAxisNotches.left
@@ -94,7 +98,7 @@ Item {
            anchors.top: rTopMargin.bottom
            anchors.bottom: rBottomMargin.top
            anchors.right: rCenter.left
-           width: 5
+           width: yNotchLenght
            anchors.margins:0
 
            lineColor: plotter_grid.lineColor
@@ -118,7 +122,8 @@ Item {
            clip: true
         }
 
-       DHAxes{  //X AXIS LABELS
+        DHAxes{  //X AXIS LABELS
+            id: xAxisLabels
             anchors.bottom: parent.bottom
             anchors.top: xAxisNotches.bottom
             anchors.right: parent.right
@@ -135,7 +140,7 @@ Item {
            anchors.top: rCenter.bottom
            anchors.right: rRightMargin.left
            anchors.left: rLeftMargin.right
-           height: 5
+           height: xNotchLenght
            anchors.margins:0
 
            lineColor: plotter_grid.lineColor
