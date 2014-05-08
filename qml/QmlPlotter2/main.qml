@@ -59,7 +59,7 @@ Rectangle {
         xGridLines: 4
         yGridLines: 9
         xSubGridLines: 1
-        ySubGridLines: 1
+        ySubGridLines: 4
         xNotchLenght: 5
         yNotchLenght: 5
 
@@ -73,10 +73,10 @@ Rectangle {
         rightMargin: 50
     }
 
-    MouseArea {
+    /*MouseArea {
         anchors.fill: parent
         onClicked: {
             Qt.quit();
         }
-    }
+    }*/
 }

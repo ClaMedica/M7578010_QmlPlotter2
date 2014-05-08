@@ -2,6 +2,7 @@
 #include "qtquick2applicationviewer.h"
 #include "Plot2D.h"
 #include "Vect.h"
+#include "AxisSettings.h"
 #include "WaveFormTest.h"
 
 int main(int argc, char *argv[])
@@ -17,6 +18,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<DoubleVect>("QmlPlotter", 1, 0, "FloatVect");
     qmlRegisterType<Plot2DRealTime>("QuickRealTimeGraph", 1, 0, "Plot2DRealTime");
     qmlRegisterType<PlotGrid2D>("QuickRealTimeGraph", 1, 0, "PlotGrid2D");
+    qmlRegisterType<AxisSettings>("QuickRealTimeGraph", 1, 0, "AxisSettings");
 
     qmlRegisterType<WaveFormTest>("QuickRealTimeGraph", 1, 0, "WaveFormTest");
 

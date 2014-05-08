@@ -1,9 +1,9 @@
 import QtQuick 2.2
-
+import QuickRealTimeGraph  1.0
 
 Rectangle {
-    id:asse
-    property int    mayor:          3
+    id:axis
+    property int    major:          3
     property int    minor:          3
     property int    decimals:       1
     property real   max:            10
@@ -26,18 +26,101 @@ Rectangle {
     //Proprietà dell'oggetto
     color:"transparent"
 
-    function numNotches() { return asse.mayor+asse.minor*(asse.mayor-1)}
-    function axesEffectiveHeight(){return asse.height-topMargin-bottomMargin}
+    function numNotches() { return axis.major+axis.minor*(axis.major-1)}
+    function axisEffectiveHeight(){return axis.height-topMargin-bottomMargin}
+
+    AxisSettings{
+        id: axisLabels
+        max:axis.max
+        min: axis.min
+        gridNumLines: axis.major
+        subGridNumLines: axis.minor
+        invert: true
+    }
+
+
     Column{
+        id:colGrid
+        y: topMargin - ( axisEffectiveHeight()/((major-1)*2))
+        Repeater{
+            id: gridRepeater
+            model: axisLabels.gridLables
+            Rectangle
+            {
+                id: rGrid
+                color:"transparent"
+                height: axisEffectiveHeight()/(major-1)
+                width:axis.width
+                Rectangle{
+                    id:gridSpacer
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right:parent.right
+                    width:textMajDist
+                    height: parent.height
+                    color:"transparent"
+                }
+                Text{
+                    id:gridLabel
+                    anchors.verticalCenter: rGrid.verticalCenter
+                    anchors.right:gridSpacer.left
+                    font.family: fontMajFamily
+                    color: fontMajColor
+                    font.pointSize: fontMajSize
+                    opacity: opacityMaj
+                    visible: textMajVisible
+                    text: modelData
+                }
+            }
+        }
+    }
+
+    Column{
+        id:colSubGrid
+        y: topMargin - axisEffectiveHeight()/((numNotches()-1)*2)
+        Repeater{   //--- SUB GRID ----
+            id: subGridRepeater
+            model: axisLabels.subGridLables
+            Rectangle
+            {
+                id: rSubGrid
+                color:"transparent"
+                height: axisEffectiveHeight()/(numNotches()-1)
+                width:axis.width
+                Rectangle{
+                    id:subGridSpacer
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right:parent.right
+                    width:textMinDist
+                    height: parent.height
+                    color:"transparent"
+                }
+                Text{
+                    id:subGridLabel
+                    anchors.verticalCenter: rSubGrid.verticalCenter
+                    anchors.right:subGridSpacer.left
+                    font.family: fontMinFamily
+                    color: fontMinColor
+                    font.pointSize: fontMinSize
+                    opacity: opacityMin
+                    visible: textMinVisible
+                    text: modelData
+                }
+            }
+        }
+
+    }
+
+}
+/*Column{
         id:col
-        y: topMargin -( axesEffectiveHeight()/(numNotches()*2))
+        y: topMargin -( axisEffectiveHeight()/(numNotches()*2))
         Repeater{
             model:numNotches()
             Rectangle{
                 id:sample
                 color:"transparent"
-                height: axesEffectiveHeight()/(numNotches()-1) - 0.5 //0.5 for rounding
-                width:asse.width              
+                height: axisEffectiveHeight()/(numNotches()-1) - 0.5 //0.5 for rounding
+                width:axis.width
                 Rectangle{
                     id:spacer
                     anchors.verticalCenter: parent.verticalCenter
@@ -51,22 +134,18 @@ Rectangle {
                     anchors.verticalCenter: sample.verticalCenter
                     anchors.right:spacer.left
                     font.family: fontMajFamily
-                    color: asse.fontMajColor
+                    color: axis.fontMajColor
                     font.pointSize: fontMajSize
                     opacity: opacityMaj
                     visible: textMajVisible
                     text:
                         if(0!=(Math.round(min+(numNotches()-1-index)*(max-min)/(numNotches()-1))-(min+(numNotches()-1-index)*(max-min)/(numNotches()-1))))
-                        {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(decimals)}
+                            {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(decimals)}
                         else
-                        {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(0)}
+                            {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(0)}
 
                 }
 
             }
-        }
-    }
+        }*/
 
-
-
-}

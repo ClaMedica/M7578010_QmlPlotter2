@@ -26,6 +26,36 @@ Item {
     property alias xNotchLenght: xAxisNotches.height
     property alias yNotchLenght: yAxisNotches.width
 
+    //X Proprietà del testo Major
+    property alias xAxisLabelsMajFontFamily:     xAxisLabels.fontMajFamily
+    property alias xAxisLabelsMajFontColor:      xAxisLabels.fontMajColor
+    property alias xAxisLabelsMajFontSize:       xAxisLabels.fontMajSize
+    property alias xAxisLabelsMajTextDist:       xAxisLabels.textMajDist
+    property alias xAxisLabelsMajTextVisible:    xAxisLabels.textMajVisible
+    property alias xAxisLabelsMajOpacity:        xAxisLabels.opacityMaj
+    //X Proprietà del testo Minor
+    property alias xAxisLabelsMinFontFamily:     xAxisLabels.fontMinFamily
+    property alias xAxisLabelsMinFontColor:      xAxisLabels.fontMinColor
+    property alias xAxisLabelsMinFontSize:       xAxisLabels.fontMinSize
+    property alias xAxisLabelsMinTextDist:       xAxisLabels.textMinDist
+    property alias xAxisLabelsMinTextVisible:    xAxisLabels.textMinVisible
+    property alias xAxisLabelsMinOpacity:        xAxisLabels.opacityMin
+
+    //Y Proprietà del testo Major
+    property alias yAxisLabelsMajFontFamily:     yAxisLabels.fontMajFamily
+    property alias yAxisLabelsMajFontColor:      yAxisLabels.fontMajColor
+    property alias yAxisLabelsMajFontSize:       yAxisLabels.fontMajSize
+    property alias yAxisLabelsMajTextDist:       yAxisLabels.textMajDist
+    property alias yAxisLabelsMajTextVisible:    yAxisLabels.textMajVisible
+    property alias yAxisLabelsMajOpacity:        yAxisLabels.opacityMaj
+    //Y Proprietà del testo Minor
+    property alias yAxisLabelsMinFontFamily:     yAxisLabels.fontMinFamily
+    property alias yAxisLabelsMinFontColor:      yAxisLabels.fontMinColor
+    property alias yAxisLabelsMinFontSize:       yAxisLabels.fontMinSize
+    property alias yAxisLabelsMinTextDist:       yAxisLabels.textMinDist
+    property alias yAxisLabelsMinTextVisible:    yAxisLabels.textMinVisible
+    property alias yAxisLabelsMinOpacity:        yAxisLabels.opacityMin
+
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
@@ -86,10 +116,24 @@ Item {
             anchors.top: parent.top
             anchors.right: yAxisNotches.left
             anchors.left: parent.left
-            mayor:yGridLines
+            major:yGridLines
             minor:ySubGridLines
             max:plotter.yMax
             min:plotter.yMin
+            //Proprietà del testo Major
+            fontMajFamily:     "ubuntu"
+            fontMajColor:      "white"
+            fontMajSize:       12
+            textMajDist:       10
+            textMajVisible:    true
+            opacityMaj:        1.0
+            //Proprietà del testo Minor
+            fontMinFamily:     "ubuntu"
+            fontMinColor:      Qt.rgba(0.5,0.5,0.5)
+            fontMinSize:       10
+            textMinDist:       5
+            textMinVisible:    true
+            opacityMin:        1.0
         }
 
         PlotGrid2D{ //Y AXIS NOTECHES
@@ -128,10 +172,25 @@ Item {
             anchors.top: xAxisNotches.bottom
             anchors.right: parent.right
             anchors.left: parent.left
-            mayor:xGridLines
+            major:xGridLines
             minor:xSubGridLines
             max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
             min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+
+            //Proprietà del testo Major
+            fontMajFamily:     "ubuntu"
+            fontMajColor:      "white"
+            fontMajSize:       12
+            textMajDist:       10
+            textMajVisible:    true
+            opacityMaj:        1.0
+            //Proprietà del testo Minor
+            fontMinFamily:     "ubuntu"
+            fontMinColor:      Qt.rgba(0.5,0.5,0.5)
+            fontMinSize:       10
+            textMinDist:       5
+            textMinVisible:    true
+            opacityMin:        1.0
         }
 
         PlotGrid2D{ //X AXIS NOTECHES

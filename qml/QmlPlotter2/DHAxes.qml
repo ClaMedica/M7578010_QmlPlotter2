@@ -1,10 +1,10 @@
 import QtQuick 2.2
-
+import QuickRealTimeGraph  1.0
 
 Rectangle {
-    id:asse
+    id:axis
 
-    property int    mayor:          3
+    property int    major:          3
     property int    minor:          3
     property real   max:            10
     property real   min:            0
@@ -30,9 +30,90 @@ Rectangle {
     //Proprietà dell'oggetto
     color:"transparent"
 
-    function numNotches() { return asse.mayor+asse.minor*(asse.mayor-1)}
-    function axesEffectiveWidth(){return asse.width-topMargin-bottomMargin}
+    function numNotches() { return axis.major+axis.minor*(axis.major-1)}
+    function axesEffectiveWidth(){return axis.width-leftMargin-rightMargin}
 
+    AxisSettings{
+        id: axisLabels
+        max:axis.max
+        min: axis.min
+        gridNumLines: axis.major
+        subGridNumLines: axis.minor
+    }
+
+    Row{
+        id:rowGrid
+        x: leftMargin - ( axesEffectiveWidth()/(major-1)/2)
+        Repeater{
+            id: gridRepeater
+            model: axisLabels.gridLables
+            Rectangle
+            {
+                id: rGrid
+                color:"transparent"
+                width: axesEffectiveWidth()/(major-1)
+                height:axis.height
+                Rectangle{
+                    id:gridSpacer
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.top:parent.top
+                    height:textMajDist
+                    width: parent.width
+                    color:"transparent"
+                }
+                Text{
+                    id:gridLabel
+                    anchors.horizontalCenter: rGrid.horizontalCenter
+                    anchors.top:gridSpacer.bottom
+                    font.family: fontMajFamily
+                    color: fontMajColor
+                    font.pointSize: fontMajSize
+                    opacity: opacityMaj
+                    visible: textMajVisible
+                    text: modelData
+                }
+            }
+        }
+    }
+
+    Row{
+        id:rowSubGrid
+        x: leftMargin - axesEffectiveWidth()/((numNotches()-1)*2)
+        Repeater{   //--- SUB GRID ----
+            id: subGridRepeater
+            model: axisLabels.subGridLables//numNotches()
+            Rectangle
+            {
+                id: rSubGrid
+                color:"transparent"
+                width: axesEffectiveWidth()/(numNotches()-1)
+                height:axis.height
+                Rectangle{
+                    id:subGridSpacer
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.top:parent.top
+                    height:textMinDist
+                    width: parent.width
+                    color:"transparent"
+                }
+                Text{
+                    id:subGridLabel
+                    anchors.horizontalCenter: rSubGrid.horizontalCenter
+                    anchors.top:subGridSpacer.bottom
+                    font.family: fontMinFamily
+                    color: fontMinColor
+                    font.pointSize: fontMinSize
+                    opacity: opacityMin
+                    visible: textMinVisible
+                    text: modelData//axisLabels.getSubGridLabel(index)
+                }
+            }
+        }
+
+    }
+
+}
+    /*
     Row{
         id:row
         anchors.horizontalCenter: parent.horizontalCenter
@@ -42,7 +123,7 @@ Rectangle {
                 id:sample
                 color:"transparent"
                 width: axesEffectiveWidth()/(numNotches()-1) - 0.5
-                height: asse.height
+                height: axis.height
                 Rectangle{
                     id:spacer
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -55,7 +136,7 @@ Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.top: spacer.bottom
                     font.family: fontMajFamily
-                    color: asse.fontMajColor
+                    color: axis.fontMajColor
                     font.pointSize: fontMajSize
                     opacity: opacityMaj
                     visible: textMajVisible
@@ -71,3 +152,4 @@ Rectangle {
     }
 
 }
+*/

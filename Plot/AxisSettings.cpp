@@ -19,7 +19,6 @@ void AxisSettings::setPhyMax(QString __max)
         m_axis.strMax = __max;
         if(convertAxisMaxToReal(&m_axis))
         {
-            updateResol();
             updateGridLabels();
             emit axisChanged();
         }
@@ -33,7 +32,6 @@ void AxisSettings::setPhyMin(QString __min)
         m_axis.strMin = __min;
         if(convertAxisMinToReal(&m_axis))
         {
-            updateResol();
             updateGridLabels();
             emit axisChanged();
         }
@@ -46,7 +44,6 @@ void AxisSettings::setPhyMax(qreal __max)
     {
         m_axis.max = __max;
         convertAxisMaxToString(&m_axis);
-        updateResol();
         updateGridLabels();
         emit axisChanged();
     }
@@ -63,53 +60,9 @@ void AxisSettings::setPhyMin(qreal __min)
     }
 }
 
-void AxisSettings::shift(qreal __shift)
-{
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return;
-    m_axis.max += __shift;
-    m_axis.min += __shift;
-    convertAxisMinToString(&m_axis);
-    updateGridLabels();
-    emit axisChanged();
-}
-
 void AxisSettings::updateGridLabels()
 {
     upgradeLabelsAxis(&m_axis);
-}
-
-void AxisSettings::updateResol()
-{
-    qreal delta;
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-    {
-        m_axis.resol = 1.0;
-        return;
-    }
-    delta = m_axis.max - m_axis.min;
-    if (delta == 0 || m_axis.pix <= 0)
-    {
-        m_axis.resol = 1.0;
-        return;
-    }
-    m_axis.resol = delta/m_axis.pix;
-    updateRefreshShiftPix();
-}
-
-void AxisSettings::updateRefreshShiftPix()
-{
-   if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-   {
-       m_axis.refreshShiftPix = 1.0;
-       return;
-   }
-   if(m_axis.resol == 0 || m_axis.refreshShift == 0)
-   {
-       m_axis.refreshShiftPix = 1.0;
-       return;
-   }
-   m_axis.refreshShiftPix = m_axis.refreshShift / m_axis.resol;
 }
 
 bool  AxisSettings::convertAxisMinToReal(axis_settings_t *__pAxis)
@@ -179,10 +132,14 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
     {
         majCurr = __pAxis->min + i*distMaj;
         if((majCurr - (qreal)((int)majCurr)) == 0.0)
+        {
             __pAxis->majGridLabels.append(QString().sprintf("%.0f", majCurr));
-        else
+            __pAxis->minGridLabels.append("");
+        }else
+        {
             __pAxis->majGridLabels.append(QString().sprintf("%.2f", majCurr));
-
+            __pAxis->minGridLabels.append("");
+        }
         if( i < __pAxis->numMajGridLines - 1)
         {
             for(k = 0; k < __pAxis->numMinGridLines; k++)
@@ -196,105 +153,18 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
         }
     }
 
+    if(m_invert)
+    {
+        QStringList strListCpy =  __pAxis->majGridLabels;
+         __pAxis->majGridLabels.clear();
+        for(int i = 0; i < strListCpy.length(); i++)
+            __pAxis->majGridLabels.append(strListCpy.at(strListCpy.length()-1-i));
+
+        strListCpy =  __pAxis->minGridLabels;
+         __pAxis->minGridLabels.clear();
+        for(int i = 0; i < strListCpy.length(); i++)
+            __pAxis->minGridLabels.append(strListCpy.at(strListCpy.length()-1-i));
+    }
+
     return true;
-}
-
-/*********************************************************************************
- ******************************** AxisXSettings ***********************************
- ********************************************************************************/
-qreal AxisXSettings::toPix(qreal __x)
-{
-    qreal m, q;
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return 0.0;
-
-    m = m_axis.pix /(m_axis.max - m_axis.min);
-    q = m*m_axis.min;
-    return (__x*m-q);
-}
-
-qreal AxisXSettings::toPix(QString __x)
-{
-    bool ok = false;
-    qreal rx;
-
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return 0.0;
-
-    rx = __x.toFloat(&ok);
-    if(ok)
-        return toPix(rx);
-
-    return 0.0;
-}
-
-QString AxisXSettings::pixToPhyStr(qreal __px)
-{
-
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return "";
-
-    return QString().sprintf("%10.2f", pixToPhy(__px));
-}
-
-qreal AxisXSettings::pixToPhy(qreal __px)
-{
-    qreal m, q;
-
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return 0.0;
-
-    m = (m_axis.max - m_axis.min)/m_axis.pix;
-    q = m_axis.min;
-
-    return (__px*m+q);
-}
-
-/*********************************************************************************
- ******************************** AxisYSettings ***********************************
- ********************************************************************************/
-qreal AxisYSettings::toPix(qreal __y)
-{
-    qreal m, q;
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return 0.0;
-
-    m = m_axis.pix /(m_axis.min - m_axis.max);
-    q = m*m_axis.max;
-    return (__y*m-q);
-
-}
-
-qreal AxisYSettings::toPix(QString __y)
-{
-    bool ok = false;
-    qreal ry;
-
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return 0.0;
-
-    ry = __y.toFloat(&ok);
-    if(ok)
-        return toPix(ry);
-
-    return 0.0;
-}
-
-QString AxisYSettings::pixToPhyStr(qreal __py)
-{
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return "";
-
-    return QString().sprintf("%10.2f", pixToPhy(__py));
-}
-
-qreal AxisYSettings::pixToPhy(qreal __py)
-{
-    qreal m, q;
-    if(!m_axis.minIsValidReal || !m_axis.maxIsValidReal)
-        return 0.0;
-
-    m = (m_axis.min - m_axis.max)/m_axis.pix;
-    q = m_axis.max;
-    return (__py*m+q);
 }
