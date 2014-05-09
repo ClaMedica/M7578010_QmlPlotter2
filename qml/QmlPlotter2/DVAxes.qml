@@ -1,151 +1,72 @@
 import QtQuick 2.2
-import QuickRealTimeGraph  1.0
+
 
 Rectangle {
-    id:axis
-    property int    major:          3
+    id:asse
+    property int    mayor:          3
     property int    minor:          3
+    property int    num_labels:     mayor+minor*(mayor-1)
     property int    decimals:       1
     property real   max:            10
     property real   min:            0
-    //Proprietà del testo Major
-    property string fontMajFamily:     "ubuntu"
-    property color  fontMajColor:      "white"
-    property int    fontMajSize:       12
-    property int    textMajDist:       10
-    property bool   textMajVisible:    true
-    property real   opacityMaj:        1.0
-    //Proprietà del testo Minor
-    property string fontMinFamily:     "ubuntu"
-    property color  fontMinColor:      "white"
-    property int    fontMinSize:       12
-    property int    textMinDist:       10
-    property bool   textMinVisible:    true
-    property real   opacityMin:        1.0
-
+    //Proprietà del testo
+    property string fontFamily:     "ubuntu"
+    property color  fontColor:      "white"
+    property int    fontSize:       12
+    //Proprietà della tacchetta
+    property int    notchThikness:  3           //spessore della tacca
+    property color  notchColor:     "white"     //colore tacca
+    property int    notchLength:    10
+    property int    textDist:       10
     //Proprietà dell'oggetto
     color:"transparent"
 
-    function numNotches() { return axis.major+axis.minor*(axis.major-1)}
-    function axisEffectiveHeight(){return axis.height-topMargin-bottomMargin}
-
-    AxisSettings{
-        id: axisLabels
-        max:axis.max
-        min: axis.min
-        gridNumLines: axis.major
-        subGridNumLines: axis.minor
-        invert: true
-    }
-
-
     Column{
-        id:colGrid
-        y: topMargin - ( axisEffectiveHeight()/((major-1)*2))
-        Repeater{
-            id: gridRepeater
-            model: axisLabels.gridLables
-            Rectangle
-            {
-                id: rGrid
-                color:"transparent"
-                height: axisEffectiveHeight()/(major-1)
-                width:axis.width
-                Rectangle{
-                    id:gridSpacer
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.right:parent.right
-                    width:textMajDist
-                    height: parent.height
-                    color:"transparent"
-                }
-                Text{
-                    id:gridLabel
-                    anchors.verticalCenter: rGrid.verticalCenter
-                    anchors.right:gridSpacer.left
-                    font.family: fontMajFamily
-                    color: fontMajColor
-                    font.pointSize: fontMajSize
-                    opacity: opacityMaj
-                    visible: textMajVisible
-                    text: modelData
-                }
-            }
-        }
-    }
-
-    Column{
-        id:colSubGrid
-        y: topMargin - axisEffectiveHeight()/((numNotches()-1)*2)
-        Repeater{   //--- SUB GRID ----
-            id: subGridRepeater
-            model: axisLabels.subGridLables
-            Rectangle
-            {
-                id: rSubGrid
-                color:"transparent"
-                height: axisEffectiveHeight()/(numNotches()-1)
-                width:axis.width
-                Rectangle{
-                    id:subGridSpacer
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.right:parent.right
-                    width:textMinDist
-                    height: parent.height
-                    color:"transparent"
-                }
-                Text{
-                    id:subGridLabel
-                    anchors.verticalCenter: rSubGrid.verticalCenter
-                    anchors.right:subGridSpacer.left
-                    font.family: fontMinFamily
-                    color: fontMinColor
-                    font.pointSize: fontMinSize
-                    opacity: opacityMin
-                    visible: textMinVisible
-                    text: modelData
-                }
-            }
-        }
-
-    }
-
-}
-/*Column{
         id:col
-        y: topMargin -( axisEffectiveHeight()/(numNotches()*2))
+        anchors.verticalCenter: asse.verticalCenter
         Repeater{
-            model:numNotches()
+            model:num_labels
             Rectangle{
                 id:sample
                 color:"transparent"
-                height: axisEffectiveHeight()/(numNotches()-1) - 0.5 //0.5 for rounding
-                width:axis.width
+                height: (asse.height-topMargin-bottomMargin)/(num_labels-1)-1
+                width:asse.width
+                Rectangle{
+                    id:tacca
+                    anchors.verticalCenter: sample.verticalCenter
+                    anchors.right:sample.right
+                    width:notchLength
+                    height:notchThikness
+                    color:notchColor
+                }
                 Rectangle{
                     id:spacer
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.right:parent.right
-                    width:textMajDist
-                    height: parent.height
+                    anchors.verticalCenter: sample.verticalCenter
+                    anchors.right:tacca.left
+                    width:textDist
+                    height:notchThikness
                     color:"transparent"
                 }
                 Text{
                     id:testo
                     anchors.verticalCenter: sample.verticalCenter
                     anchors.right:spacer.left
-                    font.family: fontMajFamily
-                    color: axis.fontMajColor
-                    font.pointSize: fontMajSize
-                    opacity: opacityMaj
-                    visible: textMajVisible
                     text:
-                        if(0!=(Math.round(min+(numNotches()-1-index)*(max-min)/(numNotches()-1))-(min+(numNotches()-1-index)*(max-min)/(numNotches()-1))))
-                            {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(decimals)}
+                        if(0!=(Math.round(min+(num_labels-1-index)*(max-min)/(num_labels-1))-(min+(num_labels-1-index)*(max-min)/(num_labels-1))))
+                        {(min+(num_labels-1-index)*(max-min)/(num_labels-1)).toFixed(decimals)}
                         else
-                            {(min+(numNotches()-1-index)*(max-min)/(numNotches()-1)).toFixed(0)}
-
+                        {(min+(num_labels-1-index)*(max-min)/(num_labels-1)).toFixed(0)}
+                    font.family: fontFamily
+                    color: asse.fontColor
+                    font.pointSize: fontSize
                 }
 
             }
-        }*/
 
+
+        }
+    }
+
+
+
+}

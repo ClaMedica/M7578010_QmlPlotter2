@@ -2,10 +2,12 @@ import QtQuick 2.0
 import QuickRealTimeGraph  1.0
 
 Item {
+
     property alias serverPort: plotter.serverPort // server port
     property alias serverAddress: plotter.serverAddress // server address
     property alias running: plotter.running
     property alias updateInterval: plotter.updateInterval
+    property alias mode: plotter.mode
     property alias samplingFrq: plotter.samplingFrq
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
@@ -13,57 +15,21 @@ Item {
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
     property alias time: plotter.time
-
     property alias gridLineColor: plotter_grid.lineColor
     property alias gridLineWidth: plotter_grid.lineWidth
-    property alias subGridLineColor: plotter_grid.lineColorSub
-    property alias subGridLineWidth: plotter_grid.lineWidthSub
+    property alias subGridLineColor: plotter_subGrid.lineColor
+    property alias subGridLineWidth: plotter_subGrid.lineWidth
     property alias xGridLines: plotter_grid.numXlines
     property alias yGridLines: plotter_grid.numYlines
-    property alias xSubGridLines: plotter_grid.numXlinesSub
-    property alias ySubGridLines: plotter_grid.numYlinesSub
-
-    property alias xNotchLenght: xAxisNotches.height
-    property alias yNotchLenght: yAxisNotches.width
-
-    //X Proprietà del testo Major
-    property alias xAxisLabelsMajFontFamily:     xAxisLabels.fontMajFamily
-    property alias xAxisLabelsMajFontColor:      xAxisLabels.fontMajColor
-    property alias xAxisLabelsMajFontSize:       xAxisLabels.fontMajSize
-    property alias xAxisLabelsMajTextDist:       xAxisLabels.textMajDist
-    property alias xAxisLabelsMajTextVisible:    xAxisLabels.textMajVisible
-    property alias xAxisLabelsMajOpacity:        xAxisLabels.opacityMaj
-    //X Proprietà del testo Minor
-    property alias xAxisLabelsMinFontFamily:     xAxisLabels.fontMinFamily
-    property alias xAxisLabelsMinFontColor:      xAxisLabels.fontMinColor
-    property alias xAxisLabelsMinFontSize:       xAxisLabels.fontMinSize
-    property alias xAxisLabelsMinTextDist:       xAxisLabels.textMinDist
-    property alias xAxisLabelsMinTextVisible:    xAxisLabels.textMinVisible
-    property alias xAxisLabelsMinOpacity:        xAxisLabels.opacityMin
-
-    //Y Proprietà del testo Major
-    property alias yAxisLabelsMajFontFamily:     yAxisLabels.fontMajFamily
-    property alias yAxisLabelsMajFontColor:      yAxisLabels.fontMajColor
-    property alias yAxisLabelsMajFontSize:       yAxisLabels.fontMajSize
-    property alias yAxisLabelsMajTextDist:       yAxisLabels.textMajDist
-    property alias yAxisLabelsMajTextVisible:    yAxisLabels.textMajVisible
-    property alias yAxisLabelsMajOpacity:        yAxisLabels.opacityMaj
-    //Y Proprietà del testo Minor
-    property alias yAxisLabelsMinFontFamily:     yAxisLabels.fontMinFamily
-    property alias yAxisLabelsMinFontColor:      yAxisLabels.fontMinColor
-    property alias yAxisLabelsMinFontSize:       yAxisLabels.fontMinSize
-    property alias yAxisLabelsMinTextDist:       yAxisLabels.textMinDist
-    property alias yAxisLabelsMinTextVisible:    yAxisLabels.textMinVisible
-    property alias yAxisLabelsMinOpacity:        yAxisLabels.opacityMin
-
+    property alias xSubGridLines: plotter_subGrid.numXsubLines
+    property alias ySubGridLines: plotter_subGrid.numYsubLines
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
     property alias plotColors: plotter.trackColors
-    property real topMargin: 50
-    property real bottomMargin: 50
+    property int topMargin: 50
+    property int bottomMargin: 50
     property int leftMargin: 50
-    property real rightMargin: 50
-
+    property int rightMargin: 50
     function start() { plotter.start() }
     function stop() { plotter.stop() }
 
@@ -89,7 +55,7 @@ Item {
             height: topMargin
             anchors.top: parent.top
             anchors.left: parent.left
-            anchors.right: parent.right
+            anchors.right: parent.left            
         }
 
         Rectangle{
@@ -99,6 +65,13 @@ Item {
             anchors.bottom: parent.bottom
             anchors.top: parent.top
             anchors.left: parent.left
+            DVAxes{
+                anchors.fill:rLeftMargin
+                mayor:yGridLines
+                minor:ySubGridLines
+                max:100
+                min:0
+            }
         }
 
         Rectangle{
@@ -108,119 +81,13 @@ Item {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-        }
-
-        DVAxes{ //Y AXIS LABELS
-            id: yAxisLabels
-            anchors.bottom: parent.bottom
-            anchors.top: parent.top
-            anchors.right: yAxisNotches.left
-            anchors.left: parent.left
-            major:yGridLines
-            minor:ySubGridLines
-            max:plotter.yMax
-            min:plotter.yMin
-            //Proprietà del testo Major
-            fontMajFamily:     "ubuntu"
-            fontMajColor:      "white"
-            fontMajSize:       12
-            textMajDist:       10
-            textMajVisible:    true
-            opacityMaj:        1.0
-            //Proprietà del testo Minor
-            fontMinFamily:     "ubuntu"
-            fontMinColor:      Qt.rgba(0.5,0.5,0.5)
-            fontMinSize:       10
-            textMinDist:       5
-            textMinVisible:    true
-            opacityMin:        1.0
-        }
-
-        PlotGrid2D{ //Y AXIS NOTECHES
-           id: yAxisNotches
-           visible: true
-           anchors.top: rTopMargin.bottom
-           anchors.bottom: rBottomMargin.top
-           anchors.right: rCenter.left
-           width: yNotchLenght
-           anchors.margins:0
-
-           lineColor: plotter_grid.lineColor
-           lineWidth: plotter_grid.lineWidth
-           stippleEn: false
-
-           lineColorSub: plotter_grid.lineColorSub
-           lineWidthSub: plotter_grid.lineWidthSub
-           stippleEnSub: false
-
-           xMax: 1
-           xMin: 0
-           yMax: plotter.yMax
-           yMin: plotter.yMin
-
-           numXlines: 0
-           numXlinesSub: 0
-           numYlines: plotter_grid.numYlines
-           numYlinesSub: plotter_grid.numYlinesSub
-
-           clip: true
-        }
-
-        DHAxes{  //X AXIS LABELS
-            id: xAxisLabels
-            anchors.bottom: parent.bottom
-            anchors.top: xAxisNotches.bottom
-            anchors.right: parent.right
-            anchors.left: parent.left
-            major:xGridLines
-            minor:xSubGridLines
-            max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-            min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
-
-            //Proprietà del testo Major
-            fontMajFamily:     "ubuntu"
-            fontMajColor:      "white"
-            fontMajSize:       12
-            textMajDist:       10
-            textMajVisible:    true
-            opacityMaj:        1.0
-            //Proprietà del testo Minor
-            fontMinFamily:     "ubuntu"
-            fontMinColor:      Qt.rgba(0.5,0.5,0.5)
-            fontMinSize:       10
-            textMinDist:       5
-            textMinVisible:    true
-            opacityMin:        1.0
-        }
-
-        PlotGrid2D{ //X AXIS NOTECHES
-           id: xAxisNotches
-           visible: true
-           anchors.top: rCenter.bottom
-           anchors.right: rRightMargin.left
-           anchors.left: rLeftMargin.right
-           height: xNotchLenght
-           anchors.margins:0
-
-           lineColor: plotter_grid.lineColor
-           lineWidth: plotter_grid.lineWidth
-           stippleEn: false
-
-           lineColorSub: plotter_grid.lineColorSub
-           lineWidthSub: plotter_grid.lineWidthSub
-           stippleEnSub: false
-
-           xMax: plotter.xMax
-           xMin: plotter.xMin
-           yMax: 1
-           yMin: 0
-
-           numXlines: plotter_grid.numXlines
-           numXlinesSub: plotter_grid.numXlinesSub
-           numYlines: 0
-           numYlinesSub: 0
-
-           clip: true
+            DHAxes{
+                anchors.fill:rBottomMargin
+                mayor:xGridLines
+                minor:xSubGridLines
+                max:100
+                min:0
+            }
         }
 
         Rectangle{
@@ -231,29 +98,42 @@ Item {
             anchors.left: rLeftMargin.right
             anchors.right: rRightMargin.left
 
+            PlotSubGrid2D{
+                id: plotter_subGrid
+                visible: (true && plotter_grid.visible)
+                anchors.fill: parent
+                anchors.margins: 2
+                lineColor: Qt.rgba(0.2,0.2,0.2)
+                lineWidth: 1
+                xMax: plotter.xMax
+                xMin: plotter.xMin
+                yMax: plotter.yMax
+                yMin: plotter.yMin
+                numXlines: plotter_grid.numXlines
+                numYlines: plotter_grid.numYlines
+                stippleEn: false
+                stippleFactor: 4
+                clip: true
+            }
+
             PlotGrid2D{
                id: plotter_grid
                visible: true
                anchors.fill: parent
-               anchors.margins:0
-
+               anchors.margins:2
                lineColor: "white"
                lineWidth: 3
-               stippleEn: false
-
-               lineColorSub: Qt.rgba(0.2,0.2,0.2)
-               lineWidthSub: 1
-               stippleEnSub: false
-
                xMax: plotter.xMax
                xMin: plotter.xMin
                yMax: plotter.yMax
                yMin: plotter.yMin
-
+               stippleEn: false
                clip: true
+
             }
 
-            Plot2DRealTime {
+
+            Plot2D {
                 id: plotter
                 anchors.fill: parent
                 anchors.margins: 2
