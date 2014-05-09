@@ -5,12 +5,31 @@ Rectangle {
     id: window
     width: 560
     height: 560
-
+/*
     Component.onCompleted: {
         waveFormTester.start()
         plot.start()
     }
+*/
+    DCursor{
+        id:cursore
+        width:600
+        height:200
+        y:100
+        SequentialAnimation on x {
+                    id: xAnim
+                    // Animations on properties start running by default
+                    running: true
+                    loops: Animation.Infinite // The animation is set to loop indefinitely
+                    NumberAnimation { from: 0; to: 200; duration: 2000; easing.type: Easing.OutBounce }
+                    NumberAnimation { from: 200; to: 0; duration: 500; easing.type: Easing.InOutQuad }
+                    PauseAnimation { duration: 250 } // This puts a bit of time between the loop
+                }
 
+        orientation: true
+        value: 1
+    }
+/*
     WaveFormTest{
         id: waveFormTester
         samplingFrq: 5000
@@ -20,6 +39,7 @@ Rectangle {
         waveformSin2: [true, 0.25, 50.0, 50.0, 0.0]
         waveformSin3: [true, 0.125, 50.0, -50.0, 0.0]
     }
+    */
     /*Rectangle{
         id: rTopMargin
         height: 30
@@ -33,7 +53,7 @@ Rectangle {
             text: plot.time
         }
     }*/
-
+/*
     QmlPlot2DRealTime{
         id: plot
         anchors.bottom: parent.bottom
@@ -72,7 +92,7 @@ Rectangle {
         leftMargin: 60
         rightMargin: 50
     }
-
+*/
     /*MouseArea {
         anchors.fill: parent
         onClicked: {

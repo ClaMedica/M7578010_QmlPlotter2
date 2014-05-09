@@ -4,6 +4,7 @@
 #include "Vect.h"
 #include "AxisSettings.h"
 #include "WaveFormTest.h"
+#include "Tools/dcursor.h"
 
 int main(int argc, char *argv[])
 {
@@ -13,6 +14,7 @@ int main(int argc, char *argv[])
     qRegisterMetaType<DoubleVect>();
     qRegisterMetaType<PointFVect>();
 
+    qmlRegisterType<DCursor>("QuickRealTimeGraph", 1, 0, "DCursor");
     qmlRegisterType<PointFVect>("QmlPlotter", 1, 0, "PointFVect");
     qmlRegisterType<DoubleVect>("QmlPlotter", 1, 0, "DoubleVect");
     qmlRegisterType<DoubleVect>("QmlPlotter", 1, 0, "FloatVect");
