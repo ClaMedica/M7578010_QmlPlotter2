@@ -7,108 +7,57 @@
   * @version	01.00
 */
 #include "AxisSettings.h"
+#include <QTime>
 
 /*********************************************************************************
  ******************************** AxisSettings ***********************************
  ********************************************************************************/
-
-void AxisSettings::setPhyMax(QString __max)
+AxisSettings::AxisSettings(QObject *__pParent):QObject(__pParent)
 {
-    if(m_axis.strMax != __max)
-    {
-        m_axis.strMax = __max;
-        if(convertAxisMaxToReal(&m_axis))
-        {
-            updateGridLabels();
-            emit axisChanged();
-        }
-    }
+    connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
-void AxisSettings::setPhyMin(QString __min)
-{
-    if(m_axis.strMin != __min)
-    {
-        m_axis.strMin = __min;
-        if(convertAxisMinToReal(&m_axis))
-        {
-            updateGridLabels();
-            emit axisChanged();
-        }
-    }
+AxisSettings::AxisSettings(const AxisSettings &__setting):QObject(NULL){
+    *this = __setting;
+     connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
-void AxisSettings::setPhyMax(qreal __max)
-{
-    if(m_axis.max != __max)
-    {
-        m_axis.max = __max;
-        convertAxisMaxToString(&m_axis);
-        updateGridLabels();
-        emit axisChanged();
-    }
-}
-
-void AxisSettings::setPhyMin(qreal __min)
-{
-    if(m_axis.min != __min)
-    {
-        m_axis.min = __min;
-        convertAxisMinToString(&m_axis);
-        updateGridLabels();
-        emit axisChanged();
-    }
-}
+AxisSettings::~AxisSettings(){}
 
 void AxisSettings::updateGridLabels()
 {
     upgradeLabelsAxis(&m_axis);
 }
 
-bool  AxisSettings::convertAxisMinToReal(axis_settings_t *__pAxis)
+QString AxisSettings::printLabel(qreal __val, axis_format_t __format,
+                                 int __numDecimal, QString __timeDateFormat)
 {
-    bool ok = false;
-
-    __pAxis->min = __pAxis->strMin.toFloat(&ok);
-
-    __pAxis->minIsValidReal = ok;
-
-    if(!__pAxis->minIsValidReal)
-        emit wrongAxesPhysicalLimits();
-    return __pAxis->minIsValidReal;
-}
-
-bool  AxisSettings::convertAxisMaxToReal(axis_settings_t *__pAxis)
-{
-    bool ok = false;
-
-   __pAxis->max = __pAxis->strMax.toFloat(&ok);
-
-    __pAxis->maxIsValidReal = ok;
-
-    if(!__pAxis->maxIsValidReal)
-        emit wrongAxesPhysicalLimits();
-    return __pAxis->maxIsValidReal;
-}
-
-bool AxisSettings::convertAxisMaxToString(axis_settings_t *__pAxis)
-{
-    if((__pAxis->max - (qreal)((int)__pAxis->max)) == 0.0)
-        __pAxis->strMax = (QString().sprintf("%.0f", __pAxis->max));
-    else
-        __pAxis->strMax = (QString().sprintf("%.2f", __pAxis->max));
-
-     return true;
-}
-
-bool AxisSettings::convertAxisMinToString(axis_settings_t *__pAxis)
-{
-    if((__pAxis->min - (qreal)((int)__pAxis->min)) == 0.0)
-        __pAxis->strMin = (QString().sprintf("%.0f", __pAxis->min));
-    else
-        __pAxis->strMin = (QString().sprintf("%.2f", __pAxis->min));
-
-    return true;
+    QString label;
+    switch(__format)
+    {
+         case  EFORMAT_INT:
+            label = QString().sprintf("%d", (int)__val);
+            break;
+         case  EFORMAT_FLOAT:
+            if((__val - (qreal)((int)__val)) == 0.0)
+                label = QString().sprintf("%.0f", __val);
+            else
+                label = QString().sprintf("%.2f", __val);
+            break;
+         case  EFORMAT_TIME:
+                label = QTime(0,0,0).addMSecs(__val*1000).toString(__timeDateFormat);
+            break;
+         case  EFORMAT_DATE:
+                label = QTime().addSecs(__val).toString(__timeDateFormat);
+            break;
+        default:
+            if((__val - (qreal)((int)__val)) == 0.0)
+                label = QString().sprintf("%.0f", __val);
+            else
+                label = QString().sprintf("%.2f", __val);
+            break;
+    }
+    return label;
 }
 
 bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
@@ -121,8 +70,6 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
     __pAxis->majGridLabels.clear();
     __pAxis->minGridLabels.clear();
 
-    if(!__pAxis->minIsValidReal || !__pAxis->maxIsValidReal)
-        return false;
     if(__pAxis->numMajGridLines <= 0)
         return false;
 
@@ -131,29 +78,20 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
     for (i = 0; i < __pAxis->numMajGridLines; i++)
     {
         majCurr = __pAxis->min + i*distMaj;
-        if((majCurr - (qreal)((int)majCurr)) == 0.0)
-        {
-            __pAxis->majGridLabels.append(QString().sprintf("%.0f", majCurr));
-            __pAxis->minGridLabels.append("");
-        }else
-        {
-            __pAxis->majGridLabels.append(QString().sprintf("%.2f", majCurr));
-            __pAxis->minGridLabels.append("");
-        }
+        __pAxis->majGridLabels.append(printLabel(majCurr, m_axis.axisFormat, m_axis.numberDecimalMaj, m_axis.dateTimeFormatMaj));
+        __pAxis->minGridLabels.append("");
+
         if( i < __pAxis->numMajGridLines - 1)
         {
             for(k = 0; k < __pAxis->numMinGridLines; k++)
             {
                 minCurr = majCurr+distMin*(k+1);
-                if((minCurr - (qreal)((int)minCurr)) == 0.0)
-                    __pAxis->minGridLabels.append(QString().sprintf("%.0f", minCurr));
-                else
-                    __pAxis->minGridLabels.append(QString().sprintf("%.2f", minCurr));
+                __pAxis->minGridLabels.append(printLabel(minCurr, m_axis.axisFormat, m_axis.numberDecimalMin, m_axis.dateTimeFormatMin));
             }
         }
     }
 
-    if(m_invert)
+    if(m_axis.invert)
     {
         QStringList strListCpy =  __pAxis->majGridLabels;
          __pAxis->majGridLabels.clear();

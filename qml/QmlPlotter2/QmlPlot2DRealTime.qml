@@ -7,12 +7,18 @@ Item {
     property alias running: plotter.running
     property alias updateInterval: plotter.updateInterval
     property alias samplingFrq: plotter.samplingFrq
+    property alias pageTime: plotter.pageTime
+    property alias time: plotter.time
+
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
-    property alias pageTime: plotter.pageTime
+
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
-    property alias time: plotter.time
+
+    property alias plotColors: plotter.trackColors
+    property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
+    property color borderColor: "black"
 
     property alias gridLineColor: plotter_grid.lineColor
     property alias gridLineWidth: plotter_grid.lineWidth
@@ -25,7 +31,12 @@ Item {
 
     property alias xNotchLenght: xAxisNotches.height
     property alias yNotchLenght: yAxisNotches.width
-
+    // X Axis General properties
+    property alias xAxisLabelsFormat:             xAxisLabels.format
+    property alias xAxisLabelsDecimalsMaj:        xAxisLabels.decimalsMaj
+    property alias xAxisLabelsDecimalsMin:        xAxisLabels.decimalsMin
+    property alias xAxisLabelsDateTimeformatMaj:  xAxisLabels.dateTimeformatMaj
+    property alias xAxisLabelsDateTimeformatMin:  xAxisLabels.dateTimeformatMin
     //X Proprietà del testo Major
     property alias xAxisLabelsMajFontFamily:     xAxisLabels.fontMajFamily
     property alias xAxisLabelsMajFontColor:      xAxisLabels.fontMajColor
@@ -40,7 +51,21 @@ Item {
     property alias xAxisLabelsMinTextDist:       xAxisLabels.textMinDist
     property alias xAxisLabelsMinTextVisible:    xAxisLabels.textMinVisible
     property alias xAxisLabelsMinOpacity:        xAxisLabels.opacityMin
-
+    // X Axis unit of measure
+    property alias xAxisUnitOfMeasure:               xAxisLabels.unitOfMeasure
+    property alias xAxisUnitOfMeasureVisible:        xAxisLabels.unitOfMeasureVisible
+    property alias xAxisFontUOMFamily:               xAxisLabels.fontUOMFamily
+    property alias xAxisFontUOMColor:                xAxisLabels.fontUOMColor
+    property alias xAxisFontUOMSize:                 xAxisLabels.fontUOMSize
+    property alias xAxisTextUOMDist:                 xAxisLabels.textUOMDist
+    property alias xAxisOpacityUOM:                  xAxisLabels.opacityUOM
+    property alias xAxisUnitOfMeasureRotation:       xAxisLabels.unitOfMeasureRotation
+    // Y Axis General properties
+    property alias yAxisLabelsFormat:             yAxisLabels.format
+    property alias yAxisLabelsDecimalsMaj:        yAxisLabels.decimalsMaj
+    property alias yAxisLabelsDecimalsMin:        yAxisLabels.decimalsMin
+    property alias yAxisLabelsDateTimeformatMaj:  yAxisLabels.dateTimeformatMaj
+    property alias yAxisLabelsDateTimeformatMin:  yAxisLabels.dateTimeformatMin
     //Y Proprietà del testo Major
     property alias yAxisLabelsMajFontFamily:     yAxisLabels.fontMajFamily
     property alias yAxisLabelsMajFontColor:      yAxisLabels.fontMajColor
@@ -55,10 +80,16 @@ Item {
     property alias yAxisLabelsMinTextDist:       yAxisLabels.textMinDist
     property alias yAxisLabelsMinTextVisible:    yAxisLabels.textMinVisible
     property alias yAxisLabelsMinOpacity:        yAxisLabels.opacityMin
+    // y Axis unit of measure
+    property alias yAxisTnitOfMeasure:               yAxisLabels.unitOfMeasure
+    property alias yAxisUnitOfMeasureVisible:        yAxisLabels.unitOfMeasureVisible
+    property alias yAxisFontUOMFamily:               yAxisLabels.fontUOMFamily
+    property alias yAxisFontUOMColor:                yAxisLabels.fontUOMColor
+    property alias yAxisFontUOMSize:                 yAxisLabels.fontUOMSize
+    property alias yAxisTextUOMDist:                 yAxisLabels.textUOMDist
+    property alias yAxisOpacityUOM:                  yAxisLabels.opacityUOM
+    property alias yAxisUnitOfMeasureRotation:       yAxisLabels.unitOfMeasureRotation
 
-    property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
-    property color borderColor: "black"
-    property alias plotColors: plotter.trackColors
     property real topMargin: 50
     property real bottomMargin: 50
     property int leftMargin: 50
@@ -120,20 +151,6 @@ Item {
             minor:ySubGridLines
             max:plotter.yMax
             min:plotter.yMin
-            //Proprietà del testo Major
-            fontMajFamily:     "ubuntu"
-            fontMajColor:      "white"
-            fontMajSize:       12
-            textMajDist:       10
-            textMajVisible:    true
-            opacityMaj:        1.0
-            //Proprietà del testo Minor
-            fontMinFamily:     "ubuntu"
-            fontMinColor:      Qt.rgba(0.5,0.5,0.5)
-            fontMinSize:       10
-            textMinDist:       5
-            textMinVisible:    true
-            opacityMin:        1.0
         }
 
         PlotGrid2D{ //Y AXIS NOTECHES
@@ -175,22 +192,7 @@ Item {
             major:xGridLines
             minor:xSubGridLines
             max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-            min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
-
-            //Proprietà del testo Major
-            fontMajFamily:     "ubuntu"
-            fontMajColor:      "white"
-            fontMajSize:       12
-            textMajDist:       10
-            textMajVisible:    true
-            opacityMaj:        1.0
-            //Proprietà del testo Minor
-            fontMinFamily:     "ubuntu"
-            fontMinColor:      Qt.rgba(0.5,0.5,0.5)
-            fontMinSize:       10
-            textMinDist:       5
-            textMinVisible:    true
-            opacityMin:        1.0
+            min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0         
         }
 
         PlotGrid2D{ //X AXIS NOTECHES

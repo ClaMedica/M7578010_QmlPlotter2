@@ -3,9 +3,15 @@ import QuickRealTimeGraph  1.0
 
 Rectangle {
     id:axis
-    property int    major:          3
-    property int    minor:          3
-    property int    decimals:       1
+    property int    major:              3
+    property int    minor:              3
+
+    property int    format:             AxisSettings.EFORMAT_FLOAT
+    property int    decimalsMaj:        1
+    property int    decimalsMin:        2
+    property string dateTimeformatMaj:  "hh:mm:ss.zzz"
+    property string dateTimeformatMin:  "mm:ss.zzz"
+
     property real   max:            10
     property real   min:            0
     //Proprietà del testo Major
@@ -23,6 +29,16 @@ Rectangle {
     property bool   textMinVisible:    true
     property real   opacityMin:        1.0
 
+    //Unit of measure
+    property string unitOfMeasure:     "[unit]"
+    property bool   unitOfMeasureVisible:    true
+    property string fontUOMFamily:     "ubuntu"
+    property color  fontUOMColor:      "white"
+    property int    fontUOMSize:       12
+    property int    textUOMDist:       5
+    property real   opacityUOM:        1.0
+    property int    unitOfMeasureRotation: -90
+
     //Proprietà dell'oggetto
     color:"transparent"
 
@@ -35,77 +51,100 @@ Rectangle {
         min: axis.min
         gridNumLines: axis.major
         subGridNumLines: axis.minor
+        axisFormat: axis.format
+        numberDecimalMaj: axis.decimalsMaj
+        numberDecimalMin: axis.decimalsMin
+        dateTimeFormatMaj: axis.dateTimeformatMaj
+        dateTimeFormatMin: axis.dateTimeformatMin
         invert: true
     }
 
-
-    Column{
-        id:colGrid
-        y: topMargin - ( axisEffectiveHeight()/((major-1)*2))
-        Repeater{
-            id: gridRepeater
-            model: axisLabels.gridLables
-            Rectangle
-            {
-                id: rGrid
-                color:"transparent"
-                height: axisEffectiveHeight()/(major-1)
-                width:axis.width
-                Rectangle{
-                    id:gridSpacer
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.right:parent.right
-                    width:textMajDist
-                    height: parent.height
+    Rectangle{
+        anchors.fill: parent
+        color:"transparent"
+        Column{
+            id:colGrid
+            y: topMargin - ( axisEffectiveHeight()/((major-1)*2))
+            Repeater{
+                id: gridRepeater
+                model: axisLabels.gridLables
+                Rectangle
+                {
+                    id: rGrid
                     color:"transparent"
-                }
-                Text{
-                    id:gridLabel
-                    anchors.verticalCenter: rGrid.verticalCenter
-                    anchors.right:gridSpacer.left
-                    font.family: fontMajFamily
-                    color: fontMajColor
-                    font.pointSize: fontMajSize
-                    opacity: opacityMaj
-                    visible: textMajVisible
-                    text: modelData
+                    height: axisEffectiveHeight()/(major-1)
+                    width:axis.width
+                    Rectangle{
+                        id:gridSpacer
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.right:parent.right
+                        width:textMajDist
+                        height: parent.height
+                        color:"transparent"
+                    }
+                    Text{
+                        id:gridLabel
+                        anchors.verticalCenter: rGrid.verticalCenter
+                        anchors.right:gridSpacer.left
+                        font.family: fontMajFamily
+                        color: fontMajColor
+                        font.pointSize: fontMajSize
+                        opacity: opacityMaj
+                        visible: textMajVisible
+                        text: modelData
+                    }
                 }
             }
         }
-    }
 
-    Column{
-        id:colSubGrid
-        y: topMargin - axisEffectiveHeight()/((numNotches()-1)*2)
-        Repeater{   //--- SUB GRID ----
-            id: subGridRepeater
-            model: axisLabels.subGridLables
-            Rectangle
-            {
-                id: rSubGrid
-                color:"transparent"
-                height: axisEffectiveHeight()/(numNotches()-1)
-                width:axis.width
-                Rectangle{
-                    id:subGridSpacer
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.right:parent.right
-                    width:textMinDist
-                    height: parent.height
+        Column{
+            id:colSubGrid
+            y: topMargin - axisEffectiveHeight()/((numNotches()-1)*2)
+            Repeater{   //--- SUB GRID ----
+                id: subGridRepeater
+                model: axisLabels.subGridLables
+                Rectangle
+                {
+                    id: rSubGrid
                     color:"transparent"
-                }
-                Text{
-                    id:subGridLabel
-                    anchors.verticalCenter: rSubGrid.verticalCenter
-                    anchors.right:subGridSpacer.left
-                    font.family: fontMinFamily
-                    color: fontMinColor
-                    font.pointSize: fontMinSize
-                    opacity: opacityMin
-                    visible: textMinVisible
-                    text: modelData
+                    height: axisEffectiveHeight()/(numNotches()-1)
+                    width:axis.width
+                    Rectangle{
+                        id:subGridSpacer
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.right:parent.right
+                        width:textMinDist
+                        height: parent.height
+                        color:"transparent"
+                    }
+                    Text{
+                        id:subGridLabel
+                        anchors.verticalCenter: rSubGrid.verticalCenter
+                        anchors.right:subGridSpacer.left
+                        font.family: fontMinFamily
+                        color: fontMinColor
+                        font.pointSize: fontMinSize
+                        opacity: opacityMin
+                        visible: textMinVisible
+                        text: modelData
+                    }
                 }
             }
+
+        }
+
+        Text{
+            id:unitLabel
+            y: textUOMDist
+            anchors.verticalCenter: parent.verticalCenter
+
+            font.family: fontUOMFamily
+            color: fontUOMColor
+            font.pointSize: fontUOMSize
+            opacity: opacityUOM
+            visible: unitOfMeasureVisible
+            text: unitOfMeasure
+            rotation: unitOfMeasureRotation
         }
 
     }

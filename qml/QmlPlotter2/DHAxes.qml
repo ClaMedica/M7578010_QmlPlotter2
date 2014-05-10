@@ -9,8 +9,11 @@ Rectangle {
     property real   max:            10
     property real   min:            0
 
-    property int    decimalsMaj:       1
-    property int    decimalsMin:       1
+    property int    format:             AxisSettings.EFORMAT_TIME
+    property int    decimalsMaj:        1
+    property int    decimalsMin:        2
+    property string dateTimeformatMaj:  "mm:ss.zzz"
+    property string dateTimeformatMin:  "ss.zzz"
 
     //Proprietà del testo Major
     property string fontMajFamily:     "ubuntu"
@@ -27,6 +30,16 @@ Rectangle {
     property bool   textMinVisible:    true
     property real   opacityMin:        1.0
 
+    //Unit of measure
+    property string unitOfMeasure:     "[mm:ss.zzz]"
+    property bool   unitOfMeasureVisible:    true
+    property string fontUOMFamily:     "ubuntu"
+    property color  fontUOMColor:      "white"
+    property int    fontUOMSize:       12
+    property int    textUOMDist:       10
+    property real   opacityUOM:        1.0
+    property int    unitOfMeasureRotation: 0
+
     //Proprietà dell'oggetto
     color:"transparent"
 
@@ -39,117 +52,98 @@ Rectangle {
         min: axis.min
         gridNumLines: axis.major
         subGridNumLines: axis.minor
+        axisFormat: axis.format
+        numberDecimalMaj: axis.decimalsMaj
+        numberDecimalMin: axis.decimalsMin
+        dateTimeFormatMaj: axis.dateTimeformatMaj
+        dateTimeFormatMin: axis.dateTimeformatMin
     }
-
-    Row{
-        id:rowGrid
-        x: leftMargin - ( axesEffectiveWidth()/(major-1)/2)
-        Repeater{
-            id: gridRepeater
-            model: axisLabels.gridLables
-            Rectangle
-            {
-                id: rGrid
-                color:"transparent"
-                width: axesEffectiveWidth()/(major-1)
-                height:axis.height
-                Rectangle{
-                    id:gridSpacer
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top:parent.top
-                    height:textMajDist
-                    width: parent.width
+    Rectangle{
+        anchors.fill: parent
+        color:"transparent"
+        Row{
+            id:rowGrid
+            x: leftMargin - ( axesEffectiveWidth()/(major-1)/2)
+            Repeater{
+                id: gridRepeater
+                model: axisLabels.gridLables
+                Rectangle
+                {
+                    id: rGrid
                     color:"transparent"
-                }
-                Text{
-                    id:gridLabel
-                    anchors.horizontalCenter: rGrid.horizontalCenter
-                    anchors.top:gridSpacer.bottom
-                    font.family: fontMajFamily
-                    color: fontMajColor
-                    font.pointSize: fontMajSize
-                    opacity: opacityMaj
-                    visible: textMajVisible
-                    text: modelData
-                }
-            }
-        }
-    }
-
-    Row{
-        id:rowSubGrid
-        x: leftMargin - axesEffectiveWidth()/((numNotches()-1)*2)
-        Repeater{   //--- SUB GRID ----
-            id: subGridRepeater
-            model: axisLabels.subGridLables//numNotches()
-            Rectangle
-            {
-                id: rSubGrid
-                color:"transparent"
-                width: axesEffectiveWidth()/(numNotches()-1)
-                height:axis.height
-                Rectangle{
-                    id:subGridSpacer
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top:parent.top
-                    height:textMinDist
-                    width: parent.width
-                    color:"transparent"
-                }
-                Text{
-                    id:subGridLabel
-                    anchors.horizontalCenter: rSubGrid.horizontalCenter
-                    anchors.top:subGridSpacer.bottom
-                    font.family: fontMinFamily
-                    color: fontMinColor
-                    font.pointSize: fontMinSize
-                    opacity: opacityMin
-                    visible: textMinVisible
-                    text: modelData//axisLabels.getSubGridLabel(index)
+                    width: axesEffectiveWidth()/(major-1)
+                    height:axis.height
+                    Rectangle{
+                        id:gridSpacer
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.top:parent.top
+                        height:textMajDist
+                        width: parent.width
+                        color:"transparent"
+                    }
+                    Text{
+                        id:gridLabel
+                        anchors.horizontalCenter: rGrid.horizontalCenter
+                        anchors.top:gridSpacer.bottom
+                        font.family: fontMajFamily
+                        color: fontMajColor
+                        font.pointSize: fontMajSize
+                        opacity: opacityMaj
+                        visible: textMajVisible
+                        text: modelData
+                    }
                 }
             }
         }
 
-    }
+        Row{
+            id:rowSubGrid
+            x: leftMargin - axesEffectiveWidth()/((numNotches()-1)*2)
+            Repeater{   //--- SUB GRID ----
+                id: subGridRepeater
+                model: axisLabels.subGridLables//numNotches()
+                Rectangle
+                {
+                    id: rSubGrid
+                    color:"transparent"
+                    width: axesEffectiveWidth()/(numNotches()-1)
+                    height:axis.height
+                    Rectangle{
+                        id:subGridSpacer
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.top:parent.top
+                        height:textMinDist
+                        width: parent.width
+                        color:"transparent"
+                    }
+                    Text{
+                        id:subGridLabel
+                        anchors.horizontalCenter: rSubGrid.horizontalCenter
+                        anchors.top:subGridSpacer.bottom
+                        font.family: fontMinFamily
+                        color: fontMinColor
+                        font.pointSize: fontMinSize
+                        opacity: opacityMin
+                        visible: textMinVisible
+                        text: modelData//axisLabels.getSubGridLabel(index)
+                    }
+                }
+            }
+        }
 
+        Text{
+            id:unitLabel
+            y: fontMajSize+textMajDist+textUOMDist
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            font.family: fontUOMFamily
+            color: fontUOMColor
+            font.pointSize: fontUOMSize
+            opacity: opacityUOM
+            visible: unitOfMeasureVisible
+            text: unitOfMeasure
+            rotation: unitOfMeasureRotation
+        }
+    }
 }
-    /*
-    Row{
-        id:row
-        anchors.horizontalCenter: parent.horizontalCenter
-        Repeater{
-            model:numNotches()
-            Rectangle{
-                id:sample
-                color:"transparent"
-                width: axesEffectiveWidth()/(numNotches()-1) - 0.5
-                height: axis.height
-                Rectangle{
-                    id:spacer
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top:parent.top
-                    height:textMajDist
-                    color:"transparent"
-                }
-                Text{
-                    id:testo
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: spacer.bottom
-                    font.family: fontMajFamily
-                    color: axis.fontMajColor
-                    font.pointSize: fontMajSize
-                    opacity: opacityMaj
-                    visible: textMajVisible
-                    text:
-                        if(0!=(Math.round(min+(index)*(max-min)/(numNotches()-1))-(min+(index)*(max-min)/(numNotches()-1))))
-                        {(min+(index)*(max-min)/(numNotches()-1)).toFixed(decimalsMaj)}
-                        else
-                        {(min+(index)*(max-min)/(numNotches()-1)).toFixed(0)}
 
-                }
-            }
-        }
-    }
-
-}
-*/
