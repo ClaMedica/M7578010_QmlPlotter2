@@ -23,7 +23,8 @@ SOURCES += main.cpp \
     Plot/AxisSettings.cpp \
     Libcpp/SimpleTCPClient.cpp \
     Libcpp/SimpleTCPChannel.cpp \
-    Libcpp/SampledSignals.cpp
+    Libcpp/SampledSignals.cpp \
+    Plot/Tools/dcursor.cpp
 
 # Installation path
 # target.path =
@@ -42,7 +43,8 @@ HEADERS += \
     Libcpp/SimpleTCPClient.h \
     Libcpp/SimpleTCPChannel.h \
     Libcpp/SampledSignals.h \
-    Libcpp/Vect.h
+    Libcpp/Vect.h \
+    Plot/Tools/dcursor.h
 
 OTHER_FILES += \
     qml/QmlPlotter2/DVAxes.qml \
