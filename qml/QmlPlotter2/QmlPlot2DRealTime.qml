@@ -1,7 +1,9 @@
 import QtQuick 2.0
+import QtQuick.Controls 1.1
 import QuickRealTimeGraph  1.0
+import "Tools"
 
-Item {
+Rectangle {
     property alias serverPort: plotter.serverPort // server port
     property alias serverAddress: plotter.serverAddress // server address
     property alias running: plotter.running
@@ -98,169 +100,202 @@ Item {
     function start() { plotter.start() }
     function stop() { plotter.stop() }
 
-    Rectangle {
-        id: bkgItem
-        anchors.fill: parent
+    id: bkgItem
+
+    color: backgroundColor
+    border.color: borderColor
+    border.width: 1
+
+
+    Rectangle{
+        id: rRightMargin
+        color: "transparent"
+        width: rightMargin
+        anchors.top: bkgItem.top
+        anchors.bottom: bkgItem.bottom
+        anchors.right: bkgItem.right
+    }
+
+    Rectangle{
+        id: rTopMargin
+        color: "transparent"
+        height: topMargin
+        anchors.top: bkgItem.top
+        anchors.left: bkgItem.left
+        anchors.right: bkgItem.right
+    }
+
+    Rectangle{
+        id: rLeftMargin
+        color: "transparent"
+        width: leftMargin
+        anchors.bottom: bkgItem.bottom
+        anchors.top: bkgItem.top
+        anchors.left: bkgItem.left
+
+    }
+
+    Rectangle{
+        id: rBottomMargin
+        color: "transparent"
+        height: bottomMargin
+        anchors.bottom: bkgItem.bottom
+        anchors.left: bkgItem.left
+        anchors.right: bkgItem.right
+    }
+
+    DVAxes{ //Y AXIS LABELS
+        id: yAxisLabels
+        anchors.bottom: parent.bottom
+        anchors.top: parent.top
+        anchors.right: yAxisNotches.left
+        anchors.left: parent.left
+        major:yGridLines
+        minor:ySubGridLines
+        max:plotter.yMax
+        min:plotter.yMin
+    }
+
+    PlotGrid2D{ //Y AXIS NOTECHES
+        id: yAxisNotches
+        visible: true
+        anchors.top: rTopMargin.bottom
+        anchors.bottom: rBottomMargin.top
+        anchors.right: rCenter.left
+        width: yNotchLenght
+        anchors.margins:0
+
+        lineColor: plotter_grid.lineColor
+        lineWidth: plotter_grid.lineWidth
+        stippleEn: false
+
+        lineColorSub: plotter_grid.lineColorSub
+        lineWidthSub: plotter_grid.lineWidthSub
+        stippleEnSub: false
+
+        xMax: 1
+        xMin: 0
+        yMax: plotter.yMax
+        yMin: plotter.yMin
+
+        numXlines: 0
+        numXlinesSub: 0
+        numYlines: plotter_grid.numYlines
+        numYlinesSub: plotter_grid.numYlinesSub
+
+        clip: true
+    }
+
+    DHAxes{  //X AXIS LABELS
+        id: xAxisLabels
+        anchors.bottom: parent.bottom
+        anchors.top: xAxisNotches.bottom
+        anchors.right: parent.right
+        anchors.left: parent.left
+        major:xGridLines
+        minor:xSubGridLines
+        max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
+        min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+    }
+
+    PlotGrid2D{ //X AXIS NOTECHES
+        id: xAxisNotches
+        visible: true
+        anchors.top: rCenter.bottom
+        anchors.right: rRightMargin.left
+        anchors.left: rLeftMargin.right
+        height: xNotchLenght
+        anchors.margins:0
+
+        lineColor: plotter_grid.lineColor
+        lineWidth: plotter_grid.lineWidth
+        stippleEn: false
+
+        lineColorSub: plotter_grid.lineColorSub
+        lineWidthSub: plotter_grid.lineWidthSub
+        stippleEnSub: false
+
+        xMax: plotter.xMax
+        xMin: plotter.xMin
+        yMax: 1
+        yMin: 0
+
+        numXlines: plotter_grid.numXlines
+        numXlinesSub: plotter_grid.numXlinesSub
+        numYlines: 0
+        numYlinesSub: 0
+
+        clip: true
+    }
+
+    Rectangle{
+        id: rCenter
         color: backgroundColor
-        border.color: borderColor
-        border.width: 1
 
-        Rectangle{
-            id: rRightMargin
-            color: "transparent"
-            width: rightMargin
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            anchors.right: parent.right
+        anchors.bottom: rBottomMargin.top
+        anchors.top: rTopMargin.bottom
+        anchors.left: rLeftMargin.right
+        anchors.right: rRightMargin.left
+
+        PlotGrid2D{
+            id: plotter_grid
+            visible: true
+            anchors.fill: parent
+            anchors.margins:0
+
+            lineColor: "white"
+            lineWidth: 3
+            stippleEn: false
+
+            lineColorSub: Qt.rgba(0.2,0.2,0.2)
+            lineWidthSub: 1
+            stippleEnSub: false
+
+            xMax: plotter.xMax
+            xMin: plotter.xMin
+            yMax: plotter.yMax
+            yMin: plotter.yMin
+
+            clip: true
         }
 
-        Rectangle{
-            id: rTopMargin
-            color: "transparent"
-            height: topMargin
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-        }
-
-        Rectangle{
-            id: rLeftMargin
-            color: "transparent"
-            width: leftMargin
-            anchors.bottom: parent.bottom
-            anchors.top: parent.top
-            anchors.left: parent.left
-        }
-
-        Rectangle{
-            id: rBottomMargin
-            color: "transparent"
-            height: bottomMargin
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-        }
-
-        DVAxes{ //Y AXIS LABELS
-            id: yAxisLabels
-            anchors.bottom: parent.bottom
-            anchors.top: parent.top
-            anchors.right: yAxisNotches.left
-            anchors.left: parent.left
-            major:yGridLines
-            minor:ySubGridLines
-            max:plotter.yMax
-            min:plotter.yMin
-        }
-
-        PlotGrid2D{ //Y AXIS NOTECHES
-           id: yAxisNotches
-           visible: true
-           anchors.top: rTopMargin.bottom
-           anchors.bottom: rBottomMargin.top
-           anchors.right: rCenter.left
-           width: yNotchLenght
-           anchors.margins:0
-
-           lineColor: plotter_grid.lineColor
-           lineWidth: plotter_grid.lineWidth
-           stippleEn: false
-
-           lineColorSub: plotter_grid.lineColorSub
-           lineWidthSub: plotter_grid.lineWidthSub
-           stippleEnSub: false
-
-           xMax: 1
-           xMin: 0
-           yMax: plotter.yMax
-           yMin: plotter.yMin
-
-           numXlines: 0
-           numXlinesSub: 0
-           numYlines: plotter_grid.numYlines
-           numYlinesSub: plotter_grid.numYlinesSub
-
-           clip: true
-        }
-
-        DHAxes{  //X AXIS LABELS
-            id: xAxisLabels
-            anchors.bottom: parent.bottom
-            anchors.top: xAxisNotches.bottom
-            anchors.right: parent.right
-            anchors.left: parent.left
-            major:xGridLines
-            minor:xSubGridLines
-            max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-            min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0         
-        }
-
-        PlotGrid2D{ //X AXIS NOTECHES
-           id: xAxisNotches
-           visible: true
-           anchors.top: rCenter.bottom
-           anchors.right: rRightMargin.left
-           anchors.left: rLeftMargin.right
-           height: xNotchLenght
-           anchors.margins:0
-
-           lineColor: plotter_grid.lineColor
-           lineWidth: plotter_grid.lineWidth
-           stippleEn: false
-
-           lineColorSub: plotter_grid.lineColorSub
-           lineWidthSub: plotter_grid.lineWidthSub
-           stippleEnSub: false
-
-           xMax: plotter.xMax
-           xMin: plotter.xMin
-           yMax: 1
-           yMin: 0
-
-           numXlines: plotter_grid.numXlines
-           numXlinesSub: plotter_grid.numXlinesSub
-           numYlines: 0
-           numYlinesSub: 0
-
-           clip: true
-        }
-
-        Rectangle{
-            id: rCenter
-            color: backgroundColor
-            anchors.bottom: rBottomMargin.top
-            anchors.top: rTopMargin.bottom
-            anchors.left: rLeftMargin.right
-            anchors.right: rRightMargin.left
-
-            PlotGrid2D{
-               id: plotter_grid
-               visible: true
-               anchors.fill: parent
-               anchors.margins:0
-
-               lineColor: "white"
-               lineWidth: 3
-               stippleEn: false
-
-               lineColorSub: Qt.rgba(0.2,0.2,0.2)
-               lineWidthSub: 1
-               stippleEnSub: false
-
-               xMax: plotter.xMax
-               xMin: plotter.xMin
-               yMax: plotter.yMax
-               yMin: plotter.yMin
-
-               clip: true
-            }
-
-            Plot2DRealTime {
-                id: plotter
-                anchors.fill: parent
-                anchors.margins: 2
-                clip: true
-            }
+        Plot2DRealTime {
+            id: plotter
+            anchors.fill: parent
+            anchors.margins: 2
+            clip: true
         }
     }
+    Cursor{
+        id:h1
+        ori:"Y"
+        min:rCenter.y
+        max:rCenter.height+rCenter.y
+        lineW:rCenter.width
+        anchors.left:rCenter.left
+        numero:1
+        opacity: 1
+        vMax: plotter.yMax
+        vMin: plotter.yMin
+    }
+
+
+    Cursor{
+        id:v1
+        ori:"X"
+        min:rCenter.x
+        max:rCenter.width+rCenter.x
+        lineW:rCenter.height
+        anchors.bottom:rCenter.bottom
+        numero:1
+        opacity: 1
+        vMax: plotter.xMax
+        vMin: plotter.xMin
+    }
+
+
+
+
+
+
 }

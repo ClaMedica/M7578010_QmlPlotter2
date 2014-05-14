@@ -1,15 +1,36 @@
 import QtQuick 2.0
 import QuickRealTimeGraph  1.0
-
+import "Tools"
 Rectangle {
     id: window
-    width: 560
-    height: 560
+    width: 800
+    height: 600
+    color:"blue"
+/*
+    Cursor{
+        id:h1
+        ori:"Y"
+        posY:300
+        min:200
+        max:400
+        lineW:100
+        anchors.left:window.left
+        //anchors.bottom:window.bottom
+        numero:1
+        opacity: 1
+        vMax: 200
+        vMin: -200
+    }
+*/
+
+
 
     Component.onCompleted: {
         waveFormTester.start()
         plot.start()
     }
+
+
 
     WaveFormTest{
         id: waveFormTester
@@ -20,19 +41,7 @@ Rectangle {
         waveformSin2: [true, 0.25, 50.0, 50.0, 0.0]
         waveformSin3: [true, 0.125, 50.0, -50.0, 0.0]
     }
-    /*Rectangle{
-        id: rTopMargin
-        height: 30
-        anchors.bottom: plot.top
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
 
-        Text{
-            anchors.fill: parent
-            text: plot.time
-        }
-    }*/
 
     QmlPlot2DRealTime{
         id: plot
@@ -130,6 +139,10 @@ Rectangle {
         topMargin: 50
         bottomMargin: 60
         leftMargin: 70
-        rightMargin: 50
+        rightMargin: 100
+
+
     }
+
+
 }
