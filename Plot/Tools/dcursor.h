@@ -21,6 +21,7 @@ class DCursor : public QQuickItem
     Q_PROPERTY(double value READ value WRITE setValue NOTIFY valueChanged)
     Q_PROPERTY(uint number READ number WRITE setNumber NOTIFY numberChanged)
     Q_PROPERTY(QString colore READ colore WRITE setColore NOTIFY coloreChanged)
+    Q_PROPERTY(bool locked READ locked WRITE setLocked NOTIFY lockedChanged)
 public:
     explicit DCursor(QQuickItem *parent = 0);
 
@@ -36,12 +37,16 @@ public:
     QString colore(){return m_colore;}
     void setColore(QString __s);
 
+    bool locked(){return m_locked;}
+    void setLocked(bool __l);
+
 signals:
 
     void orientationChanged();
     void valueChanged();
     void numberChanged();
     void coloreChanged();
+    void lockedChanged();
 
 public slots:
 
@@ -55,6 +60,7 @@ protected:
     qreal m_value;
     uint m_number;
     QString m_colore;
+    bool m_locked;
 private:
     int m_npoints;    
     QPointF *m_p;

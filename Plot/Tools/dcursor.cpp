@@ -80,6 +80,16 @@ void DCursor::setColore(QString __s)
     }
 }
 
+void DCursor::setLocked(bool __l)
+{
+    if(__l!=m_locked)
+    {
+        m_locked=__l;
+        emit lockedChanged();
+        update();
+    }
+}
+
 QSGNode *DCursor::updatePaintNode(QSGNode *oldNode, QQuickItem::UpdatePaintNodeData *)
 {
     QSGGeometryNode *node = 0;

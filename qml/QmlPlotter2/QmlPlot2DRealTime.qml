@@ -277,6 +277,7 @@ Rectangle {
         opacity: 1
         vMax: plotter.yMax
         vMin: plotter.yMin
+        lock: true
     }
 
 
@@ -291,6 +292,7 @@ Rectangle {
         opacity: 1
         vMax: plotter.xMax
         vMin: plotter.xMin
+        colore:"yellow"
     }
 
 

@@ -13,9 +13,8 @@ Rectangle{
     property double vMin: 0
     property double vMax: 1
     property bool moving: false
-
-
-
+    property bool lock:   false
+    property string colore: "red"
 
     color:"transparent"
 
@@ -23,22 +22,19 @@ Rectangle{
     width:ori=="X"?arrow.height:lineW+arrow.width+label.width
 
     x:valueToPixel(arrow.value)-arrow.width/2
+
     y:valueToPixel(arrow.value)-arrow.height/2
 
     Component.onCompleted:
     {
         arrow.value=(vMax+vMin)/2
-        arrow.value=(vMax+vMin)/2
+        label.text=arrow.value.toFixed(2)
     }
 
     onYChanged: if(ori=="Y" && moving)
-                {
-                    arrow.value=pixelToValue(root_cursor.y)
-                }
+                    label.text=pixelToValue(root_cursor.y).toFixed(2)
     onXChanged: if(ori=="X" && moving)
-                {
-                    arrow.value=pixelToValue(root_cursor.x)
-                }
+                    label.text=pixelToValue(root_cursor.x).toFixed(2)
 
     function pixelToValue(k)
     {
@@ -76,10 +72,12 @@ Rectangle{
         orientation: ori=="Y"?0:1
         number:numero
         rotation: ori=="Y"?0:270
-
+        locked:lock
+        colore:root_cursor.colore
         MouseArea{
             id:mouseCursor
             anchors.fill:arrow
+            enabled: !arrow.locked
             drag.target: root_cursor
             drag.axis: ori=="Y"?"YAxis":"XAxis"
             drag.filterChildren: true
@@ -89,7 +87,13 @@ Rectangle{
             drag.minimumX: min-arrow.width/2
             drag.maximumX: max-arrow.width/2
             onPressed: {root_cursor.focus=1;moving=true;}
-            onReleased: moving=false
+            onReleased: {
+                moving=false;
+                if(ori=="Y")
+                    arrow.value=pixelToValue(root_cursor.y)
+                else
+                    arrow.value=pixelToValue(root_cursor.x)
+            }
         }
 
 
@@ -108,7 +112,7 @@ Rectangle{
         color:"white"
         font.family: "Courier 10 Pitch"
         font.bold: true
-        text:arrow.value.toFixed(2)
+
         anchors.left:ori=="Y"?arrow.right:undefined
         anchors.verticalCenter:ori=="Y"?root_cursor.verticalCenter:undefined
 
