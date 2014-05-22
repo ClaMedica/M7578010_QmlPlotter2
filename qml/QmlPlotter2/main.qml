@@ -1,11 +1,18 @@
 import QtQuick 2.0
 import QuickRealTimeGraph  1.0
 import "Tools"
+import MComponents 1.0
+
 Rectangle {
     id: window
     width: 800
     height: 600
     color:"blue"
+
+    MMenuBar{
+    anchors.fill: parent
+    }
+
 /*
     Cursor{
         id:h1
@@ -23,7 +30,7 @@ Rectangle {
     }
 */
 
-
+/*
 
     Component.onCompleted: {
         waveFormTester.start()
@@ -144,5 +151,5 @@ Rectangle {
 
     }
 
-
+*/
 }

@@ -25,6 +25,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<WaveFormTest>("QuickRealTimeGraph", 1, 0, "WaveFormTest");
 
     QtQuick2ApplicationViewer viewer;
+    viewer.addImportPath("/home/luca/Lavoro/ProveQML/UsefulOBJ");
     viewer.setMainQmlFile(QStringLiteral("qml/QmlPlotter2/main.qml"));
     viewer.showExpanded();
 

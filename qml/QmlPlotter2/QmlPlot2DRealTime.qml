@@ -1,7 +1,5 @@
 import QtQuick 2.0
-import QtQuick.Controls 1.1
-import QuickRealTimeGraph  1.0
-import "Tools"
+import MPlotModule 1.0
 
 Rectangle {
     property alias serverPort: plotter.serverPort // server port

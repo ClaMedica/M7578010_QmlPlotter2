@@ -1,8 +1,8 @@
 #ifndef PLOT2DTCPCLIENT_H
 #define PLOT2DTCPCLIENT_H
 
-#include "SimpleTCPClient.h"
-#include "SampledSignals.h"
+#include "Libcpp/SimpleTCPClient.h"
+#include "Libcpp/SampledSignals.h"
 #include "PlotTransforms.h"
 
 class Plot2DTCPClient : public SimpleTCPClient
