@@ -4,7 +4,8 @@ folder_01.target = qml
 DEPLOYMENTFOLDERS = folder_01
 
 # Additional import path used to resolve QML modules in Creator's code model
-QML_IMPORT_PATH = /home/luca/Lavoro/ProveQML/UsefulOBJ
+QML_IMPORT_PATH = /home/luca/Lavoro/ProveQML/UsefulOBJ\
+                /home/luca/Lavoro/Progetto Doppler/QmlPlotter2
 
 # If your application uses the Qt Mobility libraries, uncomment the following
 # lines and add the respective components to the MOBILITY variable.
@@ -24,7 +25,8 @@ SOURCES += main.cpp \
     Libcpp/SimpleTCPClient.cpp \
     Libcpp/SimpleTCPChannel.cpp \
     Libcpp/SampledSignals.cpp \
-    Plot/Tools/dcursor.cpp
+    Plot/Tools/dcursor.cpp \
+    ../../MGlobal/mtrack.cpp
 
 # Installation path
 # target.path =
@@ -44,7 +46,9 @@ HEADERS += \
     Libcpp/SimpleTCPChannel.h \
     Libcpp/SampledSignals.h \
     Libcpp/Vect.h \
-    Plot/Tools/dcursor.h
+    Plot/Tools/dcursor.h \
+    ../../MGlobal/global.h \
+    ../../MGlobal/mtrack.h
 
 OTHER_FILES += \
     qml/QmlPlotter2/DVAxes.qml \

@@ -26,6 +26,8 @@
 #include <QSGFlatColorMaterial>
 #include <QDebug>
 
+#include "../../MGlobal/mtrack.h"
+
 
 //------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------
@@ -348,18 +350,20 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::draw( uint __track, float *__pxData, float *__pyData, uint __dataLenght)
+void Plot2DStationary::drawP(MTrack *__t)
 {
-    if(__track >= m_maxTracks)
+    if(__t->track >= m_maxTracks)
         return;
 
-    m_pxData[__track] = __pxData;
-    m_pyData[__track] = __pyData;
-    m_pDataLenght[__track] = __dataLenght;
+    m_pxData[__t->track] = __t->pxData;
+    m_pyData[__t->track] = __t->pyData;
+    m_pDataLenght[__t->track] = __t->dataLenght;
 
-    if(m_pEnTrack[__track])
+    if(m_pEnTrack[__t->track])
         update();
 }
+
+
 
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------

@@ -17,7 +17,8 @@ SOURCES += \
     Plot/Plot2D.cpp \
     Plot/Plot2DTCPClient.cpp \
     Plot/PlotGeometries.cpp \
-    Plot/PlotTransforms.cpp
+    Plot/PlotTransforms.cpp \
+    ../../MGlobal/mtrack.cpp
 
 HEADERS += \
     qmlplotter_plugin.h \
@@ -30,14 +31,16 @@ HEADERS += \
     Plot/Plot2D.h \
     Plot/Plot2DTCPClient.h \
     Plot/PlotGeometries.h \
-    Plot/PlotTransforms.h
+    Plot/PlotTransforms.h \
+    ../../MGlobal/global.h \
+    ../../MGlobal/mtrack.h
 
 OTHER_FILES = qmldir \
     qml/QmlPlotter2/Tools/DHAxes.qml \
     qml/QmlPlotter2/Tools/DVAxes.qml \
     qml/QmlPlotter2/Tools/MCursor.qml \
     qml/QmlPlotter2/QmlPlot2DRealTime.qml \
-    qml/QmlPlotter2/QmlPlot2D.qml
+    qml/QmlPlotter2/MPlot2D.qml
 
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
     copy_qmldir.target = $$OUT_PWD/qmldir

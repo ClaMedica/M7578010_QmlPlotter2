@@ -1,5 +1,0 @@
-module MPlotModule
-MCursor 1.0 ../qml/QmlPlotter2/Tools/MCursor.qml
-MPlot2d 1.0 ../qml/QmlPlotter2/QmlPlot2D.qml
-plugin QmlPlotter
-

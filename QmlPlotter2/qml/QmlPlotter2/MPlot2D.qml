@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import MPlotModule 1.0
+//import QuickRealTimeGraph 1.0
 import "Tools"
 Rectangle {
 
@@ -83,10 +84,10 @@ Rectangle {
     property alias yAxisOpacityUOM:                  yAxisLabels.opacityUOM
     property alias yAxisUnitOfMeasureRotation:       yAxisLabels.unitOfMeasureRotation
 
-    property real topMargin: 50
+    property real topMargin: 100
     property real bottomMargin: 50
-    property int leftMargin: 50
-    property real rightMargin: 50
+    property real leftMargin: 70
+    property real rightMargin: 100
 
     id: bkgItem
 
@@ -94,6 +95,10 @@ Rectangle {
     border.color: borderColor
     border.width: 1
 
+    function draw(a)
+    {
+        plotter.drawP(a)
+    }
 
     Rectangle{
         id: rRightMargin
@@ -247,7 +252,7 @@ Rectangle {
             clip: true
         }
 
-        Plot2DRealTime {
+        Plot2DStationary {
             id: plotter
             anchors.fill: parent
             anchors.margins: 2
@@ -265,7 +270,7 @@ Rectangle {
         opacity: 1
         vMax: plotter.yMax
         vMin: plotter.yMin
-        lock: true
+
     }
 
 
@@ -281,6 +286,7 @@ Rectangle {
         vMax: plotter.xMax
         vMin: plotter.xMin
         colore:"yellow"
+        x:100
     }
 
 

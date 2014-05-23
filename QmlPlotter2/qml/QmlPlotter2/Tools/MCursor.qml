@@ -16,6 +16,7 @@ Rectangle{
     property bool lock:   false
     property string colore: "red"
 
+
     color:"transparent"
 
     height:ori=="Y"?arrow.height:lineW+arrow.height+label.height
@@ -24,6 +25,8 @@ Rectangle{
     x:valueToPixel(arrow.value)-arrow.width/2
 
     y:valueToPixel(arrow.value)-arrow.height/2
+
+
 
     Component.onCompleted:
     {
