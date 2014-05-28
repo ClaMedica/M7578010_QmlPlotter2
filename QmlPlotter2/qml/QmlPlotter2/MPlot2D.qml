@@ -259,34 +259,24 @@ Rectangle {
             clip: true
         }
     }
-    MCursor{
-        id:h1
-        ori:"Y"
-        min:rCenter.y
-        max:rCenter.height+rCenter.y
-        lineW:rCenter.width
-        anchors.left:rCenter.left
-        numero:1
-        opacity: 1
-        vMax: plotter.yMax
-        vMin: plotter.yMin
 
-    }
-
-
-    MCursor{
+    MXYCursor{
         id:v1
-        ori:"X"
-        min:rCenter.x
-        max:rCenter.width+rCenter.x
-        lineW:rCenter.height
-        anchors.bottom:rCenter.bottom
+        spanX:rCenter.width
+        spanY:rCenter.height
+
+        lineWX:rCenter.height
+        lineWY:rCenter.width
         numero:1
-        opacity: 1
-        vMax: plotter.xMax
-        vMin: plotter.xMin
+
+        vMaxX: plotter.xMax
+        vMinX: plotter.xMin
+        vMaxY: plotter.yMax
+        vMinY: plotter.yMin
         colore:"yellow"
-        x:100
+        //color:"blue"
+        anchors.bottom: rCenter.bottom
+        anchors.left: rCenter.left
     }
 
 

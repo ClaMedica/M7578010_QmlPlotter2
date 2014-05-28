@@ -15,6 +15,7 @@ Rectangle{
     property bool moving: false
     property bool lock:   false
     property string colore: "red"
+    property bool focused: false
 
 
     color:"transparent"
@@ -55,6 +56,21 @@ Rectangle{
             return min+(max-min)*(k-vMin)/(vMax-vMin)
     }
 
+    function animate()
+    {
+        if(focused)
+        {
+            animOpa.start()
+            label.opacity=1
+        }
+        else
+        {
+            animOpa.stop()
+            arrow.opacity=1
+            label.opacity=0
+        }
+    }
+
     Rectangle{
         id:linea
         height:ori=="X"?lineW:1
@@ -89,7 +105,7 @@ Rectangle{
             drag.maximumY: max-arrow.width/2
             drag.minimumX: min-arrow.width/2
             drag.maximumX: max-arrow.width/2
-            onPressed: {root_cursor.focus=1;moving=true;}
+            onPressed: {root_cursor.focus=true;root_cursor.focused=true;moving=true;}
             onReleased: {
                 moving=false;
                 if(ori=="Y")
@@ -132,23 +148,13 @@ Rectangle{
         case Qt.Key_Right:x=x+1;break;
         case Qt.Key_Up:y=y-1;break;
         case Qt.Key_Down:y=y+1;break;
-
+        case Qt.Key_Exit:arrow.focused=false
         }
         moving=false;
     }
 
-    onFocusChanged:
-        if(focus)
-        {
-            animOpa.start()
-            label.opacity=1
-        }
-        else
-        {
-            animOpa.stop()
-            arrow.opacity=1
-            label.opacity=0
-        }
+    onFocusedChanged:animate()
+
     SequentialAnimation{
         id:animOpa
         loops: Animation.Infinite

@@ -10,6 +10,8 @@ Rectangle {
     height: 600
     color:"blue"
 
+
+
     MPlot2D {
         id: plot
         anchors.fill:parent
