@@ -26,7 +26,7 @@
 #include <QSGFlatColorMaterial>
 #include <QDebug>
 
-#include "../../MGlobal/mtrack.h"
+//#include "../../MGlobal/mtrack.h"
 
 
 //------------------------------------------------------------------------------------
@@ -350,7 +350,7 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::drawP(MTrack *__t)
+/*void Plot2DStationary::drawP(MTrack *__t)
 {
     if(__t->track >= m_maxTracks)
         return;
@@ -361,7 +361,7 @@ void Plot2DStationary::drawP(MTrack *__t)
 
     if(m_pEnTrack[__t->track])
         update();
-}
+}*/
 
 
 

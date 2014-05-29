@@ -1,8 +1,7 @@
 import QtQuick 2.0
-import QuickRealTimeGraph  1.0
-import "Tools"
-import MComponents 1.0
+import MPlotModule  1.0
 import QtQuick.Controls 1.1
+import "../../../Source/QML"
 
 Rectangle {
     id: window
@@ -10,9 +9,7 @@ Rectangle {
     height: 600
     color:"blue"
 
-
-
-    MPlot2D {
+   /* MPlot2D {
         id: plot
         anchors.fill:parent
 
@@ -111,7 +108,7 @@ Rectangle {
     onClicked: plot.draw(pippo.simulate())
     }
 
-/*
+
     Cursor{
         id:h1
         ori:"Y"
@@ -128,7 +125,7 @@ Rectangle {
     }
 */
 
-/*
+
 
     Component.onCompleted: {
         waveFormTester.start()
@@ -248,6 +245,4 @@ Rectangle {
 
 
     }
-
-*/
 }

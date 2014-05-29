@@ -1,14 +1,8 @@
 import QtQuick 2.0
 import MPlotModule 1.0
-
+//import MPlotModule 1.0
+import "Tools"
 Rectangle {
-    property alias serverPort: plotter.serverPort // server port
-    property alias serverAddress: plotter.serverAddress // server address
-    property alias running: plotter.running
-    property alias updateInterval: plotter.updateInterval
-    property alias samplingFrq: plotter.samplingFrq
-    property alias pageTime: plotter.pageTime
-    property alias time: plotter.time
 
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
@@ -90,13 +84,10 @@ Rectangle {
     property alias yAxisOpacityUOM:                  yAxisLabels.opacityUOM
     property alias yAxisUnitOfMeasureRotation:       yAxisLabels.unitOfMeasureRotation
 
-    property real topMargin: 50
+    property real topMargin: 100
     property real bottomMargin: 50
-    property int leftMargin: 50
-    property real rightMargin: 50
-
-    function start() { plotter.start() }
-    function stop() { plotter.stop() }
+    property real leftMargin: 70
+    property real rightMargin: 100
 
     id: bkgItem
 
@@ -104,6 +95,10 @@ Rectangle {
     border.color: borderColor
     border.width: 1
 
+    function draw(a)
+    {
+        plotter.drawP(a)
+    }
 
     Rectangle{
         id: rRightMargin
@@ -257,14 +252,14 @@ Rectangle {
             clip: true
         }
 
-        Plot2DRealTime {
+        Plot2DStationary {
             id: plotter
             anchors.fill: parent
             anchors.margins: 2
             clip: true
         }
     }
-    Cursor{
+    MCursor{
         id:h1
         ori:"Y"
         min:rCenter.y
@@ -275,11 +270,11 @@ Rectangle {
         opacity: 1
         vMax: plotter.yMax
         vMin: plotter.yMin
-        lock: true
+
     }
 
 
-    Cursor{
+    MCursor{
         id:v1
         ori:"X"
         min:rCenter.x
@@ -291,6 +286,7 @@ Rectangle {
         vMax: plotter.xMax
         vMin: plotter.xMin
         colore:"yellow"
+        x:100
     }
 
 

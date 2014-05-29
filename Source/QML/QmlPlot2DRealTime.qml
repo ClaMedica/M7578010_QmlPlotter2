@@ -1,8 +1,15 @@
 import QtQuick 2.0
 import MPlotModule 1.0
-//import QuickRealTimeGraph 1.0
 import "Tools"
+
 Rectangle {
+    property alias serverPort: plotter.serverPort // server port
+    property alias serverAddress: plotter.serverAddress // server address
+    property alias running: plotter.running
+    property alias updateInterval: plotter.updateInterval
+    property alias samplingFrq: plotter.samplingFrq
+    property alias pageTime: plotter.pageTime
+    property alias time: plotter.time
 
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
@@ -84,10 +91,13 @@ Rectangle {
     property alias yAxisOpacityUOM:                  yAxisLabels.opacityUOM
     property alias yAxisUnitOfMeasureRotation:       yAxisLabels.unitOfMeasureRotation
 
-    property real topMargin: 100
+    property real topMargin: 50
     property real bottomMargin: 50
-    property real leftMargin: 70
-    property real rightMargin: 100
+    property int leftMargin: 50
+    property real rightMargin: 50
+
+    function start() { plotter.start() }
+    function stop() { plotter.stop() }
 
     id: bkgItem
 
@@ -95,10 +105,6 @@ Rectangle {
     border.color: borderColor
     border.width: 1
 
-    function draw(a)
-    {
-        plotter.drawP(a)
-    }
 
     Rectangle{
         id: rRightMargin
@@ -252,36 +258,40 @@ Rectangle {
             clip: true
         }
 
-        Plot2DStationary {
+        Plot2DRealTime {
             id: plotter
             anchors.fill: parent
             anchors.margins: 2
             clip: true
         }
     }
-
-    MXYCursor{
-        id:v1
-        spanX:rCenter.width
-        spanY:rCenter.height
-
-        lineWX:rCenter.height
-        lineWY:rCenter.width
+    MCursor{
+        id:h1
+        ori:"Y"
+        min:rCenter.y
+        max:rCenter.height+rCenter.y
+        lineW:rCenter.width
+        anchors.left:rCenter.left
         numero:1
-
-        vMaxX: plotter.xMax
-        vMinX: plotter.xMin
-        vMaxY: plotter.yMax
-        vMinY: plotter.yMin
-        colore:"yellow"
-        //color:"blue"
-        anchors.bottom: rCenter.bottom
-        anchors.left: rCenter.left
+        opacity: 1
+        vMax: plotter.yMax
+        vMin: plotter.yMin
+        lock: true
     }
 
 
-
-
-
+    MCursor{
+        id:v1
+        ori:"X"
+        min:rCenter.x
+        max:rCenter.width+rCenter.x
+        lineW:rCenter.height
+        anchors.bottom:rCenter.bottom
+        numero:1
+        opacity: 1
+        vMax: plotter.xMax
+        vMin: plotter.xMin
+        colore:"yellow"
+    }
 
 }

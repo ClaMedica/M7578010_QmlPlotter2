@@ -1,0 +1,4 @@
+module MPlotModule
+MCursor 1.0 ../Source/QML/Tools/MCursor.qml
+QmlPlot2DRealTime 1.0 ../Source/QML/QmlPlot2DRealTime.qml
+plugin QmlPlotter
