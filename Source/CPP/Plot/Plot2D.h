@@ -153,8 +153,14 @@ public:
     ~Plot2DStationary();
     //Q_INVOKABLE void drawP(MTrack *__t);
 
-public slots:
 
+public slots:
+    void updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update = true);
+
+protected:
+    virtual QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
+
+private:
 };
 
 /**

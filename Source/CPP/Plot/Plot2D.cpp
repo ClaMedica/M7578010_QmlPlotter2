@@ -342,13 +342,64 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
 Plot2DStationary::Plot2DStationary(uint __maxTracks, QQuickItem *__pParent) :
     Plot2DAbstarct(__maxTracks, __pParent)
 {
-
 }
 
 Plot2DStationary::~Plot2DStationary()
 {
-
 }
+
+void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update)
+{
+    if(__trackNum >= m_maxTracks)
+        return;
+
+    m_pxData[__trackNum]= __pDataX;
+    m_pyData[__trackNum]= __pDataY;
+    m_pDataLenght[__trackNum] = __dataLen;
+    if(__update)
+        update();
+}
+
+QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
+{
+    if (m_dirty_top_node) {
+        delete __oldNode;
+        __oldNode = 0;
+        m_dirty_top_node = false;
+    }
+
+
+    XYPlotter *node = static_cast<XYPlotter*>(__oldNode);
+    if (!node)
+        node = new XYPlotter(m_maxTracks);
+
+    node->setSize( width(), height() );
+    m_transform.setSize( width(), height() );
+
+    node->setLimitsX(m_xMax, m_xMin);
+    m_transform.setLimitsX(m_xMax, m_xMin);
+
+    node->setLimitsY(m_yMax, m_yMin);
+    m_transform.setLimitsY(m_yMax, m_yMin);
+
+    for(uint i = 0; i < m_maxTracks; i++)
+    {
+        if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
+        {
+            node->setChannelLineWidth(i, lineWidth());
+            node->setChannelData(  i,
+                            m_pxData[i],
+                            m_pyData[i],
+                            m_pDataLenght[i] );
+
+            if (m_dirty_colors && ((int)i < m_colors.count()))
+                node->setChannelColor(i, m_colors[i].value<QColor>() );
+        }
+
+     }
+    return node;
+}
+
 
 /*void Plot2DStationary::drawP(MTrack *__t)
 {
