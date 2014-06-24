@@ -1,0 +1,61 @@
+TEMPLATE = lib
+TARGET = QmlPlotter
+QT += qml quick
+CONFIG += qt plugin
+
+TARGET = $$qtLibraryTarget($$TARGET)
+uri = MPlotModule
+
+# Input
+SOURCES += \
+    qmlplotter_plugin.cpp \
+    ../Source/Libcpp/SampledSignals.cpp \
+    ../Source/Libcpp/SimpleTCPChannel.cpp \
+    ../Source/Libcpp/SimpleTCPClient.cpp \
+    ../Source/Plot/AxisSettings.cpp \
+    ../Source/Plot/Plot2D.cpp \
+    ../Source/Plot/Plot2DTCPClient.cpp \
+    ../Source/Plot/PlotGeometries.cpp \
+    ../Source/Plot/PlotTransforms.cpp \
+    ../Source/Plot/Tools/dcursor.cpp \
+    ../../MGlobal/mtrack.cpp
+
+HEADERS += \
+    qmlplotter_plugin.h \
+    ../Source/Libcpp/SampledSignals.h \
+    ../Source/Libcpp/SimpleTCPChannel.h \
+    ../Source/Libcpp/SimpleTCPClient.h \
+    ../Source/Libcpp/Vect.h \
+    ../Source/Plot/AxisSettings.h \
+    ../Source/Plot/Plot2D.h \
+    ../Source/Plot/Plot2DTCPClient.h \
+    ../Source/Plot/PlotGeometries.h \
+    ../Source/Plot/PlotTransforms.h \
+    ../Source/Plot/Tools/dcursor.h \
+    ../../MGlobal/mtrack.h
+
+OTHER_FILES = qmldir \
+    ../Source/QML/QmlPlot2D.qml \
+    ../Source/QML/QmlPlot2DRealTime.qml \
+    ../Source/QML/Tools/DHAxes.qml \
+    ../Source/QML/Tools/DVAxes.qml \
+    ../Source/QML/Tools/MCursor.qml \
+    ../Source/QML/MPlot2D.qml \
+    ../Source/QML/Tools/MXYCursor.qml
+
+!equals(_PRO_FILE_PWD_, $$OUT_PWD) {
+    copy_qmldir.target = $$OUT_PWD/qmldir
+    copy_qmldir.depends = $$_PRO_FILE_PWD_/qmldir
+    copy_qmldir.commands = $(COPY_FILE) \"$$replace(copy_qmldir.depends, /, $$QMAKE_DIR_SEP)\" \"$$replace(copy_qmldir.target, /, $$QMAKE_DIR_SEP)\"
+    QMAKE_EXTRA_TARGETS += copy_qmldir
+    PRE_TARGETDEPS += $$copy_qmldir.target
+}
+
+qmldir.files = qmldir
+unix {
+    installPath = $$[QT_INSTALL_QML]/$$replace(uri, \\., /)
+    qmldir.path = $$installPath
+    target.path = $$installPath
+    INSTALLS += target qmldir
+}
+
