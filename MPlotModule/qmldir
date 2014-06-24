@@ -1,5 +1,6 @@
 module MPlotModule
 MCursor 1.0 ../Source/QML/Tools/MCursor.qml
-MPlot2d 1.0 ../Source/QML/QmlPlot2D.qml
+MPlot2D 1.0 ../Source/QML/MPlot2D.qml
+MXYCursor 1.0 ../Source/QML/Tools/MXYCursor.qml
 plugin QmlPlotter
 

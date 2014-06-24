@@ -53,14 +53,16 @@ SOURCES       = ../Plugin/qmlplotter_plugin.cpp \
 		../Source/Plot/Plot2DTCPClient.cpp \
 		../Source/Plot/PlotGeometries.cpp \
 		../Source/Plot/PlotTransforms.cpp \
-		../Source/Plot/Tools/dcursor.cpp moc_qmlplotter_plugin.cpp \
+		../Source/Plot/Tools/dcursor.cpp \
+		../../MGlobal/mtrack.cpp moc_qmlplotter_plugin.cpp \
 		moc_SimpleTCPChannel.cpp \
 		moc_SimpleTCPClient.cpp \
 		moc_Vect.cpp \
 		moc_AxisSettings.cpp \
 		moc_Plot2D.cpp \
 		moc_Plot2DTCPClient.cpp \
-		moc_dcursor.cpp
+		moc_dcursor.cpp \
+		moc_mtrack.cpp
 OBJECTS       = qmlplotter_plugin.o \
 		SimpleTCPChannel.o \
 		SimpleTCPClient.o \
@@ -70,6 +72,7 @@ OBJECTS       = qmlplotter_plugin.o \
 		PlotGeometries.o \
 		PlotTransforms.o \
 		dcursor.o \
+		mtrack.o \
 		moc_qmlplotter_plugin.o \
 		moc_SimpleTCPChannel.o \
 		moc_SimpleTCPClient.o \
@@ -77,7 +80,8 @@ OBJECTS       = qmlplotter_plugin.o \
 		moc_AxisSettings.o \
 		moc_Plot2D.o \
 		moc_Plot2DTCPClient.o \
-		moc_dcursor.o
+		moc_dcursor.o \
+		moc_mtrack.o
 DIST          = ../../../../Qt/5.3/gcc/mkspecs/features/spec_pre.prf \
 		../../../../Qt/5.3/gcc/mkspecs/common/shell-unix.conf \
 		../../../../Qt/5.3/gcc/mkspecs/common/unix.conf \
@@ -192,7 +196,8 @@ DIST          = ../../../../Qt/5.3/gcc/mkspecs/features/spec_pre.prf \
 		../Source/Plot/Plot2DTCPClient.cpp \
 		../Source/Plot/PlotGeometries.cpp \
 		../Source/Plot/PlotTransforms.cpp \
-		../Source/Plot/Tools/dcursor.cpp
+		../Source/Plot/Tools/dcursor.cpp \
+		../../MGlobal/mtrack.cpp
 QMAKE_TARGET  = QmlPlotter
 DESTDIR       = #avoid trailing-slash linebreak
 TARGET        = libQmlPlotter.so
@@ -461,7 +466,7 @@ qmake_all: FORCE
 
 dist: 
 	@test -d .tmp/QmlPlotter1.0.0 || mkdir -p .tmp/QmlPlotter1.0.0
-	$(COPY_FILE) --parents $(DIST) .tmp/QmlPlotter1.0.0/ && $(COPY_FILE) --parents ../Plugin/qmlplotter_plugin.h ../Source/Libcpp/SampledSignals.h ../Source/Libcpp/SimpleTCPChannel.h ../Source/Libcpp/SimpleTCPClient.h ../Source/Libcpp/Vect.h ../Source/Plot/AxisSettings.h ../Source/Plot/Plot2D.h ../Source/Plot/Plot2DTCPClient.h ../Source/Plot/PlotGeometries.h ../Source/Plot/PlotTransforms.h ../Source/Plot/Tools/dcursor.h .tmp/QmlPlotter1.0.0/ && $(COPY_FILE) --parents ../Plugin/qmlplotter_plugin.cpp ../Source/Libcpp/SimpleTCPChannel.cpp ../Source/Libcpp/SimpleTCPClient.cpp ../Source/Plot/AxisSettings.cpp ../Source/Plot/Plot2D.cpp ../Source/Plot/Plot2DTCPClient.cpp ../Source/Plot/PlotGeometries.cpp ../Source/Plot/PlotTransforms.cpp ../Source/Plot/Tools/dcursor.cpp .tmp/QmlPlotter1.0.0/ && (cd `dirname .tmp/QmlPlotter1.0.0` && $(TAR) QmlPlotter1.0.0.tar QmlPlotter1.0.0 && $(COMPRESS) QmlPlotter1.0.0.tar) && $(MOVE) `dirname .tmp/QmlPlotter1.0.0`/QmlPlotter1.0.0.tar.gz . && $(DEL_FILE) -r .tmp/QmlPlotter1.0.0
+	$(COPY_FILE) --parents $(DIST) .tmp/QmlPlotter1.0.0/ && $(COPY_FILE) --parents ../Plugin/qmlplotter_plugin.h ../Source/Libcpp/SampledSignals.h ../Source/Libcpp/SimpleTCPChannel.h ../Source/Libcpp/SimpleTCPClient.h ../Source/Libcpp/Vect.h ../Source/Plot/AxisSettings.h ../Source/Plot/Plot2D.h ../Source/Plot/Plot2DTCPClient.h ../Source/Plot/PlotGeometries.h ../Source/Plot/PlotTransforms.h ../Source/Plot/Tools/dcursor.h ../../MGlobal/mtrack.h .tmp/QmlPlotter1.0.0/ && $(COPY_FILE) --parents ../Plugin/qmlplotter_plugin.cpp ../Source/Libcpp/SimpleTCPChannel.cpp ../Source/Libcpp/SimpleTCPClient.cpp ../Source/Plot/AxisSettings.cpp ../Source/Plot/Plot2D.cpp ../Source/Plot/Plot2DTCPClient.cpp ../Source/Plot/PlotGeometries.cpp ../Source/Plot/PlotTransforms.cpp ../Source/Plot/Tools/dcursor.cpp ../../MGlobal/mtrack.cpp .tmp/QmlPlotter1.0.0/ && (cd `dirname .tmp/QmlPlotter1.0.0` && $(TAR) QmlPlotter1.0.0.tar QmlPlotter1.0.0 && $(COMPRESS) QmlPlotter1.0.0.tar) && $(MOVE) `dirname .tmp/QmlPlotter1.0.0`/QmlPlotter1.0.0.tar.gz . && $(DEL_FILE) -r .tmp/QmlPlotter1.0.0
 
 
 clean:compiler_clean 
@@ -487,9 +492,9 @@ check: first
 
 compiler_rcc_make_all:
 compiler_rcc_clean:
-compiler_moc_header_make_all: moc_qmlplotter_plugin.cpp moc_SimpleTCPChannel.cpp moc_SimpleTCPClient.cpp moc_Vect.cpp moc_AxisSettings.cpp moc_Plot2D.cpp moc_Plot2DTCPClient.cpp moc_dcursor.cpp
+compiler_moc_header_make_all: moc_qmlplotter_plugin.cpp moc_SimpleTCPChannel.cpp moc_SimpleTCPClient.cpp moc_Vect.cpp moc_AxisSettings.cpp moc_Plot2D.cpp moc_Plot2DTCPClient.cpp moc_dcursor.cpp moc_mtrack.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_qmlplotter_plugin.cpp moc_SimpleTCPChannel.cpp moc_SimpleTCPClient.cpp moc_Vect.cpp moc_AxisSettings.cpp moc_Plot2D.cpp moc_Plot2DTCPClient.cpp moc_dcursor.cpp
+	-$(DEL_FILE) moc_qmlplotter_plugin.cpp moc_SimpleTCPChannel.cpp moc_SimpleTCPClient.cpp moc_Vect.cpp moc_AxisSettings.cpp moc_Plot2D.cpp moc_Plot2DTCPClient.cpp moc_dcursor.cpp moc_mtrack.cpp
 moc_qmlplotter_plugin.cpp: ../../../../Qt/5.3/gcc/include/QtQml/QQmlExtensionPlugin \
 		../../../../Qt/5.3/gcc/include/QtQml/qqmlextensionplugin.h \
 		../../../../Qt/5.3/gcc/include/QtCore/qplugin.h \
@@ -1419,6 +1424,7 @@ moc_Plot2D.cpp: ../../../../Qt/5.3/gcc/include/QtQuick/QQuickItem \
 		../../../../Qt/5.3/gcc/include/QtNetwork/qtnetworkversion.h \
 		../Source/Libcpp/SampledSignals.h \
 		../Source/Libcpp/SampledSignals.cpp \
+		../../MGlobal/mtrack.h \
 		../Source/Plot/Plot2D.h
 	/home/luca/Qt/5.3/gcc/bin/moc $(DEFINES) -I/home/luca/Qt/5.3/gcc/mkspecs/linux-g++ -I/home/luca/Lavoro/ProgettoDoppler/QmlPlotter2/Plugin -I/home/luca/Qt/5.3/gcc/include -I/home/luca/Qt/5.3/gcc/include/QtQuick -I/home/luca/Qt/5.3/gcc/include/QtQml -I/home/luca/Qt/5.3/gcc/include/QtNetwork -I/home/luca/Qt/5.3/gcc/include/QtGui -I/home/luca/Qt/5.3/gcc/include/QtCore -I. ../Source/Plot/Plot2D.h -o moc_Plot2D.cpp
 
@@ -1806,6 +1812,58 @@ moc_dcursor.cpp: ../../../../Qt/5.3/gcc/include/QtQuick/QQuickItem \
 		../Source/Plot/Tools/dcursor.h
 	/home/luca/Qt/5.3/gcc/bin/moc $(DEFINES) -I/home/luca/Qt/5.3/gcc/mkspecs/linux-g++ -I/home/luca/Lavoro/ProgettoDoppler/QmlPlotter2/Plugin -I/home/luca/Qt/5.3/gcc/include -I/home/luca/Qt/5.3/gcc/include/QtQuick -I/home/luca/Qt/5.3/gcc/include/QtQml -I/home/luca/Qt/5.3/gcc/include/QtNetwork -I/home/luca/Qt/5.3/gcc/include/QtGui -I/home/luca/Qt/5.3/gcc/include/QtCore -I. ../Source/Plot/Tools/dcursor.h -o moc_dcursor.cpp
 
+moc_mtrack.cpp: ../../../../Qt/5.3/gcc/include/QtCore/QObject \
+		../../../../Qt/5.3/gcc/include/QtCore/qobject.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qobjectdefs.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qnamespace.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qglobal.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qconfig.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qfeatures.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qsystemdetection.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qprocessordetection.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qcompilerdetection.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qtypeinfo.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qtypetraits.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qsysinfo.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qlogging.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qflags.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qbasicatomic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_bootstrap.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qgenericatomic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_msvc.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_armv7.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_armv6.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_armv5.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_ia64.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_mips.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_x86.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_cxx11.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_gcc.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_unix.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qglobalstatic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qmutex.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qnumeric.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qobjectdefs_impl.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qstring.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qchar.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qbytearray.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qrefcount.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qarraydata.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qstringbuilder.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qlist.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qalgorithms.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qiterator.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qcoreevent.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qscopedpointer.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qmetatype.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qvarlengtharray.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qcontainerfwd.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qisenum.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qobject_impl.h \
+		../../MGlobal/mtrack.h
+	/home/luca/Qt/5.3/gcc/bin/moc $(DEFINES) -I/home/luca/Qt/5.3/gcc/mkspecs/linux-g++ -I/home/luca/Lavoro/ProgettoDoppler/QmlPlotter2/Plugin -I/home/luca/Qt/5.3/gcc/include -I/home/luca/Qt/5.3/gcc/include/QtQuick -I/home/luca/Qt/5.3/gcc/include/QtQml -I/home/luca/Qt/5.3/gcc/include/QtNetwork -I/home/luca/Qt/5.3/gcc/include/QtGui -I/home/luca/Qt/5.3/gcc/include/QtCore -I. ../../MGlobal/mtrack.h -o moc_mtrack.cpp
+
 compiler_moc_source_make_all:
 compiler_moc_source_clean:
 compiler_yacc_decl_make_all:
@@ -2101,6 +2159,7 @@ qmlplotter_plugin.o: ../Plugin/qmlplotter_plugin.cpp ../Plugin/qmlplotter_plugin
 		../../../../Qt/5.3/gcc/include/QtNetwork/qtnetworkversion.h \
 		../Source/Libcpp/SampledSignals.h \
 		../Source/Libcpp/SampledSignals.cpp \
+		../../MGlobal/mtrack.h \
 		../Source/Libcpp/Vect.h \
 		../../../../Qt/5.3/gcc/include/QtCore/QVector \
 		../../../../Qt/5.3/gcc/include/QtCore/QPointF \
@@ -2916,6 +2975,7 @@ Plot2D.o: ../Source/Plot/Plot2D.cpp ../Source/Plot/Plot2D.h \
 		../../../../Qt/5.3/gcc/include/QtNetwork/qtnetworkversion.h \
 		../Source/Libcpp/SampledSignals.h \
 		../Source/Libcpp/SampledSignals.cpp \
+		../../MGlobal/mtrack.h \
 		../../../../Qt/5.3/gcc/include/QtQuick/QSGTransformNode \
 		../../../../Qt/5.3/gcc/include/QtCore/QDebug
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o Plot2D.o ../Source/Plot/Plot2D.cpp
@@ -3493,6 +3553,58 @@ dcursor.o: ../Source/Plot/Tools/dcursor.cpp ../Source/Plot/Tools/dcursor.h \
 		../../../../Qt/5.3/gcc/include/QtGui/qopenglshaderprogram.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dcursor.o ../Source/Plot/Tools/dcursor.cpp
 
+mtrack.o: ../../MGlobal/mtrack.cpp ../../MGlobal/mtrack.h \
+		../../../../Qt/5.3/gcc/include/QtCore/QObject \
+		../../../../Qt/5.3/gcc/include/QtCore/qobject.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qobjectdefs.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qnamespace.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qglobal.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qconfig.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qfeatures.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qsystemdetection.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qprocessordetection.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qcompilerdetection.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qtypeinfo.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qtypetraits.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qsysinfo.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qlogging.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qflags.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qbasicatomic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_bootstrap.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qgenericatomic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_msvc.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_armv7.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_armv6.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_armv5.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_ia64.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_mips.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_x86.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_cxx11.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_gcc.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qatomic_unix.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qglobalstatic.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qmutex.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qnumeric.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qobjectdefs_impl.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qstring.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qchar.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qbytearray.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qrefcount.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qarraydata.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qstringbuilder.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qlist.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qalgorithms.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qiterator.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qcoreevent.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qscopedpointer.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qmetatype.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qvarlengtharray.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qcontainerfwd.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qisenum.h \
+		../../../../Qt/5.3/gcc/include/QtCore/qobject_impl.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mtrack.o ../../MGlobal/mtrack.cpp
+
 moc_qmlplotter_plugin.o: moc_qmlplotter_plugin.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_qmlplotter_plugin.o moc_qmlplotter_plugin.cpp
 
@@ -3516,6 +3628,9 @@ moc_Plot2DTCPClient.o: moc_Plot2DTCPClient.cpp
 
 moc_dcursor.o: moc_dcursor.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_dcursor.o moc_dcursor.cpp
+
+moc_mtrack.o: moc_mtrack.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mtrack.o moc_mtrack.cpp
 
 ####### Install
 

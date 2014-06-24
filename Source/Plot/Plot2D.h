@@ -6,6 +6,7 @@
 #include "PlotGeometries.h"
 #include "PlotTransforms.h"
 #include "Plot2DTCPClient.h"
+#include "../../MGlobal/mtrack.h"
 
 #define DEFAULT_MAX_TRACKS  4
 /**
@@ -151,9 +152,16 @@ public:
     Plot2DStationary(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
     ~Plot2DStationary();
 
-public Q_SLOTS:
-    void draw( uint __track, float *__pxData, float *__pyData, uint __dataLenght);
 
+
+public slots:
+    void drawP(MTrack *__t);
+    void updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update = true);
+
+protected:
+    virtual QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
+
+private:
 };
 
 /**

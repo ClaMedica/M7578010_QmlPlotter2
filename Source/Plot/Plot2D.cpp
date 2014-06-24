@@ -206,8 +206,8 @@ void Plot2DRealTime::setPageTime(float __pageTime)
 {
     if(__pageTime != m_pageTime)
     {
-         m_pageTime = __pageTime;
-         emit pageTimeChanged();
+        m_pageTime = __pageTime;
+        emit pageTimeChanged();
     }
 }
 
@@ -264,27 +264,27 @@ void Plot2DRealTime::stop()
 
 void Plot2DRealTime::pullData()
 {
-        float  locPageTime = m_pageTime*1000;
+    float  locPageTime = m_pageTime*1000;
 
-        for(uint i= 0; i < m_maxTracks; i++)
+    for(uint i= 0; i < m_maxTracks; i++)
+    {
+        SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
+        if ( pS != NULL)
         {
-            SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
-            if ( pS != NULL)
-            {
-                pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
-            }else
-            {
-                m_pxData[i] = NULL;
-                m_pyData[i] = NULL;
-                m_pDataLenght[i] = 0;
-            }
+            pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
+        }else
+        {
+            m_pxData[i] = NULL;
+            m_pyData[i] = NULL;
+            m_pDataLenght[i] = 0;
         }
-        update();
-        emit timeChanged();
+    }
+    update();
+    emit timeChanged();
 }
 
 QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
-                                         UpdatePaintNodeData *)
+                                          UpdatePaintNodeData *)
 {
     if (!m_running) {
         delete __oldNode;
@@ -322,15 +322,15 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
         {
             node->setChannelLineWidth(i, lineWidth());
             node->setChannelData(  i,
-                            m_pxData[i],
-                            m_pyData[i],
-                            m_pDataLenght[i] );
+                                   m_pxData[i],
+                                   m_pyData[i],
+                                   m_pDataLenght[i] );
 
             if (m_dirty_colors && ((int)i < m_colors.count()))
                 node->setChannelColor(i, m_colors[i].value<QColor>() );
         }
 
-     }
+    }
     return node;
 }
 
@@ -348,18 +348,64 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::draw( uint __track, float *__pxData, float *__pyData, uint __dataLenght)
+void Plot2DStationary::drawP(MTrack *__t)
 {
-    if(__track >= m_maxTracks)
+    updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
+}
+
+
+void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update)
+{
+    if(__trackNum >= m_maxTracks)
         return;
 
-    m_pxData[__track] = __pxData;
-    m_pyData[__track] = __pyData;
-    m_pDataLenght[__track] = __dataLenght;
-
-    if(m_pEnTrack[__track])
+    m_pxData[__trackNum]= __pDataX;
+    m_pyData[__trackNum]= __pDataY;
+    m_pDataLenght[__trackNum] = __dataLen;
+    if(__update)
         update();
 }
+
+QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
+{
+    if (m_dirty_top_node) {
+        delete __oldNode;
+        __oldNode = 0;
+        m_dirty_top_node = false;
+    }
+
+
+    XYPlotter *node = static_cast<XYPlotter*>(__oldNode);
+    if (!node)
+        node = new XYPlotter(m_maxTracks);
+
+    node->setSize( width(), height() );
+    m_transform.setSize( width(), height() );
+
+    node->setLimitsX(m_xMax, m_xMin);
+    m_transform.setLimitsX(m_xMax, m_xMin);
+    node->setLimitsY(m_yMax, m_yMin);
+    m_transform.setLimitsY(m_yMax, m_yMin);
+
+    for(uint i = 0; i < m_maxTracks; i++)
+    {
+        if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
+        {
+            node->setChannelLineWidth(i, lineWidth());
+            node->setChannelData(  i,
+                                   m_pxData[i],
+                                   m_pyData[i],
+                                   m_pDataLenght[i] );
+
+            if (m_dirty_colors && ((int)i < m_colors.count()))
+                node->setChannelColor(i, m_colors[i].value<QColor>() );
+        }
+
+    }
+    return node;
+}
+
+
 
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
@@ -532,35 +578,35 @@ void PlotGrid2D::setStippleFactorSub(uint __factor)
 
 
 QSGNode * PlotGrid2D::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
- {
-     if (m_dirty_top_node) {
-         delete __oldNode;
-         __oldNode = 0;
-         m_dirty_top_node = false;
-     }
+{
+    if (m_dirty_top_node) {
+        delete __oldNode;
+        __oldNode = 0;
+        m_dirty_top_node = false;
+    }
 
-     XYGridPlotter *node = static_cast<XYGridPlotter*>(__oldNode);
+    XYGridPlotter *node = static_cast<XYGridPlotter*>(__oldNode);
 
-     if(!node)
+    if(!node)
         node = new XYGridPlotter;
 
-     node->setSize( width(), height() );
-     node->setLimitsX(m_xMax, m_xMin);
-     node->setLimitsY(m_yMax, m_yMin);
+    node->setSize( width(), height() );
+    node->setLimitsX(m_xMax, m_xMin);
+    node->setLimitsY(m_yMax, m_yMin);
 
-     node->setColor(m_lineColor);
-     node->setLineWidth(m_lineWidth);
-     node->setGridNumXlines(m_numXlines);
-     node->setGridNumYlines(m_numYlines);
-     node->stippleEnable(m_stippleEn, m_stippleFactor);
+    node->setColor(m_lineColor);
+    node->setLineWidth(m_lineWidth);
+    node->setGridNumXlines(m_numXlines);
+    node->setGridNumYlines(m_numYlines);
+    node->stippleEnable(m_stippleEn, m_stippleFactor);
 
-     node->setColorSub(m_lineColorSub);
-     node->setLineWidthSub(m_lineWidthSub);
-     node->setGridNumXlinesSub(m_numXlinesSub);
-     node->setGridNumYlinesSub(m_numYlinesSub);
-     node->stippleEnableSub(m_stippleEnSub, m_stippleFactorSub);
+    node->setColorSub(m_lineColorSub);
+    node->setLineWidthSub(m_lineWidthSub);
+    node->setGridNumXlinesSub(m_numXlinesSub);
+    node->setGridNumYlinesSub(m_numYlinesSub);
+    node->stippleEnableSub(m_stippleEnSub, m_stippleFactorSub);
 
-     m_dirty_colors = false;
+    m_dirty_colors = false;
 
-     return node;
- }
+    return node;
+}
