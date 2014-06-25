@@ -350,7 +350,23 @@ Plot2DStationary::~Plot2DStationary()
 
 void Plot2DStationary::drawP(MTrack *__t)
 {
-    updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
+
+    if(m_pxData[__t->m_track]!=NULL)
+        delete m_pxData[__t->m_track];
+    if(m_pyData[__t->m_track]!=NULL)
+        delete m_pyData[__t->m_track];
+
+    m_pxData[__t->m_track]=new float[__t->m_dataLenght];
+    m_pyData[__t->m_track]=new float[__t->m_dataLenght];
+
+    for(int i=0;i<__t->m_dataLenght;i++)
+    {
+        m_pxData[__t->m_track][i]=__t->p_xData[i];
+        m_pyData[__t->m_track][i]=__t->p_yData[i];
+    }
+    m_pDataLenght[__t->m_track]=__t->m_dataLenght;
+    update();
+    //updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
 }
 
 
@@ -369,6 +385,7 @@ void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDa
 QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
 {
     if (m_dirty_top_node) {
+        qDebug()<<"cancello __oldNode";
         delete __oldNode;
         __oldNode = 0;
         m_dirty_top_node = false;
