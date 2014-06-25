@@ -340,7 +340,8 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
 Plot2DStationary::Plot2DStationary(uint __maxTracks, QQuickItem *__pParent) :
     Plot2DAbstarct(__maxTracks, __pParent)
 {
-
+    connect(this, SIGNAL(limitsChanged()), this, SLOT(update()));
+    connect(this, SIGNAL(appearanceChanged()), this, SLOT(update()));
 }
 
 Plot2DStationary::~Plot2DStationary()
@@ -359,7 +360,7 @@ void Plot2DStationary::drawP(MTrack *__t)
     m_pxData[__t->m_track]=new float[__t->m_dataLenght];
     m_pyData[__t->m_track]=new float[__t->m_dataLenght];
 
-    for(int i=0;i<__t->m_dataLenght;i++)
+    for(uint i=0;i<__t->m_dataLenght;i++)
     {
         m_pxData[__t->m_track][i]=__t->p_xData[i];
         m_pyData[__t->m_track][i]=__t->p_yData[i];
