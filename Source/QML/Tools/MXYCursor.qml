@@ -4,8 +4,10 @@ import MPlotModule 1.0
 Rectangle {
     id:curXY
 
-    property int spanX:  100
-    property int spanY:  100
+    property int dragXmin:  0
+    property int dragXmax:  100
+    property int dragYmin:  0
+    property int dragYmax:  100
     property int lineWX: 100
     property int lineWY: 100
     property int numero: 1
@@ -16,44 +18,102 @@ Rectangle {
 
     property bool lock:   false
     property string colore: "red"
+    property alias vPx: curX.valPer
+    property alias vPy: curY.valPer
 
     color:"transparent"
 
-    height: curX.height
-    width:curY.width
 
-    MCursor{
+    height: curX.height
+    width:  curY.width
+
+    MCursorX{
         id:curX
-        ori: "X"
         lineW: curXY.lineWX
         numero: curXY.numero
         lock:true
         colore:curXY.colore
         anchors.bottom:curXY.bottom
-        min:  0
-        max:  spanX
-        vMin: curXY.vMinX
-        vMax: curXY.vMaxX
-        focused: cross.focus
+        min: 0
+        max: curXY.lineWY
+        vMin: vMinX
+        vMax: vMaxX
 
+        anchors.horizontalCenter: cross.horizontalCenter
     }
 
-    MCursor{
+    MCursorY{
         id:curY
-        ori: "Y"
         lineW: curXY.lineWY
         numero: curXY.numero
         lock:true
         colore:curXY.colore
         anchors.left:curXY.left
-        min:  curXY.height-curXY.lineWX
-        max:  min+spanY
-        vMin: curXY.vMinY
-        vMax: curXY.vMaxY
-        focused: cross.focus
-
+        min: curXY.height-curXY.lineWX
+        max: curXY.height
+        vMin: vMinY
+        vMax: vMaxY
+        anchors.verticalCenter: cross.verticalCenter
     }
 
+    onHeightChanged:cross.y=curX.height-(1-curY.valPer)*lineWX-cross.height/2
+    onWidthChanged:cross.x=curX.valPer*lineWY-cross.width/2
+
+    Rectangle{
+        id:cross
+
+        height:10
+        width:10
+
+        Component.onCompleted:
+        {
+        x=lineWY/2-cross.height/2
+        y=curXY.height-lineWX/2-cross.height/2
+        }
+        color:curXY.colore
+        opacity: 0.3
+        onFocusChanged: {
+            curX.selected=focus;
+            curY.selected=focus;}
+        MouseArea{
+            id:mouse
+            anchors.fill:cross
+            enabled: !curXY.lock
+            drag.target: cross
+            drag.axis: "XandYAxis"
+            drag.filterChildren: true
+            drag.minimumX: 0-cross.width/2
+            drag.maximumX: curXY.lineWY-cross.width/2
+            drag.minimumY: curXY.height-curXY.lineWX-cross.height/2
+            drag.maximumY: curXY.height-cross.height/2
+
+            onPressed: {
+                cross.focus=true;
+                curX.moving=true;
+                curY.moving=true;
+                curX.selected=true;
+                curY.selected=true;
+            }
+            onReleased: {curX.moving=false;curY.moving=false;}
+        }
+
+
+        Keys.onPressed: {
+            curX.moving=true;curY.moving=true
+            switch(event.key)
+            {
+            case Qt.Key_Left:curX.x=curX.x-1;break;
+            case Qt.Key_Right:curX.x=curX.x+1;break;
+            case Qt.Key_Up:curY.y=curY.y-1;break;
+            case Qt.Key_Down:curY.y=curY.y+1;break;
+            case Qt.Key_Escape:cross.focus=false;curX.selected=false;curY.selected=false;break;
+            }
+            curX.moving=false;curY.moving=false;
+        }
+    }
+
+}
+/*
     Rectangle
     {
      id: dragProxy;
@@ -80,47 +140,4 @@ Rectangle {
       lastY = y;
      }
     }
-
-    Rectangle{
-        id:cross
-
-        anchors.top:curY.top
-        anchors.bottom:curY.bottom
-        anchors.left:curX.left
-        anchors.right:curX.right
-
-        color:curXY.colore
-        opacity: 0.3
-
-        MouseArea{
-            id:mouse
-            anchors.fill:cross
-            enabled: !curXY.lock
-            drag.target: dragProxy
-            drag.axis: "XandYAxis"
-            drag.filterChildren: true
-            drag.minimumX: -spanX/2
-            drag.maximumX: spanX/2
-            drag.minimumY: -spanY/2
-            drag.maximumY: spanY/2
-            onPressed: {
-                cross.focus=true;
-                curX.moving=true;
-                curY.moving=true}
-            onReleased: {curX.moving=false;curY.moving=false;}
-        }
-
-        Keys.onPressed: {
-            curX.moving=true;curY.moving=true
-            switch(event.key)
-            {
-            case Qt.Key_Left:curX.x=curX.x-1;break;
-            case Qt.Key_Right:curX.x=curX.x+1;break;
-            case Qt.Key_Up:curY.y=curY.y-1;break;
-            case Qt.Key_Down:curY.y=curY.y+1;break;
-            case Qt.Key_Escape:cross.focus=false;break;
-            }
-            curX.moving=false;curY.moving=false;
-        }
-    }
-}
+*/

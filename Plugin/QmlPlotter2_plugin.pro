@@ -41,7 +41,9 @@ OTHER_FILES = qmldir \
     ../Source/QML/Tools/DVAxes.qml \
     ../Source/QML/Tools/MCursor.qml \
     ../Source/QML/MPlot2D.qml \
-    ../Source/QML/Tools/MXYCursor.qml
+    ../Source/QML/Tools/MXYCursor.qml \
+    ../Source/QML/Tools/MCursorX.qml \
+    ../Source/QML/Tools/MCursorY.qml
 
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
     copy_qmldir.target = $$OUT_PWD/qmldir

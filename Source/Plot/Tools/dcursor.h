@@ -28,7 +28,7 @@ public:
     bool orientation(){return m_orientation;}
     void setOrientation(bool __b);
 
-    qreal value(){return m_value;}
+    double value(){return m_value;}
     void setValue(double __d);
 
     uint number(){return m_number;}
@@ -57,7 +57,7 @@ protected:
     QSGGeometry *m_geometry;
     QSGFlatColorMaterial *m_material;
     bool m_orientation;
-    qreal m_value;
+    double m_value;
     uint m_number;
     QString m_colore;
     bool m_locked;

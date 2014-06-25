@@ -259,20 +259,53 @@ Rectangle {
         }
     }
     
+Text{
+    x:100
+    y:100
+    height: 100
+    width:300
+    text:"ee"
+    color: "white"
+}
+
+MCursorX
+{
+    min:rCenter.x
+    max:rCenter.x+rCenter.width
+    lineW: rCenter.height
+    vMax: 200
+    vMin:0
+    colore:"yellow"
+    anchors.bottom: rCenter.bottom
+}
+
+MCursorY
+{
+    min:rCenter.y
+    max:rCenter.y+rCenter.height
+    lineW: rCenter.width
+    vMax: 200
+    vMin:0
+    colore:"green"
+    anchors.left: rCenter.left
+}
 
 MXYCursor{
         id:v1
-        spanX:rCenter.width
-        spanY:rCenter.height
+
+        dragXmin: 0
+        dragXmax: 100
+        dragYmin: rCenter.y
+        dragYmax: rCenter.y+rCenter.height
 
         lineWX:rCenter.height
         lineWY:rCenter.width
  
-        vMaxX: plotter.xMax
-        vMinX: plotter.xMin
-        vMaxY: plotter.yMax
-        vMinY: plotter.yMin
-        colore:"yellow"
+        vMaxX: 100
+        vMinX: 0
+        vMaxY: 100
+        vMinY: 0
+        colore:"red"
         
         anchors.bottom: rCenter.bottom
         anchors.left: rCenter.left

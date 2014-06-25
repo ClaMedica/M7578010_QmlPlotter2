@@ -16,15 +16,17 @@ INCLUDEPATH +=  Plot \
 # The .cpp file which was generated for your project. Feel free to hack it.
 SOURCES += main.cpp \
     WaveFormTest.cpp \
-    Plot/PlotTransforms.cpp \
-    Plot/PlotGeometries.cpp \
-    Plot/Plot2DTCPClient.cpp \
-    Plot/Plot2D.cpp \
-    Plot/AxisSettings.cpp \
-    Libcpp/SimpleTCPClient.cpp \
-    Libcpp/SimpleTCPChannel.cpp \
-    Libcpp/SampledSignals.cpp \
-    Plot/Tools/dcursor.cpp
+    ../Source/Libcpp/SampledSignals.cpp \
+    ../Source/Libcpp/SimpleTCPChannel.cpp \
+    ../Source/Libcpp/SimpleTCPClient.cpp \
+    ../Source/Plot/Tools/dcursor.cpp \
+    ../Source/Plot/AxisSettings.cpp \
+    ../Source/Plot/Plot2D.cpp \
+    ../Source/Plot/Plot2DTCPClient.cpp \
+    ../Source/Plot/PlotGeometries.cpp \
+    ../Source/Plot/PlotTransforms.cpp \
+    ../../MGlobal/mtrack.cpp
+
 
 # Installation path
 # target.path =
@@ -35,20 +37,29 @@ qtcAddDeployment()
 
 HEADERS += \
     WaveFormTest.h \
-    Plot/PlotGeometries.h \
-    Plot/Plot2DTCPClient.h \
-    Plot/Plot2D.h \
-    Plot/AxisSettings.h \
-    Plot/PlotTransforms.h \
-    Libcpp/SimpleTCPClient.h \
-    Libcpp/SimpleTCPChannel.h \
-    Libcpp/SampledSignals.h \
-    Libcpp/Vect.h \
-    Plot/Tools/dcursor.h
+    ../Source/Libcpp/SampledSignals.h \
+    ../Source/Libcpp/SimpleTCPChannel.h \
+    ../Source/Libcpp/SimpleTCPClient.h \
+    ../Source/Libcpp/Vect.h \
+    ../Source/Plot/Tools/dcursor.h \
+    ../Source/Plot/AxisSettings.h \
+    ../Source/Plot/Plot2D.h \
+    ../Source/Plot/Plot2DTCPClient.h \
+    ../Source/Plot/PlotGeometries.h \
+    ../Source/Plot/PlotTransforms.h \
+    ../../MGlobal/mtrack.h
+
 
 OTHER_FILES += \
-    qml/QmlPlotter2/DVAxes.qml \
-    qml/QmlPlotter2/QmlPlot2DRealTime.qml
+    ../Source/QML/Tools/DHAxes.qml \
+    ../Source/QML/Tools/DVAxes.qml \
+    ../Source/QML/Tools/MCursor.qml \
+    ../Source/QML/Tools/MXYCursor.qml \
+    ../Source/QML/main.qml \
+    ../Source/QML/MPlot2D.qml \
+    ../Source/QML/QmlPlot2D.qml \
+    ../Source/QML/QmlPlot2DRealTime.qml
+
 
 
 

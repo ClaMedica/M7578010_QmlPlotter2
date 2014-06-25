@@ -13,8 +13,8 @@
 #include <QObject>
 #include <QTimer>
 #include <math.h>
-#include "Vect.h"
-#include "SimpleTCPChannel.h"
+#include "../Source/Libcpp/Vect.h"
+#include "../Source/Libcpp/SimpleTCPChannel.h"
 
 class WaveFormTest : public QObject
 {

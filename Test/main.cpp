@@ -1,10 +1,10 @@
 #include <QtGui/QGuiApplication>
 #include "qtquick2applicationviewer.h"
-#include "Plot2D.h"
-#include "Vect.h"
-#include "AxisSettings.h"
+#include "../Source/Plot/Plot2D.h"
+#include "../Source/Libcpp/Vect.h"
+#include "../Source/Plot/AxisSettings.h"
 #include "WaveFormTest.h"
-#include "Tools/dcursor.h"
+#include "../Source/Plot/Tools/dcursor.h"
 
 int main(int argc, char *argv[])
 {
