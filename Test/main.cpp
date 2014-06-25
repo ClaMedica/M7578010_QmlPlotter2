@@ -21,12 +21,12 @@ int main(int argc, char *argv[])
     qmlRegisterType<Plot2DRealTime>("QuickRealTimeGraph", 1, 0, "Plot2DRealTime");
     qmlRegisterType<PlotGrid2D>("QuickRealTimeGraph", 1, 0, "PlotGrid2D");
     qmlRegisterType<AxisSettings>("QuickRealTimeGraph", 1, 0, "AxisSettings");
-
     qmlRegisterType<WaveFormTest>("QuickRealTimeGraph", 1, 0, "WaveFormTest");
 
     QtQuick2ApplicationViewer viewer;
     viewer.addImportPath("/home/luca/Lavoro/ProveQML/UsefulOBJ");
-    viewer.setMainQmlFile(QStringLiteral("qml/QmlPlotter2/main.qml"));
+    viewer.addImportPath("/home/luca/Lavoro/ProgettoDoppler");
+    viewer.setMainQmlFile(QStringLiteral("../Test/qml/main.qml"));
     viewer.showExpanded();
 
     return app.exec();

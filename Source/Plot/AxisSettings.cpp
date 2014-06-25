@@ -8,6 +8,7 @@
 */
 #include "AxisSettings.h"
 #include <QTime>
+#include "math.h"
 
 /*********************************************************************************
  ******************************** AxisSettings ***********************************
@@ -73,7 +74,7 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
     if(__pAxis->numMajGridLines <= 0)
         return false;
 
-    distMaj = abs(__pAxis->min -__pAxis->max)/(__pAxis->numMajGridLines-1);
+    distMaj = fabs(__pAxis->min -__pAxis->max)/(__pAxis->numMajGridLines-1);
     distMin = distMaj/(__pAxis->numMinGridLines+1);
     for (i = 0; i < __pAxis->numMajGridLines; i++)
     {

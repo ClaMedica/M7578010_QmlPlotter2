@@ -1,6 +1,8 @@
 import QtQuick 2.0
 import MPlotModule 1.0
 import "Tools"
+//da decommentare per debug con Test
+//import QuickRealTimeGraph 1.0
 Rectangle {
 
     property alias xMax: plotter.xMax
@@ -186,8 +188,8 @@ Rectangle {
         anchors.left: parent.left
         major:xGridLines
         minor:xSubGridLines
-        max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-        min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+        max: plotter.xMax
+        min: plotter.xMin
     }
 
     PlotGrid2D{ //X AXIS NOTECHES
@@ -259,14 +261,7 @@ Rectangle {
         }
     }
     
-Text{
-    x:100
-    y:100
-    height: 100
-    width:300
-    text:"ee"
-    color: "white"
-}
+
 
 MCursorX
 {

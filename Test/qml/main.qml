@@ -1,7 +1,10 @@
 import QtQuick 2.0
 import MPlotModule  1.0
 import QtQuick.Controls 1.1
-import "../../../Source/QML"
+import "../../Source/QML"
+import "../../Source/QML/Tools"
+
+import QuickRealTimeGraph 1.0
 
 Rectangle {
     id: window
@@ -157,7 +160,7 @@ Rectangle {
         running: false
         updateInterval: 100 //MSEC
         samplingFrq: waveFormTester.samplingFrq
-        pageTime: 30
+        pageTime: 50
 
         xMax: 30//sec
         xMin: 0

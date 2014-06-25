@@ -1,5 +1,5 @@
 # Add more folders to ship with the application, here
-folder_01.source = qml/QmlPlotter2
+folder_01.source = qml
 folder_01.target = qml
 DEPLOYMENTFOLDERS = folder_01
 
@@ -55,9 +55,7 @@ OTHER_FILES += \
     ../Source/QML/Tools/DVAxes.qml \
     ../Source/QML/Tools/MCursor.qml \
     ../Source/QML/Tools/MXYCursor.qml \
-    ../Source/QML/main.qml \
     ../Source/QML/MPlot2D.qml \
-    ../Source/QML/QmlPlot2D.qml \
     ../Source/QML/QmlPlot2DRealTime.qml
 
 

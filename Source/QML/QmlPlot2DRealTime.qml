@@ -1,5 +1,10 @@
 import QtQuick 2.0
 import MPlotModule 1.0
+import "Tools"
+
+//da decommentare per debug con Test
+//import QuickRealTimeGraph 1.0
+
 
 Rectangle {
     property alias serverPort: plotter.serverPort // server port
@@ -264,9 +269,9 @@ Rectangle {
             clip: true
         }
     }
-    Cursor{
+    MCursorY{
         id:h1
-        ori:"Y"
+
         min:rCenter.y
         max:rCenter.height+rCenter.y
         lineW:rCenter.width
@@ -279,9 +284,9 @@ Rectangle {
     }
 
 
-    Cursor{
+    MCursorX{
         id:v1
-        ori:"X"
+
         min:rCenter.x
         max:rCenter.width+rCenter.x
         lineW:rCenter.height
