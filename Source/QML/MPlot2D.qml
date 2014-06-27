@@ -5,11 +5,17 @@ import "Tools"
 //import QuickRealTimeGraph 1.0
 Rectangle {
 
-    property alias xMax: plotter.xMax
-    property alias xMin: plotter.xMin
+    property real xMax: xMaxS
+    property real xMin: xMinS
+    property real yMax: yMaxS
+    property real yMin: yMinS
 
-    property alias yMax: plotter.yMax
-    property alias yMin: plotter.yMin
+    property real xMaxS: 10
+    property real xMinS: 0
+    property real yMaxS: 2
+    property real yMinS: -2
+
+    property bool drawed:false
 
     property alias plotColors: plotter.trackColors
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
@@ -90,15 +96,28 @@ Rectangle {
     property real leftMargin: 70
     property real rightMargin: 100
 
+    property real zoomSpeed:300
+
     id: bkgItem
 
     color: backgroundColor
     border.color: borderColor
     border.width: 1
 
+//    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+
+    onXMaxSChanged: xMax=xMaxS
+    onXMinSChanged: xMin=xMinS
+    onYMaxSChanged: yMax=yMaxS
+    onYMinSChanged: yMin=yMinS
+
     function draw(a)
     {
         plotter.drawP(a)
+        drawed=true
     }
 
     Rectangle{
@@ -146,8 +165,8 @@ Rectangle {
         anchors.left: parent.left
         major:yGridLines
         minor:ySubGridLines
-        max:plotter.yMax
-        min:plotter.yMin
+        max:bkgItem.yMax
+        min:bkgItem.yMin
     }
 
     PlotGrid2D{ //Y AXIS NOTECHES
@@ -169,8 +188,8 @@ Rectangle {
 
         xMax: 1
         xMin: 0
-        yMax: plotter.yMax
-        yMin: plotter.yMin
+        yMax: bkgItem.yMax
+        yMin: bkgItem.yMin
 
         numXlines: 0
         numXlinesSub: 0
@@ -188,8 +207,8 @@ Rectangle {
         anchors.left: parent.left
         major:xGridLines
         minor:xSubGridLines
-        max: plotter.xMax
-        min: plotter.xMin
+        max: bkgItem.xMax
+        min: bkgItem.xMin
     }
 
     PlotGrid2D{ //X AXIS NOTECHES
@@ -209,8 +228,8 @@ Rectangle {
         lineWidthSub: plotter_grid.lineWidthSub
         stippleEnSub: false
 
-        xMax: plotter.xMax
-        xMin: plotter.xMin
+        xMax: bkgItem.xMax
+        xMin: bkgItem.xMin
         yMax: 1
         yMin: 0
 
@@ -245,10 +264,10 @@ Rectangle {
             lineWidthSub: 1
             stippleEnSub: false
 
-            xMax: plotter.xMax
-            xMin: plotter.xMin
-            yMax: plotter.yMax
-            yMin: plotter.yMin
+            xMax: bkgItem.xMax
+            xMin: bkgItem.xMin
+            yMax: bkgItem.yMax
+            yMin: bkgItem.yMin
 
             clip: true
         }
@@ -258,34 +277,117 @@ Rectangle {
             anchors.fill: parent
             anchors.margins: 2
             clip: true
+            xMax: bkgItem.xMax
+            xMin: bkgItem.xMin
+            yMax: bkgItem.yMax
+            yMin: bkgItem.yMin
         }
+        MZoomer{
+            id:zoomer
+            anchors.fill:rCenter
+            onZoom: {
+                var xSpan=bkgItem.xMax-bkgItem.xMin
+                var ySpan=bkgItem.yMax-bkgItem.yMin                
+                var nxMin=(xOri/rCenter.width)*(xSpan)+bkgItem.xMin
+                var nxMax=((xOri+wRecZ)/rCenter.width)*(xSpan)+bkgItem.xMin
+                //le y vanno al contrario
+                var nyMax=(1-yOri/rCenter.height)*(ySpan)+bkgItem.yMin
+                var nyMin=(1-(yOri+hRecZ)/rCenter.height)*(ySpan)+bkgItem.yMin
+
+                bkgItem.xMax=nxMax<=xMaxS?nxMax:xMaxS
+                bkgItem.xMin=nxMin>=xMinS?nxMin:xMinS
+                bkgItem.yMax=nyMax<=yMaxS?nyMax:yMaxS
+                bkgItem.yMin=nyMin>=yMinS?nyMin:yMinS
+            }
+            onMove: {
+                var xSpan=bkgItem.xMax-bkgItem.xMin
+                var ySpan=bkgItem.yMax-bkgItem.yMin
+                var nxMin=(xOri/rCenter.width)*(xSpan)+bkgItem.xMin
+                var nxMax=((xOri+wRecZ)/rCenter.width)*(xSpan)+bkgItem.xMin
+                //le y vanno al contrario
+                var nyMax=(1-yOri/rCenter.height)*(ySpan)+bkgItem.yMin
+                var nyMin=(1-(yOri+hRecZ)/rCenter.height)*(ySpan)+bkgItem.yMin
+                if(nxMax<=xMaxS && nxMin>=xMinS)
+                {
+                bkgItem.xMax=nxMax<=xMaxS?nxMax:xMaxS
+                bkgItem.xMin=nxMin>=xMinS?nxMin:xMinS
+                }
+                if(nyMax<=yMaxS && nyMin>=yMinS)
+                {
+                bkgItem.yMax=nyMax<=yMaxS?nyMax:yMaxS
+                bkgItem.yMin=nyMin>=yMinS?nyMin:yMinS
+                }
+
+            }
+
+            onZoomWheelM:{
+                var xSpan=bkgItem.xMax-bkgItem.xMin
+                var ySpan=bkgItem.yMax-bkgItem.yMin
+
+                var nxMax=bkgItem.xMax+xSpan/10
+                var nxMin=bkgItem.xMin-xSpan/10
+                var nyMax=bkgItem.yMax+ySpan/10
+                var nyMin=bkgItem.yMin-ySpan/10
+
+                bkgItem.xMax=nxMax<xMaxS?nxMax:xMaxS
+                bkgItem.xMin=nxMin>xMinS?nxMin:xMinS
+                bkgItem.yMax=nyMax<yMaxS?nyMax:yMaxS
+                bkgItem.yMin=nyMin>yMinS?nyMin:yMinS
+
+            }
+            onZoomWheelP:{
+                var xSpan=bkgItem.xMax-bkgItem.xMin
+                var ySpan=bkgItem.yMax-bkgItem.yMin
+
+                var nxMax=bkgItem.xMax-xSpan/10
+                var nxMin=bkgItem.xMin+xSpan/10
+                var nyMax=bkgItem.yMax-ySpan/10
+                var nyMin=bkgItem.yMin+ySpan/10
+
+                bkgItem.xMax=nxMax<xMaxS?nxMax:xMaxS
+                bkgItem.xMin=nxMin>xMinS?nxMin:xMinS
+                bkgItem.yMax=nyMax<yMaxS?nyMax:yMaxS
+                bkgItem.yMin=nyMin>yMinS?nyMin:yMinS
+            }
+
+            onClicked: rCenter.focus=true
+        }
+        Keys.onPressed: {
+            console.log(event.key)
+            switch(event.key)
+            {
+            case Qt.Key_Z:zoomer.state="zooming";break;
+            }
+
+        }
+
     }
     
 
 
-MCursorX
-{
-    min:rCenter.x
-    max:rCenter.x+rCenter.width
-    lineW: rCenter.height
-    vMax: 200
-    vMin:0
-    colore:"yellow"
-    anchors.bottom: rCenter.bottom
-}
+    MCursorX
+    {
+        min:rCenter.x
+        max:rCenter.x+rCenter.width
+        lineW: rCenter.height
+        vMax:bkgItem.xMax
+        vMin:bkgItem.xMin
+        colore:"yellow"
+        anchors.bottom: rCenter.bottom
+    }
 
-MCursorY
-{
-    min:rCenter.y
-    max:rCenter.y+rCenter.height
-    lineW: rCenter.width
-    vMax: 200
-    vMin:0
-    colore:"green"
-    anchors.left: rCenter.left
-}
+    MCursorY
+    {
+        min:rCenter.y
+        max:rCenter.y+rCenter.height
+        lineW: rCenter.width
+        vMax:bkgItem.yMax
+        vMin:bkgItem.yMin
+        colore:"green"
+        anchors.left: rCenter.left
+    }
 
-MXYCursor{
+    MXYCursor{
         id:v1
 
         dragXmin: 0
@@ -295,16 +397,16 @@ MXYCursor{
 
         lineWX:rCenter.height
         lineWY:rCenter.width
- 
-        vMaxX: 100
-        vMinX: 0
-        vMaxY: 100
-        vMinY: 0
+
+        vMaxX: bkgItem.xMax
+        vMinX: bkgItem.xMin
+        vMaxY: bkgItem.yMax
+        vMinY: bkgItem.yMin
         colore:"red"
         
         anchors.bottom: rCenter.bottom
         anchors.left: rCenter.left
-     }
+    }
     
 
 

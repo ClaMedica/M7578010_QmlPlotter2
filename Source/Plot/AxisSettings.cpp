@@ -9,17 +9,22 @@
 #include "AxisSettings.h"
 #include <QTime>
 #include "math.h"
+#include "qdebug.h"
 
 /*********************************************************************************
  ******************************** AxisSettings ***********************************
  ********************************************************************************/
 AxisSettings::AxisSettings(QObject *__pParent):QObject(__pParent)
 {
+    connect(this,SIGNAL(axisMinChanged()), this, SLOT(updateGridLabels()));
+    connect(this,SIGNAL(axisMaxChanged()), this, SLOT(updateGridLabels()));
     connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
 AxisSettings::AxisSettings(const AxisSettings &__setting):QObject(NULL){
     *this = __setting;
+     connect(this,SIGNAL(axisMinChanged()), this, SLOT(updateGridLabels()));
+     connect(this,SIGNAL(axisMaxChanged()), this, SLOT(updateGridLabels()));
      connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
@@ -27,6 +32,7 @@ AxisSettings::~AxisSettings(){}
 
 void AxisSettings::updateGridLabels()
 {
+    //qDebug()<<"updateGridLabels";
     upgradeLabelsAxis(&m_axis);
 }
 
@@ -104,6 +110,8 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
         for(int i = 0; i < strListCpy.length(); i++)
             __pAxis->minGridLabels.append(strListCpy.at(strListCpy.length()-1-i));
     }
-
+    //qDebug()<<"upgradeLabelsAxis";
+    emit subGridLablesChanged();
+    emit gridLablesChanged();
     return true;
 }

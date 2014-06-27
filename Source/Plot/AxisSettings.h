@@ -21,12 +21,12 @@ class AxisSettings: public QObject
 {
     Q_OBJECT
     Q_ENUMS(axis_format_t)
-    Q_PROPERTY(qreal max READ getPhyMax WRITE setPhyMax NOTIFY axisChanged)
-    Q_PROPERTY(qreal min READ getPhyMin WRITE setPhyMin NOTIFY axisChanged)
+    Q_PROPERTY(qreal max READ getPhyMax WRITE setPhyMax NOTIFY axisMaxChanged)
+    Q_PROPERTY(qreal min READ getPhyMin WRITE setPhyMin NOTIFY axisMinChanged)
     Q_PROPERTY(int gridNumLines READ getNumMajGridLines WRITE setNumMajGridLines NOTIFY axisChanged)
     Q_PROPERTY(int subGridNumLines READ getNumMinGridLines WRITE setNumMinGridLines NOTIFY axisChanged)
-    Q_PROPERTY(QStringList gridLables READ getMajGridLabels NOTIFY axisChanged)
-    Q_PROPERTY(QStringList subGridLables READ getMinGridLabels NOTIFY axisChanged)
+    Q_PROPERTY(QStringList gridLables READ getMajGridLabels NOTIFY gridLablesChanged)
+    Q_PROPERTY(QStringList subGridLables READ getMinGridLabels NOTIFY subGridLablesChanged)
     Q_PROPERTY(QString unitOfMeasure READ getUnitOfMeasure WRITE setUnitOfMeasure NOTIFY axisChanged)
 
     Q_PROPERTY(int axisFormat READ axisFormat WRITE setAxisFormat NOTIFY axisChanged)
@@ -109,9 +109,28 @@ public:
 
 signals:
     /**
-     * @brief axisChanged, signal emitted when the axis parametrs change
+     * @brief axisChanged
      */
     void axisChanged();
+    /**
+     * @brief gridLablesChanged
+     */
+    void gridLablesChanged();
+    /**
+     * @brief subGridLablesChanged
+     */
+    void subGridLablesChanged();
+    /**
+     * @brief axisMaxChanged
+     */
+
+    void axisMaxChanged();
+
+    /**
+     * @brief axisMinChanged
+     */
+
+    void axisMinChanged();
     /**
      * @brief wrongAxesPhysicalLimits, signal emitted when a physical limit can not be converted
      */
@@ -122,12 +141,12 @@ public slots:
      * @brief setPhyMax, sets the maximum physical value
      * @param __max
      */
-    virtual void setPhyMax(qreal __max){if(m_axis.max != __max){m_axis.max = __max; emit axisChanged(); }}
+    virtual void setPhyMax(qreal __max){if(m_axis.max != __max){m_axis.max = __max; emit axisMaxChanged(); }}
     /**
      * @brief setPhyMin, sets the miimum physical value
      * @param __min
      */
-    virtual void setPhyMin(qreal __min){if(m_axis.min != __min){m_axis.min = __min; emit axisChanged(); }}
+    virtual void setPhyMin(qreal __min){if(m_axis.min != __min){m_axis.min = __min; emit axisMinChanged(); }}
     /**
      * @brief setNumMajGridLines, sets the axis' grid lines
      * @param __num

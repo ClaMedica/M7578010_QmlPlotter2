@@ -50,7 +50,7 @@ Rectangle {
     AxisSettings{
         id: axisLabels
         max:axis.max
-        min: axis.min
+        min:axis.min
         gridNumLines: axis.major
         subGridNumLines: axis.minor
         axisFormat: axis.format
@@ -132,7 +132,6 @@ Rectangle {
                     }
                 }
             }
-
         }
 
         Text{
@@ -148,15 +147,7 @@ Rectangle {
             text: unitOfMeasure
             rotation: unitOfMeasureRotation
         }
-
     }
-
-
-
-
-
-
-
 }
 /*Column{
         id:col

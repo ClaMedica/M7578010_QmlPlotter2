@@ -26,7 +26,16 @@ Rectangle{
     height:arrow.height
     width:lineW+arrow.width+label.width
 
+    function updateValue()
+    {
+        arrow.value=(vMin-vMax)*((root_cursor.y+arrow.width/2)-min)/(max-min)+vMax
+        if(moving)
+            valPer=(y+arrow.width/2-min)/(max-min)
+    }
 
+    onYChanged:updateValue()
+    onVMaxChanged: updateValue()
+    onVMinChanged: updateValue()
 
     Component.onCompleted:
     {
@@ -36,12 +45,7 @@ Rectangle{
         animate()
     }
 
-    onYChanged:
-    {
-        arrow.value=(vMax-vMin)*((root_cursor.y+arrow.width/2)-min)/(max-min)
-        if(moving)
-            valPer=(y+arrow.width/2-min)/(max-min)
-    }
+
 
     onMaxChanged:y=valPer*(max-min)+min-arrow.width/2
     onMinChanged:y=valPer*(max-min)+min-arrow.width/2
