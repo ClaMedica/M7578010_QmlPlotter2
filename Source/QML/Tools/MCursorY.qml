@@ -20,6 +20,8 @@ Rectangle{
     property bool focused
     property double valPer: 0.50
     property bool selected:false
+    property real value:0.3
+    property bool created:false
 
     color:"transparent"
 
@@ -28,7 +30,7 @@ Rectangle{
 
     function updateValue()
     {
-        arrow.value=(vMin-vMax)*((root_cursor.y+arrow.width/2)-min)/(max-min)+vMax
+        root_cursor.value=(vMin-vMax)*((root_cursor.y+arrow.width/2)-min)/(max-min)+vMax
         if(moving)
             valPer=(y+arrow.width/2-min)/(max-min)
     }
@@ -36,11 +38,20 @@ Rectangle{
     onYChanged:updateValue()
     onVMaxChanged: updateValue()
     onVMinChanged: updateValue()
+    onValueChanged:
+    {
+        if(created==false)
+        {
+            valPer=root_cursor.value/(vMax-vMin)
+            x=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
+            created=true
+        }
+    }
 
     Component.onCompleted:
     {
-        arrow.value=(vMax+vMin)/2
-        y=(max-min)*(arrow.value-vMin)/(vMax-vMin)-arrow.width/2+min
+        valPer=value/(vMax-vMin)
+        y=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
         focus=false
         animate()
     }
@@ -110,7 +121,7 @@ Rectangle{
         font.bold: true
         anchors.left:arrow.right
         anchors.verticalCenter:root_cursor.verticalCenter
-        text:arrow.value.toFixed(2)
+        text:root_cursor.value.toFixed(2)
     }
 
     Keys.onPressed: {

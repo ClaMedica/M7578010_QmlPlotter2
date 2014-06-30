@@ -66,6 +66,7 @@ Rectangle {
                 else
                     zoomRect.y=yOri
                 zoomRect.visible=true;
+                console.log("zio brigante")
             }
 
             if(rootZoom.state==="moving")
@@ -114,5 +115,6 @@ Rectangle {
         color:"transparent"
         border.width: 2
         border.color: "white"
+        visible:false
     }
 }

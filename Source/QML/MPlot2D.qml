@@ -104,10 +104,10 @@ Rectangle {
     border.color: borderColor
     border.width: 1
 
-//    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-//    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-//    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-//    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
 
     onXMaxSChanged: xMax=xMaxS
     onXMinSChanged: xMin=xMinS
@@ -374,39 +374,42 @@ Rectangle {
         vMin:bkgItem.xMin
         colore:"yellow"
         anchors.bottom: rCenter.bottom
+        value: 2
     }
 
-    MCursorY
-    {
-        min:rCenter.y
-        max:rCenter.y+rCenter.height
-        lineW: rCenter.width
-        vMax:bkgItem.yMax
-        vMin:bkgItem.yMin
-        colore:"green"
-        anchors.left: rCenter.left
-    }
+//    MCursorY
+//    {
+//        min:rCenter.y
+//        max:rCenter.y+rCenter.height
+//        lineW: rCenter.width
+//        vMax:bkgItem.yMax
+//        vMin:bkgItem.yMin
+//        colore:"green"
+//        anchors.left: rCenter.left
+//    }
 
-    MXYCursor{
-        id:v1
+//    MXYCursor{
+//        id:v1
 
-        dragXmin: 0
-        dragXmax: 100
-        dragYmin: rCenter.y
-        dragYmax: rCenter.y+rCenter.height
+//        dragXmin: 0
+//        dragXmax: 100
+//        dragYmin: rCenter.y
+//        dragYmax: rCenter.y+rCenter.height
 
-        lineWX:rCenter.height
-        lineWY:rCenter.width
+//        lineWX:rCenter.height
+//        lineWY:rCenter.width
 
-        vMaxX: bkgItem.xMax
-        vMinX: bkgItem.xMin
-        vMaxY: bkgItem.yMax
-        vMinY: bkgItem.yMin
-        colore:"red"
+//        vMaxX: bkgItem.xMax
+//        vMinX: bkgItem.xMin
+//        vMaxY: bkgItem.yMax
+//        vMinY: bkgItem.yMin
+//        colore:"red"
         
-        anchors.bottom: rCenter.bottom
-        anchors.left: rCenter.left
-    }
+//        anchors.bottom: rCenter.bottom
+//        anchors.left: rCenter.left
+//        valueX: 6
+//        valueY: 1
+//    }
     
 
 

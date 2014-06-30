@@ -16,18 +16,29 @@ Rectangle{
     property bool moving: false
     property bool lock:   false
     property string colore: "red"
-    property double valPer: 0.50
+    property double valPer: 0
     property bool selected:false
-
+    property string popUp: "Cursor 1"
+    property bool enablePopUp: true
+    property double value:0
+    property bool created:false
 
     color:"transparent"
+
+    Component.onCompleted:
+    {
+        console.log(root_cursor.value,valPer,vMax,vMin)
+        focus=false
+        selected=false
+        animate()
+    }
 
     height:lineW+arrow.height+label.height
     width:arrow.height
 
     function updateValue()
     {
-        arrow.value=(vMax-vMin)*((root_cursor.x+arrow.width/2)-min)/(max-min)+vMin
+        value=(vMax-vMin)*((root_cursor.x+arrow.width/2)-min)/(max-min)+vMin
         if(moving)
             valPer=(x+arrow.width/2-min)/(max-min)
     }
@@ -35,15 +46,18 @@ Rectangle{
     onXChanged:updateValue()
     onVMaxChanged: updateValue()
     onVMinChanged: updateValue()
-
-    Component.onCompleted:
+    onValueChanged:
     {
-        arrow.value=(vMax+vMin)/2
-        x=(max-min)*(arrow.value-vMin)/(vMax-vMin)-arrow.width/2+min
-        focus=false
-        selected=false
-        animate()
+        if(created==false)
+        {
+            console.log("p",root_cursor.value,valPer,vMax,vMin)
+            valPer=root_cursor.value/(vMax-vMin)
+            x=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
+            created=true
+        }
     }
+
+
 
     onMaxChanged:x=valPer*(max-min)+min-arrow.width/2
     onMinChanged:x=valPer*(max-min)+min-arrow.width/2
@@ -62,13 +76,15 @@ Rectangle{
         }
     }
 
+    function showPopUp(){popTim.interval=2000;popTim.start();}
+    function hidePopUp(){popTim.interval=200;popTim.start();}
 
     Rectangle{
         id:linea
         height:lineW
         width:1
         anchors.bottom:root_cursor.bottom
-        anchors.horizontalCenter: root_cursor.horizontalCenter
+        anchors.horizontalCenter: arrow.horizontalCenter
         color:arrow.colore
         opacity: 1
     }
@@ -81,9 +97,17 @@ Rectangle{
         locked:lock
         colore:root_cursor.colore
         anchors.bottom:linea.top
-        anchors.horizontalCenter: root_cursor.horizontalCenter
+        anchors.left: root_cursor.left
         height:20
-        width:20
+        width:20        
+    }
+
+    MouseArea{
+        id:popMouse
+        anchors.fill:arrow
+        onEntered: showPopUp()
+        onExited: hidePopUp()
+        hoverEnabled: true
     }
 
     MouseArea{
@@ -97,6 +121,53 @@ Rectangle{
         drag.maximumX: max-arrow.width/2
         onPressed: {root_cursor.focus=true;moving=true;selected=true}
         onReleased: {moving=false}
+        preventStealing: true
+    }
+    Rectangle{
+        id:popRect
+        anchors.top:linea.top
+        anchors.left:linea.right
+        height:0
+        width:0
+        opacity:0
+        color:Qt.rgba(255,255,255,0.8)
+        Behavior on width {NumberAnimation { duration: 300 }}
+        Behavior on height {NumberAnimation { duration: 300 }}
+        Behavior on opacity {NumberAnimation { duration: 300 }}
+        clip:true
+        Text{
+            id:popText
+            color:root_cursor.colore
+            font.family: "Courier 10 Pitch"
+            font.bold: true
+            anchors.fill:parent
+            text:root_cursor.popUp
+            wrapMode: Text.Wrap
+
+        }
+    }
+
+    Timer{
+        id:popTim
+        interval: 2000
+        onTriggered:
+        {
+            if(enablePopUp && moving==false)
+            {
+                if(interval==200)
+                {
+                    popRect.height=0;
+                    popRect.width=0;
+                    popRect.opacity=0;
+                }
+                else
+                {
+                    popRect.width=popText.contentWidth<150?popText.contentWidth:150;
+                    popRect.height=popText.contentHeight;
+                    popRect.opacity=1;
+                }
+            }
+        }
     }
 
     Text{
@@ -105,8 +176,8 @@ Rectangle{
         font.family: "Courier 10 Pitch"
         font.bold: true
         anchors.bottom:arrow.top
-        anchors.horizontalCenter: root_cursor.horizontalCenter
-        text:arrow.value.toFixed(2)
+        anchors.horizontalCenter: arrow.horizontalCenter
+        text:root_cursor.value.toFixed(2)
     }
 
     Keys.onPressed: {
