@@ -56,7 +56,11 @@ OTHER_FILES += \
     ../Source/QML/Tools/MCursor.qml \
     ../Source/QML/Tools/MXYCursor.qml \
     ../Source/QML/MPlot2D.qml \
-    ../Source/QML/QmlPlot2DRealTime.qml
+    ../Source/QML/QmlPlot2DRealTime.qml \
+    ../Source/QML/Tools/MCursorX.qml \
+    ../Source/QML/Tools/MCursorY.qml \
+    ../Source/QML/Tools/MZoomer.qml \
+    ../Source/QML/Tools/DVAxes.qml.orig
 
 
 
