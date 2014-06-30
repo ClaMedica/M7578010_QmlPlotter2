@@ -5,15 +5,17 @@ import "Tools"
 //import QuickRealTimeGraph 1.0
 Rectangle {
 
-    property real xMax: xMaxS
-    property real xMin: xMinS
-    property real yMax: yMaxS
-    property real yMin: yMinS
+    property alias xMax: plotter.xMax
+    property alias xMin: plotter.xMin
+    property alias yMax: plotter.yMax
+    property alias yMin: plotter.yMin
 
-    property real xMaxS: 10
-    property real xMinS: 0
-    property real yMaxS: 2
-    property real yMinS: -2
+    property alias xAbsoluteMax: value
+
+    property alias xAbsoluteMax: plotter.xAbsoluteMax
+    property alias xAbsoluteMin: plotter.xAbsoluteMin
+    property alias yAbsoluteMax: plotter.yAbsoluteMax
+    property alias yAbsoluteMin: plotter.yAbsoluteMin
 
     property bool drawed:false
 
@@ -104,15 +106,10 @@ Rectangle {
     border.color: borderColor
     border.width: 1
 
-    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-
-    onXMaxSChanged: xMax=xMaxS
-    onXMinSChanged: xMin=xMinS
-    onYMaxSChanged: yMax=yMaxS
-    onYMinSChanged: yMin=yMinS
+//    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
 
     function draw(a)
     {
@@ -165,8 +162,8 @@ Rectangle {
         anchors.left: parent.left
         major:yGridLines
         minor:ySubGridLines
-        max:bkgItem.yMax
-        min:bkgItem.yMin
+        max:plotter.yMax
+        min:plotter.yMin
     }
 
     PlotGrid2D{ //Y AXIS NOTECHES
@@ -188,8 +185,8 @@ Rectangle {
 
         xMax: 1
         xMin: 0
-        yMax: bkgItem.yMax
-        yMin: bkgItem.yMin
+        yMax: plotter.yMax
+        yMin: plotter.yMin
 
         numXlines: 0
         numXlinesSub: 0
@@ -207,8 +204,8 @@ Rectangle {
         anchors.left: parent.left
         major:xGridLines
         minor:xSubGridLines
-        max: bkgItem.xMax
-        min: bkgItem.xMin
+        max: plotter.xMax
+        min: plotter.xMin
     }
 
     PlotGrid2D{ //X AXIS NOTECHES
@@ -228,8 +225,8 @@ Rectangle {
         lineWidthSub: plotter_grid.lineWidthSub
         stippleEnSub: false
 
-        xMax: bkgItem.xMax
-        xMin: bkgItem.xMin
+        xMax: plotter.xMax
+        xMin: plotter.xMin
         yMax: 1
         yMin: 0
 
@@ -264,10 +261,10 @@ Rectangle {
             lineWidthSub: 1
             stippleEnSub: false
 
-            xMax: bkgItem.xMax
-            xMin: bkgItem.xMin
-            yMax: bkgItem.yMax
-            yMin: bkgItem.yMin
+            xMax: plotter.xMax
+            xMin: plotter.xMin
+            yMax: plotter.yMax
+            yMin: plotter.yMin
 
             clip: true
         }
@@ -281,73 +278,33 @@ Rectangle {
             xMin: bkgItem.xMin
             yMax: bkgItem.yMax
             yMin: bkgItem.yMin
+
+            xOriZ: zoomer.xOri
+            yOriZ: zoomer.yOri
+            wRectZ: zoomer.wRecZ
+            hRectZ: zoomer.hRecZ
         }
         MZoomer{
             id:zoomer
             anchors.fill:rCenter
-            onZoom: {
-                var xSpan=bkgItem.xMax-bkgItem.xMin
-                var ySpan=bkgItem.yMax-bkgItem.yMin                
-                var nxMin=(xOri/rCenter.width)*(xSpan)+bkgItem.xMin
-                var nxMax=((xOri+wRecZ)/rCenter.width)*(xSpan)+bkgItem.xMin
-                //le y vanno al contrario
-                var nyMax=(1-yOri/rCenter.height)*(ySpan)+bkgItem.yMin
-                var nyMin=(1-(yOri+hRecZ)/rCenter.height)*(ySpan)+bkgItem.yMin
-
-                bkgItem.xMax=nxMax<=xMaxS?nxMax:xMaxS
-                bkgItem.xMin=nxMin>=xMinS?nxMin:xMinS
-                bkgItem.yMax=nyMax<=yMaxS?nyMax:yMaxS
-                bkgItem.yMin=nyMin>=yMinS?nyMin:yMinS
-            }
-            onMove: {
-                var xSpan=bkgItem.xMax-bkgItem.xMin
-                var ySpan=bkgItem.yMax-bkgItem.yMin
-                var nxMin=(xOri/rCenter.width)*(xSpan)+bkgItem.xMin
-                var nxMax=((xOri+wRecZ)/rCenter.width)*(xSpan)+bkgItem.xMin
-                //le y vanno al contrario
-                var nyMax=(1-yOri/rCenter.height)*(ySpan)+bkgItem.yMin
-                var nyMin=(1-(yOri+hRecZ)/rCenter.height)*(ySpan)+bkgItem.yMin
-                if(nxMax<=xMaxS && nxMin>=xMinS)
-                {
-                bkgItem.xMax=nxMax<=xMaxS?nxMax:xMaxS
-                bkgItem.xMin=nxMin>=xMinS?nxMin:xMinS
-                }
-                if(nyMax<=yMaxS && nyMin>=yMinS)
-                {
-                bkgItem.yMax=nyMax<=yMaxS?nyMax:yMaxS
-                bkgItem.yMin=nyMin>=yMinS?nyMin:yMinS
-                }
-
-            }
 
             onZoomWheelM:{
                 var xSpan=bkgItem.xMax-bkgItem.xMin
                 var ySpan=bkgItem.yMax-bkgItem.yMin
 
-                var nxMax=bkgItem.xMax+xSpan/10
-                var nxMin=bkgItem.xMin-xSpan/10
-                var nyMax=bkgItem.yMax+ySpan/10
-                var nyMin=bkgItem.yMin-ySpan/10
-
-                bkgItem.xMax=nxMax<xMaxS?nxMax:xMaxS
-                bkgItem.xMin=nxMin>xMinS?nxMin:xMinS
-                bkgItem.yMax=nyMax<yMaxS?nyMax:yMaxS
-                bkgItem.yMin=nyMin>yMinS?nyMin:yMinS
-
+                plotter.xMax=bkgItem.xMax+xSpan/10
+                plotter.xMin=bkgItem.xMin-xSpan/10
+                plotter.yMax=bkgItem.yMax+ySpan/10
+                plotter.yMin=bkgItem.yMax+ySpan/10
             }
             onZoomWheelP:{
                 var xSpan=bkgItem.xMax-bkgItem.xMin
                 var ySpan=bkgItem.yMax-bkgItem.yMin
 
-                var nxMax=bkgItem.xMax-xSpan/10
-                var nxMin=bkgItem.xMin+xSpan/10
-                var nyMax=bkgItem.yMax-ySpan/10
-                var nyMin=bkgItem.yMin+ySpan/10
-
-                bkgItem.xMax=nxMax<xMaxS?nxMax:xMaxS
-                bkgItem.xMin=nxMin>xMinS?nxMin:xMinS
-                bkgItem.yMax=nyMax<yMaxS?nyMax:yMaxS
-                bkgItem.yMin=nyMin>yMinS?nyMin:yMinS
+                plotter.xMax=bkgItem.xMax-xSpan/10
+                plotter.xMin=bkgItem.xMin+xSpan/10
+                plotter.yMax=bkgItem.yMax-ySpan/10
+                plotter.yMin=bkgItem.yMin+ySpan/10
             }
 
             onClicked: rCenter.focus=true
@@ -370,46 +327,43 @@ Rectangle {
         min:rCenter.x
         max:rCenter.x+rCenter.width
         lineW: rCenter.height
-        vMax:bkgItem.xMax
-        vMin:bkgItem.xMin
+        vMax:plotter.xMax
+        vMin:plotter.xMin
         colore:"yellow"
         anchors.bottom: rCenter.bottom
-        value: 2
     }
 
-//    MCursorY
-//    {
-//        min:rCenter.y
-//        max:rCenter.y+rCenter.height
-//        lineW: rCenter.width
-//        vMax:bkgItem.yMax
-//        vMin:bkgItem.yMin
-//        colore:"green"
-//        anchors.left: rCenter.left
-//    }
+    MCursorY
+    {
+        min:rCenter.y
+        max:rCenter.y+rCenter.height
+        lineW: rCenter.width
+        vMax:plotter.yMax
+        vMin:plotter.yMin
+        colore:"green"
+        anchors.left: rCenter.left
+    }
 
-//    MXYCursor{
-//        id:v1
+    MXYCursor{
+        id:v1
 
-//        dragXmin: 0
-//        dragXmax: 100
-//        dragYmin: rCenter.y
-//        dragYmax: rCenter.y+rCenter.height
+        dragXmin: 0
+        dragXmax: 100
+        dragYmin: rCenter.y
+        dragYmax: rCenter.y+rCenter.height
 
-//        lineWX:rCenter.height
-//        lineWY:rCenter.width
+        lineWX:rCenter.height
+        lineWY:rCenter.width
 
-//        vMaxX: bkgItem.xMax
-//        vMinX: bkgItem.xMin
-//        vMaxY: bkgItem.yMax
-//        vMinY: bkgItem.yMin
-//        colore:"red"
+        vMaxX: plotter.xMax
+        vMinX: plotter.xMin
+        vMaxY: plotter.yMax
+        vMinY: plotter.yMin
+        colore:"red"
         
-//        anchors.bottom: rCenter.bottom
-//        anchors.left: rCenter.left
-//        valueX: 6
-//        valueY: 1
-//    }
+        anchors.bottom: rCenter.bottom
+        anchors.left: rCenter.left
+    }
     
 
 

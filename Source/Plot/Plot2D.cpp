@@ -40,6 +40,10 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
     m_xMin( -50.f ),
     m_yMax( 200.f ),
     m_yMin( 1.f ),
+    m_xAbsoluteMax( 1e10 ),
+    m_xAbsoluteMin( -1e10),
+    m_yAbsoluteMax( 1e10 ),
+    m_yAbsoluteMin( -1e10 ),
     m_lineWidth(1.f)
 {
     setFlag( QQuickItem::ItemHasContents, true );
@@ -74,41 +78,113 @@ Plot2DAbstarct::~Plot2DAbstarct()
 
 void Plot2DAbstarct::setXMax( float __f )
 {
-    if(__f != m_xMax)
+    float __nf =  (__f > m_xAbsoluteMax) ? m_xAbsoluteMax : __f;
+    if(__nf != m_xMax)
     {
-        m_xMax = __f;
-        //m_transform.setLimitsX(m_xMax, m_xMin);
+        m_xMax = __nf;
         emit limitsChanged();
     }
 }
 
 void Plot2DAbstarct::setYMax( float __f )
 {
-    if(__f != m_yMax)
+    float __nf = (__f > m_yAbsoluteMax) ? m_yAbsoluteMax : __f;
+    if(__nf != m_yMax)
     {
-        m_yMax = __f;
-        //m_transform.setLimitsY(m_yMax, m_yMin);
-        emit limitsChanged();
+         m_yMax = __nf;
+         emit limitsChanged();
     }
 }
 
 void Plot2DAbstarct::setXMin( float __f )
 {
-    if(__f != m_xMin)
+    float __nf = (__f < m_xAbsoluteMin) ? m_xAbsoluteMin : __f;
+    if(__nf != m_xMin)
     {
-        m_xMin = __f;
-        //m_transform.setLimitsX(m_xMax, m_xMin);
+        m_xMin = __nf;
         emit limitsChanged();
     }
 }
 
 void Plot2DAbstarct::setYMin( float __f )
 {
-    if(__f != m_yMin)
+    float __nf = (__f < m_yAbsoluteMin) ? m_yAbsoluteMin : __f;
+    if(__nf != m_yMin)
     {
-        m_yMin = __f;
-        //m_transform.setLimitsY(m_yMax, m_yMin);
+        m_yMin = __nf;
         emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setXAbsoluteMax( float __f )
+{
+    if(__f != m_xAbsoluteMax)
+    {
+        m_xAbsoluteMax = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setYAbsoluteMax( float __f )
+{
+    if(__f != m_yAbsoluteMax)
+    {
+        m_yAbsoluteMax = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setXAbsoluteMin( float __f )
+{
+    if(__f != m_xAbsoluteMin)
+    {
+        m_xAbsoluteMin = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setYAbsoluteMin( float __f )
+{
+    if(__f != m_yAbsoluteMin)
+    {
+        m_yAbsoluteMin = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setXOriZ( float __f )
+{
+    if(__f != m_xOriZ)
+    {
+        m_xOriZ = __f;
+        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
+    }
+}
+
+void Plot2DAbstarct::setYOriZ( float __f )
+{
+    if(__f != m_yOriZ)
+    {
+        m_yOriZ = __f;
+        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
+    }
+}
+
+void Plot2DAbstarct::setWRectZ( float __f )
+{
+    if(__f != m_wRectZ)
+    {
+        m_wRectZ = __f;
+        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
+    }
+}
+
+void Plot2DAbstarct::setHRectZ( float __f )
+{
+    if(__f != m_hRectZ)
+    {
+        m_hRectZ = __f;
+        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
     }
 }
 
@@ -138,6 +214,24 @@ void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF 
     QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
 }
 
+void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRectZ, float __hRectZ)
+{
+
+    float xMax, xMin;
+    float yMax, yMin;
+    float xSpan = m_transform.xMax() - m_transform.xMin();
+    float ySpan = m_transform.yMax() - m_transform.yMin();
+
+    xMin=((__xOriZ / m_transform.width()) * xSpan) + m_transform.xMin();
+    xMax=(((__xOriZ + __wRectZ) / m_transform.width()) * xSpan) + m_transform.xMin();
+    yMax=((1.0-(__yOriZ / m_transform.height())) * ySpan) + m_transform.yMin();
+    yMin=(((1.0-(__yOriZ + __hRectZ)) / m_transform.height()) * ySpan) + m_transform.xMin();
+
+    setXMax(xMax);
+    setXMin(xMin);
+    setYMax(yMax);
+    setYMin(yMin);
+}
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------

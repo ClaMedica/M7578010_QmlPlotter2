@@ -20,6 +20,17 @@ class Plot2DAbstarct : public QQuickItem
     Q_PROPERTY( float xMin READ xMin WRITE setXMin NOTIFY limitsChanged)
     Q_PROPERTY( float yMax READ yMax WRITE setYMax NOTIFY limitsChanged)
     Q_PROPERTY( float yMin READ yMin WRITE setYMin NOTIFY limitsChanged)
+
+    Q_PROPERTY( float xAbsoluteMax READ xAbsoluteMax WRITE setXAbsoluteMax NOTIFY limitsChanged)
+    Q_PROPERTY( float xAbsoluteMin READ xAbsoluteMin WRITE setXAbsoluteMin NOTIFY limitsChanged)
+    Q_PROPERTY( float yAbsoluteMax READ yAbsoluteMax WRITE setYAbsoluteMax NOTIFY limitsChanged)
+    Q_PROPERTY( float yAbsoluteMin READ yAbsoluteMin WRITE setYAbsoluteMin NOTIFY limitsChanged)
+
+    Q_PROPERTY( float xOriZ READ xOriZ WRITE setXOriZ NOTIFY limitsChanged)
+    Q_PROPERTY( float yOriZ READ yOriZ WRITE setYOriZ NOTIFY limitsChanged)
+    Q_PROPERTY( float wRectZ READ yMax WRITE setWRectZ NOTIFY limitsChanged)
+    Q_PROPERTY( float hRectZ READ yMin WRITE setWRectZ NOTIFY limitsChanged)
+
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( float lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
     Q_PROPERTY( float maxTracks READ maxTracks)
@@ -40,6 +51,32 @@ public:
     float yMin() const { return m_yMin; }
     void setYMin( float __f );
 
+    float xAbsoluteMax() const { return m_xAbsoluteMax; }
+    void setXAbsoluteMax( float __f );
+
+    float yAbsoluteMax() const { return m_yAbsoluteMax; }
+    void setYAbsoluteMax( float __f );
+
+    float xAbsoluteMin() const { return m_xAbsoluteMin; }
+    void setXAbsoluteMin( float __f );
+
+    float yAbsoluteMin() const { return m_yAbsoluteMin; }
+    void setYAbsoluteMin( float __f );
+
+
+    float xOriZ() const { return m_xOriZ; }
+    void setXOriZ( float __f );
+
+    float yOriZ() const { return m_yOriZ; }
+    void setYOriZ( float __f );
+
+    float wRectZ() const { return m_wRectZ; }
+    void setWRectZ( float __f );
+
+    float hRectZ() const { return m_hRectZ; }
+    void setHRectZ( float __f );
+
+
     QVariantList trackColors() const { return m_colors; }
     void setTrackColors( const QVariantList & __colors );
 
@@ -58,6 +95,7 @@ signals:
 protected:
     virtual QSGNode * updatePaintNode(QSGNode * , UpdatePaintNodeData *){return NULL;}
     virtual void geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry);
+    void calculateMaxMin(float __xOriZ, float __yOriZ, float __wRectZ, float __hRectZ);
 
     uint m_maxTracks;
     float **m_pxData;
@@ -69,6 +107,17 @@ protected:
     qreal m_xMin;
     qreal m_yMax;
     qreal m_yMin;
+
+    qreal m_xAbsoluteMax;
+    qreal m_xAbsoluteMin;
+    qreal m_yAbsoluteMax;
+    qreal m_yAbsoluteMin;
+
+    qreal m_xOriZ;
+    qreal m_yOriZ;
+    qreal m_wRectZ;
+    qreal m_hRectZ;
+
     QVariantList m_colors;
     float m_lineWidth;
     Plot2DBaseTransformNode m_transform;

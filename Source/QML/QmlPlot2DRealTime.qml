@@ -21,6 +21,12 @@ Rectangle {
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
 
+    property alias xAbsoluteMax: plotter.xAbsoluteMax
+    property alias xAbsoluteMin: plotter.xAbsoluteMin
+
+    property alias yAbsoluteMax: plotter.yAbsoluteMax
+    property alias yAbsoluteMin: plotter.yAbsoluteMin
+
     property alias plotColors: plotter.trackColors
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
     property color borderColor: "black"
