@@ -1,17 +1,23 @@
 import QtQuick 2.0
 import MPlotModule 1.0
-<<<<<<< local
-=======
-//import MPlotModule 1.0
->>>>>>> other
 import "Tools"
+//da decommentare per debug con Test
+//import QuickRealTimeGraph 1.0
 Rectangle {
 
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
-
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
+
+    property alias xAbsoluteMax: value
+
+    property alias xAbsoluteMax: plotter.xAbsoluteMax
+    property alias xAbsoluteMin: plotter.xAbsoluteMin
+    property alias yAbsoluteMax: plotter.yAbsoluteMax
+    property alias yAbsoluteMin: plotter.yAbsoluteMin
+
+    property bool drawed:false
 
     property alias plotColors: plotter.trackColors
     property color backgroundColor: Qt.rgba(0.1,0.1,0.1)
@@ -92,15 +98,23 @@ Rectangle {
     property real leftMargin: 70
     property real rightMargin: 100
 
+    property real zoomSpeed:300
+
     id: bkgItem
 
     color: backgroundColor
     border.color: borderColor
     border.width: 1
 
+//    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+//    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
+
     function draw(a)
     {
         plotter.drawP(a)
+        drawed=true
     }
 
     Rectangle{
@@ -190,8 +204,8 @@ Rectangle {
         anchors.left: parent.left
         major:xGridLines
         minor:xSubGridLines
-        max: (plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-        min: (plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+        max: plotter.xMax
+        min: plotter.xMin
     }
 
     PlotGrid2D{ //X AXIS NOTECHES
@@ -260,66 +274,94 @@ Rectangle {
             anchors.fill: parent
             anchors.margins: 2
             clip: true
+            xMax: bkgItem.xMax
+            xMin: bkgItem.xMin
+            yMax: bkgItem.yMax
+            yMin: bkgItem.yMin
+
+            zoomR: zoomer.zoomR
         }
+        MZoomer{
+            id:zoomer
+            anchors.fill:rCenter
+
+            onZoomWheelM:{
+                var xSpan=bkgItem.xMax-bkgItem.xMin
+                var ySpan=bkgItem.yMax-bkgItem.yMin
+
+                plotter.xMax=bkgItem.xMax+xSpan/10
+                plotter.xMin=bkgItem.xMin-xSpan/10
+                plotter.yMax=bkgItem.yMax+ySpan/10
+                plotter.yMin=bkgItem.yMax+ySpan/10
+            }
+            onZoomWheelP:{
+                var xSpan=bkgItem.xMax-bkgItem.xMin
+                var ySpan=bkgItem.yMax-bkgItem.yMin
+
+                plotter.xMax=bkgItem.xMax-xSpan/10
+                plotter.xMin=bkgItem.xMin+xSpan/10
+                plotter.yMax=bkgItem.yMax-ySpan/10
+                plotter.yMin=bkgItem.yMin+ySpan/10
+            }
+
+            onClicked: rCenter.focus=true
+        }
+        Keys.onPressed: {
+            console.log(event.key)
+            switch(event.key)
+            {
+            case Qt.Key_Z:zoomer.state="zooming";break;
+            }
+
+        }
+
     }
-<<<<<<< local
     
-=======
-    MCursor{
-        id:h1
-        ori:"Y"
-        min:rCenter.y
-        max:rCenter.height+rCenter.y
-        lineW:rCenter.width
-        anchors.left:rCenter.left
-        numero:1
-        opacity: 1
-        vMax: plotter.yMax
-        vMin: plotter.yMin
->>>>>>> other
 
-<<<<<<< local
-MXYCursor{
-=======
+
+    MCursorX
+    {
+        min:rCenter.x
+        max:rCenter.x+rCenter.width
+        lineW: rCenter.height
+        vMax:plotter.xMax
+        vMin:plotter.xMin
+        colore:"yellow"
+        anchors.bottom: rCenter.bottom
     }
 
+    MCursorY
+    {
+        min:rCenter.y
+        max:rCenter.y+rCenter.height
+        lineW: rCenter.width
+        vMax:plotter.yMax
+        vMin:plotter.yMin
+        colore:"green"
+        anchors.left: rCenter.left
+    }
 
-    MCursor{
->>>>>>> other
+    MXYCursor{
         id:v1
-<<<<<<< local
-        spanX:rCenter.width
-        spanY:rCenter.height
+
+        dragXmin: 0
+        dragXmax: 100
+        dragYmin: rCenter.y
+        dragYmax: rCenter.y+rCenter.height
 
         lineWX:rCenter.height
         lineWY:rCenter.width
- 
+
         vMaxX: plotter.xMax
         vMinX: plotter.xMin
         vMaxY: plotter.yMax
         vMinY: plotter.yMin
-=======
-        ori:"X"
-        min:rCenter.x
-        max:rCenter.width+rCenter.x
-        lineW:rCenter.height
-        anchors.bottom:rCenter.bottom
-        numero:1
-        opacity: 1
-        vMax: plotter.xMax
-        vMin: plotter.xMin
->>>>>>> other
-        colore:"yellow"
-<<<<<<< local
+        colore:"red"
         
         anchors.bottom: rCenter.bottom
         anchors.left: rCenter.left
-     }
-    
-=======
-        x:100
     }
->>>>>>> other
+    
 
 
 

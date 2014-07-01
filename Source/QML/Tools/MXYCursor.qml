@@ -22,6 +22,9 @@ Rectangle {
     property string colore: "red"
     property alias vPx: curX.valPer
     property alias vPy: curY.valPer
+    property alias valueX:curX.value
+    property alias valueY:curY.value
+
 
     color:"transparent"
 
@@ -69,8 +72,8 @@ Rectangle {
 
         Component.onCompleted:
         {
-        x=lineWY/2-cross.height/2
-        y=curXY.height-lineWX/2-cross.height/2
+        x=lineWY*curX.valPer-cross.height/2
+        y=curXY.height-lineWX*curY.valPer-cross.height/2
         }
         color:curXY.colore
         opacity: 0.3
@@ -88,7 +91,8 @@ Rectangle {
             drag.maximumX: curXY.lineWY-cross.width/2
             drag.minimumY: curXY.height-curXY.lineWX-cross.height/2
             drag.maximumY: curXY.height-cross.height/2
-
+            onEntered: curX.showPopUp()
+            onExited: curX.hidePopUp()
             onPressed: {
                 cross.focus=true;
                 curX.moving=true;
@@ -97,6 +101,7 @@ Rectangle {
                 curY.selected=true;
             }
             onReleased: {curX.moving=false;curY.moving=false;}
+            hoverEnabled: true
         }
 
 
