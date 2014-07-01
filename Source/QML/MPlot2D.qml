@@ -279,10 +279,7 @@ Rectangle {
             yMax: bkgItem.yMax
             yMin: bkgItem.yMin
 
-            xOriZ: zoomer.xOri
-            yOriZ: zoomer.yOri
-            wRectZ: zoomer.wRecZ
-            hRectZ: zoomer.hRecZ
+            zoomR: zoomer.zoomR
         }
         MZoomer{
             id:zoomer

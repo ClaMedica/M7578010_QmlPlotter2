@@ -2,10 +2,8 @@ import QtQuick 2.0
 
 Rectangle {
     id:rootZoom
-    property int xOri:0
-    property int yOri:0
-    property int wRecZ:0
-    property int hRecZ:0
+
+    property Rectangle zoomR: zoomRect
     property int xClick:0
     property int yClick:0
     property bool moving:false
@@ -42,8 +40,8 @@ Rectangle {
             if(rootZoom.state==="zooming")
             {
 
-                xOri=zoomArea.mouseX;
-                yOri=zoomArea.mouseY;
+                zoomRect.x=zoomArea.mouseX;
+                zoomRect.y=zoomArea.mouseY;
             }
         }
         onClicked: {rootZoom.clicked();rootZoom.state="idle";}
@@ -52,28 +50,24 @@ Rectangle {
             if(rootZoom.state==="zooming")
             {
 
-                var w=zoomArea.mouseX-xOri
-                var h=zoomArea.mouseY-yOri
-                wRecZ=Math.abs(w)
-                hRecZ=Math.abs(h)
+                var w=zoomArea.mouseX-zoomRect.x
+                var h=zoomArea.mouseY-zoomRect.y
+                zoomRect.width=Math.abs(w)
+                zoomRect.height=Math.abs(h)
 
                 if(w<0)
                     zoomRect.x=zoomArea.mouseX
-                else
-                    zoomRect.x=xOri
+
                 if(h<0)
                     zoomRect.y=zoomArea.mouseY
-                else
-                    zoomRect.y=yOri
+
                 zoomRect.visible=true;
             }
 
             if(rootZoom.state==="moving")
             {
-                wRecZ=rootZoom.width
-                hRecZ=rootZoom.height
-                xOri=-(zoomArea.mouseX-xClick)
-                yOri=-(zoomArea.mouseY-yClick)
+                zoomRect.x=-(zoomArea.mouseX-xClick)
+                zoomRect.y=-(zoomArea.mouseY-yClick)
                 xClick=zoomArea.mouseX
                 yClick=zoomArea.mouseY
                 rootZoom.move();
@@ -107,10 +101,6 @@ Rectangle {
     ]
     Rectangle{
         id:zoomRect
-        x:xOri
-        y:yOri
-        width: wRecZ
-        height: hRecZ
         color:"transparent"
         border.width: 2
         border.color: "white"

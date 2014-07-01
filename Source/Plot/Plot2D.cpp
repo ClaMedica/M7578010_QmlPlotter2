@@ -152,39 +152,12 @@ void Plot2DAbstarct::setYAbsoluteMin( float __f )
     }
 }
 
-void Plot2DAbstarct::setXOriZ( float __f )
+void Plot2DAbstarct::setZoomR(QRectF __zoomR)
 {
-    if(__f != m_xOriZ)
+    if(__zoomR != m_zoomR)
     {
-        m_xOriZ = __f;
-        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
-    }
-}
-
-void Plot2DAbstarct::setYOriZ( float __f )
-{
-    if(__f != m_yOriZ)
-    {
-        m_yOriZ = __f;
-        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
-    }
-}
-
-void Plot2DAbstarct::setWRectZ( float __f )
-{
-    if(__f != m_wRectZ)
-    {
-        m_wRectZ = __f;
-        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
-    }
-}
-
-void Plot2DAbstarct::setHRectZ( float __f )
-{
-    if(__f != m_hRectZ)
-    {
-        m_hRectZ = __f;
-        calculateMaxMin(m_xOriZ, m_yOriZ, m_wRectZ, m_hRectZ);
+        m_zoomR = __zoomR;
+        calculateMaxMin(m_zoomR.x(), m_zoomR.y(), m_zoomR.width(), m_zoomR.height());
     }
 }
 

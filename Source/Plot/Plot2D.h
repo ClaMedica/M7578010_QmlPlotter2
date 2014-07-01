@@ -26,10 +26,7 @@ class Plot2DAbstarct : public QQuickItem
     Q_PROPERTY( float yAbsoluteMax READ yAbsoluteMax WRITE setYAbsoluteMax NOTIFY limitsChanged)
     Q_PROPERTY( float yAbsoluteMin READ yAbsoluteMin WRITE setYAbsoluteMin NOTIFY limitsChanged)
 
-    Q_PROPERTY( float xOriZ READ xOriZ WRITE setXOriZ NOTIFY limitsChanged)
-    Q_PROPERTY( float yOriZ READ yOriZ WRITE setYOriZ NOTIFY limitsChanged)
-    Q_PROPERTY( float wRectZ READ yMax WRITE setWRectZ NOTIFY limitsChanged)
-    Q_PROPERTY( float hRectZ READ yMin WRITE setWRectZ NOTIFY limitsChanged)
+    Q_PROPERTY( QRectF zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)
 
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( float lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
@@ -63,19 +60,8 @@ public:
     float yAbsoluteMin() const { return m_yAbsoluteMin; }
     void setYAbsoluteMin( float __f );
 
-
-    float xOriZ() const { return m_xOriZ; }
-    void setXOriZ( float __f );
-
-    float yOriZ() const { return m_yOriZ; }
-    void setYOriZ( float __f );
-
-    float wRectZ() const { return m_wRectZ; }
-    void setWRectZ( float __f );
-
-    float hRectZ() const { return m_hRectZ; }
-    void setHRectZ( float __f );
-
+    QRectF zoomR(){return m_zoomR;}
+    void setZoomR(QRectF __zoomR);
 
     QVariantList trackColors() const { return m_colors; }
     void setTrackColors( const QVariantList & __colors );
@@ -113,10 +99,7 @@ protected:
     qreal m_yAbsoluteMax;
     qreal m_yAbsoluteMin;
 
-    qreal m_xOriZ;
-    qreal m_yOriZ;
-    qreal m_wRectZ;
-    qreal m_hRectZ;
+    QRectF m_zoomR;
 
     QVariantList m_colors;
     float m_lineWidth;
