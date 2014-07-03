@@ -97,6 +97,11 @@ Rectangle {
     property real rightMargin: 100
 
     property real zoomSpeed:300
+    property var markerItems:[
+        "Marker 1",1,0,0,"red",
+        "Marker 2",2,1,1,"green",
+        "Marker 3",7,2,0,"blue"
+    ]
 
     id: bkgItem
 
@@ -270,18 +275,31 @@ Rectangle {
             clip: true
             zoomR: zoomer.zoomR
 
+
+
+        }
+        MMarker{
+            id:mark
+            anchors.fill: parent
+            anchors.margins: 2
+            items:bkgItem.markerItems
+            vMax:plotter.xMax
+            vMin:plotter.xMin
+        }
         MZoomer{
             id:zoomer
             anchors.fill:parent
+            anchors.margins: 2
             onClicked: parent.focus=true
+            state: "idle"
             zoomR: [
                 parent.x,
                 parent.y,
                 parent.width,
                 parent.height,
             ]
+            zoomInc: 50
 
-        }
         }
         Keys.onPressed: {
 
@@ -294,57 +312,49 @@ Rectangle {
         }
 
     }
-    
-
-
-    MCursorX
-    {
-        min:rCenter.x
-        max:rCenter.x+rCenter.width
-        lineW: rCenter.height
-        vMax:plotter.xMax
-        vMin:plotter.xMin
-        colore:"yellow"
-        anchors.bottom: rCenter.bottom
-        value:0
-    }
-
-    MCursorY
-    {
-        min:rCenter.y
-        max:rCenter.y+rCenter.height
-        lineW: rCenter.width
-        vMax:plotter.yMax
-        vMin:plotter.yMin
-        colore:"green"
-        anchors.left: rCenter.left
-    }
-
-    MXYCursor{
-        id:v1
-
-        dragXmin: 0
-        dragXmax: 100
-        dragYmin: rCenter.y
-        dragYmax: rCenter.y+rCenter.height
-
-        lineWX:rCenter.height
-        lineWY:rCenter.width
-
-        vMaxX: plotter.xMax
-        vMinX: plotter.xMin
-        vMaxY: plotter.yMax
-        vMinY: plotter.yMin
-        colore:"red"
-        
-        anchors.bottom: rCenter.bottom
-        anchors.left: rCenter.left
-    }
-    
-
-
-
-
-
 
 }
+
+//    MCursorX
+//    {
+//        min:rCenter.x
+//        max:rCenter.x+rCenter.width
+//        lineLength: rCenter.height
+//        vMax:plotter.xMax
+//        vMin:plotter.xMin
+//        colore:"yellow"
+//        anchors.bottom: rCenter.bottom
+//        value:0
+//    }
+
+//    MCursorY
+//    {
+//        min:rCenter.y
+//        max:rCenter.y+rCenter.height
+//        lineLength: rCenter.width
+//        vMax:plotter.yMax
+//        vMin:plotter.yMin
+//        colore:"green"
+//        anchors.left: rCenter.left
+//    }
+
+//    MXYCursor{
+//        id:v1
+
+//        dragXmin: 0
+//        dragXmax: 100
+//        dragYmin: rCenter.y
+//        dragYmax: rCenter.y+rCenter.height
+
+//        lineLengthX:rCenter.height
+//        lineLengthY:rCenter.width
+
+//        vMaxX: plotter.xMax
+//        vMinX: plotter.xMin
+//        vMaxY: plotter.yMax
+//        vMinY: plotter.yMin
+//        colore:"red"
+
+//        anchors.bottom: rCenter.bottom
+//        anchors.left: rCenter.left
+//    }

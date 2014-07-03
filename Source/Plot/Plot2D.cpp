@@ -220,41 +220,46 @@ void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRect
     yMax=((1.0-(__yOriZ / m_transform.height())) * ySpan) + m_transform.yMin();
     yMin=((1.0-(__yOriZ + __hRectZ) / m_transform.height()) * ySpan) + m_transform.yMin();
 
-    if(xMin<m_xAbsoluteMin)
+    if(xMin<=m_xAbsoluteMin && xMax<=m_xAbsoluteMax)
     {
         xMin=m_xAbsoluteMin;
-        xMax=xMin+xSpan;
+        if(__wRectZ==m_transform.width())
+            xMax=xMin+xSpan;
     }
 
-    if(xMax>m_xAbsoluteMax)
+    if(xMax>=m_xAbsoluteMax && xMin>=m_xAbsoluteMin)
     {
         xMax=m_xAbsoluteMax;
-        xMin=xMax-xSpan;
+        if(__wRectZ==m_transform.width())
+            xMin=xMax-xSpan;
     }
 
-    if(yMin<m_yAbsoluteMin)
+    if(yMin<m_yAbsoluteMin )
     {
         yMin=m_yAbsoluteMin;
-        yMax=yMin+ySpan;
+        if(__hRectZ==m_transform.height())
+            yMax=yMin+ySpan;
     }
 
     if(yMax>m_yAbsoluteMax)
     {
         yMax=m_yAbsoluteMax;
-        yMin=yMax-ySpan;
+        if(__hRectZ==m_transform.height())
+            yMin=yMax-ySpan;
     }
+
 
     if(xMax!=m_xMax || xMin!=m_xMin || yMax!=m_yMax || yMin!=m_yMin)
     {
-    m_xMax = xMax;
-    m_xMin = xMin;
-    m_yMax = yMax;
-    m_yMin = yMin;
-    emit limitsChanged();
+        m_xMax = xMax;
+        m_xMin = xMin;
+        m_yMax = yMax;
+        m_yMin = yMin;
+        emit limitsChanged();
     }
     //    xx+=__xOriZ;
     //    yy+=__yOriZ;
-    //    qDebug() <<"delta -> "<<xx<<yy;
+
     //    qDebug() <<"span -> "<<xSpan<<ySpan;
     //    qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
 

@@ -5,6 +5,7 @@
 #include "../Source/Plot/AxisSettings.h"
 #include "../Source/Plot/Tools/dcursor.h"
 #include "../Source/Libcpp/SampledSignals.h"
+
 #include <qqml.h>
 
 void QmlPlotterPlugin::registerTypes(const char *uri)
@@ -18,9 +19,7 @@ void QmlPlotterPlugin::registerTypes(const char *uri)
     qmlRegisterType<Plot2DStationary>(uri, 1, 0, "Plot2DStationary");
     qmlRegisterType<PlotGrid2D>(uri, 1, 0, "PlotGrid2D");
     qmlRegisterType<Plot2DAbstarct>(uri, 1, 0, "Plot2DAbstract");
-    qmlRegisterType<AxisSettings>(uri, 1, 0, "AxisSettings");
-
-
+    qmlRegisterType<AxisSettings>(uri, 1, 0, "AxisSettings");    
 }
 
 

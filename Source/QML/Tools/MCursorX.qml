@@ -9,54 +9,46 @@ Rectangle{
 
     property int min:  0
     property int max:  100
-    property int lineW: 100
-    property int numero: 1
-    property double vMin: 0
-    property double vMax: 1
+    property int lineLength: 100
+    property int number: 1
+    property real vMin: 0
+    property real vMax: 1
     property bool moving: false
     property bool lock:   false
     property string colore: "red"
-    property double valPer: 0
+    property real valPer: (x+arrow.width/2-min)/(max-min)
     property bool selected:false
     property string popUp: "Cursor 1"
     property bool enablePopUp: true
-    property double value:0
-    property bool created:false
+    property real defaultValue:0
+    property real value:0
+    property real realX:x+arrow.width/2
 
     color:"transparent"
 
+
+
     Component.onCompleted:
     {
-        console.log(root_cursor.value,valPer,vMax,vMin)
         focus=false
         selected=false
         animate()
     }
 
-    height:lineW+arrow.height+label.height
+    height:lineLength+arrow.height+label.height
     width:arrow.height
+    visible:(realX<min || realX>max)?false:true
+    onXChanged:value=(vMax-vMin)*((root_cursor.x+arrow.width/2)-min)/(max-min)+vMin
+    onVMaxChanged: updateX(value)
+    onVMinChanged: updateX(value)
 
-    function updateValue()
+    onDefaultValueChanged:updateX(root_cursor.defaultValue)
+
+    function updateX(v)
     {
-        value=(vMax-vMin)*((root_cursor.x+arrow.width/2)-min)/(max-min)+vMin
-        if(moving)
-            valPer=(x+arrow.width/2-min)/(max-min)
+        valPer=(v-vMin)/(vMax-vMin)
+        x=(max-min)*valPer-arrow.width/2+min
     }
-
-    onXChanged:updateValue()
-    onVMaxChanged: updateValue()
-    onVMinChanged: updateValue()
-//    onValueChanged:
-//    {
-//        if(created==false)
-//        {
-//            console.log("p",root_cursor.value,valPer,vMax,vMin)
-//            valPer=root_cursor.value/(vMax-vMin)
-//            x=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
-//            created=true
-//        }
-//    }
-
 
 
     onMaxChanged:x=valPer*(max-min)+min-arrow.width/2
@@ -81,7 +73,7 @@ Rectangle{
 
     Rectangle{
         id:linea
-        height:lineW
+        height:lineLength
         width:1
         anchors.bottom:root_cursor.bottom
         anchors.horizontalCenter: arrow.horizontalCenter
@@ -92,14 +84,13 @@ Rectangle{
     DCursor{
         id:arrow
         orientation: true
-        number:numero
         rotation: 270
         locked:lock
         colore:root_cursor.colore
         anchors.bottom:linea.top
         anchors.left: root_cursor.left
         height:20
-        width:20        
+        width:20
     }
 
     MouseArea{
@@ -120,13 +111,15 @@ Rectangle{
         drag.minimumX: min-arrow.width/2
         drag.maximumX: max-arrow.width/2
         onPressed: {root_cursor.focus=true;moving=true;selected=true}
-        onReleased: {moving=false}
+        onReleased: {moving=false;valPer=(root_cursor.x+arrow.width/2-min)/(max-min)}
         preventStealing: true
     }
     Rectangle{
         id:popRect
         anchors.top:linea.top
         anchors.left:linea.right
+        border.width: 3
+        border.color: lock?"red":"black"
         height:0
         width:0
         opacity:0
@@ -141,6 +134,7 @@ Rectangle{
             font.family: "Courier 10 Pitch"
             font.bold: true
             anchors.fill:parent
+            anchors.margins: popRect.border.width
             text:root_cursor.popUp
             wrapMode: Text.Wrap
 
@@ -162,8 +156,9 @@ Rectangle{
                 }
                 else
                 {
-                    popRect.width=popText.contentWidth<150?popText.contentWidth:150;
-                    popRect.height=popText.contentHeight;
+                    var bor=2*popRect.border.width
+                    popRect.width=popText.contentWidth<150?bor+popText.contentWidth:bor+150;
+                    popRect.height=2*popRect.border.width+popText.contentHeight;
                     popRect.opacity=1;
                 }
             }

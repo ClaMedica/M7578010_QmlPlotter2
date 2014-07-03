@@ -10,8 +10,8 @@ Rectangle{
 
     property int min:  0
     property int max:  100
-    property int lineW: 100
-    property int numero: 1
+    property int lineLength: 100
+    property int number: 1
     property double vMin: 0
     property double vMax: 1
     property bool moving: false
@@ -26,7 +26,7 @@ Rectangle{
     color:"transparent"
 
     height:arrow.height
-    width:lineW+arrow.width+label.width
+    width:lineLength+arrow.width+label.width
 
     function updateValue()
     {
@@ -80,7 +80,7 @@ Rectangle{
     Rectangle{
         id:linea
         height:1
-        width:lineW
+        width:lineLength
         anchors.left:root_cursor.left
         anchors.verticalCenter:root_cursor.verticalCenter
         color:arrow.colore
@@ -90,7 +90,6 @@ Rectangle{
     DCursor{
         id:arrow
         orientation: false
-        number:numero
         rotation: 0
         locked:lock
         colore:root_cursor.colore
