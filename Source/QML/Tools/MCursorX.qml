@@ -46,16 +46,16 @@ Rectangle{
     onXChanged:updateValue()
     onVMaxChanged: updateValue()
     onVMinChanged: updateValue()
-    onValueChanged:
-    {
-        if(created==false)
-        {
-            console.log("p",root_cursor.value,valPer,vMax,vMin)
-            valPer=root_cursor.value/(vMax-vMin)
-            x=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
-            created=true
-        }
-    }
+//    onValueChanged:
+//    {
+//        if(created==false)
+//        {
+//            console.log("p",root_cursor.value,valPer,vMax,vMin)
+//            valPer=root_cursor.value/(vMax-vMin)
+//            x=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
+//            created=true
+//        }
+//    }
 
 
 

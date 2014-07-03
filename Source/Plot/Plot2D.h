@@ -26,7 +26,7 @@ class Plot2DAbstarct : public QQuickItem
     Q_PROPERTY( float yAbsoluteMax READ yAbsoluteMax WRITE setYAbsoluteMax NOTIFY limitsChanged)
     Q_PROPERTY( float yAbsoluteMin READ yAbsoluteMin WRITE setYAbsoluteMin NOTIFY limitsChanged)
 
-    Q_PROPERTY( QRectF zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)
+    Q_PROPERTY( QVariantList zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)
 
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( float lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
@@ -60,8 +60,8 @@ public:
     float yAbsoluteMin() const { return m_yAbsoluteMin; }
     void setYAbsoluteMin( float __f );
 
-    QRectF zoomR(){return m_zoomR;}
-    void setZoomR(QRectF __zoomR);
+    QVariantList zoomR(){return m_zoomR;}
+    void setZoomR(QVariantList __zoomR);
 
     QVariantList trackColors() const { return m_colors; }
     void setTrackColors( const QVariantList & __colors );
@@ -99,7 +99,7 @@ protected:
     qreal m_yAbsoluteMax;
     qreal m_yAbsoluteMin;
 
-    QRectF m_zoomR;
+    QVariantList m_zoomR;
 
     QVariantList m_colors;
     float m_lineWidth;

@@ -3,16 +3,16 @@ import QtQuick 2.0
 Rectangle {
     id:rootZoom
 
-    property Rectangle zoomR: zoomRect
+    property var zoomR: [0,0,10,10]
     property int xClick:0
     property int yClick:0
     property bool moving:false
+    property int zoomInc:10
 
     signal clicked
     signal zoom
     signal move
-    signal zoomWheelP
-    signal zoomWheelM
+
     color:"transparent"
 
     state: "idle"
@@ -24,10 +24,11 @@ Rectangle {
 
         onWheel:
         {
+
             if(wheel.angleDelta.y>0)
-                rootZoom.zoomWheelP()
+                zoomR=[zoomInc,zoomInc,rootZoom.width-2*zoomInc,rootZoom.height-2*zoomInc]
             else
-                rootZoom.zoomWheelM()
+                zoomR=[-zoomInc,-zoomInc,rootZoom.width+2*zoomInc,rootZoom.height+2*zoomInc]
         }
 
         onPressed: {
@@ -36,13 +37,14 @@ Rectangle {
                 xClick=zoomArea.mouseX;
                 yClick=zoomArea.mouseY;
                 rootZoom.state="moving"
+                timMov.start()
             }
             if(rootZoom.state==="zooming")
             {
-
                 zoomRect.x=zoomArea.mouseX;
                 zoomRect.y=zoomArea.mouseY;
             }
+
         }
         onClicked: {rootZoom.clicked();rootZoom.state="idle";}
         onPositionChanged: {
@@ -64,23 +66,20 @@ Rectangle {
                 zoomRect.visible=true;
             }
 
-            if(rootZoom.state==="moving")
-            {
-                zoomRect.x=-(zoomArea.mouseX-xClick)
-                zoomRect.y=-(zoomArea.mouseY-yClick)
-                xClick=zoomArea.mouseX
-                yClick=zoomArea.mouseY
-                rootZoom.move();
-            }
+
+
         }
 
 
         onReleased: {
             if(rootZoom.state==="zooming"){
                 rootZoom.zoom();
-                rootZoom.state="moving"
                 zoomRect.visible=false
+                zoomR= [zoomRect.x,zoomRect.y,zoomRect.width,zoomRect.height]
             }
+            if(rootZoom.state==="moving")
+                timMov.stop()
+            rootZoom.state="idle"
         }
     }
 
@@ -99,10 +98,35 @@ Rectangle {
         }
 
     ]
+
+    Timer{
+        id:timMov
+        interval:30
+        onTriggered:
+        {
+
+            if( xClick!=zoomArea.mouseX || yClick!=zoomArea.mouseY  )
+            {
+                var xx=-(zoomArea.mouseX-xClick)
+                var yy=-(zoomArea.mouseY-yClick)
+                zoomR= [xx,yy,rootZoom.width,rootZoom.height]
+                xClick=zoomArea.mouseX
+                yClick=zoomArea.mouseY
+            }
+            timMov.start()
+
+
+        }
+    }
     Rectangle{
         id:zoomRect
         color:"transparent"
         border.width: 2
         border.color: "white"
+        x:0
+        y:0
+        width:zoomR[2]
+        height:zoomR[3]
+        visible:false
     }
 }

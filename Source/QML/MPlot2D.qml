@@ -10,8 +10,6 @@ Rectangle {
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
 
-    property alias xAbsoluteMax: value
-
     property alias xAbsoluteMax: plotter.xAbsoluteMax
     property alias xAbsoluteMin: plotter.xAbsoluteMin
     property alias yAbsoluteMax: plotter.yAbsoluteMax
@@ -106,10 +104,6 @@ Rectangle {
     border.color: borderColor
     border.width: 1
 
-//    Behavior on xMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-//    Behavior on xMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-//    Behavior on yMin {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
-//    Behavior on yMax {NumberAnimation { duration: zoomer.state==="moving"?0:zoomSpeed }}
 
     function draw(a)
     {
@@ -274,43 +268,27 @@ Rectangle {
             anchors.fill: parent
             anchors.margins: 2
             clip: true
-            xMax: bkgItem.xMax
-            xMin: bkgItem.xMin
-            yMax: bkgItem.yMax
-            yMin: bkgItem.yMin
-
             zoomR: zoomer.zoomR
-        }
+
         MZoomer{
             id:zoomer
-            anchors.fill:rCenter
+            anchors.fill:parent
+            onClicked: parent.focus=true
+            zoomR: [
+                parent.x,
+                parent.y,
+                parent.width,
+                parent.height,
+            ]
 
-            onZoomWheelM:{
-                var xSpan=bkgItem.xMax-bkgItem.xMin
-                var ySpan=bkgItem.yMax-bkgItem.yMin
-
-                plotter.xMax=bkgItem.xMax+xSpan/10
-                plotter.xMin=bkgItem.xMin-xSpan/10
-                plotter.yMax=bkgItem.yMax+ySpan/10
-                plotter.yMin=bkgItem.yMax+ySpan/10
-            }
-            onZoomWheelP:{
-                var xSpan=bkgItem.xMax-bkgItem.xMin
-                var ySpan=bkgItem.yMax-bkgItem.yMin
-
-                plotter.xMax=bkgItem.xMax-xSpan/10
-                plotter.xMin=bkgItem.xMin+xSpan/10
-                plotter.yMax=bkgItem.yMax-ySpan/10
-                plotter.yMin=bkgItem.yMin+ySpan/10
-            }
-
-            onClicked: rCenter.focus=true
+        }
         }
         Keys.onPressed: {
-            console.log(event.key)
+
             switch(event.key)
             {
             case Qt.Key_Z:zoomer.state="zooming";break;
+
             }
 
         }
@@ -328,6 +306,7 @@ Rectangle {
         vMin:plotter.xMin
         colore:"yellow"
         anchors.bottom: rCenter.bottom
+        value:0
     }
 
     MCursorY
