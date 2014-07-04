@@ -10,8 +10,8 @@ Rectangle {
     property int dragXmax:  100
     property int dragYmin:  0
     property int dragYmax:  100
-    property int lineWX: 100
-    property int lineWY: 100
+    property int lineLengthX: 100
+    property int lineLengthY: 100
     property int numero: 1
     property double vMinX:  0
     property double vMaxX:  1
@@ -34,13 +34,13 @@ Rectangle {
 
     MCursorX{
         id:curX
-        lineW: curXY.lineWX
-        numero: curXY.numero
+        lineLength: curXY.lineLengthX
+        number: curXY.numero
         lock:true
         colore:curXY.colore
         anchors.bottom:curXY.bottom
         min: 0
-        max: curXY.lineWY
+        max: curXY.lineLengthY
         vMin: vMinX
         vMax: vMaxX
 
@@ -49,20 +49,20 @@ Rectangle {
 
     MCursorY{
         id:curY
-        lineW: curXY.lineWY
-        numero: curXY.numero
+        lineLength: curXY.lineLengthY
+        number: curXY.numero
         lock:true
         colore:curXY.colore
         anchors.left:curXY.left
-        min: curXY.height-curXY.lineWX
+        min: curXY.height-curXY.lineLengthX
         max: curXY.height
         vMin: vMinY
         vMax: vMaxY
         anchors.verticalCenter: cross.verticalCenter
     }
 
-    onHeightChanged:cross.y=curX.height-(1-curY.valPer)*lineWX-cross.height/2
-    onWidthChanged:cross.x=curX.valPer*lineWY-cross.width/2
+    onHeightChanged:cross.y=curX.height-(1-curY.valPer)*lineLengthX-cross.height/2
+    onWidthChanged:cross.x=curX.valPer*lineLengthY-cross.width/2
 
     Rectangle{
         id:cross
@@ -72,8 +72,8 @@ Rectangle {
 
         Component.onCompleted:
         {
-        x=lineWY*curX.valPer-cross.height/2
-        y=curXY.height-lineWX*curY.valPer-cross.height/2
+        x=lineLengthY*curX.valPer-cross.height/2
+        y=curXY.height-lineLengthX*curY.valPer-cross.height/2
         }
         color:curXY.colore
         opacity: 0.3
@@ -88,8 +88,8 @@ Rectangle {
             drag.axis: "XandYAxis"
             drag.filterChildren: true
             drag.minimumX: 0-cross.width/2
-            drag.maximumX: curXY.lineWY-cross.width/2
-            drag.minimumY: curXY.height-curXY.lineWX-cross.height/2
+            drag.maximumX: curXY.lineLengthY-cross.width/2
+            drag.minimumY: curXY.height-curXY.lineLengthX-cross.height/2
             drag.maximumY: curXY.height-cross.height/2
             onEntered: curX.showPopUp()
             onExited: curX.hidePopUp()

@@ -7,17 +7,22 @@ ListModel {
     property int num:0
     property bool blo:false
     property string col:"red"
+    property bool vis:true
 
-    property int roleCount:5
+    property var strList:["mex","def","num","blo","col","vis"]
+	
+
+    property int roleCount:strList.length()
     function setProperty(role,value)
     {
         switch(role)
         {
-        case 0:mex=value;break;
-        case 1:def=value;break;
-        case 2:num=value;break;
-        case 3:blo=value;break;
-        case 4:col=value;break;
+        case "mex":mex=value;break;
+        case "def":def=value;break;
+        case "num":num=value;break;
+        case "blo":blo=value;break;
+        case "col":col=value;break;
+        case "vis":vis=value;break;
         default:console.log("Should not be Here!!!");break;
         }
 

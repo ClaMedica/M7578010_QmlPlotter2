@@ -102,6 +102,7 @@ Rectangle {
         "Marker 2",2,1,1,"green",
         "Marker 3",7,2,0,"blue"
     ]
+    readonly property var markerRoles:mark.markerRoles
 
     id: bkgItem
 

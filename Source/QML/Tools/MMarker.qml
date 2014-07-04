@@ -11,16 +11,14 @@ Rectangle{
 
     id:rootMarker
 
-    property var items:["Marker 1",1,0,0,"red","Marker 2",2,1,1,"green","Marker 3",7,2,0,"blue"]
-
-
+    property var items:["Marker 1",1,0,0,"red",1,"Marker 2",2,1,1,"green",1,"Marker 3",7,2,0,"blue",1]
 
     property real max:width
     property real min:0
     property real vMax:10
     property real vMin:0
     signal update
-
+    readonly property var markerRoles:element.strList
 
     color:"transparent"
 
@@ -47,7 +45,7 @@ Rectangle{
         for(var i=0;i<nItems;i++)
         {
             for(var j=0;j<element.roleCount;j++)
-                element.setProperty(j,items[j+i*element.roleCount])
+                element.setProperty(element.strList[j],items[j+i*element.roleCount])
 
             mod.append(element)
         }
@@ -83,6 +81,7 @@ Rectangle{
                 number: num
                 lock:   blo
                 colore: col
+                visible: vis
             }
         }
 
