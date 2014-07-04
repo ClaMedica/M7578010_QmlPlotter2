@@ -10,9 +10,8 @@ ListModel {
     property bool vis:true
 
     property var strList:["mex","def","num","blo","col","vis"]
-	
+    readonly property int roleCount:6
 
-    property int roleCount:strList.length()
     function setProperty(role,value)
     {
         switch(role)
