@@ -187,7 +187,7 @@ public:
 
 
 public slots:
-    void drawP(MTrack *__t);
+    void drawP(uint __tr);
     void updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update = true);
 
 protected:

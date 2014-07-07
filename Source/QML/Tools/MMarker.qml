@@ -11,7 +11,7 @@ Rectangle{
 
     id:rootMarker
 
-    property var items:["Marker 1",1,0,0,"red",1,"Marker 2",2,1,1,"green",1,"Marker 3",7,2,0,"blue",1]
+    property var items:["Marker 1",1,0,0,"red",1]
 
     property real max:width
     property real min:0
@@ -19,7 +19,7 @@ Rectangle{
     property real vMin:0
     signal update
     readonly property var markerRoles:element.strList
-
+    property var newmark:[0,0]
     color:"transparent"
 
 
@@ -32,11 +32,7 @@ Rectangle{
         return v
     }
 
-    MarkerModel{
-        id:element
-    }
-
-
+    MarkerModel{id:element}
 
     function addNewItems(it)
     {
@@ -47,45 +43,51 @@ Rectangle{
             for(var j=0;j<element.roleCount;j++)
                 element.setProperty(element.strList[j],items[j+i*element.roleCount])
 
-            mod.append(element)
+            var notFound=true
+            console.log(element.num)
+            for(var k=0;k<mod.count&&notFound;k++)
+                if(element.num===mod.get(k).num)
+                    notFound=false
+            if(notFound)
+                mod.append(element)
+            console.log("mod count - ",mod.count)
         }
     }
 
-        onItemsChanged: popola()
+    onItemsChanged: popola()
 
-        function popola()
-        {
-            mod.clear()
-            addNewItems(items)
-        }
-
-        ListModel{id:mod}
-
-
-
-        Repeater{
-            id:lista
-            model:mod
-            anchors.fill:rootMarker
-            MCursorX{
-                id:cur
-                max: rootMarker.max
-                min: rootMarker.min
-                vMax:rootMarker.vMax
-                vMin:rootMarker.vMin
-                lineLength:rootMarker.height
-                anchors.bottom: lista.bottom
-                //valori del modello
-                popUp:  mex
-                defaultValue: def
-                number: num
-                lock:   blo
-                colore: col
-                visible: vis
-            }
-        }
-
-
-
-
+    function popola()
+    {
+        mod.clear()
+        addNewItems(items)
     }
+
+    ListModel{id:mod;}
+
+    Repeater{
+        id:lista
+        model:mod
+        anchors.fill:rootMarker
+        MCursorX{
+            id:cur
+            max: rootMarker.max
+            min: rootMarker.min
+            vMax:rootMarker.vMax
+            vMin:rootMarker.vMin
+            lineLength:rootMarker.height
+            anchors.bottom: lista.bottom
+            //valori del modello
+            popUp:  mex
+            defaultValue: def
+            number: num
+            lock:   blo
+            colore: col
+            visible: vis
+            onValueChanged: newmark=[value,number]
+        }
+    }
+
+
+
+
+}

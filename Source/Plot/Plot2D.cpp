@@ -26,7 +26,7 @@
 #include <QSGFlatColorMaterial>
 #include <QDebug>
 
-
+int iteration=0;
 
 //------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------
@@ -73,6 +73,7 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DAbstarct::~Plot2DAbstarct()
 {
+    qDebug()<<"maleeeee";
     delete m_pxData;
     delete m_pyData;
     delete m_pDataLenght;
@@ -477,25 +478,13 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::drawP(MTrack *__t)
+void Plot2DStationary::drawP(uint __tr)
 {
+    //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
+    MTrack *__t=(MTrack*)__tr;
+    //qDebug()<<__t<<__t->p_xData<<__t->p_yData;
+    updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
 
-    if(m_pxData[__t->m_track]!=NULL)
-        delete m_pxData[__t->m_track];
-    if(m_pyData[__t->m_track]!=NULL)
-        delete m_pyData[__t->m_track];
-
-    m_pxData[__t->m_track]=new float[__t->m_dataLenght];
-    m_pyData[__t->m_track]=new float[__t->m_dataLenght];
-
-    for(uint i=0;i<__t->m_dataLenght;i++)
-    {
-        m_pxData[__t->m_track][i]=__t->p_xData[i];
-        m_pyData[__t->m_track][i]=__t->p_yData[i];
-    }
-    m_pDataLenght[__t->m_track]=__t->m_dataLenght;
-    update();
-    //updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
 }
 
 
@@ -513,13 +502,13 @@ void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDa
 
 QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
 {
+    //qDebug()<<"update"<<iteration++;
     if (m_dirty_top_node) {
-        qDebug()<<"cancello __oldNode";
+        //qDebug()<<"cancello __oldNode";
         delete __oldNode;
         __oldNode = 0;
         m_dirty_top_node = false;
     }
-
 
     XYPlotter *node = static_cast<XYPlotter*>(__oldNode);
     if (!node)
@@ -548,6 +537,7 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
         }
 
     }
+
     return node;
 }
 

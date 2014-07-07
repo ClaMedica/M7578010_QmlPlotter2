@@ -97,12 +97,9 @@ Rectangle {
     property real rightMargin: 100
 
     property real zoomSpeed:300
-    property var markerItems:[
-        "Marker 1",1,0,0,"red",
-        "Marker 2",2,1,1,"green",
-        "Marker 3",7,2,0,"blue"
-    ]
+    property alias markerItems:mark.items
     readonly property var markerRoles:mark.markerRoles
+    property var nMark:mark.newmark
 
     id: bkgItem
 
