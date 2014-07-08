@@ -23,7 +23,7 @@ Rectangle{
     property real defaultValue:0
     property real value:0
     property real realX:x+arrow.width/2
-
+    property bool deleteMe:false
     color:"transparent"
 
 
@@ -143,7 +143,7 @@ Rectangle{
 
     Timer{
         id:popTim
-        interval: 2000
+        interval: 1500
         onTriggered:
         {
             if(enablePopUp && moving==false)
@@ -184,6 +184,7 @@ Rectangle{
         case Qt.Key_Up:y=y-1;break;
         case Qt.Key_Down:y=y+1;break;
         case Qt.Key_Escape:root_cursor.focus=false;selected=false;break;
+        case Qt.Key_Delete:root_cursor.deleteMe=true;break;
         }
         moving=false;
     }

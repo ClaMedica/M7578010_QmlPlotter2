@@ -6,6 +6,7 @@ CONFIG += qt plugin
 TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule
 
+
 # Input
 SOURCES += \
     qmlplotter_plugin.cpp \

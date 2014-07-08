@@ -303,11 +303,13 @@ Rectangle {
 
             switch(event.key)
             {
+            case Qt.Key_H:zoomer.state="wheeling h";break;
             case Qt.Key_Z:zoomer.state="zooming";break;
-
+            case Qt.Key_V:zoomer.state="wheeling v";break;
             }
 
         }
+        Keys.onReleased: zoomer.state="idle"
 
     }
 

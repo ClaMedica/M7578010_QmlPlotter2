@@ -24,11 +24,28 @@ Rectangle {
 
         onWheel:
         {
+            switch(rootZoom.state)
+            {
+            case "idle":
+                if(wheel.angleDelta.y>0)
+                    zoomR=[zoomInc,zoomInc,rootZoom.width-2*zoomInc,rootZoom.height-2*zoomInc]
+                else
+                    zoomR=[-zoomInc,-zoomInc,rootZoom.width+2*zoomInc,rootZoom.height+2*zoomInc]
+                break;
+            case "wheeling h":
 
-            if(wheel.angleDelta.y>0)
-                zoomR=[zoomInc,zoomInc,rootZoom.width-2*zoomInc,rootZoom.height-2*zoomInc]
-            else
-                zoomR=[-zoomInc,-zoomInc,rootZoom.width+2*zoomInc,rootZoom.height+2*zoomInc]
+                if(wheel.angleDelta.y>0)
+                    zoomR=[zoomInc,0,rootZoom.width-2*zoomInc,rootZoom.height]
+                else
+                    zoomR=[-zoomInc,0,rootZoom.width+2*zoomInc,rootZoom.height]
+                break;
+            case "wheeling v":
+                if(wheel.angleDelta.y>0)
+                    zoomR=[0,zoomInc,rootZoom.width,rootZoom.height-2*zoomInc]
+                else
+                    zoomR=[0,-zoomInc,rootZoom.width,rootZoom.height+2*zoomInc]
+                break;
+            }
         }
 
         onPressed: {
@@ -91,6 +108,14 @@ Rectangle {
         State {
             name: "moving"
             PropertyChanges{target:zoomArea;cursorShape: Qt.ClosedHandCursor}
+        },
+        State {
+            name: "wheeling h"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.SizeHorCursor}
+        },
+        State {
+            name: "wheeling v"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.SizeVerCursor}
         },
         State {
             name: "idle"

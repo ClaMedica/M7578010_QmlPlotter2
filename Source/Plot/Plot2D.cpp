@@ -73,7 +73,6 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DAbstarct::~Plot2DAbstarct()
 {
-    qDebug()<<"maleeeee";
     delete m_pxData;
     delete m_pyData;
     delete m_pDataLenght;
@@ -208,12 +207,13 @@ void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRect
     float xSpan = m_transform.xMax() - m_transform.xMin();
     float ySpan = m_transform.yMax() - m_transform.yMin();
 
-    //    qDebug() <<"m_trasform -> "<<m_transform.xMax()
-    //            <<m_transform.xMin()
-    //           <<m_transform.yMax()
-    //          <<m_transform.yMin()
-    //         <<m_transform.width()
-    //        <<m_transform.height();
+
+//        qDebug() <<"m_trasform -> "<<m_transform.xMax()
+//                <<m_transform.xMin()
+//               <<m_transform.yMax()
+//              <<m_transform.yMin()
+//             <<m_transform.width()
+//            <<m_transform.height();
 
 
     xMin=((__xOriZ / m_transform.width()) * xSpan) + m_transform.xMin();
@@ -221,34 +221,42 @@ void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRect
     yMax=((1.0-(__yOriZ / m_transform.height())) * ySpan) + m_transform.yMin();
     yMin=((1.0-(__yOriZ + __hRectZ) / m_transform.height()) * ySpan) + m_transform.yMin();
 
-    if(xMin<=m_xAbsoluteMin && xMax<=m_xAbsoluteMax)
+    if(__wRectZ==m_transform.width()&&__hRectZ==m_transform.height())
     {
-        xMin=m_xAbsoluteMin;
-        if(__wRectZ==m_transform.width())
+        //mi sto muovendo quindi non sto zoomando e le distanze
+        //devono rimanere quelle
+        if(xMin<m_xAbsoluteMin && xMax<m_xAbsoluteMax)
+        {
+            xMin=m_xAbsoluteMin;
             xMax=xMin+xSpan;
-    }
+        }
 
-    if(xMax>=m_xAbsoluteMax && xMin>=m_xAbsoluteMin)
-    {
-        xMax=m_xAbsoluteMax;
-        if(__wRectZ==m_transform.width())
+        if(xMax>m_xAbsoluteMax && xMin>m_xAbsoluteMin)
+        {
+            xMax=m_xAbsoluteMax;
             xMin=xMax-xSpan;
-    }
+        }
 
-    if(yMin<m_yAbsoluteMin )
-    {
-        yMin=m_yAbsoluteMin;
-        if(__hRectZ==m_transform.height())
+        if(yMin<m_yAbsoluteMin && yMax<m_yAbsoluteMax)
+        {
+            yMin=m_yAbsoluteMin;
             yMax=yMin+ySpan;
-    }
+        }
 
-    if(yMax>m_yAbsoluteMax)
-    {
-        yMax=m_yAbsoluteMax;
-        if(__hRectZ==m_transform.height())
+        if(yMax>m_yAbsoluteMax && yMin>m_yAbsoluteMin)
+        {
+            yMax=m_yAbsoluteMax;
             yMin=yMax-ySpan;
+        }
     }
-
+    else
+    {
+        //sto zoomando quindi controllo di non sforare i massimi
+        if(xMin<m_xAbsoluteMin)xMin=m_xAbsoluteMin;
+        if(xMax>m_xAbsoluteMax)xMax=m_xAbsoluteMax;
+        if(yMin<m_yAbsoluteMin)yMin=m_yAbsoluteMin;
+        if(yMax>m_yAbsoluteMax)yMax=m_yAbsoluteMax;
+    }
 
     if(xMax!=m_xMax || xMin!=m_xMin || yMax!=m_yMax || yMin!=m_yMin)
     {
@@ -258,13 +266,10 @@ void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRect
         m_yMin = yMin;
         emit limitsChanged();
     }
-    //    xx+=__xOriZ;
-    //    yy+=__yOriZ;
-
-    //    qDebug() <<"span -> "<<xSpan<<ySpan;
-    //    qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
 
 
+//        qDebug() <<"span -> "<<xSpan<<ySpan;
+//        qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
 
 }
 //-------------------------------------------------------------------------------------------------------------------

@@ -2,8 +2,6 @@ import QtQuick 2.2
 import MPlotModule 1.0
 import "../../Plot/Models"
 
-
-
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
@@ -44,13 +42,14 @@ Rectangle{
                 element.setProperty(element.strList[j],items[j+i*element.roleCount])
 
             var notFound=true
-            console.log(element.num)
+
             for(var k=0;k<mod.count&&notFound;k++)
                 if(element.num===mod.get(k).num)
                     notFound=false
             if(notFound)
                 mod.append(element)
-            console.log("mod count - ",mod.count)
+//            console.log(element.num)
+//            console.log("mod count - ",mod.count)
         }
     }
 
@@ -83,7 +82,8 @@ Rectangle{
             lock:   blo
             colore: col
             visible: vis
-            onValueChanged: newmark=[value,number]
+            onValueChanged: newmark=[number,value]
+            onDeleteMeChanged: newmark=[number]
         }
     }
 

@@ -96,7 +96,6 @@ XYPlotter::~XYPlotter()
 {
     for(uint i = 0; i < m_maxTraks; i++)
     {
-        qDebug()<<"cancello pGeomNode";
         delete m_pGeomNode[i];
     }
      delete m_pGeomNode;
