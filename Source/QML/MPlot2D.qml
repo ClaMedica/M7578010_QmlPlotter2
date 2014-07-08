@@ -100,8 +100,9 @@ Rectangle {
     property alias markerItems:mark.items
     readonly property var markerRoles:mark.markerRoles
     property var nMark:mark.newmark
+    property bool enableZoom: true
 
-    id: bkgItem
+    id: rootPlot
 
     color: backgroundColor
     border.color: borderColor
@@ -118,27 +119,27 @@ Rectangle {
         id: rRightMargin
         color: "transparent"
         width: rightMargin
-        anchors.top: bkgItem.top
-        anchors.bottom: bkgItem.bottom
-        anchors.right: bkgItem.right
+        anchors.top: rootPlot.top
+        anchors.bottom: rootPlot.bottom
+        anchors.right: rootPlot.right
     }
 
     Rectangle{
         id: rTopMargin
         color: "transparent"
         height: topMargin
-        anchors.top: bkgItem.top
-        anchors.left: bkgItem.left
-        anchors.right: bkgItem.right
+        anchors.top: rootPlot.top
+        anchors.left: rootPlot.left
+        anchors.right: rootPlot.right
     }
 
     Rectangle{
         id: rLeftMargin
         color: "transparent"
         width: leftMargin
-        anchors.bottom: bkgItem.bottom
-        anchors.top: bkgItem.top
-        anchors.left: bkgItem.left
+        anchors.bottom: rootPlot.bottom
+        anchors.top: rootPlot.top
+        anchors.left: rootPlot.left
 
     }
 
@@ -146,9 +147,9 @@ Rectangle {
         id: rBottomMargin
         color: "transparent"
         height: bottomMargin
-        anchors.bottom: bkgItem.bottom
-        anchors.left: bkgItem.left
-        anchors.right: bkgItem.right
+        anchors.bottom: rootPlot.bottom
+        anchors.left: rootPlot.left
+        anchors.right: rootPlot.right
     }
 
     DVAxes{ //Y AXIS LABELS
@@ -280,7 +281,7 @@ Rectangle {
             id:mark
             anchors.fill: parent
             anchors.margins: 2
-            items:bkgItem.markerItems
+            items:rootPlot.markerItems
             vMax:plotter.xMax
             vMin:plotter.xMin
         }
@@ -290,6 +291,7 @@ Rectangle {
             anchors.margins: 2
             onClicked: parent.focus=true
             state: "idle"
+            enabled: rootPlot.enableZoom
             zoomR: [
                 parent.x,
                 parent.y,
