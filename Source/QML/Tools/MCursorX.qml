@@ -24,6 +24,7 @@ Rectangle{
     property real value:0
     property real realX:x+arrow.width/2
     property bool deleteMe:false
+    property bool deselectOnRelease:false
     color:"transparent"
 
 
@@ -111,7 +112,12 @@ Rectangle{
         drag.minimumX: min-arrow.width/2
         drag.maximumX: max-arrow.width/2
         onPressed: {root_cursor.focus=true;moving=true;selected=true}
-        onReleased: {moving=false;valPer=(root_cursor.x+arrow.width/2-min)/(max-min)}
+        onReleased: {
+            moving=false;
+            valPer=(root_cursor.x+arrow.width/2-min)/(max-min)
+            if(deselectOnRelease)
+                selected=false
+        }
         preventStealing: true
     }
     Rectangle{
