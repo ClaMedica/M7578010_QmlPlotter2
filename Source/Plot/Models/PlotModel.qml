@@ -2,6 +2,7 @@ import QtQuick 2.0
 import MPlotModule 1.0
 
 ListModel {
+    property string name:"Plot 1"
 
     property real xAbsoluteMax: 10
     property real xAbsoluteMin: 0
@@ -94,7 +95,7 @@ ListModel {
     //time cursor
     property bool enableTimeCursor:false
 
-    property var strList:["xAbsoluteMax","xAbsoluteMin","yAbsoluteMax","yAbsoluteMin",
+    property var strList:["name","xAbsoluteMax","xAbsoluteMin","yAbsoluteMax","yAbsoluteMin",
         "plotColors","gridLineColor","gridLineWidth","subGridLineColor","subGridLineWidth",
         "xGridLines","yGridLines","xSubGridLines","ySubGridLines","xNotchLenght",
         "xALFormat","xALDecimalsMaj","xALDecimalsMin","xALDateTimeformatMaj","xALDateTimeformatMin",
@@ -115,6 +116,7 @@ ListModel {
 
         switch(role)
         {
+        case "name":name=value;break
         case "xAbsoluteMax":xAbsoluteMax=value;break;
         case "xAbsoluteMin":xAbsoluteMin=value;break;
         case "yAbsoluteMax":yAbsoluteMax=value;break;
@@ -190,14 +192,6 @@ ListModel {
         case "rightMargin":rightMargin=value;break;
         case "zoomSpeed":zoomSpeed=value;break;
         case "enableTimeCursor":enableTimeCursor=value;break;
-//        case "":=value;break;
-//        case "":=value;break;
-//        case "":=value;break;
-//        case "":=value;break;
-//        case "":=value;break;
-
-
-
         default:console.log("Should not be Here!!!");break;
         }
 

@@ -7,6 +7,7 @@ import "../Plot/Models"
 //import QuickRealTimeGraph 1.0
 Rectangle {
 
+    property alias name: modP.name
     property var modello:[]
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
@@ -25,7 +26,7 @@ Rectangle {
     property var nMark:mark.newmark
 
     //time cursor
-    property alias currentTime:curTime.defaultValue
+    property alias currentTime:curTime.value
 
     id: rootPlot
 
@@ -303,12 +304,11 @@ Rectangle {
             lineLength: rCenter.height
             vMax:plotter.xMax
             vMin:plotter.xMin
-            colore:"green"
             anchors.bottom: rCenter.bottom            
             visible: modP.enableTimeCursor
-            popUp: "Time"
             deselectOnRelease: true
             onValueChanged: if(curTime.selected)rootPlot.currentTime=value
+            modello:["colore","green","poUp","Time"]
         }
         MMarker{
             id:mark

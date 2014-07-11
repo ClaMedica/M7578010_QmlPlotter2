@@ -9,7 +9,7 @@ Rectangle{
 
     id:rootMarker
 
-    property var items:["Marker 1",1,0,0,"red",1]
+    property var items:["$Mark","Marker 1",1,0,0,"red",1,"&Mark"]
 
     property real max:width
     property real min:0
@@ -18,12 +18,14 @@ Rectangle{
     signal update
     readonly property var markerRoles:element.strList
     property var newmark:[0,0]
+    property real markerNumber
     color:"transparent"
 
 
 
     Component.onCompleted:complete.start(10)
     Timer{id:complete;onTriggered: popola()}
+
 
     function getItem(it,index,field)
     {
@@ -33,25 +35,41 @@ Rectangle{
 
     MarkerModel{id:element}
 
-    function addNewItems(it)
+    function modify(it)
     {
-        //è necessario ordinare gli elementi
-        var nItems=it.length/element.roleCount
-
-        for(var i=0;i<nItems;i++)
+        if(it.length>0)
         {
-            for(var j=0;j<element.roleCount;j++)
-                element.setProperty(element.strList[j],items[j+i*element.roleCount])
 
-            var notFound=true
+            /*c'è qualcosa dentro p
 
-            for(var k=0;k<mod.count&&notFound;k++)
-                if(element.num===mod.get(k).num)
-                    notFound=false
-            if(notFound)
-                mod.append(element)
-//            console.log(element.num)
-//            console.log("mod count - ",mod.count)
+            allora la lista di elementi è costruita in modo tale che
+            i parametri di ogni marker sono contenuti tra i tag $Mark e &Mark
+
+            */
+
+            var l=[]
+            var index=0
+            var markerIndex=0
+
+            for(var i=0;i<it.length;i++)
+            {
+                if(it[i]==="$Mark")
+                {
+                    l=[];
+                    index=0;
+                    continue;
+                }
+                if(it[i]==="&Mark")
+                {
+                    console.log(i,markerIndex)
+                    lista.itemAt(markerIndex).modello=l
+                    markerIndex++
+                    continue
+                }
+                //inizia la lettura
+                l[index]=it[i]
+                index++
+            }
         }
     }
 
@@ -59,17 +77,23 @@ Rectangle{
 
     function popola()
     {
-        mod.clear()
-        addNewItems(items)
+        markerNumber=0
+        console.log("popolaMarker",items)
+        for(var i=0;i<items.length;i++)
+            if(items[i]==="$Mark")
+                markerNumber++
+        console.log("popolato")
+        modify(items);
     }
 
-    ListModel{id:mod;}
+
 
     Repeater{
         id:lista
-        model:mod
+        model:markerNumber
         anchors.fill:rootMarker
-        MCursorX{
+        delegate:
+            MCursorX{
             id:cur
             max: rootMarker.max
             min: rootMarker.min
@@ -78,12 +102,6 @@ Rectangle{
             lineLength:rootMarker.height
             anchors.bottom: lista.bottom
             //valori del modello
-            popUp:  mex
-            defaultValue: def
-            number: num
-            lock:   blo
-            colore: col
-            visible: vis
             onValueChanged: newmark=[number,value]
             onDeleteMeChanged: newmark=[number]
         }

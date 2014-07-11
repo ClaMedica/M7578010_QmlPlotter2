@@ -1,33 +1,47 @@
 import QtQuick 2.2
 import MPlotModule 1.0
+import "../../Plot/Models"
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
 Rectangle{
 
-    id:root_cursor
+    id:rootCursor
 
+    property var modello:[]
     property int min:  0
     property int max:  100
     property int lineLength: 100
-    property int number: 1
     property real vMin: 0
     property real vMax: 1
     property bool moving: false
-    property bool lock:   false
-    property string colore: "red"
     property real valPer: (x+arrow.width/2-min)/(max-min)
     property bool selected:false
-    property string popUp: "Cursor 1"
     property bool enablePopUp: true
-    property real defaultValue:0
     property real value:0
     property real realX:x+arrow.width/2
     property bool deleteMe:false
     property bool deselectOnRelease:false
+    property alias number:modM.number
+
     color:"transparent"
 
+    MarkerModel{
+        id:modM
+        onDefaultValueChanged:updateX(modM.defaultValue)
+    }
 
+    onModelloChanged:
+    {
+        //questo modello carica una stringa composta dalla role e poi dal valore
+
+        if(modello.length%2===0 && modello.length>=2)
+        {
+        for(var i=0;i<modello.length;i+=2)
+            modM.setProperty(modello[i],modello[i+1])
+        //console.log(modello,modM.xAbsoluteMin,rootCursor)
+        }
+    }
 
     Component.onCompleted:
     {
@@ -39,11 +53,10 @@ Rectangle{
     height:lineLength+arrow.height+label.height
     width:arrow.height
     visible:(realX<min || realX>max)?false:true
-    onXChanged:value=(vMax-vMin)*((root_cursor.x+arrow.width/2)-min)/(max-min)+vMin
+    onXChanged:value=(vMax-vMin)*((rootCursor.x+arrow.width/2)-min)/(max-min)+vMin
     onVMaxChanged: updateX(value)
     onVMinChanged: updateX(value)
 
-    onDefaultValueChanged:updateX(root_cursor.defaultValue)
 
     function updateX(v)
     {
@@ -76,20 +89,18 @@ Rectangle{
         id:linea
         height:lineLength
         width:1
-        anchors.bottom:root_cursor.bottom
+        anchors.bottom:rootCursor.bottom
         anchors.horizontalCenter: arrow.horizontalCenter
-        color:arrow.colore
+        color:modM.colore
         opacity: 1
     }
 
     DCursor{
-        id:arrow
-        orientation: true
-        rotation: 270
-        locked:lock
-        colore:root_cursor.colore
+        id:arrow        
+        rotation: 270        
+        colore:modM.colore
         anchors.bottom:linea.top
-        anchors.left: root_cursor.left
+        anchors.left: rootCursor.left
         height:20
         width:20
     }
@@ -105,16 +116,16 @@ Rectangle{
     MouseArea{
         id:mouseCursor
         anchors.fill:arrow
-        enabled: !arrow.locked
-        drag.target: root_cursor
+        enabled: !modM.lock
+        drag.target: rootCursor
         drag.axis: "XAxis"
         drag.filterChildren: true
         drag.minimumX: min-arrow.width/2
         drag.maximumX: max-arrow.width/2
-        onPressed: {root_cursor.focus=true;moving=true;selected=true}
+        onPressed: {rootCursor.focus=true;moving=true;selected=true}
         onReleased: {
             moving=false;
-            valPer=(root_cursor.x+arrow.width/2-min)/(max-min)
+            valPer=(rootCursor.x+arrow.width/2-min)/(max-min)
             if(deselectOnRelease)
                 selected=false
         }
@@ -136,12 +147,12 @@ Rectangle{
         clip:true
         Text{
             id:popText
-            color:root_cursor.colore
+            color:modM.colore
             font.family: "Courier 10 Pitch"
             font.bold: true
             anchors.fill:parent
             anchors.margins: popRect.border.width
-            text:root_cursor.popUp
+            text:modM.popUp
             wrapMode: Text.Wrap
 
         }
@@ -178,7 +189,7 @@ Rectangle{
         font.bold: true
         anchors.bottom:arrow.top
         anchors.horizontalCenter: arrow.horizontalCenter
-        text:root_cursor.value.toFixed(2)
+        text:rootCursor.value.toFixed(2)
     }
 
     Keys.onPressed: {
@@ -189,8 +200,8 @@ Rectangle{
         case Qt.Key_Right:x=x+1;break;
         case Qt.Key_Up:y=y-1;break;
         case Qt.Key_Down:y=y+1;break;
-        case Qt.Key_Escape:root_cursor.focus=false;selected=false;break;
-        case Qt.Key_Delete:root_cursor.deleteMe=true;break;
+        case Qt.Key_Escape:rootCursor.focus=false;selected=false;break;
+        case Qt.Key_Delete:rootCursor.deleteMe=true;break;
         }
         moving=false;
     }

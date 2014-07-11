@@ -10,18 +10,27 @@ Rectangle{
 
     id:rootPlotStack
 
-    property var plotProp:["$Plot","xAbsoluteMax",30,"xAbsoluteMin",0,"&Plot",
-                            "$Plot","xAbsoluteMax",10,"xAbsoluteMin",7,"&Plot"]
+    property var plotProp:["$Plot","name","doppler","xAbsoluteMax",30,"xAbsoluteMin",0,"&Plot",
+                            "$Plot","name","acc","xAbsoluteMax",10,"xAbsoluteMin",7,"&Plot"]
     property int plotNumber
+    property var markers:["$MarkGroup","doppler",
+                          "$Mark","number",1,"&Mark",
+                          "$Mark","defaultValue",1,"number",2,"&Mark",
+                          "&MarkGroup",
+                          "$MarkGroup","acc",
+                                  "$Mark","number",1,"&Mark",
+                                  "$Mark","defaultValue",2,"number",2,"&Mark",
+                                  "&MarkGroup",
+      ]
+    property var markNews:[]
 
     color:"transparent"
 
-    Component.onCompleted:{console.log("Plot stack completo");popola();}
+    Component.onCompleted:{popola();}
 
 
     function modify(p)
     {
-
         if(p.length>0)
         {
 
@@ -33,7 +42,6 @@ Rectangle{
             */
 
             var l=[]
-            var index=0
             var plotIndex=0
 
             for(var i=0;i<p.length;i++)
@@ -41,24 +49,59 @@ Rectangle{
                 if(p[i]==="$Plot")
                 {
                     l=[];
-                    index=0;
                     continue;
                 }
                 if(p[i]==="&Plot")
                 {
-                    console.log(i,plotIndex)
                     lista.itemAt(plotIndex).modello=l
                     plotIndex++
                     continue
                 }
                 //inizia la lettura
-                l[index]=p[i]
-                index++
+                l[l.length]=p[i]
+
+            }
+        }
+    }
+
+    function separateMarkers(p)
+    {
+        console.log("elaboro",p)
+        if(p.length>0)
+        {
+            var l=[]
+            var nome
+            for(var i=0;i<p.length;i++)
+            {
+                if(p[i]==="$MarkGroup")
+                {
+                    l=[];
+                     //leggo il nome del plot
+                    i++
+                    nome=p[i]
+                    continue;
+                }
+                if(p[i]==="&MarkGroup")
+                {
+                    for(var j=0;j<plotNumber;j++)
+                        if(lista.itemAt(j).name===nome)
+                        {
+                            console.log("invio",l)
+                            lista.itemAt(j).markerItems=l
+                        }
+
+                    continue
+                }
+
+                //inizio la lettura
+                l[l.length]=p[i]
+
             }
         }
     }
 
     onPlotPropChanged: popola()
+    onMarkersChanged: separateMarkers(markers)
 
     function popola()
     {
@@ -66,8 +109,8 @@ Rectangle{
         for(var i=0;i<plotProp.length;i++)
             if(plotProp[i]==="$Plot")
                 plotNumber++
-        console.log("popolato")
         modify(plotProp);
+        separateMarkers(markers)
     }
 
     Repeater{
@@ -81,7 +124,7 @@ Rectangle{
             y:index*rootPlotStack.height/plotNumber
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
-
+            onNMarkChanged: markNews=[index,nMark]
             //            markerItems:mngMar.markerList
             //            onMarkerItemsChanged:console.log(markerItems)
             //            onXMaxChanged:audioPlayer.endPos=xMax*1000
