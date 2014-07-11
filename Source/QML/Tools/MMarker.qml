@@ -22,7 +22,8 @@ Rectangle{
 
 
 
-    Component.onCompleted:popola()
+    Component.onCompleted:complete.start(10)
+    Timer{id:complete;onTriggered: popola()}
 
     function getItem(it,index,field)
     {
@@ -34,6 +35,7 @@ Rectangle{
 
     function addNewItems(it)
     {
+        //è necessario ordinare gli elementi
         var nItems=it.length/element.roleCount
 
         for(var i=0;i<nItems;i++)

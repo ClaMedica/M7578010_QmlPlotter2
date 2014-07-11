@@ -42,6 +42,8 @@ Rectangle {
     property real   opacityUOM:        1.0
     property int    unitOfMeasureRotation: 0
 
+    property real leftMargin:50
+    property real rightMargin:50
     //Proprietà dell'oggetto
     color:"transparent"
 

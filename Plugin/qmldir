@@ -3,7 +3,9 @@ MCursorX 1.0 ../QmlPlotter2/Source/QML/Tools/MCursorX.qml
 MCursorY 1.0 ../QmlPlotter2/Source/QML/Tools/MCursorY.qml
 MMarker 1.0 ../QmlPlotter2/Source/QML/Tools/MMarker.qml
 MPlot2D 1.0 ../QmlPlotter2/Source/QML/MPlot2D.qml
+MPlot2DStack 1.0 ../QmlPlotter2/Source/QML/MPlot2DStack.qml
 MXYCursor 1.0 ../QmlPlotter2/Source/QML/Tools/MXYCursor.qml
 MarkerModel 1.0 ../QmlPlotter2/Source/Plot/Models/MarkerModel.qml
+PlotModel 1.0 ../QmlPlotter2/Source/Plot/Models/PlotModel.qml
 plugin QmlPlotter
 
