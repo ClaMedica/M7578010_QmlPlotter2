@@ -483,7 +483,7 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::drawP(uint __tr)
+void Plot2DStationary::drawP(ulong __tr)
 {
     //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
     MTrack *__t=(MTrack*)__tr;

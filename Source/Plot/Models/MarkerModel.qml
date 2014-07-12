@@ -12,6 +12,7 @@ ListModel {
 
     function setProperty(role,value)
     {
+        //console.log("propChange",role,value)
         switch(role)
         {
         case "popUp":popUp=value;break;

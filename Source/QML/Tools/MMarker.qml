@@ -9,7 +9,7 @@ Rectangle{
 
     id:rootMarker
 
-    property var items:["$Mark","Marker 1",1,0,0,"red",1,"&Mark"]
+    property var items:["$Mark","popUp","Marker 1","color","green","&Mark"]
 
     property real max:width
     property real min:0
@@ -17,14 +17,16 @@ Rectangle{
     property real vMin:0
     signal update
     readonly property var markerRoles:element.strList
-    property var newmark:[0,0]
-    property real markerNumber
+    property var newmark:[]
+    property int newmarkNum:0
+    property real markerCount
+    property bool completed:false
     color:"transparent"
 
 
 
     Component.onCompleted:complete.start(10)
-    Timer{id:complete;onTriggered: popola()}
+    Timer{id:complete;onTriggered: {completed=true;popola()}}
 
 
     function getItem(it,index,field)
@@ -37,16 +39,9 @@ Rectangle{
 
     function modify(it)
     {
+        console.log("modify",it)
         if(it.length>0)
         {
-
-            /*c'è qualcosa dentro p
-
-            allora la lista di elementi è costruita in modo tale che
-            i parametri di ogni marker sono contenuti tra i tag $Mark e &Mark
-
-            */
-
             var l=[]
             var index=0
             var markerIndex=0
@@ -61,7 +56,6 @@ Rectangle{
                 }
                 if(it[i]==="&Mark")
                 {
-                    console.log(i,markerIndex)
                     lista.itemAt(markerIndex).modello=l
                     markerIndex++
                     continue
@@ -73,24 +67,26 @@ Rectangle{
         }
     }
 
-    onItemsChanged: popola()
+    onItemsChanged: if(completed)popola()
 
     function popola()
     {
-        markerNumber=0
-        console.log("popolaMarker",items)
+
+        markerCount=0
+        //console.log("popolaMarker",items)
         for(var i=0;i<items.length;i++)
             if(items[i]==="$Mark")
-                markerNumber++
-        console.log("popolato")
-        modify(items);
+                markerCount++
+        //console.log("popolato con ",markerCount," marker")
+        if(markerCount>0)
+            modify(items)
     }
 
 
 
     Repeater{
         id:lista
-        model:markerNumber
+        model:markerCount
         anchors.fill:rootMarker
         delegate:
             MCursorX{
@@ -102,8 +98,8 @@ Rectangle{
             lineLength:rootMarker.height
             anchors.bottom: lista.bottom
             //valori del modello
-            onValueChanged: newmark=[number,value]
-            onDeleteMeChanged: newmark=[number]
+            onValueChanged: if(completed){newmarkNum=number;newmark=["defaultValue",value];}
+            onDeleteMe: if(completed){newmark=[];newmarkNum=number}
         }
     }
 

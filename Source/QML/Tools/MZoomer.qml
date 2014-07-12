@@ -7,7 +7,7 @@ Rectangle {
     property int xClick:0
     property int yClick:0
     property bool moving:false
-    property int zoomInc:10
+    property real zoomInc:0.1
 
     signal clicked
     signal zoom
@@ -24,13 +24,16 @@ Rectangle {
 
         onWheel:
         {
+            var w=rootZoom.width
+            var h=rootZoom.height
+
             switch(rootZoom.state)
             {
             case "idle":
                 if(wheel.angleDelta.y>0)
-                    zoomR=[zoomInc,zoomInc,rootZoom.width-2*zoomInc,rootZoom.height-2*zoomInc]
+                    zoomR=[zoomInc*w,zoomInc*h,(1-2*zoomInc)*w,(1-2*zoomInc)*h]
                 else
-                    zoomR=[-zoomInc,-zoomInc,rootZoom.width+2*zoomInc,rootZoom.height+2*zoomInc]
+                    zoomR=[-zoomInc*w,-zoomInc*h,(1+2*zoomInc)*w,(1+2*zoomInc)*h]
                 break;
             case "wheeling h":
 

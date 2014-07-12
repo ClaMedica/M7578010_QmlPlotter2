@@ -7,7 +7,7 @@ import "../Plot/Models"
 //import QuickRealTimeGraph 1.0
 Rectangle {
 
-    property alias name: modP.name
+    property string name: modP.name
     property var modello:[]
     property alias xMax: plotter.xMax
     property alias xMin: plotter.xMin
@@ -23,7 +23,7 @@ Rectangle {
     //markermanager
     property alias markerItems:mark.items
     readonly property var markerRoles:mark.markerRoles
-    property var nMark:mark.newmark
+    property var nMark
 
     //time cursor
     property alias currentTime:curTime.value
@@ -40,9 +40,9 @@ Rectangle {
 
         if(modello.length%2===0 && modello.length>=2)
         {
-        for(var i=0;i<modello.length;i+=2)
-            modP.setProperty(modello[i],modello[i+1])
-        console.log(modello,modP.xAbsoluteMin,rootPlot)
+            for(var i=0;i<modello.length;i+=2)
+                modP.setProperty(modello[i],modello[i+1])
+            //console.log("modello - ",modello)
         }
     }
 
@@ -50,9 +50,6 @@ Rectangle {
 
     color: Qt.rgba(0.1, 0.1, 0.1)
     border.color: "black"
-
-
-
 
     function draw(a)
     {
@@ -111,34 +108,34 @@ Rectangle {
         bottomMargin: modP.bottomMargin
 
         // Y Axis General properties
-          format:            modP.yALFormat
-          decimalsMaj:       modP.yALDecimalsMaj
-          decimalsMin:       modP.yALDecimalsMin
-          dateTimeformatMaj: modP.yALDateTimeformatMaj
-          dateTimeformatMin: modP.yALDateTimeformatMin
+        format:            modP.yALFormat
+        decimalsMaj:       modP.yALDecimalsMaj
+        decimalsMin:       modP.yALDecimalsMin
+        dateTimeformatMaj: modP.yALDateTimeformatMaj
+        dateTimeformatMin: modP.yALDateTimeformatMin
         //Y Proprietà del testo Major
-          fontMajFamily:     modP.yALMajFontFamily
-          fontMajColor:      modP.yALMajFontColor
-          fontMajSize:       modP.yALMajFontSize
-          textMajDist:       modP.yALMajTextDist
-          textMajVisible:    modP.yALMajTextVisible
-          opacityMaj:        modP.yALMajOpacity
+        fontMajFamily:     modP.yALMajFontFamily
+        fontMajColor:      modP.yALMajFontColor
+        fontMajSize:       modP.yALMajFontSize
+        textMajDist:       modP.yALMajTextDist
+        textMajVisible:    modP.yALMajTextVisible
+        opacityMaj:        modP.yALMajOpacity
         //Y Proprietà del testo Minor
-          fontMinFamily:     modP.yALMinFontFamily
-          fontMinColor:      modP.yALMinFontColor
-          fontMinSize:       modP.yALMinFontSize
-          textMinDist:       modP.yALMinTextDist
-          textMinVisible:    modP.yALMinTextVisible
-          opacityMin:        modP.yALMinOpacity
+        fontMinFamily:     modP.yALMinFontFamily
+        fontMinColor:      modP.yALMinFontColor
+        fontMinSize:       modP.yALMinFontSize
+        textMinDist:       modP.yALMinTextDist
+        textMinVisible:    modP.yALMinTextVisible
+        opacityMin:        modP.yALMinOpacity
         // Y Axis unit of measure
-          unitOfMeasure:               modP.yAUOM
-          unitOfMeasureVisible:        modP.yAUOMVisible
-          fontUOMFamily:               modP.yAFontUOMFamily
-          fontUOMColor:                modP.yAFontUOMColor
-          fontUOMSize:                 modP.yAFontUOMSize
-          textUOMDist:                 modP.yATextUOMDist
-          opacityUOM:                  modP.yAOpacityUOM
-          unitOfMeasureRotation:       modP.yAUOMRotation
+        unitOfMeasure:               modP.yAUOM
+        unitOfMeasureVisible:        modP.yAUOMVisible
+        fontUOMFamily:               modP.yAFontUOMFamily
+        fontUOMColor:                modP.yAFontUOMColor
+        fontUOMSize:                 modP.yAFontUOMSize
+        textUOMDist:                 modP.yATextUOMDist
+        opacityUOM:                  modP.yAOpacityUOM
+        unitOfMeasureRotation:       modP.yAUOMRotation
     }
 
     PlotGrid2D{ //Y AXIS NOTECHES
@@ -185,34 +182,34 @@ Rectangle {
         rightMargin: modP.rightMargin
 
         // X Axis General properties
-          format:             modP.xALFormat
-          decimalsMaj:        modP.xALDecimalsMaj
-          decimalsMin:        modP.xALDecimalsMin
-          dateTimeformatMaj:  modP.xALDateTimeformatMaj
-          dateTimeformatMin:  modP.xALDateTimeformatMin
+        format:             modP.xALFormat
+        decimalsMaj:        modP.xALDecimalsMaj
+        decimalsMin:        modP.xALDecimalsMin
+        dateTimeformatMaj:  modP.xALDateTimeformatMaj
+        dateTimeformatMin:  modP.xALDateTimeformatMin
         //X Proprietà del testo Major
-          fontMajFamily:     modP.xALMajFontFamily
-          fontMajColor:      modP.xALMajFontColor
-          fontMajSize:       modP.xALMajFontSize
-          textMajDist:       modP.xALMajTextDist
-          textMajVisible:    modP.xALMajTextVisible
-          opacityMaj:        modP.xALMajOpacity
+        fontMajFamily:     modP.xALMajFontFamily
+        fontMajColor:      modP.xALMajFontColor
+        fontMajSize:       modP.xALMajFontSize
+        textMajDist:       modP.xALMajTextDist
+        textMajVisible:    modP.xALMajTextVisible
+        opacityMaj:        modP.xALMajOpacity
         //X Proprietà del testo Minor
-          fontMinFamily:     modP.xALMinFontFamily
-          fontMinColor:      modP.xALMinFontColor
-          fontMinSize:       modP.xALMinFontSize
-          textMinDist:       modP.xALMinTextDist
-          textMinVisible:    modP.xALMinTextVisible
-          opacityMin:        modP.xALMinOpacity
+        fontMinFamily:     modP.xALMinFontFamily
+        fontMinColor:      modP.xALMinFontColor
+        fontMinSize:       modP.xALMinFontSize
+        textMinDist:       modP.xALMinTextDist
+        textMinVisible:    modP.xALMinTextVisible
+        opacityMin:        modP.xALMinOpacity
         // X Axis unit of measure
-          unitOfMeasure:               modP.xAUOM
-          unitOfMeasureVisible:        modP.xAUOMVisible
-          fontUOMFamily:               modP.xAFontUOMFamily
-          fontUOMColor:                modP.xAFontUOMColor
-          fontUOMSize:                 modP.xAFontUOMSize
-          textUOMDist:                 modP.xATextUOMDist
-          opacityUOM:                  modP.xAOpacityUOM
-          unitOfMeasureRotation:       modP.xAUOMRotation
+        unitOfMeasure:               modP.xAUOM
+        unitOfMeasureVisible:        modP.xAUOMVisible
+        fontUOMFamily:               modP.xAFontUOMFamily
+        fontUOMColor:                modP.xAFontUOMColor
+        fontUOMSize:                 modP.xAFontUOMSize
+        textUOMDist:                 modP.xATextUOMDist
+        opacityUOM:                  modP.xAOpacityUOM
+        unitOfMeasureRotation:       modP.xAUOMRotation
     }
 
     PlotGrid2D{ //X AXIS NOTECHES
@@ -257,7 +254,7 @@ Rectangle {
             id: plotter_grid
             visible: true
             anchors.fill: parent
-            anchors.margins:0            
+            anchors.margins:0
             stippleEn: false
             stippleEnSub: false
 
@@ -304,11 +301,11 @@ Rectangle {
             lineLength: rCenter.height
             vMax:plotter.xMax
             vMin:plotter.xMin
-            anchors.bottom: rCenter.bottom            
+            anchors.bottom: rCenter.bottom
             visible: modP.enableTimeCursor
             deselectOnRelease: true
             onValueChanged: if(curTime.selected)rootPlot.currentTime=value
-            modello:["colore","green","poUp","Time"]
+            modello:["color","green","popUp","Time"]
         }
         MMarker{
             id:mark
@@ -317,6 +314,9 @@ Rectangle {
             items:[]
             vMax:plotter.xMax
             vMin:plotter.xMin
+            onNewmarkChanged:
+                if(completed)
+                    nMark=[rootPlot.name,newmarkNum,newmark]
         }
         MZoomer{
             id:zoomer

@@ -23,24 +23,18 @@ Rectangle{
                                   "&MarkGroup",
       ]
     property var markNews:[]
+    property bool completed:false
 
     color:"transparent"
 
-    Component.onCompleted:{popola();}
+    Component.onCompleted:goTim.start(10)
 
+    Timer{id:goTim;onTriggered: completed=true}
 
     function modify(p)
     {
         if(p.length>0)
         {
-
-            /*c'è qualcosa dentro p
-
-            allora la lista di elementi è costruita in modo tale che
-            i parametri di ogni plot sono contenuti tra i tag $Plot e &Plot
-
-            */
-
             var l=[]
             var plotIndex=0
 
@@ -66,7 +60,6 @@ Rectangle{
 
     function separateMarkers(p)
     {
-        console.log("elaboro",p)
         if(p.length>0)
         {
             var l=[]
@@ -83,13 +76,10 @@ Rectangle{
                 }
                 if(p[i]==="&MarkGroup")
                 {
+                    console.log("group",l)
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
-                        {
-                            console.log("invio",l)
-                            lista.itemAt(j).markerItems=l
-                        }
-
+                                   lista.itemAt(j).markerItems=l
                     continue
                 }
 
@@ -100,11 +90,12 @@ Rectangle{
         }
     }
 
-    onPlotPropChanged: popola()
-    onMarkersChanged: separateMarkers(markers)
+    onPlotPropChanged: if(completed)popola()
+    onMarkersChanged: if(completed)separateMarkers(markers)
 
     function popola()
     {
+
         plotNumber=0
         for(var i=0;i<plotProp.length;i++)
             if(plotProp[i]==="$Plot")
@@ -124,7 +115,7 @@ Rectangle{
             y:index*rootPlotStack.height/plotNumber
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
-            onNMarkChanged: markNews=[index,nMark]
+            onNMarkChanged: markNews=nMark
             //            markerItems:mngMar.markerList
             //            onMarkerItemsChanged:console.log(markerItems)
             //            onXMaxChanged:audioPlayer.endPos=xMax*1000

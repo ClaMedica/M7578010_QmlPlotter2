@@ -20,27 +20,30 @@ Rectangle{
     property bool enablePopUp: true
     property real value:0
     property real realX:x+arrow.width/2
-    property bool deleteMe:false
+
     property bool deselectOnRelease:false
-    property alias number:modM.number
+    property int number
+
+    signal deleteMe
 
     color:"transparent"
 
+    number:modM.number
     MarkerModel{
         id:modM
-        onDefaultValueChanged:updateX(modM.defaultValue)
+        onDefaultValueChanged:{updateX(modM.defaultValue);arrow.update();}
     }
 
     onModelloChanged:
     {
         //questo modello carica una stringa composta dalla role e poi dal valore
-
+        //console.log("modello marker",rootCursor.number,"=",modello)
         if(modello.length%2===0 && modello.length>=2)
         {
-        for(var i=0;i<modello.length;i+=2)
-            modM.setProperty(modello[i],modello[i+1])
-        //console.log(modello,modM.xAbsoluteMin,rootCursor)
+            for(var i=0;i<modello.length;i+=2)
+                modM.setProperty(modello[i],modello[i+1])
         }
+        //console.log("I'm cursor n°",number,modM.number)
     }
 
     Component.onCompleted:
@@ -60,6 +63,7 @@ Rectangle{
 
     function updateX(v)
     {
+        //console.log(number,v)
         valPer=(v-vMin)/(vMax-vMin)
         x=(max-min)*valPer-arrow.width/2+min
     }
@@ -91,18 +95,21 @@ Rectangle{
         width:1
         anchors.bottom:rootCursor.bottom
         anchors.horizontalCenter: arrow.horizontalCenter
-        color:modM.colore
+        color:modM.color
         opacity: 1
     }
 
+
+
     DCursor{
-        id:arrow        
-        rotation: 270        
-        colore:modM.colore
+        id:arrow
+        rotation: 270
+        colore:modM.color
         anchors.bottom:linea.top
         anchors.left: rootCursor.left
         height:20
         width:20
+        clip:true
     }
 
     MouseArea{
@@ -136,7 +143,7 @@ Rectangle{
         anchors.top:linea.top
         anchors.left:linea.right
         border.width: 3
-        border.color: lock?"red":"black"
+        border.color: modM.lock?"red":"black"
         height:0
         width:0
         opacity:0
@@ -147,7 +154,7 @@ Rectangle{
         clip:true
         Text{
             id:popText
-            color:modM.colore
+            color:modM.color
             font.family: "Courier 10 Pitch"
             font.bold: true
             anchors.fill:parent
@@ -201,7 +208,7 @@ Rectangle{
         case Qt.Key_Up:y=y-1;break;
         case Qt.Key_Down:y=y+1;break;
         case Qt.Key_Escape:rootCursor.focus=false;selected=false;break;
-        case Qt.Key_Delete:rootCursor.deleteMe=true;break;
+        case Qt.Key_Delete:rootCursor.visible=false;rootCursor.deleteMe();break;
         }
         moving=false;
     }
