@@ -483,12 +483,22 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::drawP(ulong __tr)
+void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
 {
     //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
-    MTrack *__t=(MTrack*)__tr;
-    //qDebug()<<__t<<__t->p_xData<<__t->p_yData;
-    updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
+    MSignal *__t=(MSignal*)(__tr.toUInt());
+
+    if(__t->getT0()<m_xAbsoluteMin)
+        setXAbsoluteMin(__t->getT0());
+    if(__t->getDuration()>m_xAbsoluteMax)
+        setXAbsoluteMax(__t->getDuration());
+    if(__t->minimum()<m_yAbsoluteMin)
+        setYAbsoluteMin(__t->minimum());
+    if(__t->maximum()>m_yAbsoluteMax)
+        setYAbsoluteMax(__t->maximum());
+
+    qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+    updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
 
 }
 

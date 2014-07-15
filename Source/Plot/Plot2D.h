@@ -6,7 +6,7 @@
 #include "PlotGeometries.h"
 #include "PlotTransforms.h"
 #include "Plot2DTCPClient.h"
-#include "../../MGlobal/mtrack.h"
+#include "../../MGlobal/msignal.h"
 
 #define DEFAULT_MAX_TRACKS  4
 /**
@@ -187,7 +187,7 @@ public:
 
 
 public slots:
-    void drawP(ulong __tr);
+    void drawP(QVariant __tr, QVariant __trackNum);
     void updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update = true);
 
 protected:

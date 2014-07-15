@@ -28,6 +28,8 @@ Rectangle {
     //time cursor
     property alias currentTime:curTime.value
 
+    property var traksToDraw:[]
+
     id: rootPlot
 
     PlotModel{
@@ -51,10 +53,15 @@ Rectangle {
     color: Qt.rgba(0.1, 0.1, 0.1)
     border.color: "black"
 
-    function draw(a)
-    {
-        plotter.drawP(a)
+    onTraksToDrawChanged:{
+        if(traksToDraw.length>0)
+        {
+
+            console.log(name,traksToDraw)
+            for(var i=0;i<plotter.maxTracks && i<traksToDraw.length;i++)
+                plotter.drawP(traksToDraw[i],i)
         drawed=true
+        }
     }
 
     Rectangle{

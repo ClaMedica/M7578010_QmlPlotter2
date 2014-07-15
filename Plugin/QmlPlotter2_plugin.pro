@@ -19,7 +19,7 @@ SOURCES += \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
     ../Source/Plot/Tools/dcursor.cpp \
-    ../../MGlobal/mtrack.cpp
+    ../../MGlobal/msignal.cpp
 
 HEADERS += \
     qmlplotter_plugin.h \
@@ -33,7 +33,7 @@ HEADERS += \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
     ../Source/Plot/Tools/dcursor.h \
-    ../../MGlobal/mtrack.h
+    ../../MGlobal/msignal.h
 
 OTHER_FILES = qmldir \
     ../Source/QML/QmlPlot2D.qml \

@@ -192,7 +192,7 @@ ListModel {
         case "rightMargin":rightMargin=value;break;
         case "zoomSpeed":zoomSpeed=value;break;
         case "enableTimeCursor":enableTimeCursor=value;break;
-        default:console.log("Should not be Here!!!");break;
+        default:console.log("PlotModel: Should not be Here!!!",role,value);break;
         }
 
     }

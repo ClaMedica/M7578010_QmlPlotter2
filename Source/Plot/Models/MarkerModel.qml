@@ -21,7 +21,7 @@ ListModel {
         case "lock":lock=value;break;
         case "color":color=value;break;
         case "visible":visible=value;break;
-        default:console.log("Should not be Here!!!");break;
+        default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
         }
 
     }

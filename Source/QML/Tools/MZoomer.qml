@@ -36,17 +36,16 @@ Rectangle {
                     zoomR=[-zoomInc*w,-zoomInc*h,(1+2*zoomInc)*w,(1+2*zoomInc)*h]
                 break;
             case "wheeling h":
-
                 if(wheel.angleDelta.y>0)
-                    zoomR=[zoomInc,0,rootZoom.width-2*zoomInc,rootZoom.height]
+                    zoomR=[zoomInc*w,0,(1-2*zoomInc)*w,h]
                 else
-                    zoomR=[-zoomInc,0,rootZoom.width+2*zoomInc,rootZoom.height]
+                    zoomR=[-zoomInc*w,0,(1+2*zoomInc)*w,h]
                 break;
             case "wheeling v":
                 if(wheel.angleDelta.y>0)
-                    zoomR=[0,zoomInc,rootZoom.width,rootZoom.height-2*zoomInc]
+                    zoomR=[0,zoomInc*h,w,(1-2*zoomInc)*h]
                 else
-                    zoomR=[0,-zoomInc,rootZoom.width,rootZoom.height+2*zoomInc]
+                    zoomR=[0,-zoomInc*h,w,(1+2*zoomInc)*h]
                 break;
             }
         }

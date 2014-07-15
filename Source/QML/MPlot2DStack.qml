@@ -24,12 +24,15 @@ Rectangle{
       ]
     property var markNews:[]
     property bool completed:false
+    property var tracks:[["doppler"]]
 
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)
 
     Timer{id:goTim;onTriggered: completed=true}
+
+
 
     function modify(p)
     {
@@ -90,9 +93,41 @@ Rectangle{
         }
     }
 
+    function separateTracks(t)
+    {
+        if(t.length>0)
+        {
+            var l=[]
+            var nome
+
+            for(var i=0;i<t.length;i++)
+            {
+                if(t[i]==="$Tracks")
+                {
+                    l=[];
+                     //leggo il nome del plot
+                    i++
+                    nome=t[i]
+                    continue;
+                }
+                if(t[i]==="&Tracks")
+                {
+                    for(var j=0;j<plotNumber;j++)
+                        if(lista.itemAt(j).name===nome)
+                                   lista.itemAt(j).traksToDraw=l
+                    continue
+                }
+
+                //inizio la lettura
+                l[l.length]=t[i]
+
+            }
+        }
+    }
+
     onPlotPropChanged: if(completed)popola()
     onMarkersChanged: if(completed)separateMarkers(markers)
-
+    onTracksChanged: if(completed)separateTracks(tracks)
     function popola()
     {
 
