@@ -93,7 +93,17 @@ ListModel {
     property real zoomSpeed:300
 
     //time cursor
-    property bool enableTimeCursor:false
+    property int enableTimeCursor:0
+
+    //Real Time
+
+    property int serverPort // server port
+    property string serverAddress // server address
+    property bool running: false
+    property int updateInterval: 100 //MSEC
+    property int samplingFrq: 2000
+    property int pageTime: 50
+
 
     property var strList:["name","xAbsoluteMax","xAbsoluteMin","yAbsoluteMax","yAbsoluteMin",
         "plotColors","gridLineColor","gridLineWidth","subGridLineColor","subGridLineWidth",
@@ -107,7 +117,8 @@ ListModel {
         "yALMinFontFamily","yALMinFontColor","yALMinFontSize","yALMinTextDist","yALMinTextVisible","yALMinOpacity",
         "yAUOM","yAUOMVisible","yAFontUOMFamily","yAFontUOMColor","yAFontUOMSize","yATextUOMDist","yAOpacityUOM","yAUOMRotation",
         "plotColors","topMargin","bottomMargin","leftMargin","rightMargin","zoomSpeed",
-        "enableTimeCursor"
+        "enableTimeCursor",
+        "serverPort","serverAddress","running","updateInterval","samplingFrq","pageTime"
     ]
 
 
@@ -192,6 +203,12 @@ ListModel {
         case "rightMargin":rightMargin=value;break;
         case "zoomSpeed":zoomSpeed=value;break;
         case "enableTimeCursor":enableTimeCursor=value;break;
+        case "serverPort":serverPort=value;break;
+        case "serverAddress":serverAddress=value;break;
+        case "running":running=value;break;
+        case "updateInterval":updateInterval=value;break;
+        case "samplingFrq":samplingFrq=value;break;
+        case "pageTime":pageTime=value;break;
         default:console.log("PlotModel: Should not be Here!!!",role,value);break;
         }
 

@@ -5,9 +5,9 @@ ListModel {
     property string popUp: "Marker x"
     property real defaultValue:0
     property int number:0 //numero del marker
-    property bool lock:false
+    property int lock:0
     property string color:"red"
-    property bool visible:true
+    property int visible:0
     property var strList:["popUp","defaultValue","number","lock","color","visible"]
 
     function setProperty(role,value)

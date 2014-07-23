@@ -21,6 +21,7 @@ Rectangle{
     property real value:0
     property real realX:x+arrow.width/2
 
+
     property bool deselectOnRelease:false
     property int number
 
@@ -54,8 +55,7 @@ Rectangle{
     }
 
     height:lineLength+arrow.height+label.height
-    width:arrow.height
-    visible:(realX<min || realX>max)?false:true
+    width:arrow.height    
     onXChanged:value=(vMax-vMin)*((rootCursor.x+arrow.width/2)-min)/(max-min)+vMin
     onVMaxChanged: updateX(value)
     onVMinChanged: updateX(value)
@@ -66,9 +66,11 @@ Rectangle{
         //console.log(number,v)
         valPer=(v-vMin)/(vMax-vMin)
         x=(max-min)*valPer-arrow.width/2+min
+        if(modM.visible)
+            visible=(valPer<0 || valPer>1)?false:true
     }
 
-
+    visible:false
     onMaxChanged:x=valPer*(max-min)+min-arrow.width/2
     onMinChanged:x=valPer*(max-min)+min-arrow.width/2
     function animate()

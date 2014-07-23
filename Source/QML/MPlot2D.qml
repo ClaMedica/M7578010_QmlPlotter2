@@ -26,7 +26,8 @@ Rectangle {
     property var nMark
 
     //time cursor
-    property alias currentTime:curTime.value
+    property real currentTime:0
+    property bool curTimeSelected:curTime.selected
 
     property var traksToDraw:[]
 
@@ -34,7 +35,11 @@ Rectangle {
 
     PlotModel{
         id:modP
+        onEnableTimeCursorChanged:curTime.modello=["visible",modP.enableTimeCursor]
     }
+
+    //onCurTimeSelectedChanged: console.log(name,curTimeSelected)
+    onCurrentTimeChanged: if(!curTime.selected)curTime.modello=["defaultValue",currentTime]
 
     onModelloChanged:
     {
@@ -42,9 +47,10 @@ Rectangle {
 
         if(modello.length%2===0 && modello.length>=2)
         {
+            //console.log("modello - ",modello)
             for(var i=0;i<modello.length;i+=2)
                 modP.setProperty(modello[i],modello[i+1])
-            //console.log("modello - ",modello)
+
         }
     }
 
@@ -57,7 +63,7 @@ Rectangle {
         if(traksToDraw.length>0)
         {
 
-            console.log(name,traksToDraw)
+            //console.log(name,traksToDraw)
             for(var i=0;i<plotter.maxTracks && i<traksToDraw.length;i++)
                 plotter.drawP(traksToDraw[i],i)
         drawed=true
@@ -308,8 +314,7 @@ Rectangle {
             lineLength: rCenter.height
             vMax:plotter.xMax
             vMin:plotter.xMin
-            anchors.bottom: rCenter.bottom
-            visible: modP.enableTimeCursor
+            anchors.bottom: rCenter.bottom            
             deselectOnRelease: true
             onValueChanged: if(curTime.selected)rootPlot.currentTime=value
             modello:["color","green","popUp","Time"]
