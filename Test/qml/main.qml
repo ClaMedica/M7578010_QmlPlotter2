@@ -4,8 +4,6 @@ import QtQuick.Controls 1.1
 import "../../Source/QML"
 import "../../Source/QML/Tools"
 
-import QuickRealTimeGraph 1.0
-
 Rectangle {
     id: window
     width: 800
@@ -39,63 +37,63 @@ Rectangle {
         xNotchLenght: 5
         yNotchLenght: 5
         // X Axis General properties
-        xAxisLabelsFormat: AxisSettings.EFORMAT_TIME
-        xAxisLabelsDecimalsMaj: 0
-        xAxisLabelsDecimalsMin: 0
-        xAxisLabelsDateTimeformatMaj: "mm:ss.zzz"
-        xAxisLabelsDateTimeformatMin: "ss.zzz"
+        xALFormat: AxisSettings.EFORMAT_TIME
+        xALDecimalsMaj: 0
+        xALDecimalsMin: 0
+        xALDateTimeformatMaj: "mm:ss.zzz"
+        xALDateTimeformatMin: "ss.zzz"
         //X Proprietà del testo Major
-        xAxisLabelsMajFontFamily: "ubuntu"
-        xAxisLabelsMajFontColor: "white"
-        xAxisLabelsMajFontSize: 12
-        xAxisLabelsMajTextDist: 5
-        xAxisLabelsMajTextVisible: true
-        xAxisLabelsMajOpacity: 1.0
+        xALMajFontFamily: "ubuntu"
+        xALMajFontColor: "white"
+        xALMajFontSize: 12
+        xALMajTextDist: 5
+        xALMajTextVisible: true
+        xALMajOpacity: 1.0
         //X Proprietà del testo Minor
-        xAxisLabelsMinFontFamily: "ubuntu"
-        xAxisLabelsMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
-        xAxisLabelsMinFontSize: 10
-        xAxisLabelsMinTextDist: 2
-        xAxisLabelsMinTextVisible: true
-        xAxisLabelsMinOpacity: 1.0
+        xALMinFontFamily: "ubuntu"
+        xALMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
+        xALMinFontSize: 10
+        xALMinTextDist: 2
+        xALMinTextVisible: true
+        xALMinOpacity: 1.0
         // X Axis unit of measure
-        xAxisUnitOfMeasure: "[mm:ss.zzz]"
-        xAxisUnitOfMeasureVisible: true
-        xAxisFontUOMFamily: "ubuntu"
-        xAxisFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
-        xAxisFontUOMSize: 14
+        xAUOM: "[mm:ss.zzz]"
+        xAUOMVisible: true
+        xAFontUOMFamily: "ubuntu"
+        xAFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
+        xAFontUOMSize: 14
         xAxisTextUOMDist: 10
         xAxisOpacityUOM: 1.0
-        xAxisUnitOfMeasureRotation: 0
+        xAUOMRotation: 0
         // Y Axis General properties
-        yAxisLabelsFormat: AxisSettings.EFORMAT_FLOAT
-        yAxisLabelsDecimalsMaj: 1
-        yAxisLabelsDecimalsMin: 2
-        yAxisLabelsDateTimeformatMaj: ""
-        yAxisLabelsDateTimeformatMin: ""
+        yALFormat: AxisSettings.EFORMAT_FLOAT
+        yALDecimalsMaj: 1
+        yALDecimalsMin: 2
+        yALDateTimeformatMaj: ""
+        yALDateTimeformatMin: ""
         //Y Proprietà del testo Major
-        yAxisLabelsMajFontFamily: "ubuntu"
-        yAxisLabelsMajFontColor: "white"
-        yAxisLabelsMajFontSize: 12
-        yAxisLabelsMajTextDist: 5
-        yAxisLabelsMajTextVisible: true
-        yAxisLabelsMajOpacity: 1.0
+        yALMajFontFamily: "ubuntu"
+        yALMajFontColor: "white"
+        yALMajFontSize: 12
+        yALMajTextDist: 5
+        yALMajTextVisible: true
+        yALMajOpacity: 1.0
         //Y Proprietà del testo Minor
-        yAxisLabelsMinFontFamily: "ubuntu"
-        yAxisLabelsMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
-        yAxisLabelsMinFontSize: 10
-        yAxisLabelsMinTextDist: 2
-        yAxisLabelsMinTextVisible: true
-        yAxisLabelsMinOpacity: 1.0
+        yALMinFontFamily: "ubuntu"
+        yALMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
+        yALMinFontSize: 10
+        yALMinTextDist: 2
+        yALMinTextVisible: true
+        yALMinOpacity: 1.0
         // y Axis unit of measure
         yAxisTnitOfMeasure: "[unit]"
-        yAxisUnitOfMeasureVisible: true
-        yAxisFontUOMFamily: "ubuntu"
-        yAxisFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
-        yAxisFontUOMSize: 14
+        yAUOMVisible: true
+        yAFontUOMFamily: "ubuntu"
+        yAFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
+        yAFontUOMSize: 14
         yAxisTextUOMDist: 5
         yAxisOpacityUOM: 1.0
-        yAxisUnitOfMeasureRotation: -90
+        yAUOMRotation: -90
 
         topMargin: 50
         bottomMargin: 60
@@ -148,103 +146,103 @@ Rectangle {
     }
 
 
-    QmlPlot2DRealTime{
+    MPlot2DRealTime{
         id: plot
         anchors.bottom: parent.bottom
         anchors.top: parent.top//rTopMargin.bottom
         anchors.left: parent.left
         anchors.right: parent.right
 
-        serverPort: waveFormTester.serverPort // server port
-        serverAddress: waveFormTester.serverAddress // server address
-        running: false
-        updateInterval: 100 //MSEC
-        samplingFrq: waveFormTester.samplingFrq
-        pageTime: 50
+        mod.serverPort: waveFormTester.serverPort // server port
+        mod.serverAddress: waveFormTester.serverAddress // server address
+        mod.running: false
+        mod.updateInterval: 100 //MSEC
+        mod.samplingFrq: waveFormTester.samplingFrq
+        mod.pageTime: 60
 
-        xMax: 30//sec
-        xMin: 0
-        yMax: 200
-        yMin: -200
+        mod.xAbsoluteMax: 60//sec
+        mod.xAbsoluteMin: 0
+        mod.yAbsoluteMax: 200
+        mod.yAbsoluteMin: -200
 
-        plotColors: ["red", "blue", "green", "yellow"]
-        backgroundColor: Qt.rgba(0.1,0.1,0.1)
-        borderColor: "black"
+        mod.plotColors: ["red", "blue", "green", "yellow"]
+        mod.backgroundColor: Qt.rgba(0.1,0.1,0.1)
+        mod.borderColor: "black"
 
-        gridLineColor: Qt.rgba(1,1,1)
-        gridLineWidth: 3
-        subGridLineColor: Qt.rgba(0.2,0.2,0.2)
-        subGridLineWidth: 1
-        xGridLines: 4
-        yGridLines: 9
-        xSubGridLines: 1
-        ySubGridLines: 4
+        mod.gridLineColor: Qt.rgba(1,1,1)
+        mod.gridLineWidth: 3
+        mod.subGridLineColor: Qt.rgba(0.2,0.2,0.2)
+        mod.subGridLineWidth: 1
+        mod.xGridLines: 4
+        mod.yGridLines: 9
+        mod.xSubGridLines: 1
+        mod.ySubGridLines: 4
 
-        xNotchLenght: 5
-        yNotchLenght: 5
+        mod.xNotchLenght: 5
+        mod.yNotchLenght: 5
         // X Axis General properties
-        xAxisLabelsFormat:             AxisSettings.EFORMAT_TIME
-        xAxisLabelsDecimalsMaj:        0
-        xAxisLabelsDecimalsMin:        0
-        xAxisLabelsDateTimeformatMaj:  "mm:ss.zzz"
-        xAxisLabelsDateTimeformatMin:  "ss.zzz"
+        mod.xALFormat:             AxisSettings.EFORMAT_TIME
+        mod.xALDecimalsMaj:        0
+        mod.xALDecimalsMin:        0
+        mod.xALDateTimeformatMaj:  "mm:ss.zzz"
+        mod.xALDateTimeformatMin:  "ss.zzz"
         //X Proprietà del testo Major
-        xAxisLabelsMajFontFamily:     "ubuntu"
-        xAxisLabelsMajFontColor:      "white"
-        xAxisLabelsMajFontSize:       12
-        xAxisLabelsMajTextDist:       5
-        xAxisLabelsMajTextVisible:    true
-        xAxisLabelsMajOpacity:        1.0
+        mod.xALMajFontFamily:     "ubuntu"
+        mod.xALMajFontColor:      "white"
+        mod.xALMajFontSize:       12
+        mod.xALMajTextDist:       5
+        mod.xALMajTextVisible:    true
+        mod.xALMajOpacity:        1.0
         //X Proprietà del testo Minor
-        xAxisLabelsMinFontFamily:     "ubuntu"
-        xAxisLabelsMinFontColor:      Qt.rgba(0.5,0.5,0.5)
-        xAxisLabelsMinFontSize:       10
-        xAxisLabelsMinTextDist:       2
-        xAxisLabelsMinTextVisible:    true
-        xAxisLabelsMinOpacity:        1.0
+        mod.xALMinFontFamily:     "ubuntu"
+        mod.xALMinFontColor:      Qt.rgba(0.5,0.5,0.5)
+        mod.xALMinFontSize:       10
+        mod.xALMinTextDist:       2
+        mod.xALMinTextVisible:    true
+        mod.xALMinOpacity:        1.0
         // X Axis unit of measure
-        xAxisUnitOfMeasure:               "[mm:ss.zzz]"
-        xAxisUnitOfMeasureVisible:        true
-        xAxisFontUOMFamily:               "ubuntu"
-        xAxisFontUOMColor:                Qt.rgba(0.8,0.8,0.8)
-        xAxisFontUOMSize:                 14
-        xAxisTextUOMDist:                 10
-        xAxisOpacityUOM:                  1.0
-        xAxisUnitOfMeasureRotation:       0
+        mod.xAUOM:               "[mm:ss.zzz]"
+        mod.xAUOMVisible:        true
+        mod.xAFontUOMFamily:     "ubuntu"
+        mod.xAFontUOMColor:                Qt.rgba(0.8,0.8,0.8)
+        mod.xAFontUOMSize:                 14
+        mod.xATextUOMDist:                 10
+        mod.xAOpacityUOM:                  1.0
+        mod.xAUOMRotation:       0
         // Y Axis General properties
-        yAxisLabelsFormat:             AxisSettings.EFORMAT_FLOAT
-        yAxisLabelsDecimalsMaj:        1
-        yAxisLabelsDecimalsMin:        2
-        yAxisLabelsDateTimeformatMaj:  ""
-        yAxisLabelsDateTimeformatMin:  ""
+        mod.yALFormat:             AxisSettings.EFORMAT_FLOAT
+        mod.yALDecimalsMaj:        1
+        mod.yALDecimalsMin:        2
+        mod.yALDateTimeformatMaj:  ""
+        mod.yALDateTimeformatMin:  ""
         //Y Proprietà del testo Major
-        yAxisLabelsMajFontFamily:     "ubuntu"
-        yAxisLabelsMajFontColor:      "white"
-        yAxisLabelsMajFontSize:       12
-        yAxisLabelsMajTextDist:       5
-        yAxisLabelsMajTextVisible:    true
-        yAxisLabelsMajOpacity:        1.0
+        mod.yALMajFontFamily:     "ubuntu"
+        mod.yALMajFontColor:      "white"
+        mod.yALMajFontSize:       12
+        mod.yALMajTextDist:       5
+        mod.yALMajTextVisible:    true
+        mod.yALMajOpacity:        1.0
         //Y Proprietà del testo Minor
-        yAxisLabelsMinFontFamily:     "ubuntu"
-        yAxisLabelsMinFontColor:      Qt.rgba(0.5,0.5,0.5)
-        yAxisLabelsMinFontSize:       10
-        yAxisLabelsMinTextDist:       2
-        yAxisLabelsMinTextVisible:    true
-        yAxisLabelsMinOpacity:        1.0
+        mod.yALMinFontFamily:     "ubuntu"
+        mod.yALMinFontColor:      Qt.rgba(0.5,0.5,0.5)
+        mod.yALMinFontSize:       10
+        mod.yALMinTextDist:       2
+        mod.yALMinTextVisible:    true
+        mod.yALMinOpacity:        1.0
         // y Axis unit of measure
-        yAxisTnitOfMeasure:           "[unit]"
-        yAxisUnitOfMeasureVisible:    true
-        yAxisFontUOMFamily:           "ubuntu"
-        yAxisFontUOMColor:            Qt.rgba(0.8,0.8,0.8)
-        yAxisFontUOMSize:             14
-        yAxisTextUOMDist:             5
-        yAxisOpacityUOM:              1.0
-        yAxisUnitOfMeasureRotation:   -90
+        mod.yAUOM:           "[unit]"
+        mod.yAUOMVisible:    true
+        mod.yAFontUOMFamily:           "ubuntu"
+        mod.yAFontUOMColor:            Qt.rgba(0.8,0.8,0.8)
+        mod.yAFontUOMSize:             14
+        mod.yATextUOMDist:             5
+        mod.yAOpacityUOM:              1.0
+        mod.yAUOMRotation:   -90
 
-        topMargin: 50
-        bottomMargin: 60
-        leftMargin: 70
-        rightMargin: 100
+        mod.topMargin: 50
+        mod.bottomMargin: 60
+        mod.leftMargin: 70
+        mod.rightMargin: 100
 
 
     }

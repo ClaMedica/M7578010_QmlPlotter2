@@ -11,7 +11,14 @@ QML_IMPORT_PATH = /home/luca/Lavoro/ProveQML/UsefulOBJ
 # CONFIG += mobility
 # MOBILITY +
 INCLUDEPATH +=  Plot \
-                Libcpp
+                Libcpp \
+                ../../MGlobal \
+                ../Plot \
+                ../Source/Libcpp \
+                ../Source/Plot \
+                ../Source/Plot/Tools \
+                ../../Source/QML \
+                ../../Source/QML/Tools
 
 # The .cpp file which was generated for your project. Feel free to hack it.
 SOURCES += main.cpp \
@@ -56,11 +63,11 @@ OTHER_FILES += \
     ../Source/QML/Tools/MCursor.qml \
     ../Source/QML/Tools/MXYCursor.qml \
     ../Source/QML/MPlot2D.qml \
-    ../Source/QML/QmlPlot2DRealTime.qml \
     ../Source/QML/Tools/MCursorX.qml \
     ../Source/QML/Tools/MCursorY.qml \
     ../Source/QML/Tools/MZoomer.qml \
-    ../Source/QML/Tools/DVAxes.qml.orig
+    ../Source/QML/Tools/DVAxes.qml.orig \
+    ../Source/QML/MPlot2DRealTime.qml
 
 
 

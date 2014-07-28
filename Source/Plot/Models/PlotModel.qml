@@ -4,6 +4,9 @@ import MPlotModule 1.0
 ListModel {
     property string name:"Plot 1"
 
+    property color backgroundColor: "black"
+    property color borderColor: "black"
+
     property real xAbsoluteMax: 10
     property real xAbsoluteMin: 0
     property real yAbsoluteMax: 1
@@ -105,20 +108,87 @@ ListModel {
     property int pageTime: 50
 
 
-    property var strList:["name","xAbsoluteMax","xAbsoluteMin","yAbsoluteMax","yAbsoluteMin",
-        "plotColors","gridLineColor","gridLineWidth","subGridLineColor","subGridLineWidth",
-        "xGridLines","yGridLines","xSubGridLines","ySubGridLines","xNotchLenght",
-        "xALFormat","xALDecimalsMaj","xALDecimalsMin","xALDateTimeformatMaj","xALDateTimeformatMin",
-        "xALMajFontFamily","xALMajFontColor","xALMajFontSize","xALMajTextDist","xALMajTextVisible","xALMajOpacity",
-        "xALMinFontFamily","xALMinFontColor","xALMinFontSize","xALMinTextDist","xALMinTextVisible","xALMinOpacity",
-        "xAxisUOM","xAxisUOMVisible","xAxisFontUOMFamily","xAxisFontUOMColor","xAxisFontUOMSize","xAxisTextUOMDist","xAxisOpacityUOM","xAxisUOMRotation",
-        "yALFormat","yALDecimalsMaj","yALDecimalsMin","yALDateTimeformatMaj","yALDateTimeformatMin",
-        "yALMajFontFamily","yALMajFontColor","yALMajFontSize","yALMajTextDist","yALMajTextVisible","yALMajOpacity",
-        "yALMinFontFamily","yALMinFontColor","yALMinFontSize","yALMinTextDist","yALMinTextVisible","yALMinOpacity",
-        "yAUOM","yAUOMVisible","yAFontUOMFamily","yAFontUOMColor","yAFontUOMSize","yATextUOMDist","yAOpacityUOM","yAUOMRotation",
-        "plotColors","topMargin","bottomMargin","leftMargin","rightMargin","zoomSpeed",
+    property var strList:[
+        "name",
+        "backgroundColor",
+        "borderColor",
+        "xAbsoluteMax",
+        "xAbsoluteMin",
+        "yAbsoluteMax",
+        "yAbsoluteMin",
+        "plotColors",
+        "gridLineColor",
+        "gridLineWidth",
+        "subGridLineColor",
+        "subGridLineWidth",
+        "xGridLines",
+        "yGridLines",
+        "xSubGridLines",
+        "ySubGridLines",
+        "xNotchLenght",
+        "xALFormat",
+        "xALDecimalsMaj",
+        "xALDecimalsMin",
+        "xALDateTimeformatMaj",
+        "xALDateTimeformatMin",
+        "xALMajFontFamily",
+        "xALMajFontColor",
+        "xALMajFontSize",
+        "xALMajTextDist",
+        "xALMajTextVisible",
+        "xALMajOpacity",
+        "xALMinFontFamily",
+        "xALMinFontColor",
+        "xALMinFontSize",
+        "xALMinTextDist",
+        "xALMinTextVisible",
+        "xALMinOpacity",
+        "xAxisUOM",
+        "xAxisUOMVisible",
+        "xAxisFontUOMFamily",
+        "xAxisFontUOMColor",
+        "xAxisFontUOMSize",
+        "xAxisTextUOMDist",
+        "xAxisOpacityUOM",
+        "xAxisUOMRotation",
+        "yALFormat",
+        "yALDecimalsMaj",
+        "yALDecimalsMin",
+        "yALDateTimeformatMaj",
+        "yALDateTimeformatMin",
+        "yALMajFontFamily",
+        "yALMajFontColor",
+        "yALMajFontSize",
+        "yALMajTextDist",
+        "yALMajTextVisible",
+        "yALMajOpacity",
+        "yALMinFontFamily",
+        "yALMinFontColor",
+        "yALMinFontSize",
+        "yALMinTextDist",
+        "yALMinTextVisible",
+        "yALMinOpacity",
+        "yAUOM",
+        "yAUOMVisible",
+        "yAFontUOMFamily",
+        "yAFontUOMColor",
+        "yAFontUOMSize",
+        "yATextUOMDist",
+        "yAOpacityUOM",
+        "yAUOMRotation",
+        "plotColors",
+        "topMargin",
+        "bottomMargin",
+        "leftMargin",
+        "rightMargin",
+        "zoomSpeed",
         "enableTimeCursor",
-        "serverPort","serverAddress","running","updateInterval","samplingFrq","pageTime"
+        "serverPort",
+        "serverAddress",
+        "running",
+        "updateInterval",
+        "samplingFrq",
+        "pageTime"
     ]
 
 
@@ -127,7 +197,9 @@ ListModel {
 
         switch(role)
         {
-        case "name":name=value;break
+        case "name":name=value;break;
+        case "backgroundColor": backgroundColor = value; break;
+        case "borderColor": borderColor = value; break;
         case "xAbsoluteMax":xAbsoluteMax=value;break;
         case "xAbsoluteMin":xAbsoluteMin=value;break;
         case "yAbsoluteMax":yAbsoluteMax=value;break;

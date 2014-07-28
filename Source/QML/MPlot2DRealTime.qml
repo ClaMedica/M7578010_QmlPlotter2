@@ -4,13 +4,13 @@ import "Tools"
 import "../Plot/Models"
 
 //da decommentare per debug con Test
-//import QuickRealTimeGraph 1.0
 
 
 Rectangle {
 
-    property string name: modP.name
     property var modello:[]
+
+    property alias mod: modP
 
     PlotModel{
         id:modP
@@ -33,8 +33,8 @@ Rectangle {
 
     id: rootPlotReal
 
-    color: "black"
-    //border.color: borderColor
+    color: mod.backgroundColor
+    border.color: mod.borderColor
     border.width: 1
 
 
@@ -265,6 +265,9 @@ Rectangle {
             anchors.margins: 2
             clip: true
             trackColors:modP.plotColors
+
+            samplingFrq: modP.samplingFrq
+            pageTime: modP.pageTime
 
             xMax: modP.xAbsoluteMax
             xMin: modP.xAbsoluteMin
