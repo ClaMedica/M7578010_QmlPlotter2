@@ -2,7 +2,6 @@ import QtQuick 2.0
 import MPlotModule 1.0
 import "Tools"
 import "Models"
-
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 Rectangle {

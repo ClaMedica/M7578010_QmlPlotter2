@@ -1,6 +1,6 @@
 import QtQuick 2.2
 import MPlotModule 1.0
-import "../../Plot/Models"
+
 
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
@@ -9,7 +9,7 @@ Rectangle{
 
     id:rootMarker
 
-    property var items:["$Mark","popUp","Marker 1","color","green","&Mark"]
+    property var items:[]//["$Mark","popUp","Marker 1","color","green","&Mark"]
 
     property real max:width
     property real min:0

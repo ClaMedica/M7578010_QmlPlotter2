@@ -1,5 +1,6 @@
 import QtQuick 2.0
-import "../../Plot/Models"
+import MPlotModule 1.0
+
 Rectangle{
     property Rectangle frame
     property real vMinX

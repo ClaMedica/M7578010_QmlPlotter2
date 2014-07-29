@@ -6,7 +6,7 @@
 #include "PlotGeometries.h"
 #include "PlotTransforms.h"
 #include "Plot2DTCPClient.h"
-#include "mtrack.h"
+#include "msignal.h"
 
 #define DEFAULT_MAX_TRACKS  4
 /**

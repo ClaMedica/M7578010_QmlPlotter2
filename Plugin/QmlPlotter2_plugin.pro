@@ -6,6 +6,14 @@ CONFIG += qt plugin
 TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule
 
+INCLUDEPATH +=  Libcpp \
+                ../../MGlobal \                
+                ../Source/Libcpp \
+                ../Source/Plot \
+                ../Source/Plot/Tools \
+                ../Source/QML \
+                ../Source/QML/Models \
+                ../Source/QML/Tools
 
 # Input
 SOURCES += \
@@ -36,8 +44,7 @@ HEADERS += \
     ../../MGlobal/msignal.h
 
 OTHER_FILES = qmldir \
-    ../Source/QML/QmlPlot2D.qml \
-    ../Source/QML/QmlPlot2DRealTime.qml \
+    ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/DHAxes.qml \
     ../Source/QML/Tools/DVAxes.qml \
     ../Source/QML/Tools/MCursor.qml \
@@ -47,12 +54,12 @@ OTHER_FILES = qmldir \
     ../Source/QML/Tools/MCursorY.qml \
     ../Source/QML/Tools/MZoomer.qml \
     ../Source/QML/Tools/MMarker.qml \
-    ../Source/Plot/Models/MarkerModel.qml\
-    ../Source/Plot/Models/PlotModel.qml\
+    ../Source/QML/Models/MarkerModel.qml\
+    ../Source/QML/Models/PlotModel.qml\
     ../Source/QML/MPlot2DStack.qml \
     ../Source/QML/MPlot2DRealStack.qml \
     ../Source/QML/Tools/MWindowStack.qml \
-    ../Source/Plot/Models/WindowModel.qml \
+    ../Source/QML/Models/WindowModel.qml \
     ../Source/QML/Tools/MWindow.qml
 
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {

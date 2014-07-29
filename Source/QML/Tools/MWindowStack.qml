@@ -1,4 +1,5 @@
 import QtQuick 2.0
+import MPlotModule 1.0
 
 Rectangle {
     property var windows:[]
