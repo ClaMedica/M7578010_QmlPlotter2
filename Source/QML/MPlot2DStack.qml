@@ -13,6 +13,7 @@ Rectangle{
     property var plotProp:[]
     property int plotNumber
     property var markers:[]
+    property var frames:[]
     property var markNews:[]
     property bool completed:false
     property var tracks:[["doppler"]]
@@ -77,6 +78,31 @@ Rectangle{
         }
     }
 
+    function separateWindows(p){
+        if(p.length>0){
+            var l=[]
+            var nome
+            for(var i=0;i<p.length;i++){
+                if(p[i]==="$FraGroup"){
+                    l=[];
+                    //leggo il nome del plot
+                    i++
+                    nome=p[i]
+                    continue;
+                }
+                if(p[i]==="&FraGroup"){
+                    //console.log("group",l)
+                    for(var j=0;j<plotNumber;j++)
+                        if(lista.itemAt(j).name===nome)
+                            lista.itemAt(j).fraItems=l
+                    continue
+                }
+                //inizio la lettura
+                l[l.length]=p[i]
+            }
+        }
+    }
+
     function separateTracks(t){
         if(t.length>0){
             var l=[]
@@ -104,6 +130,7 @@ Rectangle{
 
     onPlotPropChanged: if(completed)popola()
     onMarkersChanged: if(completed)separateMarkers(markers)
+    onFramesChanged: if(completed)separateWindows(frames)
     onTracksChanged: if(completed)separateTracks(tracks)
     function popola(){
         plotNumber=0

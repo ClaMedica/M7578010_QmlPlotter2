@@ -143,14 +143,14 @@ ListModel {
         "xALMinTextDist",
         "xALMinTextVisible",
         "xALMinOpacity",
-        "xAxisUOM",
-        "xAxisUOMVisible",
-        "xAxisFontUOMFamily",
-        "xAxisFontUOMColor",
-        "xAxisFontUOMSize",
-        "xAxisTextUOMDist",
-        "xAxisOpacityUOM",
-        "xAxisUOMRotation",
+        "xAUOM",
+        "xAUOMVisible",
+        "xAFontUOMFamily",
+        "xAFontUOMColor",
+        "xAFontUOMSize",
+        "xATextUOMDist",
+        "xAOpacityUOM",
+        "xAUOMRotation",
         "yALFormat",
         "yALDecimalsMaj",
         "yALDecimalsMin",
@@ -233,14 +233,14 @@ ListModel {
         case "xALMinTextDist":xALMinTextDist=value;break;
         case "xALMinTextVisible":xALMinTextVisible=value;break;
         case "xALMinOpacity":xALMinOpacity=value;break;
-        case "xAxisUOM":xAxisUOM=value;break;
-        case "xAxisUOMVisible":xAxisUOMVisible=value;break;
-        case "xAxisFontUOMFamily":xAxisFontUOMFamily=value;break;
-        case "xAxisFontUOMColor":xAxisFontUOMColor=value;break;
-        case "xAxisFontUOMSize":xAxisFontUOMSize=value;break;
-        case "xAxisTextUOMDist":xAxisTextUOMDist=value;break;
-        case "xAxisOpacityUOM":xAxisOpacityUOM=value;break;
-        case "xAxisUOMRotation":xAxisUOMRotation=value;break;
+        case "xAUOM":xAUOM=value;break;
+        case "xAUOMVisible":xAUOMVisible=value;break;
+        case "xAFontUOMFamily":xAFontUOMFamily=value;break;
+        case "xAFontUOMColor":xAFontUOMColor=value;break;
+        case "xAFontUOMSize":xAFontUOMSize=value;break;
+        case "xATextUOMDist":xATextUOMDist=value;break;
+        case "xAOpacityUOM":xAOpacityUOM=value;break;
+        case "xAUOMRotation":xAUOMRotation=value;break;
 
         case "yALFormat":yALFormat=value;break;
         case "yALDecimalsMaj":yALDecimalsMaj=value;break;

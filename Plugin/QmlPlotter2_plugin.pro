@@ -58,9 +58,9 @@ OTHER_FILES = qmldir \
     ../Source/QML/Models/PlotModel.qml\
     ../Source/QML/MPlot2DStack.qml \
     ../Source/QML/MPlot2DRealStack.qml \
-    ../Source/QML/Tools/MWindowStack.qml \
-    ../Source/QML/Models/WindowModel.qml \
-    ../Source/QML/Tools/MWindow.qml
+    ../Source/QML/Tools/MFrameStack.qml \
+    ../Source/QML/Models/FrameModel.qml \
+    ../Source/QML/Tools/MFrame.qml
 
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
     copy_qmldir.target = $$OUT_PWD/qmldir

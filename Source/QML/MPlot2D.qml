@@ -24,6 +24,9 @@ Rectangle {
     readonly property var markerRoles:mark.markerRoles
     property var nMark
 
+    //framesManager
+    property alias fraItems:fra.frames
+
     //time cursor
     property real currentTime:0
     property bool curTimeSelected:curTime.selected
@@ -340,6 +343,16 @@ Rectangle {
             zoomInc: modP.zoomSpeed
 
         }
+        MFrameStack{
+            id:fra
+            anchors.fill:parent
+            xMin:plotter.xMin
+            xMax:plotter.xMax
+            yMin:plotter.yMin
+            yMax:plotter.yMax
+            onZoomThisChanged: zoomer.zoomR=zoomThis
+        }
+
         Keys.onPressed: {
 
             switch(event.key)

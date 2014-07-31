@@ -493,7 +493,7 @@ Plot2DStationary::~Plot2DStationary()
 void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
 {
     //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
-   MSignal *__t=(MSignal*)(__tr.toUInt());
+   MSignal *__t=(MSignal*)(__tr.toULongLong());
 
     if(__t->getT0()<m_xAbsoluteMin)
         setXAbsoluteMin(__t->getT0());
