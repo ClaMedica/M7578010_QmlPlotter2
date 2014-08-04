@@ -6,7 +6,7 @@
 #include "PlotGeometries.h"
 #include "PlotTransforms.h"
 #include "Plot2DTCPClient.h"
-#include "mtrack.h"
+#include "msignal.h"
 
 #define DEFAULT_MAX_TRACKS  4
 /**
@@ -123,6 +123,7 @@ class Plot2DRealTime : public Plot2DAbstarct
     Q_PROPERTY( bool running READ running WRITE setRunning NOTIFY runningChanged )
     Q_PROPERTY(qreal time READ time NOTIFY timeChanged())
     Q_PROPERTY( float pageTime READ pageTime WRITE setPageTime NOTIFY pageTimeChanged)
+    Q_PROPERTY(QString socketState READ socketState NOTIFY socketStateChanged)
 
 public:
     Plot2DRealTime(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
@@ -148,6 +149,8 @@ public:
 
     float time(){return m_pTcpClient->time();}
 
+    QString socketState(){return m_socketState;}
+
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
 
@@ -158,9 +161,13 @@ signals:
     void pageTimeChanged();
     void timeChanged();
     void updateIntervalChanged();
+    void socketStateChanged();
 
 protected Q_SLOTS:
     void pullData();
+    void setSocketState();
+    void onDisconnectFromHost();
+    void onTcpError(QAbstractSocket::SocketError);
 
 protected:
     virtual QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
@@ -170,6 +177,7 @@ protected:
     bool m_running;
     QTimer *m_pTimer;
     qreal m_pageTime;
+    QString m_socketState;
 };
 
 

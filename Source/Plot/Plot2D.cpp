@@ -291,6 +291,8 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
     m_pTimer = new QTimer( this );
     m_pTimer->setInterval( 50 );
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
+    connect(m_pTcpClient, SIGNAL(disconnectFromHost()), this, SLOT(onDisconnectFromHost()));
+    connect(m_pTcpClient, SIGNAL(tcpError(QAbstractSocket::SocketError)), this, SLOT(onTcpError(QAbstractSocket::SocketError)));
 }
 
 Plot2DRealTime::~Plot2DRealTime()
@@ -375,13 +377,16 @@ void Plot2DRealTime::start()
     if( m_running ) return;
 
     m_pTcpClient->connectToHost();
-    if(!m_pTcpClient->waitForConnected())
+    if(!m_pTcpClient->waitForConnected(1000))
     {
+        setSocketState();
         qDebug( "Plot2D: start(), can NOT connect to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
-        stop();
+        //stop();
         return;
     }
 
+    qDebug( "Plot2D: start(), connected to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+    setSocketState();
     m_pTimer->start();
     m_running = true;
 
@@ -398,6 +403,39 @@ void Plot2DRealTime::stop()
     }
     m_pTimer->stop();
 
+    setSocketState();
+    m_running = false;
+
+    emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::setSocketState()
+{
+    QString str = QString().sprintf("%d:%d", m_pTcpClient->getSocketState(), m_pTcpClient->getSocketError());
+    if(m_socketState != str)
+    {
+        m_socketState = str;
+        emit socketStateChanged();
+    }
+}
+
+void Plot2DRealTime::onDisconnectFromHost()
+{
+   qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+   m_pTimer->stop();
+
+   setSocketState();
+   m_running = false;
+
+   emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
+{
+    qDebug( "Plot2D: onTcpError(),%d", __err);
+    m_pTimer->stop();
+
+    setSocketState();
     m_running = false;
 
     emit runningChanged(m_running);
@@ -420,6 +458,7 @@ void Plot2DRealTime::pullData()
             m_pDataLenght[i] = 0;
         }
     }
+    setSocketState();
     update();
     emit timeChanged();
 }
@@ -493,7 +532,7 @@ Plot2DStationary::~Plot2DStationary()
 void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
 {
     //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
-   /* MSignal *__t=(MSignal*)(__tr.toUInt());
+    MSignal *__t=(MSignal*)(__tr.toUInt());
 
     if(__t->getT0()<m_xAbsoluteMin)
         setXAbsoluteMin(__t->getT0());
@@ -505,7 +544,7 @@ void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
         setYAbsoluteMax(__t->maximum());
 
     qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
-    updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());*/
+    updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
 
 }
 

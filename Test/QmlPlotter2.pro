@@ -32,7 +32,8 @@ SOURCES += main.cpp \
     ../Source/Plot/Plot2DTCPClient.cpp \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
-    ../../MGlobal/mtrack.cpp
+    ../../MGlobal/mtrack.cpp \
+    ../../MGlobal/msignal.cpp
 
 
 # Installation path
@@ -54,7 +55,8 @@ HEADERS += \
     ../Source/Plot/Plot2DTCPClient.h \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
-    ../../MGlobal/mtrack.h
+    ../../MGlobal/mtrack.h \
+    ../../MGlobal/msignal.h
 
 
 OTHER_FILES += \

@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import MPlotModule 1.0
+import QtQuick.Controls 1.1
 import "Tools"
 import "../Plot/Models"
 
@@ -18,6 +19,8 @@ Rectangle {
 
     function start() { plotter.start() }
     function stop() { plotter.stop() }
+
+    function enableTrack(__index, __en){plotter.enableTrack(__index, __en)}
 
     onModelloChanged:
     {
@@ -73,6 +76,14 @@ Rectangle {
         anchors.bottom: rootPlotReal.bottom
         anchors.left: rootPlotReal.left
         anchors.right: rootPlotReal.right
+
+        Label{
+            id: lblTcp
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            text: plotter.serverAddress + ":" + plotter.serverPort + "-" + plotter.socketState
+            color: "lightgray"
+        }
     }
 
     DVAxes{ //Y AXIS LABELS

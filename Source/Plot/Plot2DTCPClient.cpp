@@ -69,8 +69,10 @@ void Plot2DTCPClient:: onDataReady()
     currPos +=sizeof(qint32);
     if(numChan > m_maxNumChan)
     {
-        numChan = m_maxNumChan;
-        qDebug( "Plot2DTCPClient: WARNING, numChan(%d) > m_maxNumChan(%d) --> forced numChan = m_maxNumChan", numChan, m_maxNumChan);
+        //numChan = m_maxNumChan;
+        qDebug( "Plot2DTCPClient: ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
+        SimpleTCPClient::onDataReady();
+        return;
     }
 
     for(int k = 0; k < numChan; k++)
@@ -81,7 +83,7 @@ void Plot2DTCPClient:: onDataReady()
         currPos +=sizeof(qint32);
         m_pDataChanSamplesNum[k] = numChanData;
 
-        if(currChan < m_maxNumChan)
+        if(currChan < m_maxNumChan && currChan >= 0)
         {
             if(m_pTransform->xScaling() == 0)
                 inc = 0;
