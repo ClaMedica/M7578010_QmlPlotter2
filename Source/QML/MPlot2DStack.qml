@@ -78,7 +78,7 @@ Rectangle{
         }
     }
 
-    function separateWindows(p){
+    function separateFrames(p){
         if(p.length>0){
             var l=[]
             var nome
@@ -130,7 +130,7 @@ Rectangle{
 
     onPlotPropChanged: if(completed)popola()
     onMarkersChanged: if(completed)separateMarkers(markers)
-    onFramesChanged: if(completed)separateWindows(frames)
+    onFramesChanged: if(completed)separateFrames(frames)
     onTracksChanged: if(completed)separateTracks(tracks)
     function popola(){
         plotNumber=0

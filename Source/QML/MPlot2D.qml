@@ -309,6 +309,18 @@ Rectangle {
             yAbsoluteMax: modP.yAbsoluteMax
             yAbsoluteMin: modP.yAbsoluteMin
         }
+            MCursorY
+            {
+                min:2
+                max:rCenter.height-2
+                lineLength: rCenter.width
+                vMax:plotter.yMax
+                vMin:plotter.yMin
+                colore:"green"
+                anchors.left: rCenter.left
+                value: 0
+            }
+
         MCursorX{
             id:curTime
             min:2               //margini
@@ -371,16 +383,7 @@ Rectangle {
 
 
 
-//    MCursorY
-//    {
-//        min:rCenter.y
-//        max:rCenter.y+rCenter.height
-//        lineLength: rCenter.width
-//        vMax:plotter.yMax
-//        vMin:plotter.yMin
-//        colore:"green"
-//        anchors.left: rCenter.left
-//    }
+
 
 //    MXYCursor{
 //        id:v1
