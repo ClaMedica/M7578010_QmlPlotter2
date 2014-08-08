@@ -33,6 +33,9 @@ Rectangle {
 
     property var traksToDraw:[]
 
+    //Colormap
+    property var colorMap:[]
+
     id: rootPlot
 
     PlotModel{
@@ -64,11 +67,10 @@ Rectangle {
     onTraksToDrawChanged:{
         if(traksToDraw.length>0)
         {
-
             //console.log(name,traksToDraw)
             for(var i=0;i<plotter.maxTracks && i<traksToDraw.length;i++)
                 plotter.drawP(traksToDraw[i],i)
-        drawed=true
+            drawed=true
         }
     }
 
@@ -264,7 +266,7 @@ Rectangle {
         anchors.top: rTopMargin.bottom
         anchors.left: rLeftMargin.right
         anchors.right: rRightMargin.left
-
+        //prima la griglia
         PlotGrid2D{
             id: plotter_grid
             visible: true
@@ -291,36 +293,50 @@ Rectangle {
             numXlinesSub:modP.xSubGridLines
             numYlinesSub:modP.ySubGridLines
         }
+
+        //analisi a colormap
+        MColorMap{
+            id:map
+            anchors.fill:parent
+            colorMap: rootPlot.colorMap
+            min:Math.abs(plotter.xAbsoluteMin-plotter.xMin)/Math.abs(plotter.xAbsoluteMin-plotter.xAbsoluteMax)
+            max:1-Math.abs(plotter.xAbsoluteMax-plotter.xMax)/Math.abs(plotter.xAbsoluteMin-plotter.xAbsoluteMax)
+        }
+
+        //tracce
         Plot2DStationary {
             id: plotter
             anchors.fill: parent
             anchors.margins: 2
             clip: true
-            zoomR: zoomer.zoomR
+
             trackColors:modP.plotColors
 
-            xMax: modP.xAbsoluteMax
-            xMin: modP.xAbsoluteMin
-            yMax: modP.yAbsoluteMax
-            yMin: modP.yAbsoluteMin
+            xMax: zoomer.xMax
+            xMin: zoomer.xMin
+            yMax: zoomer.yMax
+            yMin: zoomer.yMin
 
             xAbsoluteMax: modP.xAbsoluteMax
             xAbsoluteMin: modP.xAbsoluteMin
             yAbsoluteMax: modP.yAbsoluteMax
             yAbsoluteMin: modP.yAbsoluteMin
         }
-            MCursorY
-            {
-                min:2
-                max:rCenter.height-2
-                lineLength: rCenter.width
-                vMax:plotter.yMax
-                vMin:plotter.yMin
-                colore:"green"
-                anchors.left: rCenter.left
-                value: 0
-            }
 
+        //cursore Y
+        MCursorY
+        {
+            min:2
+            max:rCenter.height-2
+            lineLength: rCenter.width
+            vMax:plotter.yMax
+            vMin:plotter.yMin
+            colore:"green"
+            anchors.left: rCenter.left
+            value: 0
+        }
+
+        //cursore tempo
         MCursorX{
             id:curTime
             min:2               //margini
@@ -328,11 +344,13 @@ Rectangle {
             lineLength: rCenter.height
             vMax:plotter.xMax
             vMin:plotter.xMin
-            anchors.bottom: rCenter.bottom            
+            anchors.bottom: rCenter.bottom
             deselectOnRelease: true
             onValueChanged: if(curTime.selected)rootPlot.currentTime=value
             modello:["color","green","popUp","Time"]
         }
+
+        //Markers
         MMarker{
             id:mark
             anchors.fill: parent
@@ -344,6 +362,8 @@ Rectangle {
                 if(completed)
                     nMark=[rootPlot.name,newmarkNum,newmark]
         }
+
+        //zoomer
         MZoomer{
             id:zoomer
             anchors.fill:parent
@@ -351,10 +371,20 @@ Rectangle {
             onClicked: parent.focus=true
             state: "idle"
             enabled: rootPlot.enableZoom
-            zoomR: []
-            zoomInc: modP.zoomSpeed
 
+            xMax: plotter.xAbsoluteMax
+            xMin: plotter.xAbsoluteMin
+            yMax: plotter.yAbsoluteMax
+            yMin: plotter.yAbsoluteMin
+
+            xAbsoluteMax: plotter.xAbsoluteMax
+            xAbsoluteMin: plotter.xAbsoluteMin
+            yAbsoluteMax: plotter.yAbsoluteMax
+            yAbsoluteMin: plotter.yAbsoluteMin
+            zoomInc: modP.zoomSpeed
         }
+
+        //analisi a frame
         MFrameStack{
             id:fra
             anchors.fill:parent
@@ -362,8 +392,10 @@ Rectangle {
             xMax:plotter.xMax
             yMin:plotter.yMin
             yMax:plotter.yMax
-            onZoomThisChanged: zoomer.zoomR=zoomThis
+            onZoomThisChanged: zoomer.setZoom(zoomThis)
         }
+
+
 
         Keys.onPressed: {
 

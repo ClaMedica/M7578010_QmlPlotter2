@@ -14,6 +14,7 @@ Rectangle{
     property int plotNumber
     property var markers:[]
     property var frames:[]
+    property var colorMaps:[]
     property var markNews:[]
     property bool completed:false
     property var tracks:[["doppler"]]
@@ -66,7 +67,7 @@ Rectangle{
                     continue;
                 }
                 if(p[i]==="&MarkGroup"){
-                    console.log("group",l)
+
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).markerItems=l
@@ -74,6 +75,30 @@ Rectangle{
                 }
                 //inizio la lettura
                 l[l.length]=p[i]
+            }
+        }
+    }
+
+    function separateColorMaps(m){
+        if(m.length>0){
+            var l=[]
+            var nome
+            for(var i=0;i<m.length;i++){
+                if(m[i]==="$MapGroup"){
+                    l=[];
+                    //leggo il nome del plot
+                    i++
+                    nome=m[i]
+                    continue;
+                }
+                if(m[i]==="&MapGroup"){                    
+                    for(var j=0;j<plotNumber;j++)
+                        if(lista.itemAt(j).name===nome)
+                            lista.itemAt(j).colorMap=l
+                    continue
+                }
+                //inizio la lettura
+                l[l.length]=m[i]
             }
         }
     }
@@ -132,6 +157,7 @@ Rectangle{
     onMarkersChanged: if(completed)separateMarkers(markers)
     onFramesChanged: if(completed)separateFrames(frames)
     onTracksChanged: if(completed)separateTracks(tracks)
+    onColorMapsChanged: if(completed)separateColorMaps(colorMaps)
     function popola(){
         plotNumber=0
         for(var i=0;i<plotProp.length;i++)

@@ -8,7 +8,7 @@ Rectangle{
     property real vMaxX
     property real vMinY
     property real vMaxY
-    signal zoomMe
+    property var zoomMe
     id:rootWindow
 
     onModelloChanged:
@@ -62,7 +62,7 @@ Rectangle{
         onExited: sfondo.opacity=0
         propagateComposedEvents: true
         hoverEnabled: true
-        onDoubleClicked: rootWindow.zoomMe()
+        onDoubleClicked: zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]
     }
     radius:10
     border.width: 2

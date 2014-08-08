@@ -159,19 +159,6 @@ void Plot2DAbstarct::setYAbsoluteMin( float __f )
     }
 }
 
-void Plot2DAbstarct::setZoomR(QVariantList __zoomR)
-{
-    if(__zoomR.size()==4)
-    {
-        m_zoomR = __zoomR;
-        calculateMaxMin(
-                    m_zoomR[0].toFloat(),
-                m_zoomR[1].toFloat(),
-                m_zoomR[2].toFloat(),
-                m_zoomR[3].toFloat());
-    }
-}
-
 void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
 {
     m_colors =__colors;
@@ -198,80 +185,7 @@ void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF 
     QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
 }
 
-void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRectZ, float __hRectZ)
-{
 
-
-    float xMax, xMin;
-    float yMax, yMin;
-    float xSpan = m_transform.xMax() - m_transform.xMin();
-    float ySpan = m_transform.yMax() - m_transform.yMin();
-
-
-//        qDebug() <<"m_trasform -> "<<m_transform.xMax()
-//                <<m_transform.xMin()
-//               <<m_transform.yMax()
-//              <<m_transform.yMin()
-//             <<m_transform.width()
-//            <<m_transform.height();
-
-
-    xMin=((__xOriZ / m_transform.width()) * xSpan) + m_transform.xMin();
-    xMax=(((__xOriZ + __wRectZ) / m_transform.width()) * xSpan) + m_transform.xMin();
-    yMax=((1.0-(__yOriZ / m_transform.height())) * ySpan) + m_transform.yMin();
-    yMin=((1.0-(__yOriZ + __hRectZ) / m_transform.height()) * ySpan) + m_transform.yMin();
-
-    if(__wRectZ==m_transform.width()&&__hRectZ==m_transform.height())
-    {
-        //mi sto muovendo quindi non sto zoomando e le distanze
-        //devono rimanere quelle
-        if(xMin<m_xAbsoluteMin && xMax<m_xAbsoluteMax)
-        {
-            xMin=m_xAbsoluteMin;
-            xMax=xMin+xSpan;
-        }
-
-        if(xMax>m_xAbsoluteMax && xMin>m_xAbsoluteMin)
-        {
-            xMax=m_xAbsoluteMax;
-            xMin=xMax-xSpan;
-        }
-
-        if(yMin<m_yAbsoluteMin && yMax<m_yAbsoluteMax)
-        {
-            yMin=m_yAbsoluteMin;
-            yMax=yMin+ySpan;
-        }
-
-        if(yMax>m_yAbsoluteMax && yMin>m_yAbsoluteMin)
-        {
-            yMax=m_yAbsoluteMax;
-            yMin=yMax-ySpan;
-        }
-    }
-    else
-    {
-        //sto zoomando quindi controllo di non sforare i massimi
-        if(xMin<m_xAbsoluteMin)xMin=m_xAbsoluteMin;
-        if(xMax>m_xAbsoluteMax)xMax=m_xAbsoluteMax;
-        if(yMin<m_yAbsoluteMin)yMin=m_yAbsoluteMin;
-        if(yMax>m_yAbsoluteMax)yMax=m_yAbsoluteMax;
-    }
-
-    if(xMax!=m_xMax || xMin!=m_xMin || yMax!=m_yMax || yMin!=m_yMin)
-    {
-        m_xMax = xMax;
-        m_xMin = xMin;
-        m_yMax = yMax;
-        m_yMin = yMin;
-        emit limitsChanged();
-    }
-
-
-//        qDebug() <<"span -> "<<xSpan<<ySpan;
-//        qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
-
-}
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
@@ -504,7 +418,7 @@ void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
     if(__t->maximum()>m_yAbsoluteMax)
         setYAbsoluteMax(__t->maximum());
 
-    qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+
     updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
 
 }

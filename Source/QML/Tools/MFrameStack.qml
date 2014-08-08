@@ -8,11 +8,12 @@ Rectangle {
     property real yMin:0
     property real yMax:1
     property int frameCount
-    property bool completed
+
     property var zoomThis
     id:rootFrameStack
     color:"transparent"
     clip:true
+    property bool completed
     Component.onCompleted:complete.start(10)
     Timer{id:complete;onTriggered: {completed=true;popola()}}
 
@@ -72,7 +73,6 @@ Rectangle {
         id:listFra
         onItemAdded:listFra.itemAt(index).opacity=1
         model:frameCount
-
         delegate:
             MFrame{
             id:me
@@ -81,7 +81,7 @@ Rectangle {
             vMaxX:rootFrameStack.xMax
             vMinY:rootFrameStack.yMin
             vMaxY:rootFrameStack.yMax
-            onZoomMe: rootFrameStack.zoomThis=[me.x-2,me.y-2,me.width,me.height]
+            onZoomMeChanged: rootFrameStack.zoomThis=zoomMe
         }
     }
 }
