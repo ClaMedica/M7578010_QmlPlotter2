@@ -69,7 +69,10 @@ OTHER_FILES += \
     ../Source/QML/Tools/MCursorY.qml \
     ../Source/QML/Tools/MZoomer.qml \
     ../Source/QML/Tools/DVAxes.qml.orig \
-    ../Source/QML/MPlot2DRealTime.qml
+    ../Source/QML/MPlot2DRealTime.qml \
+    ../Source/QML/Models/FrameModel.qml \
+    ../Source/QML/Models/MarkerModel.qml \
+    ../Source/QML/Models/PlotModel.qml
 
 
 
