@@ -10,6 +10,7 @@ Plot2DTCPClient::Plot2DTCPClient(QHostAddress __address, int __currentPort, int 
     m_pChan = new SampledSignal*[m_maxNumChan];
     m_pCurrX = new long[m_maxNumChan];
     m_pPrevX = new long[m_maxNumChan];
+    m_pTcpRx = new long[m_maxNumChan];
     m_pDataChanSamplesNum = new int[m_maxNumChan];
 
     for (int i = 0; i < m_maxNumChan; i++)
@@ -30,6 +31,7 @@ Plot2DTCPClient::~Plot2DTCPClient()
     delete m_pCurrX;
     delete m_pPrevX;
     delete m_pDataChanSamplesNum;
+    delete m_pTcpRx;
 }
 
 void Plot2DTCPClient::requestData()
@@ -62,6 +64,8 @@ void Plot2DTCPClient:: onDataReady()
     qreal sample;
     int i;
 
+    int cntCycles;
+
     in >> numBytes;
     currPos +=sizeof(qint32);
     //Chan number
@@ -83,8 +87,12 @@ void Plot2DTCPClient:: onDataReady()
         currPos +=sizeof(qint32);
         m_pDataChanSamplesNum[k] = numChanData;
 
+        cntCycles = 0;
         if(currChan < m_maxNumChan && currChan >= 0)
         {
+            m_pTcpRx[currChan]++;
+            qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
+
             if(m_pTransform->xScaling() == 0)
                 inc = 0;
             else
@@ -92,7 +100,7 @@ void Plot2DTCPClient:: onDataReady()
 
             if(inc >= numChanData)
             {
-                inc = (float)numChanData/2.0;
+                inc = numChanData;// (float)numChanData/2.0;
             }else if (inc > 1)
             {
                 int div = numChanData / inc + 1;
@@ -105,8 +113,9 @@ void Plot2DTCPClient:: onDataReady()
             i = 0;
             while( i < numChanData)
             {
+                cntCycles++;
                 in >> sample;
-                //currPos +=sizeof(float);
+                //currPos +=sizeof(qreal);
                 if(m_pTransform != NULL)
                 {
                     m_pCurrX[currChan] = m_pChan[currChan]->time()*m_pTransform->xScaling();
@@ -142,6 +151,8 @@ void Plot2DTCPClient:: onDataReady()
                         break;
                     }
             }
+
+            qDebug( "Plot2DTCPClient: cycles per chan %d" ,cntCycles);
         }
         else
         {

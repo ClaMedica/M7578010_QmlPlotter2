@@ -35,6 +35,7 @@ protected:
     long *m_pCurrX;
     long *m_pPrevX;
     float m_time;
+    long *m_pTcpRx;
 
 };
 

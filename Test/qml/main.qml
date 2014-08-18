@@ -146,7 +146,7 @@ Rectangle {
 
     /*WaveFormTest{
         id: waveFormTester
-        samplingFrq: 5000
+        samplingFrq: 2000
         //[enable, frq, amplitudine, offset, phase]
         waveformSin0: [true, 1.0, 200.0, 0.0, 0.0]
         waveformSin1: [true, 0.5, 100.0, 0.0, 0.0]
@@ -162,14 +162,14 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
 
-        mod.serverPort: 9000 //waveFormTester.serverPort // server port
-        mod.serverAddress: "127.0.0.1" // waveFormTester.serverAddress // server address
+        mod.serverPort: 9000//waveFormTester.serverPort // server port
+        mod.serverAddress:  "127.0.0.1"//waveFormTester.serverAddress // server address
         mod.running: false
         mod.updateInterval: 100 //MSEC
         mod.samplingFrq: 2000//waveFormTester.samplingFrq
-        mod.pageTime: 60
+        mod.pageTime: 30
 
-        mod.xAbsoluteMax: 60//sec
+        mod.xAbsoluteMax: 30//sec
         mod.xAbsoluteMin: 0
         mod.yAbsoluteMax: 20000
         mod.yAbsoluteMin: 0
