@@ -9,7 +9,7 @@ SimpleTCPClient::SimpleTCPClient(QHostAddress __address, int __port) :
     m_channelTcpSocket = new QTcpSocket(this);
     m_channelInUse = false;
 
-    connect(m_channelTcpSocket, SIGNAL(readyRead()), this, SLOT(onDataReady()));
+    connect(m_channelTcpSocket, SIGNAL(readyRead()), this, SLOT(onDataReady()), Qt::DirectConnection);
     connect(m_channelTcpSocket, SIGNAL(connected()), this, SLOT(onConnectedToHost()));
     connect(m_channelTcpSocket, SIGNAL(disconnected()), this, SLOT(onDisconnectedFromHost()));
     connect(m_channelTcpSocket, SIGNAL(error(QAbstractSocket::SocketError)), this, SLOT(onTcpError(QAbstractSocket::SocketError)));

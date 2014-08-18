@@ -129,21 +129,30 @@ Rectangle {
 
 
     Component.onCompleted: {
-        waveFormTester.start()
+        //waveFormTester.start()
+        plot.enableTrack(2, false)
+        plot.enableTrack(3, false)
         plot.start()
+        timCheckTcp.start()
+    }
+
+    Timer{
+        id: timCheckTcp
+        interval: 2000
+        repeat: true
+        onTriggered:  plot.start()
     }
 
 
-
-    WaveFormTest{
+    /*WaveFormTest{
         id: waveFormTester
-        samplingFrq: 5000
+        samplingFrq: 2000
         //[enable, frq, amplitudine, offset, phase]
         waveformSin0: [true, 1.0, 200.0, 0.0, 0.0]
         waveformSin1: [true, 0.5, 100.0, 0.0, 0.0]
         waveformSin2: [true, 0.25, 50.0, 50.0, 0.0]
         waveformSin3: [true, 0.125, 50.0, -50.0, 0.0]
-    }
+    }*/
 
 
     MPlot2DRealTime{
@@ -153,17 +162,17 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
 
-        mod.serverPort: waveFormTester.serverPort // server port
-        mod.serverAddress: waveFormTester.serverAddress // server address
+        mod.serverPort: 9000//waveFormTester.serverPort // server port
+        mod.serverAddress:  "127.0.0.1"//waveFormTester.serverAddress // server address
         mod.running: false
         mod.updateInterval: 100 //MSEC
-        mod.samplingFrq: waveFormTester.samplingFrq
-        mod.pageTime: 60
+        mod.samplingFrq: 2000//waveFormTester.samplingFrq
+        mod.pageTime: 30
 
-        mod.xAbsoluteMax: 60//sec
+        mod.xAbsoluteMax: 30//sec
         mod.xAbsoluteMin: 0
-        mod.yAbsoluteMax: 200
-        mod.yAbsoluteMin: -200
+        mod.yAbsoluteMax: 20000
+        mod.yAbsoluteMin: 0
 
         mod.plotColors: ["red", "blue", "green", "yellow"]
         mod.backgroundColor: Qt.rgba(0.1,0.1,0.1)
@@ -243,7 +252,6 @@ Rectangle {
         mod.bottomMargin: 60
         mod.leftMargin: 70
         mod.rightMargin: 100
-
 
     }
 }

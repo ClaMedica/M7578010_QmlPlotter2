@@ -37,7 +37,7 @@ signals:
 public slots:
 
 protected slots:
-    virtual void onDataReady(){emit dataReady();}
+    virtual void onDataReady(){}//emit dataReady();}
     virtual void onTcpError(QAbstractSocket::SocketError);
     virtual void onConnectedToHost();
     virtual void onDisconnectedFromHost();

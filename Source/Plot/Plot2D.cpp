@@ -159,6 +159,19 @@ void Plot2DAbstarct::setYAbsoluteMin( float __f )
     }
 }
 
+void Plot2DAbstarct::setZoomR(QVariantList __zoomR)
+{
+    if(__zoomR.size()==4)
+    {
+        m_zoomR = __zoomR;
+        calculateMaxMin(
+                    m_zoomR[0].toFloat(),
+                m_zoomR[1].toFloat(),
+                m_zoomR[2].toFloat(),
+                m_zoomR[3].toFloat());
+    }
+}
+
 void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
 {
     m_colors =__colors;
@@ -185,7 +198,80 @@ void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF 
     QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
 }
 
+void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRectZ, float __hRectZ)
+{
 
+
+    float xMax, xMin;
+    float yMax, yMin;
+    float xSpan = m_transform.xMax() - m_transform.xMin();
+    float ySpan = m_transform.yMax() - m_transform.yMin();
+
+
+//        qDebug() <<"m_trasform -> "<<m_transform.xMax()
+//                <<m_transform.xMin()
+//               <<m_transform.yMax()
+//              <<m_transform.yMin()
+//             <<m_transform.width()
+//            <<m_transform.height();
+
+
+    xMin=((__xOriZ / m_transform.width()) * xSpan) + m_transform.xMin();
+    xMax=(((__xOriZ + __wRectZ) / m_transform.width()) * xSpan) + m_transform.xMin();
+    yMax=((1.0-(__yOriZ / m_transform.height())) * ySpan) + m_transform.yMin();
+    yMin=((1.0-(__yOriZ + __hRectZ) / m_transform.height()) * ySpan) + m_transform.yMin();
+
+    if(__wRectZ==m_transform.width()&&__hRectZ==m_transform.height())
+    {
+        //mi sto muovendo quindi non sto zoomando e le distanze
+        //devono rimanere quelle
+        if(xMin<m_xAbsoluteMin && xMax<m_xAbsoluteMax)
+        {
+            xMin=m_xAbsoluteMin;
+            xMax=xMin+xSpan;
+        }
+
+        if(xMax>m_xAbsoluteMax && xMin>m_xAbsoluteMin)
+        {
+            xMax=m_xAbsoluteMax;
+            xMin=xMax-xSpan;
+        }
+
+        if(yMin<m_yAbsoluteMin && yMax<m_yAbsoluteMax)
+        {
+            yMin=m_yAbsoluteMin;
+            yMax=yMin+ySpan;
+        }
+
+        if(yMax>m_yAbsoluteMax && yMin>m_yAbsoluteMin)
+        {
+            yMax=m_yAbsoluteMax;
+            yMin=yMax-ySpan;
+        }
+    }
+    else
+    {
+        //sto zoomando quindi controllo di non sforare i massimi
+        if(xMin<m_xAbsoluteMin)xMin=m_xAbsoluteMin;
+        if(xMax>m_xAbsoluteMax)xMax=m_xAbsoluteMax;
+        if(yMin<m_yAbsoluteMin)yMin=m_yAbsoluteMin;
+        if(yMax>m_yAbsoluteMax)yMax=m_yAbsoluteMax;
+    }
+
+    if(xMax!=m_xMax || xMin!=m_xMin || yMax!=m_yMax || yMin!=m_yMin)
+    {
+        m_xMax = xMax;
+        m_xMin = xMin;
+        m_yMax = yMax;
+        m_yMin = yMin;
+        emit limitsChanged();
+    }
+
+
+//        qDebug() <<"span -> "<<xSpan<<ySpan;
+//        qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
+
+}
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
@@ -205,6 +291,8 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
     m_pTimer = new QTimer( this );
     m_pTimer->setInterval( 50 );
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
+    connect(m_pTcpClient, SIGNAL(disconnectFromHost()), this, SLOT(onDisconnectFromHost()));
+    connect(m_pTcpClient, SIGNAL(tcpError(QAbstractSocket::SocketError)), this, SLOT(onTcpError(QAbstractSocket::SocketError)));
 }
 
 Plot2DRealTime::~Plot2DRealTime()
@@ -289,13 +377,16 @@ void Plot2DRealTime::start()
     if( m_running ) return;
 
     m_pTcpClient->connectToHost();
-    if(!m_pTcpClient->waitForConnected())
+    if(!m_pTcpClient->waitForConnected(1000))
     {
+        setSocketState();
         qDebug( "Plot2D: start(), can NOT connect to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
-        stop();
+        //stop();
         return;
     }
 
+    qDebug( "Plot2D: start(), connected to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+    setSocketState();
     m_pTimer->start();
     m_running = true;
 
@@ -312,6 +403,39 @@ void Plot2DRealTime::stop()
     }
     m_pTimer->stop();
 
+    setSocketState();
+    m_running = false;
+
+    emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::setSocketState()
+{
+    QString str = QString().sprintf("%d:%d", m_pTcpClient->getSocketState(), m_pTcpClient->getSocketError());
+    if(m_socketState != str)
+    {
+        m_socketState = str;
+        emit socketStateChanged();
+    }
+}
+
+void Plot2DRealTime::onDisconnectFromHost()
+{
+   qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+   m_pTimer->stop();
+
+   setSocketState();
+   m_running = false;
+
+   emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
+{
+    qDebug( "Plot2D: onTcpError(),%d", __err);
+    m_pTimer->stop();
+
+    setSocketState();
     m_running = false;
 
     emit runningChanged(m_running);
@@ -334,6 +458,7 @@ void Plot2DRealTime::pullData()
             m_pDataLenght[i] = 0;
         }
     }
+    setSocketState();
     update();
     emit timeChanged();
 }
@@ -407,7 +532,7 @@ Plot2DStationary::~Plot2DStationary()
 void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
 {
     //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
-   MSignal *__t=(MSignal*)(__tr.toULongLong());
+    MSignal *__t=(MSignal*)(__tr.toUInt());
 
     if(__t->getT0()<m_xAbsoluteMin)
         setXAbsoluteMin(__t->getT0());
@@ -418,7 +543,7 @@ void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
     if(__t->maximum()>m_yAbsoluteMax)
         setYAbsoluteMax(__t->maximum());
 
-
+    qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
     updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
 
 }
