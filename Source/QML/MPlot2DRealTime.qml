@@ -2,7 +2,7 @@ import QtQuick 2.0
 import MPlotModule 1.0
 import QtQuick.Controls 1.1
 import "Tools"
-import "../Plot/Models"
+import "../QML/Models"
 
 //da decommentare per debug con Test
 
