@@ -1,10 +1,10 @@
 #include "qmlplotter_plugin.h"
 
-#include "../Source/Plot/Plot2D.h"
-#include "../Source/Libcpp/Vect.h"
-#include "../Source/Plot/AxisSettings.h"
-#include "../Source/Plot/Tools/dcursor.h"
-#include "../Source/Libcpp/SampledSignals.h"
+#include "Plot2D.h"
+#include "Vect.h"
+#include "AxisSettings.h"
+#include "dcursor.h"
+#include "SampledSignals.h"
 
 #include <qqml.h>
 

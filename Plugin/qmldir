@@ -6,9 +6,9 @@ MPlot2D 1.0 ../QmlPlotter2/Source/QML/MPlot2D.qml
 MPlot2DStack 1.0 ../QmlPlotter2/Source/QML/MPlot2DStack.qml
 MPlot2DRealStack 1.0 ../QmlPlotter2/Source/QML/MPlot2DRealStack.qml
 MXYCursor 1.0 ../QmlPlotter2/Source/QML/Tools/MXYCursor.qml
-MarkerModel 1.0 ../QmlPlotter2/Source/Plot/Models/MarkerModel.qml
-PlotModel 1.0 ../QmlPlotter2/Source/Plot/Models/PlotModel.qml
-WindowModel 1.0 ../QmlPlotter2/Source/Plot/Models/WindowModel.qml
+MarkerModel 1.0 ../QmlPlotter2/Source/QML/Models/MarkerModel.qml
+PlotModel 1.0 ../QmlPlotter2/Source/QML/Models/PlotModel.qml
+FrameModel 1.0 ../QmlPlotter2/Source/QML/Models/FrameModel.qml
 MWindow 1.0 ../QmlPlotter2/Source/QML/Tools/MWindow.qml
 MWindowStack 1.0 ../QmlPlotter2/Source/QML/Tools/MWindowStack.qml
 plugin QmlPlotter

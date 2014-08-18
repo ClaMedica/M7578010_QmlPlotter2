@@ -1,7 +1,7 @@
 import QtQuick 2.0
 import MPlotModule 1.0
-import "../Plot/Models"
-
+import "Tools"
+import "Models"
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
@@ -61,7 +61,7 @@ Rectangle{
         id:lista
         anchors.fill:rootPlotRealStack
         model:plotNumber
-        delegate:QmlPlot2DRealTime{
+        delegate:MPlot2DRealTime{
             id: plot
             clip:true
             y:index*rootPlotRealStack.height/plotNumber

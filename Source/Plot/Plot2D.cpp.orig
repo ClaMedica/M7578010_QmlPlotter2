@@ -26,6 +26,7 @@
 #include <QSGFlatColorMaterial>
 #include <QDebug>
 
+int iteration=0;
 
 //------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------
@@ -40,6 +41,10 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
     m_xMin( -50.f ),
     m_yMax( 200.f ),
     m_yMin( 1.f ),
+    m_xAbsoluteMax( 1e10 ),
+    m_xAbsoluteMin( -1e10),
+    m_yAbsoluteMax( 1e10 ),
+    m_yAbsoluteMin( -1e10 ),
     m_lineWidth(1.f)
 {
     setFlag( QQuickItem::ItemHasContents, true );
@@ -62,6 +67,8 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
         colorList.append(QColor(50-i*5,100-i*10,200-i*20));
     }
     setTrackColors(colorList);
+
+
 }
 
 Plot2DAbstarct::~Plot2DAbstarct()
@@ -74,40 +81,80 @@ Plot2DAbstarct::~Plot2DAbstarct()
 
 void Plot2DAbstarct::setXMax( float __f )
 {
-    if(__f != m_xMax)
+    float __nf =  (__f > m_xAbsoluteMax) ? m_xAbsoluteMax : __f;
+    if(__nf != m_xMax)
     {
-        m_xMax = __f;
-        //m_transform.setLimitsX(m_xMax, m_xMin);
+        m_xMax = __nf;
         emit limitsChanged();
     }
 }
 
 void Plot2DAbstarct::setYMax( float __f )
 {
-    if(__f != m_yMax)
+    float __nf = (__f > m_yAbsoluteMax) ? m_yAbsoluteMax : __f;
+    if(__nf != m_yMax)
     {
-        m_yMax = __f;
-        //m_transform.setLimitsY(m_yMax, m_yMin);
+        m_yMax = __nf;
         emit limitsChanged();
     }
 }
 
 void Plot2DAbstarct::setXMin( float __f )
 {
-    if(__f != m_xMin)
+    float __nf = (__f < m_xAbsoluteMin) ? m_xAbsoluteMin : __f;
+    if(__nf != m_xMin)
     {
-        m_xMin = __f;
-        //m_transform.setLimitsX(m_xMax, m_xMin);
+        m_xMin = __nf;
         emit limitsChanged();
     }
 }
 
 void Plot2DAbstarct::setYMin( float __f )
 {
-    if(__f != m_yMin)
+    float __nf = (__f < m_yAbsoluteMin) ? m_yAbsoluteMin : __f;
+    if(__nf != m_yMin)
     {
+        m_yMin = __nf;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setXAbsoluteMax( float __f )
+{
+    if(__f != m_xAbsoluteMax)
+    {
+        m_xAbsoluteMax = __f;
+        m_xMax = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setYAbsoluteMax( float __f )
+{
+    if(__f != m_yAbsoluteMax)
+    {
+        m_yAbsoluteMax = __f;
+        m_yMax = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setXAbsoluteMin( float __f )
+{
+    if(__f != m_xAbsoluteMin)
+    {
+        m_xAbsoluteMin = __f;
+        m_xMin = __f;
+        emit limitsChanged();
+    }
+}
+
+void Plot2DAbstarct::setYAbsoluteMin( float __f )
+{
+    if(__f != m_yAbsoluteMin)
+    {
+        m_yAbsoluteMin = __f;
         m_yMin = __f;
-        //m_transform.setLimitsY(m_yMax, m_yMin);
         emit limitsChanged();
     }
 }
@@ -138,6 +185,7 @@ void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF 
     QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
 }
 
+
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------------------------
@@ -157,6 +205,8 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
     m_pTimer = new QTimer( this );
     m_pTimer->setInterval( 50 );
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
+    connect(m_pTcpClient, SIGNAL(disconnectFromHost()), this, SLOT(onDisconnectFromHost()));
+    connect(m_pTcpClient, SIGNAL(tcpError(QAbstractSocket::SocketError)), this, SLOT(onTcpError(QAbstractSocket::SocketError)));
 }
 
 Plot2DRealTime::~Plot2DRealTime()
@@ -207,6 +257,13 @@ void Plot2DRealTime::setPageTime(float __pageTime)
     if(__pageTime != m_pageTime)
     {
         m_pageTime = __pageTime;
+        if(m_pTcpClient != NULL)
+        {
+            if(m_pTcpClient->time() < m_pageTime)
+                m_transform.setLimitsX(m_pageTime, 0.f);
+            else
+                m_transform.setLimitsX(m_pTcpClient->time(), m_pTcpClient->time() - m_pageTime);
+        }
         emit pageTimeChanged();
     }
 }
@@ -234,13 +291,16 @@ void Plot2DRealTime::start()
     if( m_running ) return;
 
     m_pTcpClient->connectToHost();
-    if(!m_pTcpClient->waitForConnected())
+    if(!m_pTcpClient->waitForConnected(1000))
     {
+        setSocketState();
         qDebug( "Plot2D: start(), can NOT connect to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
-        stop();
+        //stop();
         return;
     }
 
+    qDebug( "Plot2D: start(), connected to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+    setSocketState();
     m_pTimer->start();
     m_running = true;
 
@@ -257,6 +317,39 @@ void Plot2DRealTime::stop()
     }
     m_pTimer->stop();
 
+    setSocketState();
+    m_running = false;
+
+    emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::setSocketState()
+{
+    QString str = QString().sprintf("%d:%d", m_pTcpClient->getSocketState(), m_pTcpClient->getSocketError());
+    if(m_socketState != str)
+    {
+        m_socketState = str;
+        emit socketStateChanged();
+    }
+}
+
+void Plot2DRealTime::onDisconnectFromHost()
+{
+   qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+   m_pTimer->stop();
+
+   setSocketState();
+   m_running = false;
+
+   emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
+{
+    qDebug( "Plot2D: onTcpError(),%d", __err);
+    m_pTimer->stop();
+
+    setSocketState();
     m_running = false;
 
     emit runningChanged(m_running);
@@ -279,6 +372,7 @@ void Plot2DRealTime::pullData()
             m_pDataLenght[i] = 0;
         }
     }
+    setSocketState();
     update();
     emit timeChanged();
 }
@@ -340,7 +434,8 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
 Plot2DStationary::Plot2DStationary(uint __maxTracks, QQuickItem *__pParent) :
     Plot2DAbstarct(__maxTracks, __pParent)
 {
-
+    connect(this, SIGNAL(limitsChanged()), this, SLOT(update()));
+    connect(this, SIGNAL(appearanceChanged()), this, SLOT(update()));
 }
 
 Plot2DStationary::~Plot2DStationary()
@@ -348,25 +443,31 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::drawP(MTrack *__t)
+void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
 {
+    //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
+<<<<<<< local
+    MSignal *__t=(MSignal*)(__tr.toUInt());
+=======
+   MSignal *__t=(MSignal*)(__tr.toULongLong());
+>>>>>>> other
 
-    if(m_pxData[__t->m_track]!=NULL)
-        delete m_pxData[__t->m_track];
-    if(m_pyData[__t->m_track]!=NULL)
-        delete m_pyData[__t->m_track];
+    if(__t->getT0()<m_xAbsoluteMin)
+        setXAbsoluteMin(__t->getT0());
+    if(__t->getDuration()>m_xAbsoluteMax)
+        setXAbsoluteMax(__t->getDuration());
+    if(__t->minimum()<m_yAbsoluteMin)
+        setYAbsoluteMin(__t->minimum());
+    if(__t->maximum()>m_yAbsoluteMax)
+        setYAbsoluteMax(__t->maximum());
 
-    m_pxData[__t->m_track]=new float[__t->m_dataLenght];
-    m_pyData[__t->m_track]=new float[__t->m_dataLenght];
+<<<<<<< local
+    qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+=======
 
-    for(int i=0;i<__t->m_dataLenght;i++)
-    {
-        m_pxData[__t->m_track][i]=__t->p_xData[i];
-        m_pyData[__t->m_track][i]=__t->p_yData[i];
-    }
-    m_pDataLenght[__t->m_track]=__t->m_dataLenght;
-    update();
-    //updateData(__t->m_track,__t->p_xData,__t->p_yData,__t->m_dataLenght);
+>>>>>>> other
+    updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
+
 }
 
 
@@ -384,12 +485,13 @@ void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDa
 
 QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
 {
+    //qDebug()<<"update"<<iteration++;
     if (m_dirty_top_node) {
+        //qDebug()<<"cancello __oldNode";
         delete __oldNode;
         __oldNode = 0;
         m_dirty_top_node = false;
     }
-
 
     XYPlotter *node = static_cast<XYPlotter*>(__oldNode);
     if (!node)
@@ -418,6 +520,7 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
         }
 
     }
+
     return node;
 }
 
