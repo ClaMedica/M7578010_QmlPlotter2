@@ -57,57 +57,68 @@ Rectangle {
             yMax=yAbsoluteMax
     }
 
+    function restore()
+    {
+        xMin=xAbsoluteMin
+        xMax=xAbsoluteMax
+        yMin=yAbsoluteMin
+        yMax=yAbsoluteMax
+    }
+
+
     MouseArea{
         id:zoomArea
 
         anchors.fill:parent
-
+        hoverEnabled: true
         onWheel:
         {
             var incX=Math.abs(xMax-xMin)*zoomInc
             var incY=Math.abs(yMax-yMin)*zoomInc
+            var percX=mouseX/rootZoom.width
+            var percY=mouseY/rootZoom.height
 
             switch(rootZoom.state)
             {
             case "idle":
                 if(wheel.angleDelta.y>0)
                 {
-                    xMin+=incX
-                    xMax-=incX
-                    yMin+=incY
-                    yMax-=incY
+                    xMin+=2*percX*incX
+                    xMax-=2*(1-percX)*incX
+                    yMin+=2*(1-percY)*incY
+                    yMax-=2*percY*incY
                 }
                 else
                 {
-                    xMin-=incX
-                    xMax+=incX
-                    yMin-=incY
-                    yMax+=incY
+                    xMin-=2*percX*incX
+                    xMax+=2*(1-percX)*incX
+                    yMin-=2*(1-percY)*incY
+                    yMax+=2*percY*incY
                 }
 
                 break;
             case "wheeling h":
                 if(wheel.angleDelta.y>0)
                 {
-                    xMin+=incX
-                    xMax-=incX
+                    xMin+=2*percX*incX
+                    xMax-=2*(1-percX)*incX
                 }
                 else
                 {
-                    xMin-=incX
-                    xMax+=incX
+                    xMin-=2*percX*incX
+                    xMax+=2*(1-percX)*incX
                 }
                 break;
             case "wheeling v":
                 if(wheel.angleDelta.y>0)
                 {
-                    yMin+=incY
-                    yMax-=incY
+                    yMin+=2*(1-percY)*incY
+                    yMax-=2*percY*incY
                 }
                 else
                 {
-                    yMin-=incY
-                    yMax+=incY
+                    yMin-=2*(1-percY)*incY
+                    yMax+=2*percY*incY
                 }
                 break;
             }
@@ -135,7 +146,6 @@ Rectangle {
         }
         onClicked: {rootZoom.clicked();rootZoom.state="idle";}
         onPositionChanged: {
-
             if(rootZoom.state==="zooming")
             {
 
@@ -216,11 +226,13 @@ Rectangle {
                 var yy=-(zoomArea.mouseY-yClick)
                 var spanX=(xMax-xMin)
                 var spanY=(yMax-yMin)
+
                 xMin+=(xx)*spanX/rootZoom.width
                 xMax+=(xx)*spanX/rootZoom.width
                 yMin-=(yy)*spanY/rootZoom.height
                 yMax-=(yy)*spanY/rootZoom.height
                 checkLimits()
+
                 xClick=zoomArea.mouseX
                 yClick=zoomArea.mouseY
             }

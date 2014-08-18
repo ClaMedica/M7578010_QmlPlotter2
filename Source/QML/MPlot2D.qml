@@ -404,6 +404,7 @@ Rectangle {
             case Qt.Key_H:zoomer.state="wheeling h";break;
             case Qt.Key_Z:zoomer.state="zooming";break;
             case Qt.Key_V:zoomer.state="wheeling v";break;
+            case Qt.Key_E:zoomer.restore();break;
             }
 
         }
