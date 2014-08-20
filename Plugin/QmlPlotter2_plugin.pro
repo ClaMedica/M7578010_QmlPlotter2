@@ -27,7 +27,8 @@ SOURCES += \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
     ../Source/Plot/Tools/dcursor.cpp \
-    ../../MGlobal/msignal.cpp
+    ../../MGlobal/msignal.cpp \
+    ../Source/Libcpp/configmanager.cpp
 
 HEADERS += \
     qmlplotter_plugin.h \
@@ -41,7 +42,8 @@ HEADERS += \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
     ../Source/Plot/Tools/dcursor.h \
-    ../../MGlobal/msignal.h
+    ../../MGlobal/msignal.h \
+    ../Source/Libcpp/configmanager.h
 
 OTHER_FILES = qmldir \
     ../Source/QML/MPlot2DRealTime.qml \

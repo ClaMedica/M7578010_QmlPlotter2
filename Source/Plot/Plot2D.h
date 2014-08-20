@@ -29,7 +29,7 @@ class Plot2DAbstarct : public QQuickItem
     Q_PROPERTY( QVariantList zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)
 
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
-    Q_PROPERTY( float lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
+    Q_PROPERTY( QVariantList lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
     Q_PROPERTY( float maxTracks READ maxTracks)
 
 public:
@@ -66,8 +66,8 @@ public:
     QVariantList trackColors() const { return m_colors; }
     void setTrackColors( const QVariantList & __colors );
 
-    float lineWidth(){return m_lineWidth;}
-    void setLineWidth(float __width);
+    QVariantList lineWidth(){return m_lineWidth;}
+    void setLineWidth(QVariantList __width);
 
     uint maxTracks(){return m_maxTracks;}
 
@@ -102,7 +102,7 @@ protected:
     QVariantList m_zoomR;
 
     QVariantList m_colors;
-    float m_lineWidth;
+    QVariantList m_lineWidth;
     Plot2DBaseTransformNode m_transform;
     bool m_dirty_top_node;
     bool m_dirty_colors;

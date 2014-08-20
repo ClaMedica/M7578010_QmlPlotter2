@@ -31,8 +31,7 @@ SOURCES += main.cpp \
     ../Source/Plot/Plot2D.cpp \
     ../Source/Plot/Plot2DTCPClient.cpp \
     ../Source/Plot/PlotGeometries.cpp \
-    ../Source/Plot/PlotTransforms.cpp \
-    ../../MGlobal/mtrack.cpp \
+    ../Source/Plot/PlotTransforms.cpp \    
     ../../MGlobal/msignal.cpp
 
 
@@ -55,7 +54,6 @@ HEADERS += \
     ../Source/Plot/Plot2DTCPClient.h \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
-    ../../MGlobal/mtrack.h \
     ../../MGlobal/msignal.h
 
 

@@ -12,6 +12,7 @@ Rectangle {
     property alias xMin: plotter.xMin
     property alias yMax: plotter.yMax
     property alias yMin: plotter.yMin
+    property var saveTrack:[]
 
     property bool drawed:false
 
@@ -310,7 +311,9 @@ Rectangle {
             anchors.margins: 2
             clip: true
 
-            trackColors:modP.plotColors
+            trackColors:modP.tColor
+            //trackNames:modP.tName
+            lineWidth: modP.tThick
 
             xMax: zoomer.xMax
             xMin: zoomer.xMin
@@ -405,6 +408,7 @@ Rectangle {
             case Qt.Key_Z:zoomer.state="zooming";break;
             case Qt.Key_V:zoomer.state="wheeling v";break;
             case Qt.Key_E:zoomer.restore();break;
+            case Qt.Key_S:saveTrack=[xMin,xMax];break;
             }
 
         }

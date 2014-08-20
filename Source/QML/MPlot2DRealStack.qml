@@ -46,6 +46,28 @@ Rectangle{
         }
     }
 
+    function startAll()
+    {
+        for(var i=0;i<lista.count;i++)
+        {
+            lista.itemAt(i).enableTrack(2, false)
+            lista.itemAt(i).enableTrack(3, false)
+            lista.itemAt(i).start()
+            timCheckTcp.start()
+        }
+
+    }
+
+    Timer{
+        id: timCheckTcp
+        interval: 2000
+        repeat: true
+        onTriggered:  {
+            for(var i=0;i<lista.count;i++)
+                lista.itemAt(i).start()
+        }
+    }
+
     onPlotPropChanged: if(completed)popola()
     function popola()
     {

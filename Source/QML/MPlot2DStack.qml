@@ -19,6 +19,7 @@ Rectangle{
     property bool completed:false
     property var tracks:[["doppler"]]
     property real timeMarker:0
+    property var saveMe:[]
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)
@@ -187,6 +188,7 @@ Rectangle{
                             lista.itemAt(i).currentTime=timeMarker
                 }
             }
+            onSaveTrackChanged: saveMe=[plot.name,saveTrack]
         }
     }
 }

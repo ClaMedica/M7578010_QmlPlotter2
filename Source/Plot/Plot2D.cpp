@@ -44,8 +44,7 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
     m_xAbsoluteMax( 1e10 ),
     m_xAbsoluteMin( -1e10),
     m_yAbsoluteMax( 1e10 ),
-    m_yAbsoluteMin( -1e10 ),
-    m_lineWidth(1.f)
+    m_yAbsoluteMin( -1e10 )
 {
     setFlag( QQuickItem::ItemHasContents, true );
     QVariantList colorList;
@@ -180,10 +179,9 @@ void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
     update();
 }
 
-void Plot2DAbstarct::setLineWidth(float __width)
+void Plot2DAbstarct::setLineWidth(QVariantList __width)
 {
-    if(__width <= 0.0)
-        __width = 1.0;
+
     if(__width != m_lineWidth)
     {
         m_lineWidth = __width;
@@ -500,7 +498,10 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
     {
         if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
         {
-            node->setChannelLineWidth(i, lineWidth());
+            float w=1;
+            if(lineWidth().at(i).toFloat()>0)
+                w=lineWidth().at(i).toFloat();
+            node->setChannelLineWidth(i,w);
             node->setChannelData(  i,
                                    m_pxData[i],
                                    m_pyData[i],
@@ -587,7 +588,10 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
     {
         if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
         {
-            node->setChannelLineWidth(i, lineWidth());
+            float w=1;
+            if(lineWidth().at(i).toFloat()>0)
+                w=lineWidth().at(i).toFloat();
+            node->setChannelLineWidth(i,w);
             node->setChannelData(  i,
                                    m_pxData[i],
                                    m_pyData[i],

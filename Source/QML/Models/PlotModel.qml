@@ -85,7 +85,9 @@ ListModel {
 
     property bool drawed:false
 
-    property var plotColors: ["red", "blue", "green", "yellow"]
+    property var tName: ["a","b","c","d"]
+    property var tColor: ["red", "green", "blue", "yellow"]
+    property var tThick: [1,1,1,1]
 
     property real topMargin: 50
     property real bottomMargin: 60
@@ -116,7 +118,9 @@ ListModel {
         "xAbsoluteMin",
         "yAbsoluteMax",
         "yAbsoluteMin",
-        "plotColors",
+        "tName",
+        "tColor",
+        "tThick",
         "gridLineColor",
         "gridLineWidth",
         "subGridLineColor",
@@ -176,7 +180,7 @@ ListModel {
         "yATextUOMDist",
         "yAOpacityUOM",
         "yAUOMRotation",
-        "plotColors",
+        "tColors",
         "topMargin",
         "bottomMargin",
         "leftMargin",
@@ -204,7 +208,9 @@ ListModel {
         case "xAbsoluteMin":xAbsoluteMin=value;break;
         case "yAbsoluteMax":yAbsoluteMax=value;break;
         case "yAbsoluteMin":yAbsoluteMin=value;break;
-        case "plotColors":plotColors=value;break;
+        case "tName":tName=value;break;
+        case "tColor":tColor=value;break;
+        case "tThick":tThick=value;break;
         case "gridLineColor":gridLineColor=value;break;
         case "gridLineWidth":gridLineWidth=value;break;
         case "subGridLineColor":subGridLineColor=value;break;
@@ -268,7 +274,7 @@ ListModel {
         case "yAOpacityUOM":yAOpacityUOM=value;break;
         case "yAUOMRotation":yAUOMRotation=value;break;
 
-        case "plotColors":plotColors=value;break;
+        case "tColors":tColors=value;break;
         case "topMargin":topMargin=value;break;
         case "bottomMargin":bottomMargin=value;break;
         case "leftMargin":leftMargin=value;break;

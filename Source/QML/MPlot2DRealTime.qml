@@ -236,7 +236,7 @@ Rectangle {
 
     Rectangle{
         id: rCenter
-        color: "black"
+        color: modP.backgroundColor
 
         anchors.bottom: rBottomMargin.top
         anchors.top: rTopMargin.bottom
@@ -275,7 +275,10 @@ Rectangle {
             anchors.fill: parent
             anchors.margins: 2
             clip: true
-            trackColors:modP.plotColors
+            trackColors:modP.tColor
+            //trackNames:modP.tName
+            lineWidth: modP.tThick
+
 
             samplingFrq: modP.samplingFrq
             pageTime: modP.pageTime
