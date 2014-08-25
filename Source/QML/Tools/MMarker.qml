@@ -39,7 +39,7 @@ Rectangle{
 
     function modify(it)
     {
-        console.log("modify",it)
+        //console.log("modify",it)
         if(it.length>0)
         {
             var l=[]
@@ -56,6 +56,7 @@ Rectangle{
                 }
                 if(it[i]==="&Mark")
                 {
+                    //console.log("marker index",markerIndex)
                     lista.itemAt(markerIndex).modello=l
                     markerIndex++
                     continue
@@ -67,11 +68,10 @@ Rectangle{
         }
     }
 
-    onItemsChanged: if(completed)popola()
+    onItemsChanged: popola()
 
     function popola()
     {
-
         markerCount=0
         //console.log("popolaMarker",items)
         for(var i=0;i<items.length;i++)
@@ -97,8 +97,9 @@ Rectangle{
             vMin:rootMarker.vMin
             lineLength:rootMarker.height
             anchors.bottom: lista.bottom
+
             //valori del modello
-            onValueChanged: if(completed){newmarkNum=number;newmark=["defaultValue",value];}
+            onValueChanged: if(completed){newmarkNum=number;newmark=["val",value];}
             onDeleteMe: if(completed){newmark=[];newmarkNum=number}
         }
     }

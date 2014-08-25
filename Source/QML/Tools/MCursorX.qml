@@ -32,7 +32,7 @@ Rectangle{
     number:modM.number
     MarkerModel{
         id:modM
-        onDefaultValueChanged:{updateX(modM.defaultValue);arrow.update();}
+
     }
 
     onModelloChanged:
@@ -44,7 +44,9 @@ Rectangle{
             for(var i=0;i<modello.length;i+=2)
                 modM.setProperty(modello[i],modello[i+1])
         }
-        //console.log("I'm cursor n°",number,modM.number)
+        updateX(modM.val);
+        arrow.update();
+        //console.log("I'm cursor n°",number," at val:",modM.val," valPer: ",valPer," vis ",visible)
     }
 
     Component.onCompleted:
@@ -63,7 +65,6 @@ Rectangle{
 
     function updateX(v)
     {
-        //console.log(number,v)
         valPer=(v-vMin)/(vMax-vMin)
         x=(max-min)*valPer-arrow.width/2+min
         if(modM.visible)

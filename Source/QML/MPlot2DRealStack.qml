@@ -10,8 +10,14 @@ Rectangle{
 
     property var plotProp:[]
     property int plotNumber
-
+    property int savedData
     property bool completed:false
+
+    function saveScreen(number)
+    {
+        lista.itemAt(number).saveScreen()
+        savedData=lista.itemAt(number).savedData
+    }
 
     color:"transparent"
 

@@ -66,13 +66,17 @@ Rectangle {
     border.color: "black"
 
     onTraksToDrawChanged:{
+
         if(traksToDraw.length>0)
         {
-            //console.log(name,traksToDraw)
+            console.log(name,traksToDraw)
             for(var i=0;i<plotter.maxTracks && i<traksToDraw.length;i++)
                 plotter.drawP(traksToDraw[i],i)
             drawed=true
         }
+        else
+            plotter.clearGraph()
+
     }
 
     Rectangle{
@@ -310,7 +314,7 @@ Rectangle {
             anchors.fill: parent
             anchors.margins: 2
             clip: true
-
+            plotName: modP.name
             trackColors:modP.tColor
             //trackNames:modP.tName
             lineWidth: modP.tThick
@@ -357,8 +361,7 @@ Rectangle {
         MMarker{
             id:mark
             anchors.fill: parent
-            anchors.margins: 2
-            items:[]
+            anchors.margins: 2           
             vMax:plotter.xMax
             vMin:plotter.xMin
             onNewmarkChanged:

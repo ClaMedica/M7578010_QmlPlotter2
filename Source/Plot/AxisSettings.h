@@ -241,8 +241,7 @@ protected:
     };
 
     virtual bool upgradeLabelsAxis(axis_settings_t *__pAxis);
-    virtual QString printLabel(qreal __val, axis_format_t __format,
-                               int __numDecimal, QString __timeDateFormat);
+    virtual QString printLabel(qreal __val, axis_format_t __format, int, QString __timeDateFormat);
 
     axis_settings_t m_axis;
 

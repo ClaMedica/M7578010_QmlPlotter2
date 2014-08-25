@@ -10,8 +10,8 @@ import "../QML/Models"
 Rectangle {
 
     property var modello:[]
-
-    property alias mod: modP
+    property int savedData
+    property alias mod: modP    
 
     PlotModel{
         id:modP
@@ -19,7 +19,7 @@ Rectangle {
 
     function start() { plotter.start() }
     function stop() { plotter.stop() }
-
+    function saveScreen() { savedData=plotter.saveData()}
     function enableTrack(__index, __en){plotter.enableTrack(__index, __en)}
 
     onModelloChanged:

@@ -3,12 +3,13 @@ import QtQuick 2.0
 ListModel {
 
     property string popUp: "Marker x"
-    property real defaultValue:0
+    property real val:0
     property int number:0 //numero del marker
     property int lock:0
     property string color:"red"
+    property string type:"An"
     property int visible:0
-    property var strList:["popUp","defaultValue","number","lock","color","visible"]
+    property var strList:["popUp","val","number","lock","type","visible"]
 
     function setProperty(role,value)
     {
@@ -16,10 +17,18 @@ ListModel {
         switch(role)
         {
         case "popUp":popUp=value;break;
-        case "defaultValue":defaultValue=value;break;
+        case "val":val=value;break;
         case "number":number=value;break;
         case "lock":lock=value;break;
-        case "color":color=value;break;
+        case "type":
+            type=value;
+            switch(type)
+            {
+            case "An":color="red";break;
+            case "Op":color="green";break;
+            default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
+            }
+            break;
         case "visible":visible=value;break;
         default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
         }

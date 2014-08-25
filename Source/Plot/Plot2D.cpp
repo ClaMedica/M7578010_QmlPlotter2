@@ -26,7 +26,7 @@
 #include <QSGFlatColorMaterial>
 #include <QDebug>
 
-int iteration=0;
+
 
 //------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------
@@ -57,6 +57,7 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
     m_pyData = new float*[m_maxTracks];
     m_pDataLenght = new int[m_maxTracks];
     m_pEnTrack = new bool[m_maxTracks];
+    m_debugIt=0;
     for (uint i = 0; i < m_maxTracks; i++)
     {
         enableTrack(i, true);
@@ -171,9 +172,19 @@ void Plot2DAbstarct::setZoomR(QVariantList __zoomR)
     }
 }
 
+void Plot2DAbstarct::setPlotName(QString __name)
+{
+    if(__name!=m_plotName)
+    {
+        m_plotName=__name;
+        emit plotNameChanged();
+    }
+}
+
 void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
 {
     m_colors =__colors;
+    m_realColors=__colors;
     m_dirty_colors = true;
     emit appearanceChanged();
     update();
@@ -206,12 +217,12 @@ void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRect
     float ySpan = m_transform.yMax() - m_transform.yMin();
 
 
-//        qDebug() <<"m_trasform -> "<<m_transform.xMax()
-//                <<m_transform.xMin()
-//               <<m_transform.yMax()
-//              <<m_transform.yMin()
-//             <<m_transform.width()
-//            <<m_transform.height();
+    //        qDebug() <<"m_trasform -> "<<m_transform.xMax()
+    //                <<m_transform.xMin()
+    //               <<m_transform.yMax()
+    //              <<m_transform.yMin()
+    //             <<m_transform.width()
+    //            <<m_transform.height();
 
 
     xMin=((__xOriZ / m_transform.width()) * xSpan) + m_transform.xMin();
@@ -266,8 +277,8 @@ void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRect
     }
 
 
-//        qDebug() <<"span -> "<<xSpan<<ySpan;
-//        qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
+    //        qDebug() <<"span -> "<<xSpan<<ySpan;
+    //        qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
 
 }
 //-------------------------------------------------------------------------------------------------------------------
@@ -352,6 +363,32 @@ void Plot2DRealTime::setPageTime(float __pageTime)
     }
 }
 
+qulonglong Plot2DRealTime::saveData()
+{
+    QVector<MSignal*> *vec=new QVector<MSignal*>;
+
+    MSignal *sig;
+    for(uint i= 0; i < m_maxTracks; i++)
+    {
+        if(m_pDataLenght[i]>0)
+        {
+        sig=new MSignal;
+
+        sig->setSize(m_pDataLenght[i]);
+        for(int k=0;k<m_pDataLenght[i];k++)
+            sig->setValue(k,m_pyData[i][k]);
+
+        sig->setSamplingFrequency(2000);
+        sig->setT0(m_pxData[i][0]);
+        sig->setName("Track_"+QString::number(i));
+        sig->normalize();
+        vec->append(sig);
+        }
+    }
+
+    return (qulonglong)vec;
+}
+
 int Plot2DRealTime::updateInterval() const {
     return m_pTimer->interval();
 }
@@ -419,13 +456,13 @@ void Plot2DRealTime::setSocketState()
 
 void Plot2DRealTime::onDisconnectFromHost()
 {
-   qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
-   m_pTimer->stop();
+    qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+    m_pTimer->stop();
 
-   setSocketState();
-   m_running = false;
+    setSocketState();
+    m_running = false;
 
-   emit runningChanged(m_running);
+    emit runningChanged(m_running);
 }
 
 void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
@@ -533,7 +570,7 @@ Plot2DStationary::~Plot2DStationary()
 void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
 {
     //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
-    MSignal *__t=(MSignal*)(__tr.toUInt());
+    MSignal *__t=(MSignal*)(__tr.toULongLong());
 
     if(__t->getT0()<m_xAbsoluteMin)
         setXAbsoluteMin(__t->getT0());
@@ -544,12 +581,21 @@ void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
     if(__t->maximum()>m_yAbsoluteMax)
         setYAbsoluteMax(__t->maximum());
 
-    qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+    //qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
     updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
 
 }
 
+void Plot2DStationary::clearGraph()
+{
 
+    for(uint i=0;i<m_maxTracks;i++)
+    {
+        qDebug()<<"erase track "<<i;
+        m_colors[i]="transparent";
+    }
+    update();
+}
 void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update)
 {
     if(__trackNum >= m_maxTracks)
@@ -557,16 +603,17 @@ void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDa
 
     m_pxData[__trackNum]= __pDataX;
     m_pyData[__trackNum]= __pDataY;
-    m_pDataLenght[__trackNum] = __dataLen;
+    m_pDataLenght[__trackNum] = __dataLen;    
+    m_colors[__trackNum]=m_realColors[__trackNum];
     if(__update)
         update();
 }
 
 QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
 {
-    //qDebug()<<"update"<<iteration++;
+    //qDebug()<<"update"+m_plotName<<m_debugIt++;
     if (m_dirty_top_node) {
-        //qDebug()<<"cancello __oldNode";
+        qDebug()<<"cancello __oldNode";
         delete __oldNode;
         __oldNode = 0;
         m_dirty_top_node = false;

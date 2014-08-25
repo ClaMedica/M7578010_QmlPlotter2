@@ -27,6 +27,7 @@ class Plot2DAbstarct : public QQuickItem
     Q_PROPERTY( float yAbsoluteMin READ yAbsoluteMin WRITE setYAbsoluteMin NOTIFY limitsChanged)
 
     Q_PROPERTY( QVariantList zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)
+    Q_PROPERTY( QString plotName READ plotName WRITE setPlotName NOTIFY plotNameChanged)
 
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( QVariantList lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
@@ -63,6 +64,9 @@ public:
     QVariantList zoomR(){return m_zoomR;}
     void setZoomR(QVariantList __zoomR);
 
+    QString plotName(){return m_plotName;}
+    void setPlotName(QString __name);
+
     QVariantList trackColors() const { return m_colors; }
     void setTrackColors( const QVariantList & __colors );
 
@@ -77,6 +81,7 @@ public:
 signals:
     void appearanceChanged();
     void limitsChanged();
+    void plotNameChanged();
 
 protected:
     virtual QSGNode * updatePaintNode(QSGNode * , UpdatePaintNodeData *){return NULL;}
@@ -100,8 +105,11 @@ protected:
     qreal m_yAbsoluteMin;
 
     QVariantList m_zoomR;
+    QString m_plotName;
+    int m_debugIt;
 
     QVariantList m_colors;
+    QVariantList m_realColors;
     QVariantList m_lineWidth;
     Plot2DBaseTransformNode m_transform;
     bool m_dirty_top_node;
@@ -151,6 +159,8 @@ public:
 
     QString socketState(){return m_socketState;}
 
+    Q_INVOKABLE qulonglong saveData(void);
+
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
 
@@ -192,9 +202,8 @@ public:
     Plot2DStationary(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
     ~Plot2DStationary();
 
-
-
 public slots:
+    void clearGraph();
     void drawP(QVariant __tr, QVariant __trackNum);
     void updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update = true);
 

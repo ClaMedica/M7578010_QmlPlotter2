@@ -91,7 +91,7 @@ void Plot2DTCPClient:: onDataReady()
         if(currChan < m_maxNumChan && currChan >= 0)
         {
             m_pTcpRx[currChan]++;
-            qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
+            //qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
 
             if(m_pTransform->xScaling() == 0)
                 inc = 0;
@@ -152,7 +152,7 @@ void Plot2DTCPClient:: onDataReady()
                     }
             }
 
-            qDebug( "Plot2DTCPClient: cycles per chan %d" ,cntCycles);
+            //qDebug( "Plot2DTCPClient: cycles per chan %d" ,cntCycles);
         }
         else
         {

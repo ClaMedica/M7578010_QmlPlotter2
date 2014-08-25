@@ -57,6 +57,7 @@ Rectangle{
 
     function separateMarkers(p){
         if(p.length>0){
+
             var l=[]
             var nome
             for(var i=0;i<p.length;i++){
@@ -68,7 +69,7 @@ Rectangle{
                     continue;
                 }
                 if(p[i]==="&MarkGroup"){
-
+                    //console.log(l)
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).markerItems=l

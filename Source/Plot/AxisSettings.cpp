@@ -37,7 +37,7 @@ void AxisSettings::updateGridLabels()
 }
 
 QString AxisSettings::printLabel(qreal __val, axis_format_t __format,
-                                 int __numDecimal, QString __timeDateFormat)
+                                 int /*__numDecimal*/, QString __timeDateFormat)
 {
     QString label;
     switch(__format)

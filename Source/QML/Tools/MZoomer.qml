@@ -137,6 +137,9 @@ Rectangle {
             {
                 zoomRect.x=zoomArea.mouseX;
                 zoomRect.y=zoomArea.mouseY;
+                zoomRect.height=0
+                zoomRect.width=0
+                zoomRect.visible=true;
             }
             if(rootZoom.state==="moving")
             {
@@ -144,7 +147,11 @@ Rectangle {
             }
 
         }
-        onClicked: {rootZoom.clicked();rootZoom.state="idle";}
+        onClicked: {
+            rootZoom.clicked();
+            rootZoom.state="idle";
+
+        }
         onPositionChanged: {
             if(rootZoom.state==="zooming")
             {
@@ -160,7 +167,7 @@ Rectangle {
                 if(h<0)
                     zoomRect.y=zoomArea.mouseY
 
-                zoomRect.visible=true;
+
             }
         }
 
