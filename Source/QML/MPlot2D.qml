@@ -45,7 +45,7 @@ Rectangle {
     }
 
     //onCurTimeSelectedChanged: console.log(name,curTimeSelected)
-    onCurrentTimeChanged: if(!curTime.selected)curTime.modello=["defaultValue",currentTime]
+    onCurrentTimeChanged: if(!curTime.selected)curTime.modello=["val",currentTime]
 
     onModelloChanged:
     {
@@ -70,8 +70,32 @@ Rectangle {
         if(traksToDraw.length>0)
         {
             console.log(name,traksToDraw)
-            for(var i=0;i<plotter.maxTracks && i<traksToDraw.length;i++)
-                plotter.drawP(traksToDraw[i],i)
+            var l=[]
+            var index=0
+            var trackIndex=0
+
+            for(var i=0;i<traksToDraw.length;i++)
+            {
+                if(traksToDraw[i]==="$Track")
+                {
+                    l=[];
+                    index=0;
+                    continue;
+                }
+                if(traksToDraw[i]==="&Track")
+                {
+                    var indPo=l.indexOf("pointer")+1
+                    plotter.drawP(l[indPo],trackIndex);
+                    trackIndex++
+                    continue
+                }
+                //inizia la lettura
+                l[index]=traksToDraw[i]
+                index++
+            }
+
+
+
             drawed=true
         }
         else
@@ -361,7 +385,7 @@ Rectangle {
         MMarker{
             id:mark
             anchors.fill: parent
-            anchors.margins: 2           
+            anchors.margins: 2
             vMax:plotter.xMax
             vMin:plotter.xMin
             onNewmarkChanged:

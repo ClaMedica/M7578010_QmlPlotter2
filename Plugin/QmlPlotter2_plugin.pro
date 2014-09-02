@@ -64,7 +64,9 @@ OTHER_FILES = qmldir \
     ../Source/QML/Models/FrameModel.qml \
     ../Source/QML/Tools/MFrame.qml \
     ../Source/QML/Tools/MColorMap.qml \
-    ../Source/QML/Tools/MColorStrip.qml
+    ../Source/QML/Tools/MColorStrip.qml\
+    ../Source/QML/Models/TrackModel.qml\
+    ../Source/QML/Models/ParameterModel.qml
 
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
     copy_qmldir.target = $$OUT_PWD/qmldir

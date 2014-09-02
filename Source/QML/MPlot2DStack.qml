@@ -106,18 +106,19 @@ Rectangle{
     }
 
     function separateFrames(p){
+        console.log(p)
         if(p.length>0){
             var l=[]
             var nome
             for(var i=0;i<p.length;i++){
-                if(p[i]==="$FraGroup"){
+                if(p[i]==="$FrameGroup"){
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=p[i]
                     continue;
                 }
-                if(p[i]==="&FraGroup"){
+                if(p[i]==="&FrameGroup"){
                     //console.log("group",l)
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
@@ -136,14 +137,14 @@ Rectangle{
             var nome
 
             for(var i=0;i<t.length;i++){
-                if(t[i]==="$Tracks"){
+                if(t[i]==="$TrackGroup"){
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=t[i]
                     continue;
                 }
-                if(t[i]==="&Tracks"){
+                if(t[i]==="&TrackGroup"){
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).traksToDraw=l
