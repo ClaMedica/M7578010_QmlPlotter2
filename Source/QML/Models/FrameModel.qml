@@ -7,9 +7,10 @@ ListModel {
     property real xMax:1
     property real yMin:0
     property real yMax:1
+    property int resizeable:0
     property int number:0 //numero del frame
     property string color:"red"
-    property var strList:["popUp","xMin","xMax","yMin","yMax","number","color"]
+    property var strList:["popUp","xMin","xMax","yMin","yMax","number","color","resizeable"]
 
     function setProperty(role,value)
     {
@@ -23,6 +24,7 @@ ListModel {
         case "yMax":yMax=value;break;
         case "number":number=value;break;
         case "color":color=value;break;
+        case "resizeable":resizeable=value;break;
         default:console.log("WindowModel: Should not be Here!!!",role,value);break;
         }
 

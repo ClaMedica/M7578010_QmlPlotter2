@@ -89,8 +89,18 @@ Rectangle{
         }
     }
 
-    function showPopUp(){popTim.interval=2000;popTim.start();}
+    function showPopUp(){popTim.interval=1000;popTim.start();}
     function hidePopUp(){popTim.interval=200;popTim.start();}
+    function timeToText()
+    {
+        var tempo=rootCursor.value.toFixed(2)
+        var ore=Math.floor(tempo/3600)
+        tempo-=ore*3600
+        var min=Math.floor(tempo/60)
+        tempo-=min*60
+        var sec=Math.floor(tempo)
+        return ore+":"+min+":"+sec
+    }
 
     Rectangle{
         id:linea
@@ -141,30 +151,40 @@ Rectangle{
         }
         preventStealing: true
     }
+
+    function timeW(str)
+    {
+        return str.length*15
+    }
+
     Rectangle{
         id:popRect
         anchors.top:linea.top
         anchors.left:linea.right
         border.width: 3
         border.color: modM.lock?"red":"black"
-        height:0
-        width:0
+        height:2*popRect.border.width+popText.height
+        width:popText.width+2*popRect.border.width
         opacity:0
         color:Qt.rgba(255,255,255,0.8)
         Behavior on width {NumberAnimation { duration: 300 }}
         Behavior on height {NumberAnimation { duration: 300 }}
         Behavior on opacity {NumberAnimation { duration: 300 }}
         clip:true
+
+
         Text{
             id:popText
-            color:modM.color
+            color:"black"
             font.family: "Courier 10 Pitch"
             font.bold: true
-            anchors.fill:parent
-            anchors.margins: popRect.border.width
-            text:modM.popUp
-            wrapMode: Text.Wrap
-
+            font.pixelSize: 20
+            anchors.centerIn: parent
+            height:contentHeight*(Math.round(text.length/10))
+            width:timeW(timeToText())
+            text:timeToText()+"\n"+modM.popUp
+            wrapMode: Text.WrapAnywhere
+            horizontalAlignment : Text.AlignHCenter
         }
     }
 
@@ -183,9 +203,6 @@ Rectangle{
                 }
                 else
                 {
-                    var bor=2*popRect.border.width
-                    popRect.width=popText.contentWidth<150?bor+popText.contentWidth:bor+150;
-                    popRect.height=2*popRect.border.width+popText.contentHeight;
                     popRect.opacity=1;
                 }
             }

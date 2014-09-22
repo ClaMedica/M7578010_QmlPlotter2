@@ -6,8 +6,6 @@ import "Models"
 //import QuickRealTimeGraph 1.0
 
 Rectangle{
-
-
     id:rootPlotStack
 
     property var plotProp:[]
@@ -20,17 +18,44 @@ Rectangle{
     property var tracks:[["doppler"]]
     property real timeMarker:0
     property var saveMe:[]
+    property bool timeConnected:true
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)
+    onPlotNumberChanged: {lista.completed=false;stackTim.start(10)}
 
     Timer{id:goTim;onTriggered: completed=true}
+    Timer{id:stackTim;onTriggered: lista.completed=true}
 
     onTimeMarkerChanged:{
         //console.log(timeMarker)
         if(completed)
             for(var i=0;i<lista.count;i++)
                 lista.itemAt(i).currentTime=timeMarker
+    }
+
+    function setAbsXmax(x)
+    {
+        for(var i=0;i<plotNumber;i++)
+            lista.itemAt(i).setAXmax(x)
+    }
+
+    function setAbsXmin(x)
+    {
+        for(var i=0;i<plotNumber;i++)
+            lista.itemAt(i).setAXmin(x)
+    }
+
+    function popola(){
+        //conto quanti plot devo fare e riempo il repeater di plot vergini
+        plotNumber=0
+        var pn=0
+        for(var i=0;i<plotProp.length;i++)
+            if(plotProp[i]==="$Plot")
+                pn++
+        plotNumber=pn
+        //adesso vado a vedere come modificare i vari plot in base alle caratteristiche
+        modify(plotProp);
     }
 
     function modify(p){
@@ -40,10 +65,12 @@ Rectangle{
 
             for(var i=0;i<p.length;i++){
                 if(p[i]==="$Plot"){
+                    //inizio un nuovo gruppo di proprietà
                     l=[];
                     continue;
                 }
                 if(p[i]==="&Plot")                {
+                    //sono alla fine dunque modifico il modello corrispondente
                     lista.itemAt(plotIndex).modello=l
                     plotIndex++
                     continue
@@ -93,7 +120,7 @@ Rectangle{
                     nome=m[i]
                     continue;
                 }
-                if(m[i]==="&MapGroup"){                    
+                if(m[i]==="&MapGroup"){
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).colorMap=l
@@ -106,7 +133,7 @@ Rectangle{
     }
 
     function separateFrames(p){
-        console.log(p)
+        //console.log(p)
         if(p.length>0){
             var l=[]
             var nome
@@ -156,24 +183,30 @@ Rectangle{
         }
     }
 
-    onPlotPropChanged: if(completed)popola()
-    onMarkersChanged: if(completed)separateMarkers(markers)
-    onFramesChanged: if(completed)separateFrames(frames)
-    onTracksChanged: if(completed)separateTracks(tracks)
+    onPlotPropChanged:  if(completed)popola()
+    onMarkersChanged:   if(completed)separateMarkers(markers)
+    onFramesChanged:    if(completed)separateFrames(frames)
+    onTracksChanged:    if(completed)separateTracks(tracks)
     onColorMapsChanged: if(completed)separateColorMaps(colorMaps)
-    function popola(){
-        plotNumber=0
-        for(var i=0;i<plotProp.length;i++)
-            if(plotProp[i]==="$Plot")
-                plotNumber++
-        modify(plotProp);
-        separateMarkers(markers)
+
+    function timConnect(ind)
+    {
+        for(var i=0;i<plotNumber;i++)            
+            {
+                lista.itemAt(i).setXmax(lista.itemAt(ind).xMax)
+                lista.itemAt(i).setXmin(lista.itemAt(ind).xMin)
+            }
+
     }
 
     Repeater{
         id:lista
+        property bool completed:false
+        property int con:-1
         anchors.fill:rootPlotStack
         model:plotNumber
+
+
         delegate:MPlot2D{
             id: plot
             clip:true
@@ -181,6 +214,7 @@ Rectangle{
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
             onNMarkChanged: markNews=nMark
+
             onCurrentTimeChanged:{
                 if(curTimeSelected&&completed){
                     //console.log(timeMarker,currentTime)
@@ -190,6 +224,37 @@ Rectangle{
                             lista.itemAt(i).currentTime=timeMarker
                 }
             }
+            onXMaxChanged:
+            {
+                //console.log(index,lista.con++)
+                if(lista.completed && timeConnected)
+                        timConnect(index)
+            }
+            onXMinChanged:
+            {
+                //console.log(index,lista.con++)
+                if(lista.completed && timeConnected)
+                        timConnect(index)
+            }
+//            onNewXmaxChanged:
+//            {
+//                if(lista.whoLead===-1 || lista.whoLead==index || lista.itemAt(index).imactive)
+//                {
+//                    lista.whoLead=index
+//                    if(lista.completed && timeConnected)
+//                        timConnect()
+//                }
+//            }
+//            onNewXminChanged:
+//            {
+//                if(lista.whoLead===-1 || lista.whoLead==index || lista.itemAt(index).imactive)
+//                {
+//                    if(lista.completed && timeConnected)
+//                        timConnect()
+//                }
+
+//            }
+            //onImactiveChanged: {lista.whoLead=index;console.log("I'm active:",imactive,index,lista.whoLead)}
             onSaveTrackChanged: saveMe=[plot.name,saveTrack]
         }
     }

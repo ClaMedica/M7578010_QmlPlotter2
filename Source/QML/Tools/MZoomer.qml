@@ -8,6 +8,10 @@ Rectangle {
     property real xMin
     property real yMax
     property real yMin
+    property real txMax
+    property real txMin
+    property real tyMax
+    property real tyMin
     property real xAbsoluteMax: 10
     property real xAbsoluteMin: 0
     property real yAbsoluteMax: 1
@@ -26,35 +30,52 @@ Rectangle {
 
     state: "idle"
 
-
-
     Behavior on xMax{NumberAnimation{duration:dur}}
     Behavior on xMin{NumberAnimation{duration:dur}}
     Behavior on yMax{NumberAnimation{duration:dur}}
     Behavior on yMin{NumberAnimation{duration:dur}}
 
-    function setZoom(z){
+    function setZoom(z)
+    {
+        setZoomAll(z[0],z[1],z[2],z[3])
+    }
 
-        xMin=z[0]
-        xMax=z[1]
-        yMin=z[2]
-        yMax=z[3]
+    function setZoomAll(x,X,y,Y){
+        xMin=x
+        xMax=X
+        yMin=y
+        yMax=Y
 
         checkLimits()
 
     }
 
+    function setZoomX(x,X){
+        xMin=x
+        xMax=X
 
+        checkLimits()
+
+    }
     function checkLimits()
     {
-        if(xMin<xAbsoluteMin)
+        if(xMin<xAbsoluteMin || xMin>xMax)
             xMin=xAbsoluteMin
-        if(xMax>xAbsoluteMax)
+        if(xMax>xAbsoluteMax || xMin>xMax)
             xMax=xAbsoluteMax
-        if(yMin<yAbsoluteMin)
+        if(yMin<yAbsoluteMin || yMin>yMax)
             yMin=yAbsoluteMin
-        if(yMax>yAbsoluteMax)
+        if(yMax>yAbsoluteMax || yMin>yMax)
             yMax=yAbsoluteMax
+
+        if(txMin<xAbsoluteMin || txMin>txMax)
+            txMin=xAbsoluteMin
+        if(txMax>xAbsoluteMax || txMin>txMax)
+            txMax=xAbsoluteMax
+        if(tyMin<yAbsoluteMin || tyMin>tyMax)
+            tyMin=yAbsoluteMin
+        if(tyMax>yAbsoluteMax || tyMin>tyMax)
+            tyMax=yAbsoluteMax
     }
 
     function restore()
@@ -63,6 +84,11 @@ Rectangle {
         xMax=xAbsoluteMax
         yMin=yAbsoluteMin
         yMax=yAbsoluteMax
+
+        txMax=xAbsoluteMax
+        txMin=xAbsoluteMin
+        tyMax=yAbsoluteMax
+        tyMin=yAbsoluteMin
     }
 
 
@@ -75,18 +101,27 @@ Rectangle {
         {
             var incX=Math.abs(xMax-xMin)*zoomInc
             var incY=Math.abs(yMax-yMin)*zoomInc
+
+            console.log(incX,incY,xMin,xMax)
+
             var percX=mouseX/rootZoom.width
             var percY=mouseY/rootZoom.height
 
             switch(rootZoom.state)
             {
             case "idle":
+                rootZoom.state="wheeling xy"
                 if(wheel.angleDelta.y>0)
                 {
                     xMin+=2*percX*incX
                     xMax-=2*(1-percX)*incX
                     yMin+=2*(1-percY)*incY
                     yMax-=2*percY*incY
+
+                    txMin+=2*percX*incX
+                    txMax-=2*(1-percX)*incX
+                    tyMin+=2*(1-percY)*incY
+                    tyMax-=2*percY*incY
                 }
                 else
                 {
@@ -94,19 +129,30 @@ Rectangle {
                     xMax+=2*(1-percX)*incX
                     yMin-=2*(1-percY)*incY
                     yMax+=2*percY*incY
-                }
 
+                    txMin-=2*percX*incX
+                    txMax+=2*(1-percX)*incX
+                    tyMin-=2*(1-percY)*incY
+                    tyMax+=2*percY*incY
+                }
+                rootZoom.state="idle"
                 break;
             case "wheeling h":
                 if(wheel.angleDelta.y>0)
                 {
                     xMin+=2*percX*incX
                     xMax-=2*(1-percX)*incX
+
+                    txMin+=2*percX*incX
+                    txMax-=2*(1-percX)*incX
                 }
                 else
                 {
                     xMin-=2*percX*incX
                     xMax+=2*(1-percX)*incX
+
+                    txMin-=2*percX*incX
+                    txMax+=2*(1-percX)*incX
                 }
                 break;
             case "wheeling v":
@@ -114,11 +160,17 @@ Rectangle {
                 {
                     yMin+=2*(1-percY)*incY
                     yMax-=2*percY*incY
+
+                    tyMin+=2*(1-percY)*incY
+                    tyMax-=2*percY*incY
                 }
                 else
                 {
                     yMin-=2*(1-percY)*incY
                     yMax+=2*percY*incY
+
+                    tyMin-=2*(1-percY)*incY
+                    tyMax+=2*percY*incY
                 }
                 break;
             }
@@ -135,8 +187,8 @@ Rectangle {
             }
             if(rootZoom.state==="zooming")
             {
-                zoomRect.x=zoomArea.mouseX;
-                zoomRect.y=zoomArea.mouseY;
+                xClick=zoomArea.mouseX;
+                yClick=zoomArea.mouseY;
                 zoomRect.height=0
                 zoomRect.width=0
                 zoomRect.visible=true;
@@ -156,16 +208,13 @@ Rectangle {
             if(rootZoom.state==="zooming")
             {
 
-                var w=zoomArea.mouseX-zoomRect.x
-                var h=zoomArea.mouseY-zoomRect.y
+                var w=zoomArea.mouseX-xClick
+                var h=zoomArea.mouseY-yClick
                 zoomRect.width=Math.abs(w)
                 zoomRect.height=Math.abs(h)
+                zoomRect.x=w>0?xClick:zoomArea.mouseX
+                zoomRect.y=h>0?yClick:zoomArea.mouseY
 
-                if(w<0)
-                    zoomRect.x=zoomArea.mouseX
-
-                if(h<0)
-                    zoomRect.y=zoomArea.mouseY
 
 
             }
@@ -182,6 +231,11 @@ Rectangle {
                 xMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
                 yMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
                 yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
+
+                txMin=(zoomRect.x)*spanX/rootZoom.width
+                txMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
+                tyMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
+                tyMax=yMax-(zoomRect.y)*spanY/rootZoom.height
                 checkLimits()
 
             }
@@ -213,6 +267,11 @@ Rectangle {
             PropertyChanges{target:rootZoom;dur: 300}
         },
         State {
+            name: "wheeling xy"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.OpenHandCursor}
+            PropertyChanges{target:rootZoom;dur: 300}
+        },
+        State {
             name: "idle"
             PropertyChanges{target:zoomArea;cursorShape: Qt.OpenHandCursor}
             PropertyChanges{target:rootZoom;dur: 300}
@@ -223,26 +282,91 @@ Rectangle {
 
     Timer{
         id:timMov
+
         interval: 50
         onTriggered:
         {
-            if( xClick!=zoomArea.mouseX || yClick!=zoomArea.mouseY  )
-            {
 
-                var xx=-(zoomArea.mouseX-xClick)
-                var yy=-(zoomArea.mouseY-yClick)
-                var spanX=(xMax-xMin)
-                var spanY=(yMax-yMin)
+                if( xClick!=zoomArea.mouseX || yClick!=zoomArea.mouseY  )
+                {
 
-                xMin+=(xx)*spanX/rootZoom.width
-                xMax+=(xx)*spanX/rootZoom.width
-                yMin-=(yy)*spanY/rootZoom.height
-                yMax-=(yy)*spanY/rootZoom.height
-                checkLimits()
+                    var xx=-(zoomArea.mouseX-xClick)
+                    var yy=-(zoomArea.mouseY-yClick)
+                    var spanX=(xMax-xMin)
+                    var spanY=(yMax-yMin)
 
-                xClick=zoomArea.mouseX
-                yClick=zoomArea.mouseY
-            }
+                    var x=(xx)*spanX/rootZoom.width
+                    var y=(yy)*spanY/rootZoom.height
+
+                    if(xMin+x>xAbsoluteMin && xMax+x<xAbsoluteMax)
+                    {//tutto ok
+                        xMin+=x
+                        xMax+=x
+                    }
+                    else if(xMin+x<xAbsoluteMin && xMax+x<xAbsoluteMax)
+                    {//tutto ok
+                        xMin=xAbsoluteMin
+                        xMax=xMin+spanX
+                    }
+                    else if(xMin+x>xAbsoluteMin && xMax+x>xAbsoluteMax)
+                    {//tutto ok
+                        xMax=xAbsoluteMax
+                        xMin=xMax-spanX
+                    }
+
+                    if(yMin-y>yAbsoluteMin && yMax-y<yAbsoluteMax)
+                    {//tutto ok
+                        yMin-=y
+                        yMax-=y
+                    }
+                    else if(yMin-y<yAbsoluteMin && yMax-y<yAbsoluteMax)
+                    {//tutto ok
+                        yMin=yAbsoluteMin
+                        yMax=yMin+spanY
+                    }
+                    else if(yMin-y>yAbsoluteMin && yMax-y>yAbsoluteMax)
+                    {//tutto ok
+                        yMax=yAbsoluteMax
+                        yMin=yMax-spanY
+                    }
+
+                    //target-------------------------------------------
+
+                    if(txMin+x>xAbsoluteMin && txMax+x<xAbsoluteMax)
+                    {//tutto ok
+                        txMin+=x
+                        txMax+=x
+                    }
+                    else if(txMin+x<xAbsoluteMin && txMax+x<xAbsoluteMax)
+                    {//tutto ok
+                        txMin=xAbsoluteMin
+                        txMax=txMin+spanX
+                    }
+                    else if(txMin+x>xAbsoluteMin && txMax+x>xAbsoluteMax)
+                    {//tutto ok
+                        txMax=xAbsoluteMax
+                        txMin=txMax-spanX
+                    }
+
+                    if(tyMin-y>yAbsoluteMin && tyMax-y<yAbsoluteMax)
+                    {//tutto ok
+                        tyMin-=y
+                        tyMax-=y
+                    }
+                    else if(tyMin-y<yAbsoluteMin && tyMax-y<yAbsoluteMax)
+                    {//tutto ok
+                        tyMin=yAbsoluteMin
+                        tyMax=tyMin+spanY
+                    }
+                    else if(tyMin-y>yAbsoluteMin && tyMax-y>yAbsoluteMax)
+                    {//tutto ok
+                        tyMax=yAbsoluteMax
+                        tyMin=tyMax-spanY
+                    }
+                    xClick=zoomArea.mouseX
+                    yClick=zoomArea.mouseY
+                }
+
             timMov.start()
         }
     }

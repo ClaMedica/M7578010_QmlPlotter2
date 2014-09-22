@@ -72,11 +72,14 @@ Rectangle{
 
     function popola()
     {
-        markerCount=0
+        var mCount=0
         //console.log("popolaMarker",items)
-        for(var i=0;i<items.length;i++)
+
+        var ll=items.length
+        for(var i=0;i<ll;i++)
             if(items[i]==="$Mark")
-                markerCount++
+                mCount++
+        markerCount=mCount
         //console.log("popolato con ",markerCount," marker")
         if(markerCount>0)
             modify(items)

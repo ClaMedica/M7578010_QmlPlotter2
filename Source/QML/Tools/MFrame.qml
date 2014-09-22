@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick 2.3
 import MPlotModule 1.0
 
 Rectangle{
@@ -9,7 +9,23 @@ Rectangle{
     property real vMinY
     property real vMaxY
     property var zoomMe
-    id:rootWindow
+    id:rootFrame
+    Rectangle{
+        id:sizeRec
+        rotation:90
+        anchors.centerIn: parent
+        height:parent.width
+        width:parent.height
+        radius: 10
+        opacity:0
+        Behavior on opacity {NumberAnimation { duration: 200 }}
+        gradient: Gradient {
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 1-(5/rootFrame.width); color: "transparent" }
+                GradientStop { position: 1.0; color: "white" }
+            }
+    }
+
 
     onModelloChanged:
     {
@@ -31,10 +47,12 @@ Rectangle{
     focus:true
 
     color:"transparent"
+
     height:rec.height*(modF.yMax-modF.yMin)/(vMaxY-vMinY)
     width:rec.width*(modF.xMax-modF.xMin)/(vMaxX-vMinX)
     x:rec.width*(modF.xMin-vMinX)/(vMaxX-vMinX)
     y:rec.height*(vMaxY-modF.yMax)/(vMaxY-vMinY)
+    //---------------------------------------------
     Rectangle{
         id:sfondo
         color:Qt.rgba(0.2,0.2,0.2,0.5)
@@ -57,13 +75,75 @@ Rectangle{
         clip:true
     }
     MouseArea{
-        anchors.fill:parent
-        onEntered: sfondo.opacity=1
+        anchors.left:leftMove.right
+        anchors.right: rightMove.left
+        anchors.top:parent.top
+        anchors.bottom: parent.bottom
+        onClicked: sfondo.opacity=1
         onExited: sfondo.opacity=0
         propagateComposedEvents: true
         hoverEnabled: true
         onDoubleClicked: zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]
     }
+    MouseArea{
+        id:leftMove
+        property string stato:"idle"
+        property real posX:0
+        width: parent.border.width
+        anchors.left:parent.left
+        anchors.top:parent.top
+        anchors.bottom: parent.bottom
+        cursorShape: Qt.SizeHorCursor
+        onPressed: {stato="sizing";posX=mouseX;timRes.start()}
+        onReleased:{stato="idle";timRes.stop()}
+        onPositionChanged: {if(stato==="sizing")timRes.start()}
+        hoverEnabled: true
+        onEntered:{sizeRec.rotation=90;sizeRec.opacity=1}
+        onExited:{sizeRec.opacity=0}
+        enabled: modF.resizeable
+    }
+    MouseArea{
+        id:rightMove
+        property string stato:"idle"
+        property real posX:0
+        width: parent.border.width
+        anchors.right:parent.right
+        anchors.top:parent.top
+        anchors.bottom: parent.bottom
+        cursorShape: Qt.SizeHorCursor
+        onPressed: {stato="sizing";posX=mouseX;timRes.start()}
+        onReleased:{stato="idle";timRes.stop()}
+        onEntered:{sizeRec.rotation=270;sizeRec.opacity=1}
+        onExited:{sizeRec.opacity=0}
+        onPositionChanged: {if(stato==="sizing")timRes.start()}
+        hoverEnabled: true
+        enabled: modF.resizeable
+    }
+
+    Timer{id:timRes
+        interval:50
+        onTriggered: {
+
+            if(leftMove.stato==="sizing")
+            {
+                var dist=leftMove.mouseX
+                var perc=dist/rec.width
+                var step=(vMaxX-vMinX)*perc
+                modF.xMin+=step
+            }
+
+            if(rightMove.stato==="sizing")
+            {
+                dist=rightMove.mouseX
+                perc=dist/rec.width
+                step=(vMaxX-vMinX)*perc
+                modF.xMax+=step
+            }
+
+        }
+
+    }
+
     radius:10
     border.width: 2
     border.color: modF.color

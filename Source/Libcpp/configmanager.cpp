@@ -33,7 +33,7 @@ void ConfigManager::read()
     QString name=m_fileName.remove("file://");
     f.setFileName(name);
     m_plotList.clear();
-
+    int repeat=1;
     QVector<QVariant> list;
     QMap<QString,QVariantList> map;
 
@@ -54,45 +54,90 @@ void ConfigManager::read()
                 if(n=="Graph"&&map.size()>1)
                 {
                     QStringList roles=map.keys();
-                    for(int m=0;m<map.size();m++)
+                    for(int rep=0;rep<repeat;rep++)
                     {
-                        list.append(roles[m]);
-                        if(map[roles[m]].size()==1)
-                            list.append(map[roles[m]][0]);
-                        else
-                            list.append(map[roles[m]]);
+                        for(int m=0;m<map.size();m++)
+                        {
+                            list.append(roles[m]);
+                            if(rep!=0 && roles[m]=="name")
+                            {
+                                if(map[roles[m]].size()==1)
+                                {
+                                QVariant nn=map[roles[m]][0];
+                                QString ss=nn.toString();
+                                ss.append("-"+QString::number(rep));
+                                list.append(ss);
+                                }
+                            }
+                            else
+                            {
+                            if(map[roles[m]].size()==1)
+                                list.append(map[roles[m]][0]);
+                            else
+                                list.append(map[roles[m]]);
+                            }
+                        }
+                        list.append("&Plot");
+                        list.append("$Plot");
                     }
+                    repeat=1;
                     map.clear();
-                    list.append("&Plot");
-                    list.append("$Plot");
                 }
 
                 QXmlStreamAttributes attributes=xml.attributes();
                 for(int i=0;i<attributes.length();i++)
                 {
-
                     QVariant p,v;
                     p=xml.attributes().at(i).name().toString();
                     v=xml.attributes().at(i).value().toString();
                     if(p=="name")
                         m_plotList.append(v.toString());
-                    map[p.toString()].append(v);
+
+                    if(p=="repeat")
+                    {
+                        repeat=v.toInt();
+                        QString lastName=m_plotList.last();
+                        for(int rep=1;rep<repeat;rep++)
+                            m_plotList.append(lastName+"_"+QString::number(rep));
+
+                    }
+                    else
+                        map[p.toString()].append(v);
                 }
             }
         }
         f.close();
     }
-
+    emit plotListChanged();
     QStringList roles=map.keys();
-    for(int m=0;m<map.size();m++)
+    for(int rep=0;rep<repeat;rep++)
     {
-        list.append(roles[m]);
-        if(map[roles[m]].size()==1)
-            list.append(map[roles[m]][0]);
-        else
-            list.append(map[roles[m]]);
+        for(int m=0;m<map.size();m++)
+        {
+            list.append(roles[m]);
+            if(rep!=0 && roles[m]=="name")
+            {
+                if(map[roles[m]].size()==1)
+                {
+                QVariant nn=map[roles[m]][0];
+                QString ss=nn.toString();
+                ss.append("_"+QString::number(rep));
+                list.append(ss);
+                }
+            }
+            else
+            {
+            if(map[roles[m]].size()==1)
+                list.append(map[roles[m]][0]);
+            else
+                list.append(map[roles[m]]);
+            }
+        }
+        list.append("&Plot");
+        if(rep<repeat-1)
+            list.append("$Plot");
     }
-    list.append("&Plot");
+
 
     setPlotSetting(list.toList());
 }

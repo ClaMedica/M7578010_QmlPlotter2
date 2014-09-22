@@ -61,10 +61,12 @@ Rectangle {
     {
 
         frameCount=0
+        var fc=0
         //console.log("popolaFraer",items)
         for(var i=0;i<frames.length;i++)
             if(frames[i]==="$Frame")
-                frameCount++
+                fc++
+        frameCount=fc
         //console.log("popolato con ",frameCount," frame")
         if(frameCount>0)
             modify(frames)

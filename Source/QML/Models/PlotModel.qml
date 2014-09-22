@@ -28,25 +28,25 @@ ListModel {
     property real xALFormat: AxisSettings.EFORMAT_TIME
     property real xALDecimalsMaj: 0
     property real xALDecimalsMin: 0
-    property string xALDateTimeformatMaj: "mm:ss.zzz"
-    property string xALDateTimeformatMin: "ss.zzz"
+    property string xALDateTimeformatMaj: "hh:mm:ss.z"
+    property string xALDateTimeformatMin: "mm:ss.z"
     //X Proprietà del testo Major
     property string xALMajFontFamily: "ubuntu"
     property string xALMajFontColor: "white"
     property real xALMajFontSize: 12
     property real xALMajTextDist: 5
-    property bool xALMajTextVisible: true
+    property bool xALMajTextVisible: false
     property real xALMajOpacity: 1.0
     //X Proprietà del testo Minor
     property string xALMinFontFamily: "ubuntu"
     property color xALMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
     property real xALMinFontSize: 10
     property real xALMinTextDist: 2
-    property bool xALMinTextVisible: true
+    property bool xALMinTextVisible: false
     property real xALMinOpacity: 1.0
     // X Axis unit of measure
-    property string xAUOM: "[mm:ss.zzz]"
-    property bool xAUOMVisible: true
+    property string xAUOM: "[hh:mm:ss.z]"
+    property bool xAUOMVisible: false
     property string xAFontUOMFamily: "ubuntu"
     property color xAFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
     property real xAFontUOMSize: 14
@@ -75,7 +75,7 @@ ListModel {
     property real yALMinOpacity: 1.0
     // y Axis unit of measure
     property string yAUOM: "[unit]"
-    property bool yAUOMVisible: true
+    property bool yAUOMVisible: false
     property string yAFontUOMFamily: "ubuntu"
     property color yAFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
     property real yAFontUOMSize: 14
@@ -89,8 +89,8 @@ ListModel {
     property var tColor: ["red", "green", "blue", "yellow"]
     property var tThick: [1,1,1,1]
 
-    property real topMargin: 50
-    property real bottomMargin: 60
+    property real topMargin: 20
+    property real bottomMargin: 30
     property real leftMargin: 80
     property real rightMargin: 100
 
@@ -111,7 +111,7 @@ ListModel {
 
 
     property var strList:[
-        "name",
+        "name",        
         "backgroundColor",
         "borderColor",
         "xAbsoluteMax",

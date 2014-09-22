@@ -189,6 +189,17 @@ void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
     emit appearanceChanged();
     update();
 }
+void Plot2DAbstarct::setTrackColor( const QVariant & __colors, uint __index)
+{
+    if(__index<m_maxTracks)
+    {
+    m_colors.replace(__index,__colors);
+    m_realColors.replace(__index,__colors);
+    m_dirty_colors = true;
+    emit appearanceChanged();
+    update();
+    }
+}
 
 void Plot2DAbstarct::setLineWidth(QVariantList __width)
 {
@@ -199,6 +210,35 @@ void Plot2DAbstarct::setLineWidth(QVariantList __width)
         emit appearanceChanged();
         update();
     }
+}
+
+QVariantList Plot2DAbstarct::trackInfo(float __time)
+{
+    QVariantList list;
+    for(int i=0;i<m_maxTracks;i++)
+    {
+        if(m_pEnTrack[i] && m_pxData!=NULL)
+        {
+            if(m_pxData[i]!=NULL)
+            {
+                float zero=m_pxData[i][0];
+                float min=__time-zero;
+                for(int j=1;j<m_pDataLenght[i];j++)
+                {
+                    if(__time-m_pxData[i][j]>0)
+                    {
+                        min=__time-m_pxData[i][j];
+                    }
+                    else
+                    {
+                        list.append(m_pyData[i][j-1]);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return list;
 }
 
 void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry)
@@ -372,17 +412,17 @@ qulonglong Plot2DRealTime::saveData()
     {
         if(m_pDataLenght[i]>0)
         {
-        sig=new MSignal;
+            sig=new MSignal;
 
-        sig->setSize(m_pDataLenght[i]);
-        for(int k=0;k<m_pDataLenght[i];k++)
-            sig->setValue(k,m_pyData[i][k]);
+            sig->setSize(m_pDataLenght[i]);
+            for(int k=0;k<m_pDataLenght[i];k++)
+                sig->setValue(k,m_pyData[i][k]);
 
-        sig->setSamplingFrequency(2000);
-        sig->setT0(m_pxData[i][0]);
-        sig->setName("Track_"+QString::number(i));
-        sig->normalize();
-        vec->append(sig);
+            sig->setSamplingFrequency(2000);
+            sig->setT0(m_pxData[i][0]);
+            sig->setName("Track_"+QString::number(i));
+            sig->normalize();
+            vec->append(sig);
         }
     }
 
@@ -591,7 +631,7 @@ void Plot2DStationary::clearGraph()
 
     for(uint i=0;i<m_maxTracks;i++)
     {
-        qDebug()<<"erase track "<<i;
+        //qDebug()<<"erase track "<<i;
         m_colors[i]="transparent";
     }
     update();
@@ -603,7 +643,7 @@ void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDa
 
     m_pxData[__trackNum]= __pDataX;
     m_pyData[__trackNum]= __pDataY;
-    m_pDataLenght[__trackNum] = __dataLen;    
+    m_pDataLenght[__trackNum] = __dataLen;
     m_colors[__trackNum]=m_realColors[__trackNum];
     if(__update)
         update();

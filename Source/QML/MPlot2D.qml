@@ -8,12 +8,12 @@ Rectangle {
 
     property string name: modP.name
     property var modello:[]
-    property alias xMax: plotter.xMax
-    property alias xMin: plotter.xMin
-    property alias yMax: plotter.yMax
-    property alias yMin: plotter.yMin
-    property var saveTrack:[]
+    property real xMax: zoomer.txMax
+    property real xMin: zoomer.txMin
+    property real yMax: zoomer.tyMax
+    property real yMin: zoomer.tyMin
 
+    property var saveTrack:[]
     property bool drawed:false
 
     //zoomer
@@ -38,6 +38,34 @@ Rectangle {
     property var colorMap:[]
 
     id: rootPlot
+
+
+
+
+    function setAXmin(x)
+    {
+        zoomer.xAbsoluteMin=x;
+        zoomer.checkLimits()
+        zoomer.restore()
+        curTime.value=x
+    }
+    function setAXmax(x)
+    {
+        zoomer.xAbsoluteMax=x
+        zoomer.checkLimits()
+        zoomer.restore()
+    }
+
+    function setXmin(x)
+    {
+        zoomer.xMin=x;
+        zoomer.txMin=x;
+    }
+    function setXmax(x)
+    {
+        zoomer.xMax=x;
+        zoomer.txMax=x;
+    }
 
     PlotModel{
         id:modP
@@ -67,12 +95,12 @@ Rectangle {
 
     onTraksToDrawChanged:{
 
-        if(traksToDraw.length>0)
-        {
-            console.log(name,traksToDraw)
+        if(traksToDraw.length>0){
+            //console.log(name,traksToDraw)
             var l=[]
             var index=0
             var trackIndex=0
+            var trackNames=[]
 
             for(var i=0;i<traksToDraw.length;i++)
             {
@@ -85,6 +113,11 @@ Rectangle {
                 if(traksToDraw[i]==="&Track")
                 {
                     var indPo=l.indexOf("pointer")+1
+                    var indName=l.indexOf("popUp")+1
+                    var indColor=l.indexOf("color")+1
+                    var name=l[indName]
+                    trackNames[trackIndex]=name
+                    plotter.setTrackColor(l[indColor],trackIndex)
                     plotter.drawP(l[indPo],trackIndex);
                     trackIndex++
                     continue
@@ -95,7 +128,7 @@ Rectangle {
             }
 
 
-
+            legend.model=trackNames
             drawed=true
         }
         else
@@ -110,6 +143,13 @@ Rectangle {
         anchors.top: rootPlot.top
         anchors.bottom: rootPlot.bottom
         anchors.right: rootPlot.right
+
+        MLegend{
+            id:legend
+            anchors.fill: parent
+            colors: modP.tColor
+        }
+
     }
 
     Rectangle{
@@ -140,12 +180,37 @@ Rectangle {
         anchors.right: rootPlot.right
     }
 
+    Rectangle{
+        id:plotTitle
+        anchors.bottom: parent.bottom
+        anchors.top: parent.top
+        width:40
+        anchors.left: parent.left
+
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "darkblue" }
+            GradientStop { position: 1.0; color: "black" }
+        }
+
+    }
+    Text{
+        id:titl
+        anchors.horizontalCenter: plotTitle.horizontalCenter
+        anchors.verticalCenter: plotTitle.verticalCenter
+
+        font.family: modP.yAFontUOMFamily
+        color: modP.yAFontUOMColor
+        font.pointSize: modP.yAFontUOMSize
+        text: modP.name
+        rotation: -90
+    }
+
     DVAxes{ //Y AXIS LABELS
         id: yAxisLabels
         anchors.bottom: parent.bottom
         anchors.top: parent.top
         anchors.right: yAxisNotches.left
-        anchors.left: parent.left
+        anchors.left: plotTitle.right
         major:modP.yGridLines
         minor:modP.ySubGridLines
         max:plotter.yMax
@@ -216,6 +281,7 @@ Rectangle {
 
     DHAxes{  //X AXIS LABELS
         id: xAxisLabels
+        color:"transparent"
         anchors.bottom: parent.bottom
         anchors.top: xAxisNotches.bottom
         anchors.right: parent.right
@@ -231,8 +297,8 @@ Rectangle {
         format:             modP.xALFormat
         decimalsMaj:        modP.xALDecimalsMaj
         decimalsMin:        modP.xALDecimalsMin
-        dateTimeformatMaj:  modP.xALDateTimeformatMaj
-        dateTimeformatMin:  modP.xALDateTimeformatMin
+        dateTimeformatMaj:  "hh:mm:ss"
+        dateTimeformatMin:  "mm:ss"
         //X Proprietà del testo Major
         fontMajFamily:     modP.xALMajFontFamily
         fontMajColor:      modP.xALMajFontColor
@@ -354,18 +420,18 @@ Rectangle {
             yAbsoluteMin: modP.yAbsoluteMin
         }
 
-        //cursore Y
-        MCursorY
-        {
-            min:2
-            max:rCenter.height-2
-            lineLength: rCenter.width
-            vMax:plotter.yMax
-            vMin:plotter.yMin
-            colore:"green"
-            anchors.left: rCenter.left
-            value: 0
-        }
+        //        //cursore Y
+        //        MCursorY
+        //        {
+        //            min:2
+        //            max:rCenter.height-2
+        //            lineLength: rCenter.width
+        //            vMax:plotter.yMax
+        //            vMin:plotter.yMin
+        //            colore:"green"
+        //            anchors.left: rCenter.left
+        //            value: 0
+        //        }
 
         //cursore tempo
         MCursorX{
@@ -377,8 +443,13 @@ Rectangle {
             vMin:plotter.xMin
             anchors.bottom: rCenter.bottom
             deselectOnRelease: true
-            onValueChanged: if(curTime.selected)rootPlot.currentTime=value
-            modello:["color","green","popUp","Time"]
+            onValueChanged:
+            {
+                legend.valori=plotter.trackInfo(value)
+                if(curTime.selected)rootPlot.currentTime=value
+            }
+            modello:["type","Time","popUp","Time"]
+
         }
 
         //Markers
@@ -402,16 +473,17 @@ Rectangle {
             state: "idle"
             enabled: rootPlot.enableZoom
 
-            xMax: plotter.xAbsoluteMax
-            xMin: plotter.xAbsoluteMin
-            yMax: plotter.yAbsoluteMax
-            yMin: plotter.yAbsoluteMin
+            xMax: modP.xAbsoluteMax
+            xMin: modP.xAbsoluteMin
+            yMax: modP.yAbsoluteMax
+            yMin: modP.yAbsoluteMin
 
-            xAbsoluteMax: plotter.xAbsoluteMax
-            xAbsoluteMin: plotter.xAbsoluteMin
-            yAbsoluteMax: plotter.yAbsoluteMax
-            yAbsoluteMin: plotter.yAbsoluteMin
+            xAbsoluteMax: modP.xAbsoluteMax
+            xAbsoluteMin: modP.xAbsoluteMin
+            yAbsoluteMax: modP.yAbsoluteMax
+            yAbsoluteMin: modP.yAbsoluteMin
             zoomInc: modP.zoomSpeed
+            //onStateChanged: imactive=zoomer.state==="idle"?false:true
         }
 
         //analisi a frame
@@ -436,10 +508,11 @@ Rectangle {
             case Qt.Key_V:zoomer.state="wheeling v";break;
             case Qt.Key_E:zoomer.restore();break;
             case Qt.Key_S:saveTrack=[xMin,xMax];break;
+            case Qt.Key_M:curTime.modello=["val",(zoomer.xMax+zoomer.xMin)/2]
             }
 
         }
-        Keys.onReleased: zoomer.state="idle"
+        Keys.onReleased: if(zoomer.state!=="zooming")zoomer.state="idle"
 
     }
 

@@ -26,7 +26,7 @@ class Plot2DAbstarct : public QQuickItem
     Q_PROPERTY( float yAbsoluteMax READ yAbsoluteMax WRITE setYAbsoluteMax NOTIFY limitsChanged)
     Q_PROPERTY( float yAbsoluteMin READ yAbsoluteMin WRITE setYAbsoluteMin NOTIFY limitsChanged)
 
-    Q_PROPERTY( QVariantList zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)
+    Q_PROPERTY( QVariantList zoomR READ zoomR WRITE setZoomR NOTIFY limitsChanged)    
     Q_PROPERTY( QString plotName READ plotName WRITE setPlotName NOTIFY plotNameChanged)
 
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
@@ -64,6 +64,8 @@ public:
     QVariantList zoomR(){return m_zoomR;}
     void setZoomR(QVariantList __zoomR);
 
+
+
     QString plotName(){return m_plotName;}
     void setPlotName(QString __name);
 
@@ -77,7 +79,9 @@ public:
 
     Q_INVOKABLE void enableTrack(uint __track, bool __en){if (__track >= m_maxTracks) return;  m_pEnTrack[__track] = __en;}
     Q_INVOKABLE bool isTrackEnabled(uint __track){if (__track >= m_maxTracks) return false; return m_pEnTrack[__track];}
-
+    Q_INVOKABLE QVariantList trackInfo(float __time);
+public slots:
+    void setTrackColor(const QVariant &__colors, uint __index);
 signals:
     void appearanceChanged();
     void limitsChanged();

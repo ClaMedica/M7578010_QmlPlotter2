@@ -22,14 +22,14 @@ Rectangle {
     property color  fontMajColor:      "white"
     property int    fontMajSize:       12
     property int    textMajDist:       0
-    property bool   textMajVisible:    true
+    property bool   textMajVisible
     property real   opacityMaj:        1.0
     //Proprietà del testo Minor
     property string fontMinFamily:     "ubuntu"
     property color  fontMinColor:      "white"
     property int    fontMinSize:       12
     property int    textMinDist:       10
-    property bool   textMinVisible:    true
+    property bool   textMinVisible
     property real   opacityMin:        1.0
 
     //Unit of measure
@@ -63,10 +63,15 @@ Rectangle {
         dateTimeFormatMin: axis.dateTimeformatMin
     }
     Rectangle{
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right:parent.right
+        anchors.top:parent.top
+        height: fontMajSize*2
         color:"transparent"
+
         Row{
             id:rowGrid
+            visible: textMajVisible
             x: leftMargin - ( axesEffectiveWidth()/(major-1)/2)
             Repeater{
                 id: gridRepeater
@@ -93,7 +98,7 @@ Rectangle {
                         color: fontMajColor
                         font.pointSize: fontMajSize
                         opacity: opacityMaj
-                        visible: textMajVisible
+
                         text: modelData
                     }
                 }
@@ -102,6 +107,7 @@ Rectangle {
 
         Row{
             id:rowSubGrid
+            visible: textMinVisible
             x: leftMargin - axesEffectiveWidth()/((numNotches()-1)*2)
             Repeater{   //--- SUB GRID ----
                 id: subGridRepeater
@@ -128,7 +134,6 @@ Rectangle {
                         color: fontMinColor
                         font.pointSize: fontMinSize
                         opacity: opacityMin
-                        visible: textMinVisible
                         text: modelData//axisLabels.getSubGridLabel(index)
                     }
                 }
