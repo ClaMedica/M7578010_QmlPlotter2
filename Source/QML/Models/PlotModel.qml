@@ -28,8 +28,8 @@ ListModel {
     property real xALFormat: AxisSettings.EFORMAT_TIME
     property real xALDecimalsMaj: 0
     property real xALDecimalsMin: 0
-    property string xALDateTimeformatMaj: "hh:mm:ss.z"
-    property string xALDateTimeformatMin: "mm:ss.z"
+    property string xALDateTimeformatMaj: "hh:mm:ss.zzz"
+    property string xALDateTimeformatMin: "mm:ss.zzz"
     //X Proprietà del testo Major
     property string xALMajFontFamily: "ubuntu"
     property string xALMajFontColor: "white"
@@ -45,7 +45,7 @@ ListModel {
     property bool xALMinTextVisible: false
     property real xALMinOpacity: 1.0
     // X Axis unit of measure
-    property string xAUOM: "[hh:mm:ss.z]"
+    property string xAUOM: "[hh:mm:ss.zzz]"
     property bool xAUOMVisible: false
     property string xAFontUOMFamily: "ubuntu"
     property color xAFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)

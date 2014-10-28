@@ -3,13 +3,26 @@ import QtQuick 2.0
 ListModel {
 
     property string popUp: "Marker x"
+    property string family: "none"
+    property string tag: "none"
     property real val:0
-    property int number:0 //numero del marker
+    property int code:0 //codice del marker
     property int lock:0
     property string color:"red"
-    property string type:"An"
+    property string key:"An"
     property int visible:1
-    property var strList:["popUp","val","number","lock","type","visible"]
+    property var strList:["popUp","family","tag","val","code","lock","key","visible"]
+
+    onKeyChanged:
+    {
+        switch(key)
+        {
+        case "Op":color="red";break;
+        case "Time":color="green";break;
+        case "An":color="yellow";break;
+        default:color="transparent";break;
+        }
+    }
 
     function setProperty(role,value)
     {
@@ -17,19 +30,12 @@ ListModel {
         switch(role)
         {
         case "popUp":popUp=value;break;
+        case "family":family=value;break;
+        case "tag":tag=value;break;
         case "val":val=value;break;
-        case "number":number=value;break;
+        case "code":code=value;break;
         case "lock":lock=value;break;
-        case "type":
-            type=value;
-            switch(type)
-            {
-            case "Alarm":color="red";break;
-            case "Time":color="green";break;
-            case "Warning":color="yellow";break;
-            default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
-            }
-            break;
+        case "key":key=value;break;
         case "visible":visible=value;break;
         default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
         }

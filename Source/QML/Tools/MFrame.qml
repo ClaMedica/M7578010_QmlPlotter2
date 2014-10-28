@@ -8,7 +8,14 @@ Rectangle{
     property real vMaxX
     property real vMinY
     property real vMaxY
+    property real xMin:modF.xMin
+    property real xMax:modF.xMax
+    property real yMin:modF.yMin
+    property real yMax:modF.yMax
+    property var fullCode:[modF.family,modF.tag,modF.code]
     property var zoomMe
+    signal modifyMe
+
     id:rootFrame
     Rectangle{
         id:sizeRec
@@ -21,7 +28,7 @@ Rectangle{
         Behavior on opacity {NumberAnimation { duration: 200 }}
         gradient: Gradient {
                 GradientStop { position: 0.0; color: "transparent" }
-                GradientStop { position: 1-(5/rootFrame.width); color: "transparent" }
+                GradientStop { position: 1-(20/rootFrame.width); color: "transparent" }
                 GradientStop { position: 1.0; color: "white" }
             }
     }
@@ -42,8 +49,8 @@ Rectangle{
     }
 
     FrameModel{id:modF}
-    opacity:0
-    Behavior on opacity {NumberAnimation { duration: 1000 }}
+
+    //Behavior on opacity {NumberAnimation { duration: 1000 }}
     focus:true
 
     color:"transparent"
@@ -89,13 +96,13 @@ Rectangle{
         id:leftMove
         property string stato:"idle"
         property real posX:0
-        width: parent.border.width
+        width: 5
         anchors.left:parent.left
         anchors.top:parent.top
         anchors.bottom: parent.bottom
         cursorShape: Qt.SizeHorCursor
         onPressed: {stato="sizing";posX=mouseX;timRes.start()}
-        onReleased:{stato="idle";timRes.stop()}
+        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
         onPositionChanged: {if(stato==="sizing")timRes.start()}
         hoverEnabled: true
         onEntered:{sizeRec.rotation=90;sizeRec.opacity=1}
@@ -106,13 +113,13 @@ Rectangle{
         id:rightMove
         property string stato:"idle"
         property real posX:0
-        width: parent.border.width
+        width: 5
         anchors.right:parent.right
         anchors.top:parent.top
         anchors.bottom: parent.bottom
         cursorShape: Qt.SizeHorCursor
         onPressed: {stato="sizing";posX=mouseX;timRes.start()}
-        onReleased:{stato="idle";timRes.stop()}
+        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
         onEntered:{sizeRec.rotation=270;sizeRec.opacity=1}
         onExited:{sizeRec.opacity=0}
         onPositionChanged: {if(stato==="sizing")timRes.start()}

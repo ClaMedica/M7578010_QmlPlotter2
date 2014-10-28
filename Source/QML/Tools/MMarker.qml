@@ -17,17 +17,15 @@ Rectangle{
     property real vMin:0
     signal update
     readonly property var markerRoles:element.strList
-    property var newmark:[]
-    property int newmarkNum:0
+    //se ci sono novità su di un marker modifico questa proprietà
+    property var newMarker:[]
+
     property real markerCount
     property bool completed:false
     color:"transparent"
 
-
-
     Component.onCompleted:complete.start(10)
     Timer{id:complete;onTriggered: {completed=true;popola()}}
-
 
     function getItem(it,index,field)
     {
@@ -85,8 +83,6 @@ Rectangle{
             modify(items)
     }
 
-
-
     Repeater{
         id:lista
         model:markerCount
@@ -100,14 +96,10 @@ Rectangle{
             vMin:rootMarker.vMin
             lineLength:rootMarker.height
             anchors.bottom: lista.bottom
-
-            //valori del modello
-            onValueChanged: if(completed){newmarkNum=number;newmark=["val",value];}
-            onDeleteMe: if(completed){newmark=[];newmarkNum=number}
+            //quando cambia il valore di un marker invio queste informazioni sopra
+            onModifyMe: if(completed){newMarker=["code",fullCode,"val",value];}
+            //se ne voglio rimuovere uno invece invio solo il codice
+            onDeleteMe: if(completed){newMarker=["code",fullCode];}
         }
     }
-
-
-
-
 }

@@ -7,6 +7,7 @@ Rectangle {
     property real xMax:1
     property real yMin:0
     property real yMax:1
+    property var newFrame:[]
     property int frameCount
 
     property var zoomThis
@@ -16,8 +17,6 @@ Rectangle {
     property bool completed
     Component.onCompleted:complete.start(10)
     Timer{id:complete;onTriggered: {completed=true;popola()}}
-
-
 
     function getItem(it,index,field)
     {
@@ -84,6 +83,11 @@ Rectangle {
             vMinY:rootFrameStack.yMin
             vMaxY:rootFrameStack.yMax
             onZoomMeChanged: rootFrameStack.zoomThis=zoomMe
+            onModifyMe: rootFrameStack.newFrame=["code",fullCode,
+                                                 "xMin",xMin,
+                                                 "xMax",xMax,
+                                                 "yMin",yMin,
+                                                 "yMax",yMax]
         }
     }
 }

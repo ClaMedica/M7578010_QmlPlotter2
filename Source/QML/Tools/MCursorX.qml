@@ -21,15 +21,16 @@ Rectangle{
     property real value:0
     property real realX:x+arrow.width/2
 
-
     property bool deselectOnRelease:false
-    property int number
+    property var fullCode:[modM.family,modM.tag,modM.code]
 
+
+    signal modifyMe
     signal deleteMe
 
     color:"transparent"
 
-    number:modM.number
+
     MarkerModel{
         id:modM
 
@@ -38,7 +39,7 @@ Rectangle{
     onModelloChanged:
     {
         //questo modello carica una stringa composta dalla role e poi dal valore
-        //console.log("modello marker",rootCursor.number,"=",modello)
+        //console.log("modello marker",rootCursor.code,"=",modello)
         if(modello.length%2===0 && modello.length>=2)
         {
             for(var i=0;i<modello.length;i+=2)
@@ -46,7 +47,7 @@ Rectangle{
         }
         updateX(modM.val);
         arrow.update();
-        //console.log("I'm cursor n°",number," at val:",modM.val," valPer: ",valPer," vis ",visible)
+        //console.log("I'm cursor n°",code," at val:",modM.val," valPer: ",valPer," vis ",visible)
     }
 
     Component.onCompleted:
@@ -146,6 +147,7 @@ Rectangle{
         onReleased: {
             moving=false;
             valPer=(rootCursor.x+arrow.width/2-min)/(max-min)
+            rootCursor.modifyMe()
             if(deselectOnRelease)
                 selected=false
         }
@@ -190,19 +192,19 @@ Rectangle{
 
     Timer{
         id:popTim
-        interval: 1500
+        interval: 1000
         onTriggered:
         {
             if(enablePopUp && moving==false)
             {
                 if(interval==200)
                 {
-                    popRect.height=0;
-                    popRect.width=0;
+                    popText.text=""
                     popRect.opacity=0;
                 }
                 else
                 {
+                    popText.text=timeToText()+"\n"+modM.popUp
                     popRect.opacity=1;
                 }
             }

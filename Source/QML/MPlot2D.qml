@@ -20,10 +20,12 @@ Rectangle {
     property real zoomSpeed:modP.zoomSpeed
     property bool enableZoom: true
 
+    //proprietà che mi dice se c'è una modifica ad un oggetto
+    //c'è il codice dell'oggetto oltre alle proprietà cambiate
+    property var currentObject:[]
+
     //markermanager
     property alias markerItems:mark.items
-    readonly property var markerRoles:mark.markerRoles
-    property var nMark
 
     //framesManager
     property alias fraItems:fra.frames
@@ -38,9 +40,6 @@ Rectangle {
     property var colorMap:[]
 
     id: rootPlot
-
-
-
 
     function setAXmin(x)
     {
@@ -297,8 +296,8 @@ Rectangle {
         format:             modP.xALFormat
         decimalsMaj:        modP.xALDecimalsMaj
         decimalsMin:        modP.xALDecimalsMin
-        dateTimeformatMaj:  "hh:mm:ss"
-        dateTimeformatMin:  "mm:ss"
+        dateTimeformatMaj:  modP.xALDateTimeformatMaj
+        dateTimeformatMin:  modP.xALDateTimeformatMin
         //X Proprietà del testo Major
         fontMajFamily:     modP.xALMajFontFamily
         fontMajColor:      modP.xALMajFontColor
@@ -420,18 +419,21 @@ Rectangle {
             yAbsoluteMin: modP.yAbsoluteMin
         }
 
-        //        //cursore Y
-        //        MCursorY
-        //        {
-        //            min:2
-        //            max:rCenter.height-2
-        //            lineLength: rCenter.width
-        //            vMax:plotter.yMax
-        //            vMin:plotter.yMin
-        //            colore:"green"
-        //            anchors.left: rCenter.left
-        //            value: 0
-        //        }
+        //cursore Y
+        MCursorY
+        {
+            id:horMark
+
+            visible: false
+            min:2
+            max:rCenter.height-2
+            lineLength: rCenter.width
+            vMax:plotter.yMax
+            vMin:plotter.yMin
+            colore:"green"
+            anchors.left: rCenter.left
+            value: 0
+        }
 
         //cursore tempo
         MCursorX{
@@ -448,7 +450,7 @@ Rectangle {
                 legend.valori=plotter.trackInfo(value)
                 if(curTime.selected)rootPlot.currentTime=value
             }
-            modello:["type","Time","popUp","Time"]
+            modello:["key","Time","popUp","Time"]
 
         }
 
@@ -459,13 +461,12 @@ Rectangle {
             anchors.margins: 2
             vMax:plotter.xMax
             vMin:plotter.xMin
-            onNewmarkChanged:
-                if(completed)
-                    nMark=[rootPlot.name,newmarkNum,newmark]
+            onNewMarkerChanged:if(completed)currentObject=newMarker
         }
 
         //zoomer
         MZoomer{
+            property var oldZoom:[]
             id:zoomer
             anchors.fill:parent
             anchors.margins: 2
@@ -494,7 +495,11 @@ Rectangle {
             xMax:plotter.xMax
             yMin:plotter.yMin
             yMax:plotter.yMax
-            onZoomThisChanged: zoomer.setZoom(zoomThis)
+            onZoomThisChanged: {
+                zoomer.oldZoom=zoomThis
+                zoomer.setZoom(zoomThis)
+            }
+            onNewFrameChanged: if(completed)currentObject=newFrame
         }
 
 
@@ -506,9 +511,21 @@ Rectangle {
             case Qt.Key_H:zoomer.state="wheeling h";break;
             case Qt.Key_Z:zoomer.state="zooming";break;
             case Qt.Key_V:zoomer.state="wheeling v";break;
-            case Qt.Key_E:zoomer.restore();break;
+            case Qt.Key_E:
+            {
+                if(zoomer.oldZoom.length===0)
+                    zoomer.restore();
+                else
+                {
+                    zoomer.setZoom(zoomer.oldZoom)
+                    zoomer.oldZoom=[]
+                }
+                break;
+            }
             case Qt.Key_S:saveTrack=[xMin,xMax];break;
-            case Qt.Key_M:curTime.modello=["val",(zoomer.xMax+zoomer.xMin)/2]
+            case Qt.Key_M:curTime.modello=["val",(zoomer.xMax+zoomer.xMin)/2];break;
+            case Qt.Key_O:horMark.visible=!horMark.visible;break;
+            default:console.log("MPlot2D: Key not recognized")
             }
 
         }

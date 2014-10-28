@@ -30,7 +30,11 @@ void ConfigManager::read()
 {
     QXmlStreamReader xml;
     QFile f;
-    QString name=m_fileName.remove("file://");
+    QString name;
+    name=m_fileName;
+    if(m_fileName.contains("file://"))
+        name=name.remove("file://");
+
     f.setFileName(name);
     m_plotList.clear();
     int repeat=1;
@@ -41,6 +45,7 @@ void ConfigManager::read()
 
     if(f.open(QIODevice::ReadOnly))
     {
+        qDebug()<<"Carico file configurazione plot da: "<<name;
         xml.setDevice(&f);
         while(!xml.atEnd() &&  !xml.hasError()) {
             /* Read next element.*/
@@ -137,7 +142,5 @@ void ConfigManager::read()
         if(rep<repeat-1)
             list.append("$Plot");
     }
-
-
     setPlotSetting(list.toList());
 }

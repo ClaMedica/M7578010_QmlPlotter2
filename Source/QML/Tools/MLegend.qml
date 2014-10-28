@@ -42,7 +42,7 @@ Rectangle{
                 anchors.bottom:parent.bottom
                 anchors.left:colBox.right
                 anchors.right:parent.right
-                text:legend.valori[index]
+                text:legend.valori[index]!=undefined?legend.valori[index]:"---"
                 color:"white"
                 font.pixelSize: 14
                 font.bold: true

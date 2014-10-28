@@ -13,7 +13,8 @@ Rectangle{
     property var markers:[]
     property var frames:[]
     property var colorMaps:[]
-    property var markNews:[]
+
+    property var curObj:[]
     property bool completed:false
     property var tracks:[["doppler"]]
     property real timeMarker:0
@@ -34,14 +35,12 @@ Rectangle{
                 lista.itemAt(i).currentTime=timeMarker
     }
 
-    function setAbsXmax(x)
-    {
+    function setAbsXmax(x){
         for(var i=0;i<plotNumber;i++)
             lista.itemAt(i).setAXmax(x)
     }
 
-    function setAbsXmin(x)
-    {
+    function setAbsXmin(x){
         for(var i=0;i<plotNumber;i++)
             lista.itemAt(i).setAXmin(x)
     }
@@ -54,6 +53,7 @@ Rectangle{
             if(plotProp[i]==="$Plot")
                 pn++
         plotNumber=pn
+        //console.log(plotProp)
         //adesso vado a vedere come modificare i vari plot in base alle caratteristiche
         modify(plotProp);
     }
@@ -213,7 +213,7 @@ Rectangle{
             y:index*rootPlotStack.height/plotNumber
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
-            onNMarkChanged: markNews=nMark
+            onCurrentObjectChanged: curObj=currentObject
 
             onCurrentTimeChanged:{
                 if(curTimeSelected&&completed){

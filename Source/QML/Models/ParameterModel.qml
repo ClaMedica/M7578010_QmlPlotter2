@@ -1,18 +1,20 @@
 import QtQuick 2.0
 ListModel {
 
-    property string name: "Par 0"
+    property string label: "Par 0"
+    property string name: "none"
     property real min:0
     property real max:100    
     property real val:0
     property real stepSize:0.1
-    property var strList:["name","min","max","val","stepSize"]
+    property var strList:["label","name","min","max","val","stepSize"]
 
     function setProperty(role,value)
     {
         //console.log("propChange",role,value)
         switch(role)
         {
+        case "label":label=value;break;
         case "name":name=value;break;
         case "max":max=value;break;
         case "min":min=value;break;
