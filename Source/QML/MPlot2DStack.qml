@@ -13,6 +13,7 @@ Rectangle{
     property var markers:[]
     property var frames:[]
     property var colorMaps:[]
+    property var limits:[]
 
     property var curObj:[]
     property bool completed:false
@@ -88,14 +89,14 @@ Rectangle{
             var l=[]
             var nome
             for(var i=0;i<p.length;i++){
-                if(p[i]==="$MarkGroup"){
+                if(p[i]==="$MarkerGroup"){
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=p[i]
                     continue;
                 }
-                if(p[i]==="&MarkGroup"){
+                if(p[i]==="&MarkerGroup"){
                     //console.log(l)
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
@@ -138,14 +139,14 @@ Rectangle{
             var l=[]
             var nome
             for(var i=0;i<p.length;i++){
-                if(p[i]==="$FrameGroup"){
+                if(p[i]==="$DefinerGroup"){
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=p[i]
                     continue;
                 }
-                if(p[i]==="&FrameGroup"){
+                if(p[i]==="&DefinerGroup"){
                     //console.log("group",l)
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
@@ -183,11 +184,37 @@ Rectangle{
         }
     }
 
+    function separateLimits(t){
+        if(t.length>0){
+            var l=[]
+            var nome
+
+            for(var i=0;i<t.length;i++){
+                if(t[i]==="$Limit"){
+                    l=[];
+                    //leggo il nome del plot
+                    i++
+                    nome=t[i]
+                    continue;
+                }
+                if(t[i]==="&Limit"){
+                    for(var j=0;j<plotNumber;j++)
+                        if(lista.itemAt(j).name===nome)
+                            lista.itemAt(j).newLimits=l
+                    continue
+                }
+                //inizio la lettura
+                l[l.length]=t[i]
+            }
+        }
+    }
+
     onPlotPropChanged:  if(completed)popola()
     onMarkersChanged:   if(completed)separateMarkers(markers)
     onFramesChanged:    if(completed)separateFrames(frames)
     onTracksChanged:    if(completed)separateTracks(tracks)
     onColorMapsChanged: if(completed)separateColorMaps(colorMaps)
+    onLimitsChanged:    if(completed)separateLimits(limits)
 
     function timConnect(ind)
     {

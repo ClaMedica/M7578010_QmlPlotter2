@@ -35,13 +35,13 @@ Rectangle {
 
             for(var i=0;i<it.length;i++)
             {
-                if(it[i]==="$Frame")
+                if(it[i]==="$Definer")
                 {
                     l=[];
                     index=0;
                     continue;
                 }
-                if(it[i]==="&Frame")
+                if(it[i]==="&Definer")
                 {
                     listFra.itemAt(windowIndex).modello=l
                     windowIndex++
@@ -61,9 +61,9 @@ Rectangle {
 
         frameCount=0
         var fc=0
-        //console.log("popolaFraer",items)
+        //console.log("popolaFrame",frames)
         for(var i=0;i<frames.length;i++)
-            if(frames[i]==="$Frame")
+            if(frames[i]==="$Definer")
                 fc++
         frameCount=fc
         //console.log("popolato con ",frameCount," frame")

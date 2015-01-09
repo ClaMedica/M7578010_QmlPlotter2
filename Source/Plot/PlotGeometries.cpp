@@ -37,16 +37,16 @@ bool  LineGeometryBase::setLineWidth(float __width)
 bool LineGeometryBase::stippleEnable(bool __en, uint __factor)
 {
     m_stippleEn = __en;
-    if(__en)
-    {
-        m_stippleFactor = __factor;
-        glEnable(GL_LINE_STIPPLE);
-        glLineStipple(m_stippleFactor,m_stipplePattern);
-    }else
-    {
-        glDisable(GL_LINE_STIPPLE);
-        glEnable(GL_LINE_SMOOTH);
-    }
+//    if(__en)
+//    {
+//        m_stippleFactor = __factor;
+//        glEnable(GL_LINE_STIPPLE);
+//        glLineStipple(m_stippleFactor,m_stipplePattern);
+//    }else
+//    {
+//        glDisable(GL_LINE_STIPPLE);
+//        glEnable(GL_LINE_SMOOTH);
+//    }
     return true;
 }
 

@@ -8,10 +8,11 @@ Rectangle {
 
     property string name: modP.name
     property var modello:[]
-    property real xMax: zoomer.txMax
-    property real xMin: zoomer.txMin
-    property real yMax: zoomer.tyMax
-    property real yMin: zoomer.tyMin
+    property real xMax: zoomer.xMax
+    property real xMin: zoomer.xMin
+    property real yMax: zoomer.yMax
+    property real yMin: zoomer.yMin
+    property var newLimits:[]
 
     property var saveTrack:[]
     property bool drawed:false
@@ -41,29 +42,23 @@ Rectangle {
 
     id: rootPlot
 
-    function setAXmin(x)
-    {
-        zoomer.xAbsoluteMin=x;
-        zoomer.checkLimits()
-        zoomer.restore()
-        curTime.value=x
-    }
-    function setAXmax(x)
-    {
-        zoomer.xAbsoluteMax=x
-        zoomer.checkLimits()
-        zoomer.restore()
-    }
+    function setAXmin(x){zoomer.xAbsoluteMin=x;zoomer.checkLimits();zoomer.restore();curTime.value=x}
+    function setAXmax(x){zoomer.xAbsoluteMax=x;zoomer.checkLimits();zoomer.restore();}
+    function setAYmin(y){zoomer.yAbsoluteMin=y;zoomer.checkLimits();zoomer.restore();}
+    function setAYmax(y){zoomer.yAbsoluteMax=y;zoomer.checkLimits();zoomer.restore();}
+
+
 
     function setXmin(x)
     {
         zoomer.xMin=x;
-        zoomer.txMin=x;
+        //zoomer.txMin=x;
     }
+
     function setXmax(x)
     {
         zoomer.xMax=x;
-        zoomer.txMax=x;
+        //zoomer.txMax=x;
     }
 
     PlotModel{
@@ -73,6 +68,18 @@ Rectangle {
 
     //onCurTimeSelectedChanged: console.log(name,curTimeSelected)
     onCurrentTimeChanged: if(!curTime.selected)curTime.modello=["val",currentTime]
+
+    onNewLimitsChanged:
+    {
+        var lim=newLimits
+        if(newLimits.length===4)
+        {//devono esserci esattamente 4 elementi
+            setAXmin(newLimits[0])
+            setAXmax(newLimits[1])
+            setAYmin(newLimits[2])
+            setAYmax(newLimits[3])
+        }
+    }
 
     onModelloChanged:
     {
@@ -498,6 +505,7 @@ Rectangle {
             onZoomThisChanged: {
                 zoomer.oldZoom=zoomThis
                 zoomer.setZoom(zoomThis)
+                parent.focus=true
             }
             onNewFrameChanged: if(completed)currentObject=newFrame
         }

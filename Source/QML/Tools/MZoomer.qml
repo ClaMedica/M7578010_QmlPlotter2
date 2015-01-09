@@ -8,10 +8,6 @@ Rectangle {
     property real xMin
     property real yMax
     property real yMin
-    property real txMax
-    property real txMin
-    property real tyMax
-    property real tyMin
     property real xAbsoluteMax: 10
     property real xAbsoluteMin: 0
     property real yAbsoluteMax: 1
@@ -30,10 +26,6 @@ Rectangle {
 
     state: "idle"
 
-    Behavior on xMax{NumberAnimation{duration:dur}}
-    Behavior on xMin{NumberAnimation{duration:dur}}
-    Behavior on yMax{NumberAnimation{duration:dur}}
-    Behavior on yMin{NumberAnimation{duration:dur}}
 
     function setZoom(z)
     {
@@ -66,16 +58,7 @@ Rectangle {
         if(yMin<yAbsoluteMin || yMin>yMax)
             yMin=yAbsoluteMin
         if(yMax>yAbsoluteMax || yMin>yMax)
-            yMax=yAbsoluteMax
-
-        if(txMin<xAbsoluteMin || txMin>txMax)
-            txMin=xAbsoluteMin
-        if(txMax>xAbsoluteMax || txMin>txMax)
-            txMax=xAbsoluteMax
-        if(tyMin<yAbsoluteMin || tyMin>tyMax)
-            tyMin=yAbsoluteMin
-        if(tyMax>yAbsoluteMax || tyMin>tyMax)
-            tyMax=yAbsoluteMax
+            yMax=yAbsoluteMax        
     }
 
     function restore()
@@ -83,12 +66,7 @@ Rectangle {
         xMin=xAbsoluteMin
         xMax=xAbsoluteMax
         yMin=yAbsoluteMin
-        yMax=yAbsoluteMax
-
-        txMax=xAbsoluteMax
-        txMin=xAbsoluteMin
-        tyMax=yAbsoluteMax
-        tyMin=yAbsoluteMin
+        yMax=yAbsoluteMax        
     }
 
     Timer
@@ -134,11 +112,6 @@ Rectangle {
                         xMax-=(1-percX)*incX
                         yMin+=(1-percY)*incY
                         yMax-=percY*incY
-
-                        txMin+=percX*incX
-                        txMax-=(1-percX)*incX
-                        tyMin+=(1-percY)*incY
-                        tyMax-=percY*incY
                     }
                     else
                     {
@@ -146,11 +119,6 @@ Rectangle {
                         xMax+=(1-percX)*incX
                         yMin-=(1-percY)*incY
                         yMax+=percY*incY
-
-                        txMin-=percX*incX
-                        txMax+=(1-percX)*incX
-                        tyMin-=(1-percY)*incY
-                        tyMax+=percY*incY
                     }
                     rootZoom.state="idle"
                     break;
@@ -159,17 +127,11 @@ Rectangle {
                     {
                         xMin+=percX*incX
                         xMax-=(1-percX)*incX
-
-                        txMin+=percX*incX
-                        txMax-=(1-percX)*incX
                     }
                     else
                     {
                         xMin-=percX*incX
                         xMax+=(1-percX)*incX
-
-                        txMin-=percX*incX
-                        txMax+=(1-percX)*incX
                     }
                     break;
                 case "wheeling v":
@@ -177,23 +139,17 @@ Rectangle {
                     {
                         yMin+=(1-percY)*incY
                         yMax-=percY*incY
-
-                        tyMin+=(1-percY)*incY
-                        tyMax-=percY*incY
                     }
                     else
                     {
                         yMin-=(1-percY)*incY
                         yMax+=percY*incY
-
-                        tyMin-=(1-percY)*incY
-                        tyMax+=percY*incY
                     }
                     break;
                 }
-                console.log("before check",dir,inc,txMin,txMax)
+                //console.log("before check",dir,inc,xMin,xMax,yMin,yMax)
                 checkLimits()
-                console.log("after check",txMin,txMax)
+                //console.log("after check",xMin,xMax,yMin,yMax)
             }
 
             onWheel:
@@ -206,7 +162,7 @@ Rectangle {
                 }
                 wheelZoom++
 
-                console.log("accumulo")
+                //console.log("accumulo")
             }
 
             onPressed: {
@@ -263,10 +219,6 @@ Rectangle {
                     yMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
                     yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
 
-                    txMin=(zoomRect.x)*spanX/rootZoom.width
-                    txMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
-                    tyMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
-                    tyMax=yMax-(zoomRect.y)*spanY/rootZoom.height
                     checkLimits()
 
                 }
@@ -361,39 +313,6 @@ Rectangle {
                         yMin=yMax-spanY
                     }
 
-                    //target-------------------------------------------
-
-                    if(txMin+x>xAbsoluteMin && txMax+x<xAbsoluteMax)
-                    {//tutto ok
-                        txMin+=x
-                        txMax+=x
-                    }
-                    else if(txMin+x<xAbsoluteMin && txMax+x<xAbsoluteMax)
-                    {//tutto ok
-                        txMin=xAbsoluteMin
-                        txMax=txMin+spanX
-                    }
-                    else if(txMin+x>xAbsoluteMin && txMax+x>xAbsoluteMax)
-                    {//tutto ok
-                        txMax=xAbsoluteMax
-                        txMin=txMax-spanX
-                    }
-
-                    if(tyMin-y>yAbsoluteMin && tyMax-y<yAbsoluteMax)
-                    {//tutto ok
-                        tyMin-=y
-                        tyMax-=y
-                    }
-                    else if(tyMin-y<yAbsoluteMin && tyMax-y<yAbsoluteMax)
-                    {//tutto ok
-                        tyMin=yAbsoluteMin
-                        tyMax=tyMin+spanY
-                    }
-                    else if(tyMin-y>yAbsoluteMin && tyMax-y>yAbsoluteMax)
-                    {//tutto ok
-                        tyMax=yAbsoluteMax
-                        tyMin=tyMax-spanY
-                    }
                     xClick=zoomArea.mouseX
                     yClick=zoomArea.mouseY
                 }

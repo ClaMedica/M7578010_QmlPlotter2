@@ -46,13 +46,13 @@ Rectangle{
 
             for(var i=0;i<it.length;i++)
             {
-                if(it[i]==="$Mark")
+                if(it[i]==="$Marker")
                 {
                     l=[];
                     index=0;
                     continue;
                 }
-                if(it[i]==="&Mark")
+                if(it[i]==="&Marker")
                 {
                     //console.log("marker index",markerIndex)
                     lista.itemAt(markerIndex).modello=l
@@ -75,7 +75,7 @@ Rectangle{
 
         var ll=items.length
         for(var i=0;i<ll;i++)
-            if(items[i]==="$Mark")
+            if(items[i]==="$Marker")
                 mCount++
         markerCount=mCount
         //console.log("popolato con ",markerCount," marker")

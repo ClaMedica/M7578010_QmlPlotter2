@@ -20,6 +20,7 @@ ListModel {
         case "Op":color="red";break;
         case "Time":color="green";break;
         case "An":color="yellow";break;
+        case "Custom":color="white";break;
         default:color="transparent";break;
         }
     }
