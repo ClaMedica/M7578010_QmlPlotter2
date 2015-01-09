@@ -18,7 +18,7 @@ Rectangle{
 
     id:rootFrame
     Rectangle{
-        id:sizeRec
+        id:sizeRecH
         rotation:90
         anchors.centerIn: parent
         height:parent.width
@@ -33,6 +33,21 @@ Rectangle{
             }
     }
 
+    Rectangle{
+        id:sizeRecV
+        rotation:90
+        anchors.centerIn: parent
+        height:parent.height
+        width:parent.width
+        radius: 10
+        opacity:0
+        Behavior on opacity {NumberAnimation { duration: 200 }}
+        gradient: Gradient {
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 1-(20/rootFrame.height); color: "transparent" }
+                GradientStop { position: 1.0; color: "white" }
+            }
+    }
 
     onModelloChanged:
     {
@@ -81,48 +96,89 @@ Rectangle{
         }
         clip:true
     }
+
     MouseArea{
-        anchors.left:leftMove.right
-        anchors.right: rightMove.left
-        anchors.top:parent.top
-        anchors.bottom: parent.bottom
-        onClicked: sfondo.opacity=1
-        onExited: sfondo.opacity=0
-        propagateComposedEvents: true
+        id:allMove
+        property string stato:"idle"
+        property real posX:0
+        property real posY:0
+
+        anchors.fill:parent
+        cursorShape: Qt.SizeAllCursor
+        onPressed: {stato="changing";posX=mouseX;posY=mouseY;timRes.start()}
+        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onEntered: sfondo.opacity=true
+        onExited: sfondo.opacity=false
+        onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
         onDoubleClicked: zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]
     }
     MouseArea{
         id:leftMove
         property string stato:"idle"
-        property real posX:0
+        property real pos:0
         width: 5
         anchors.left:parent.left
         anchors.top:parent.top
         anchors.bottom: parent.bottom
         cursorShape: Qt.SizeHorCursor
-        onPressed: {stato="sizing";posX=mouseX;timRes.start()}
+        onPressed: {stato="changing";pos=mouseX;timRes.start()}
         onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-        onPositionChanged: {if(stato==="sizing")timRes.start()}
+        onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
-        onEntered:{sizeRec.rotation=90;sizeRec.opacity=1}
-        onExited:{sizeRec.opacity=0}
+        onEntered:{sizeRecH.rotation=90;sizeRecH.opacity=1}
+        onExited:{sizeRecH.opacity=0}
         enabled: modF.resizeable
     }
     MouseArea{
         id:rightMove
         property string stato:"idle"
-        property real posX:0
+        property real pos:0
         width: 5
         anchors.right:parent.right
         anchors.top:parent.top
         anchors.bottom: parent.bottom
         cursorShape: Qt.SizeHorCursor
-        onPressed: {stato="sizing";posX=mouseX;timRes.start()}
+        onPressed: {stato="changing";pos=mouseX;timRes.start()}
         onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-        onEntered:{sizeRec.rotation=270;sizeRec.opacity=1}
-        onExited:{sizeRec.opacity=0}
-        onPositionChanged: {if(stato==="sizing")timRes.start()}
+        onEntered:{sizeRecH.rotation=270;sizeRecH.opacity=1}
+        onExited:{sizeRecH.opacity=0}
+        onPositionChanged: {if(stato==="changing")timRes.start()}
+        hoverEnabled: true
+        enabled: modF.resizeable
+    }
+
+    MouseArea{
+        id:topMove
+        property string stato:"idle"
+        property real pos:0
+        height:5
+        anchors.left:parent.left
+        anchors.top:parent.top
+        anchors.right: parent.right
+        cursorShape: Qt.SizeVerCursor
+        onPressed: {stato="changing";pos=mouseY;timRes.start()}
+        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onPositionChanged: {if(stato==="changing")timRes.start()}
+        hoverEnabled: true
+        onEntered:{sizeRecV.rotation=180;sizeRecV.opacity=1}
+        onExited:{sizeRecV.opacity=0}
+        enabled: modF.resizeable
+    }
+    MouseArea{
+        id:bottomMove
+        property string stato:"idle"
+        property real pos:0
+        height: 5
+        anchors.right:parent.right
+        anchors.left:parent.left
+        anchors.bottom: parent.bottom
+        cursorShape: Qt.SizeVerCursor
+        onPressed: {stato="changing";pos=mouseY;timRes.start()}
+        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onEntered:{sizeRecV.rotation=0;sizeRecV.opacity=1}
+        onExited:{sizeRecV.opacity=0}
+        onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
         enabled: modF.resizeable
     }
@@ -131,20 +187,57 @@ Rectangle{
         interval:50
         onTriggered: {
 
-            if(leftMove.stato==="sizing")
+            var dist
+            var perc
+            var step
+            var dist2
+            var perc2
+            var step2
+
+            if(allMove.stato==="changing")
             {
-                var dist=leftMove.mouseX
-                var perc=dist/rec.width
-                var step=(vMaxX-vMinX)*perc
+                dist=allMove.mouseX-allMove.posX
+                dist2=allMove.mouseY-allMove.posY
+                perc=dist/rec.width
+                perc2=dist2/rec.height
+                step=(vMaxX-vMinX)*perc
+                step2=(vMaxY-vMinY)*perc2
+                modF.xMin+=step
+                modF.xMax+=step
+                modF.yMin-=step2
+                modF.yMax-=step2
+            }
+
+            if(leftMove.stato==="changing")
+            {
+                dist=leftMove.mouseX-leftMove.pos
+                perc=dist/rec.width
+                step=(vMaxX-vMinX)*perc
                 modF.xMin+=step
             }
 
-            if(rightMove.stato==="sizing")
+            if(rightMove.stato==="changing")
             {
-                dist=rightMove.mouseX
+                dist=rightMove.mouseX-rightMove.pos
                 perc=dist/rec.width
                 step=(vMaxX-vMinX)*perc
                 modF.xMax+=step
+            }
+
+            if(topMove.stato==="changing")
+            {
+                dist=topMove.mouseY-topMove.pos
+                perc=dist/rec.height
+                step=(vMaxY-vMinY)*perc
+                modF.yMax-=step
+            }
+
+            if(bottomMove.stato==="changing")
+            {
+                dist=bottomMove.mouseY-bottomMove.pos
+                perc=dist/rec.height
+                step=(vMaxY-vMinY)*perc
+                modF.yMin-=step
             }
 
         }
