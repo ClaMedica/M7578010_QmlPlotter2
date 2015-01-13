@@ -12,7 +12,7 @@ Rectangle{
     property real xMax:modF.xMax
     property real yMin:modF.yMin
     property real yMax:modF.yMax
-    property var fullCode:[modF.family,modF.tag,modF.code]
+    property var fullCode:[modF.family,modF.name,modF.code]
     property var zoomMe
     signal modifyMe
 

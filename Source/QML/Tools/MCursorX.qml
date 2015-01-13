@@ -22,7 +22,7 @@ Rectangle{
     property real realX:x+arrow.width/2
 
     property bool deselectOnRelease:false
-    property var fullCode:[modM.family,modM.tag,modM.code]
+    property var fullCode:[modM.family,modM.name,modM.code]
 
 
     signal modifyMe

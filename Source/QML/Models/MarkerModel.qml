@@ -1,17 +1,17 @@
 import QtQuick 2.0
 
 ListModel {
-
     property string popUp: "Marker x"
     property string family: "none"
-    property string tag: "none"
+    property string name: "none"
+    property string type: "none"
     property real val:0
-    property int code:0 //codice del marker
+    property real code:0 //codice del marker
     property int lock:0
     property string color:"red"
     property string key:"An"
     property int visible:1
-    property var strList:["popUp","family","tag","val","code","lock","key","visible"]
+    property var strList:["popUp","family","name","type","val","code","lock","key","visible"]
 
     onKeyChanged:
     {
@@ -32,7 +32,8 @@ ListModel {
         {
         case "popUp":popUp=value;break;
         case "family":family=value;break;
-        case "tag":tag=value;break;
+        case "name":name=value;break;
+        case "type":type=value;break;
         case "val":val=value;break;
         case "code":code=value;break;
         case "lock":lock=value;break;

@@ -188,7 +188,7 @@ Rectangle{
         if(t.length>0){
             var l=[]
             var nome
-
+            console.log(t)
             for(var i=0;i<t.length;i++){
                 if(t[i]==="$Limit"){
                     l=[];

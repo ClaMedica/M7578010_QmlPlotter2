@@ -219,8 +219,8 @@ Rectangle {
         anchors.left: plotTitle.right
         major:modP.yGridLines
         minor:modP.ySubGridLines
-        max:plotter.yMax
-        min:plotter.yMin
+        max:zoomer.yMax
+        min:zoomer.yMin
         topMargin: modP.topMargin
         bottomMargin: modP.bottomMargin
 
@@ -274,8 +274,8 @@ Rectangle {
 
         xMax: 1
         xMin: 0
-        yMax: plotter.yMax
-        yMin: plotter.yMin
+        yMax: zoomer.yMax
+        yMin: zoomer.yMin
 
         numXlines: 0
         numXlinesSub: 0
@@ -347,8 +347,8 @@ Rectangle {
         lineWidthSub: plotter_grid.lineWidthSub
         stippleEnSub: false
 
-        xMax: plotter.xMax
-        xMin: plotter.xMin
+        xMax: zoomer.xMax
+        xMin: zoomer.xMin
         yMax: 1
         yMin: 0
 
@@ -376,10 +376,10 @@ Rectangle {
             stippleEn: false
             stippleEnSub: false
 
-            xMax: plotter.xMax
-            xMin: plotter.xMin
-            yMax: plotter.yMax
-            yMin: plotter.yMin
+            xMax: zoomer.xMax
+            xMin: zoomer.xMin
+            yMax: zoomer.yMax
+            yMin: zoomer.yMin
 
             clip: true
 
@@ -420,10 +420,10 @@ Rectangle {
             yMax: zoomer.yMax
             yMin: zoomer.yMin
 
-            xAbsoluteMax: modP.xAbsoluteMax
-            xAbsoluteMin: modP.xAbsoluteMin
-            yAbsoluteMax: modP.yAbsoluteMax
-            yAbsoluteMin: modP.yAbsoluteMin
+            xAbsoluteMax: zoomer.xAbsoluteMax
+            xAbsoluteMin: zoomer.xAbsoluteMin
+            yAbsoluteMax: zoomer.yAbsoluteMax
+            yAbsoluteMin: zoomer.yAbsoluteMin
         }
 
         //cursore Y
@@ -431,7 +431,7 @@ Rectangle {
         {
             id:horMark
 
-            visible: false
+            visible: true
             min:2
             max:rCenter.height-2
             lineLength: rCenter.width
@@ -519,17 +519,8 @@ Rectangle {
             case Qt.Key_H:zoomer.state="wheeling h";break;
             case Qt.Key_Z:zoomer.state="zooming";break;
             case Qt.Key_V:zoomer.state="wheeling v";break;
-            case Qt.Key_E:
-            {
-                if(zoomer.oldZoom.length===0)
-                    zoomer.restore();
-                else
-                {
-                    zoomer.setZoom(zoomer.oldZoom)
-                    zoomer.oldZoom=[]
-                }
-                break;
-            }
+            case Qt.Key_E:zoomer.restore();break;
+            case Qt.Key_J:zoomer.setZoomAll(0,25,-3,500);break;
             case Qt.Key_S:saveTrack=[xMin,xMax];break;
             case Qt.Key_M:curTime.modello=["val",(zoomer.xMax+zoomer.xMin)/2];break;
             case Qt.Key_O:horMark.visible=!horMark.visible;break;
