@@ -71,7 +71,8 @@ Rectangle {
 
     onNewLimitsChanged:
     {
-        var lim=newLimits
+
+        console.log(newLimits)
         if(newLimits.length===4)
         {//devono esserci esattamente 4 elementi
             setAXmin(newLimits[0])

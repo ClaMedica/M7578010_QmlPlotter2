@@ -6,6 +6,7 @@ ListModel {
     property string family: "none"
     property string name:"none"
     property string type: "none"
+    property var enCh:[]
     property real xMin:0
     property real xMax:1
     property real yMin:0
@@ -13,7 +14,7 @@ ListModel {
     property int resizeable:0
     property real code:0 //numero del frame
     property string color:"red"
-    property var strList:["popUp","family","name","type","xMin","xMax","yMin","yMax","code","color","resizeable"]
+    property var strList:["popUp","family","name","type","enCh","xMin","xMax","yMin","yMax","code","color","resizeable"]
 
     function setProperty(role,value)
     {
@@ -24,6 +25,7 @@ ListModel {
         case "family":family=value;break;
         case "name":name=value;break;
         case "type":type=value;break;
+        case "enCh":enCh=value;break;
         case "xMin":xMin=value;break;
         case "xMax":xMax=value;break;
         case "yMin":yMin=value;break;

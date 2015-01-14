@@ -67,7 +67,7 @@ Rectangle {
         xMax=xAbsoluteMax
         yMin=yAbsoluteMin
         yMax=yAbsoluteMax
-        console.log(xMin,xMax,yMin,yMax)
+        //console.log(xMin,xMax,yMin,yMax)
     }
 
     Timer
