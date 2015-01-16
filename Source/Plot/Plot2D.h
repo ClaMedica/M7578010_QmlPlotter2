@@ -8,7 +8,8 @@
 #include "Plot2DTCPClient.h"
 #include "msignal.h"
 
-#define DEFAULT_MAX_TRACKS  4
+#define DEFAULT_MAX_TRACKS  16
+
 /**
  * @brief The Plot2D class
  */
@@ -77,11 +78,13 @@ public:
 
     uint maxTracks(){return m_maxTracks;}
 
+
+
     Q_INVOKABLE void enableTrack(uint __track, bool __en){if (__track >= m_maxTracks) return;  m_pEnTrack[__track] = __en;}
     Q_INVOKABLE bool isTrackEnabled(uint __track){if (__track >= m_maxTracks) return false; return m_pEnTrack[__track];}
-    Q_INVOKABLE QVariantList trackInfo(float __time);
+    Q_INVOKABLE QVariantList trackInfo(QString __infoType,float __parameter=0,int __index=-1);
 public slots:
-    void setTrackColor(const QVariant &__colors, uint __index);
+    void setTrackColor(const QVariant &__color, uint __index);
 signals:
     void appearanceChanged();
     void limitsChanged();
@@ -113,11 +116,14 @@ protected:
     int m_debugIt;
 
     QVariantList m_colors;
-    QVariantList m_realColors;
+    QVariantList m_defaultColors;
+
     QVariantList m_lineWidth;
+    QStringList m_trackNames;
     Plot2DBaseTransformNode m_transform;
     bool m_dirty_top_node;
     bool m_dirty_colors;
+    uchar m_numOfTracks;
 
 };
 
@@ -208,7 +214,7 @@ public:
 
 public slots:
     void clearGraph();
-    void drawP(QVariant __tr, QVariant __trackNum);
+    void drawTrack(QVariantList __track,int __index=-1);
     void updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update = true);
 
 protected:

@@ -35,7 +35,7 @@
  * @brief Plot2DAbstarct::Plot2DAbstarct
  * @param __pParent
  */
-Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
+Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
     QQuickItem(__pParent),
     m_xMax( 100.f ),
     m_xMin( -50.f ),
@@ -47,28 +47,31 @@ Plot2DAbstarct::Plot2DAbstarct(  uint __maxTracks, QQuickItem * __pParent) :
     m_yAbsoluteMin( -1e10 )
 {
     setFlag( QQuickItem::ItemHasContents, true );
-    QVariantList colorList;
+
     if(__maxTracks <= 0)
         __maxTracks = 1;
 
     m_maxTracks =__maxTracks;
+    //qDebug()<<m_maxTracks;
 
     m_pxData = new float*[m_maxTracks];
     m_pyData = new float*[m_maxTracks];
     m_pDataLenght = new int[m_maxTracks];
     m_pEnTrack = new bool[m_maxTracks];
+    m_numOfTracks=0;
     m_debugIt=0;
     for (uint i = 0; i < m_maxTracks; i++)
     {
-        enableTrack(i, true);
+         enableTrack(i, true);
         m_pxData[i] = NULL;
         m_pyData[i] = NULL;
         m_pDataLenght[i] = 0;
-        colorList.append(QColor(50-i*5,100-i*10,200-i*20));
+
     }
-    setTrackColors(colorList);
 
-
+    m_defaultColors<<"red"<<"lime"<<"blue"<<"yellow"<<"cyan"<<"magenta"
+                   <<"silver"<<"white"<<"maroon"<<"olive"<<"green"<<"purple"<<"teal"<<"navy";
+    setTrackColors(m_defaultColors);
 }
 
 Plot2DAbstarct::~Plot2DAbstarct()
@@ -183,27 +186,29 @@ void Plot2DAbstarct::setPlotName(QString __name)
 
 void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
 {
+    if(__colors.size()<m_numOfTracks)//mi basta che ogni traccia abbia almeno un colore
+        return;
+    qDebug()<<"aggiorno colori";
     m_colors =__colors;
-    m_realColors=__colors;
     m_dirty_colors = true;
     emit appearanceChanged();
     update();
+
 }
-void Plot2DAbstarct::setTrackColor( const QVariant & __colors, uint __index)
-{
-    if(__index<m_maxTracks)
+void Plot2DAbstarct::setTrackColor(const QVariant & __color, uint __index)
+{    
+    if(__index<m_maxTracks && __color.toString()!="none")
     {
-    m_colors.replace(__index,__colors);
-    m_realColors.replace(__index,__colors);
-    m_dirty_colors = true;
-    emit appearanceChanged();
-    update();
+        qDebug()<<"Nuovo colore"<<__color;
+        m_colors.replace(__index,__color);
+        m_dirty_colors = true;
+        emit appearanceChanged();
+        update();
     }
 }
 
 void Plot2DAbstarct::setLineWidth(QVariantList __width)
 {
-
     if(__width != m_lineWidth)
     {
         m_lineWidth = __width;
@@ -212,28 +217,55 @@ void Plot2DAbstarct::setLineWidth(QVariantList __width)
     }
 }
 
-QVariantList Plot2DAbstarct::trackInfo(float __time)
+QVariantList Plot2DAbstarct::trackInfo(QString __infoType,float __parameter,int __index)
 {
     QVariantList list;
-    for(int i=0;i<m_maxTracks;i++)
+
+    if(__infoType=="names")
     {
-        if(m_pEnTrack[i] && m_pxData!=NULL)
-        {
-            if(m_pxData[i]!=NULL)
+        foreach (QString name, m_trackNames) {
+            list<<name;
+        }
+    }
+
+    if(__infoType=="colors")
+    {
+        return m_colors;
+    }
+
+    if(__infoType=="values")
+    {//voglio avere una lista ordinata dei valori ad un determinato istante di tempo
+        //tutte le tracce o solo una?
+        if(__index==-1)
+        {//allora su tutte le tracce
+            for(uint i=0;i<m_maxTracks;i++)
             {
-                float zero=m_pxData[i][0];
-                float min=__time-zero;
-                for(int j=1;j<m_pDataLenght[i];j++)
+                if(m_pEnTrack[i] && m_pxData!=NULL)
+                {//se la traccia è abilitata e c'è qualcosa scritto dentro
+                    if(m_pxData[i]!=NULL)
+                    {
+                        int j=0;
+                        do{j++;}while(j<m_pDataLenght[i] && __parameter>m_pxData[i][j]);
+                        //ora conosco l'indice calcoliamoci il valore
+                        float perc=(__parameter-m_pxData[i][j-1])/(m_pxData[i][j]-m_pxData[i][j-1]);
+                        float v=m_pyData[i][j-1]+perc*(m_pyData[i][j]-m_pyData[i][j-1]);
+                        list.append(v);
+                    }
+                }
+            }
+        }
+        else
+        {
+            if(m_pEnTrack[__index] && m_pxData!=NULL)
+            {//se la traccia è abilitata e c'è qualcosa scritto dentro
+                if(m_pxData[__index]!=NULL)
                 {
-                    if(__time-m_pxData[i][j]>0)
-                    {
-                        min=__time-m_pxData[i][j];
-                    }
-                    else
-                    {
-                        list.append(m_pyData[i][j-1]);
-                        break;
-                    }
+                    int j=0;
+                    do{j++;}while(j<m_pDataLenght[__index] && __parameter>m_pxData[__index][j]);
+                    //ora conosco l'indice calcoliamoci il valore
+                    float perc=(__parameter-m_pxData[__index][j-1])/(m_pxData[__index][j]-m_pxData[__index][j-1]);
+                    float v=m_pyData[__index][j-1]+perc*(m_pyData[__index][j]-m_pyData[__index][j-1]);
+                    list.append(v);
                 }
             }
         }
@@ -607,10 +639,33 @@ Plot2DStationary::~Plot2DStationary()
 
 }
 
-void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
+void Plot2DStationary::drawTrack(QVariantList __track, int __index)
 {
-    //la conversione viene effettuata per bypassare la distruzione dell'oggetto da parte del qml
-    MSignal *__t=(MSignal*)(__tr.toULongLong());
+    //ci arriva il pacchetto e noi lo spacchettiamo iniziamo col nome
+    if(__track.contains("popUp"))
+    {
+        if(m_trackNames.contains(__track.at(__track.indexOf("popUp")+1).toString()))
+        {
+            qDebug()<<"Track already present with this name";
+            return;
+        }
+        else
+        {
+            m_trackNames<<__track.at(__track.indexOf("popUp")+1).toString();
+        }
+    }
+
+    if(__track.contains("color"))
+    {
+        if(__index!=-1)
+            setTrackColor(__track.at(__track.indexOf("color")+1),__index);
+        else
+            setTrackColor(__track.at(__track.indexOf("color")+1),m_numOfTracks);
+    }
+    if(__track.contains("pointer"))
+    {
+
+    MSignal *__t=(MSignal*)__track.at(__track.indexOf("pointer")+1).toULongLong();
 
     if(__t->getT0()<m_xAbsoluteMin)
         setXAbsoluteMin(__t->getT0());
@@ -621,37 +676,45 @@ void Plot2DStationary::drawP(QVariant __tr,QVariant __trackNum)
     if(__t->maximum()>m_yAbsoluteMax)
         setYAbsoluteMax(__t->maximum());
 
-    //qDebug()<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
-    updateData(__trackNum.toInt(),__t->pointerX(),__t->pointerY(),__t->getSize());
-
+    qDebug()<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+    if(__index!=-1)
+        updateData(__index,__t->pointerX(),__t->pointerY(),__t->getSize());
+    else
+        updateData(m_numOfTracks,__t->pointerX(),__t->pointerY(),__t->getSize());
+    }
 }
 
 void Plot2DStationary::clearGraph()
 {
-
+    //qDebug()<<m_maxTracks;
     for(uint i=0;i<m_maxTracks;i++)
     {
-        //qDebug()<<"erase track "<<i;
-        m_colors[i]="transparent";
+        m_pxData[i]= NULL;
+        m_pyData[i]= NULL;
+        m_pDataLenght[i] = 0;
+
     }
+    m_numOfTracks=0;
     update();
+
 }
 void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update)
 {
     if(__trackNum >= m_maxTracks)
         return;
+    m_numOfTracks++;
 
     m_pxData[__trackNum]= __pDataX;
     m_pyData[__trackNum]= __pDataY;
     m_pDataLenght[__trackNum] = __dataLen;
-    m_colors[__trackNum]=m_realColors[__trackNum];
     if(__update)
         update();
+
 }
 
 QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *)
 {
-    //qDebug()<<"update"+m_plotName<<m_debugIt++;
+    //qDebug()<<"update"+m_plotName;
     if (m_dirty_top_node) {
         qDebug()<<"cancello __oldNode";
         delete __oldNode;
@@ -691,6 +754,7 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
     }
 
     return node;
+
 }
 
 

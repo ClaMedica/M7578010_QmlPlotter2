@@ -76,7 +76,7 @@ Rectangle {
         interval: 100
         repeat: false
         onTriggered:{
-            console.log("eseguo")
+            //console.log("eseguo")
             zoomArea.doWheel()
             zoomArea.wheelZoom=0
         }

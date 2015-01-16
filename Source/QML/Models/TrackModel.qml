@@ -7,7 +7,7 @@ ListModel {
     property string name:"none"
     property string type: "none"
     property int pointer:0 //numero del frame
-    property string color:"red"
+    property string color:"none"
     property real code:0//codice della traccia
     property var strList:["popUp","family","name","type","pointer","color","code"]
 

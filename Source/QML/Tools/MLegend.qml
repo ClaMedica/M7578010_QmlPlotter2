@@ -12,23 +12,23 @@ Rectangle{
             Rectangle{
             id:legBox
             color:"transparent"
-            anchors.left: parent.left
-            anchors.right:parent.right
+            anchors.left: legend.left
+            anchors.right:legend.right
             height: 40
             y:index*(height+1)
             Rectangle{
                 id:colBox
                 anchors.margins: 2
-                anchors.left:parent.left
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.left:legBox.left
+                anchors.verticalCenter: legBox.verticalCenter
                 height: 10
                 width: 10
-                color: legend.colors[index]
+                color: legend.colors!==undefined?legend.colors[index]:"transparent"
             }
             Text{
                 id:txt
                 anchors.margins: 2
-                anchors.top:parent.top
+                anchors.top:legBox.top
                 anchors.left:colBox.right
                 anchors.right:parent.right
                 text:modelData
@@ -39,7 +39,7 @@ Rectangle{
             Text{
                 id:val
                 anchors.margins: 2
-                anchors.bottom:parent.bottom
+                anchors.bottom:legBox.bottom
                 anchors.left:colBox.right
                 anchors.right:parent.right
                 text:legend.valori[index]!=undefined?legend.valori[index]:"---"

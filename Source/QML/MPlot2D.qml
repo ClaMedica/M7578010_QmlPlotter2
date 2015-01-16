@@ -72,7 +72,7 @@ Rectangle {
     onNewLimitsChanged:
     {
 
-        console.log(newLimits)
+        //console.log(newLimits)
         if(newLimits.length===4)
         {//devono esserci esattamente 4 elementi
             setAXmin(newLimits[0])
@@ -107,7 +107,7 @@ Rectangle {
             var l=[]
             var index=0
             var trackIndex=0
-            var trackNames=[]
+
 
             for(var i=0;i<traksToDraw.length;i++)
             {
@@ -119,13 +119,8 @@ Rectangle {
                 }
                 if(traksToDraw[i]==="&Track")
                 {
-                    var indPo=l.indexOf("pointer")+1
-                    var indName=l.indexOf("popUp")+1
-                    var indColor=l.indexOf("color")+1
-                    var name=l[indName]
-                    trackNames[trackIndex]=name
-                    plotter.setTrackColor(l[indColor],trackIndex)
-                    plotter.drawP(l[indPo],trackIndex);
+                    console.log("draw this",l)
+                    plotter.drawTrack(l);
                     trackIndex++
                     continue
                 }
@@ -135,7 +130,9 @@ Rectangle {
             }
 
 
-            legend.model=trackNames
+            legend.model=plotter.trackInfo("names")
+            console.log(plotter.trackInfo("colors"))
+            legend.colors=plotter.trackInfo("colors")
             drawed=true
         }
         else
@@ -153,8 +150,7 @@ Rectangle {
 
         MLegend{
             id:legend
-            anchors.fill: parent
-            colors: modP.tColor
+            anchors.fill: parent            
         }
 
     }
@@ -455,7 +451,7 @@ Rectangle {
             deselectOnRelease: true
             onValueChanged:
             {
-                legend.valori=plotter.trackInfo(value)
+                legend.valori=plotter.trackInfo("values",value)
                 if(curTime.selected)rootPlot.currentTime=value
             }
             modello:["key","Time","popUp","Time"]

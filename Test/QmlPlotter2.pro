@@ -72,6 +72,10 @@ OTHER_FILES += \
     ../Source/QML/Models/MarkerModel.qml \
     ../Source/QML/Models/PlotModel.qml
 
+DISTFILES += \
+    ../Source/QML/Tools/MColorMap.qml \
+    ../Source/QML/Tools/MColorStrip.qml
+
 
 
 
