@@ -25,13 +25,14 @@ Rectangle {
     onModelloChanged:
     {
         //questo modello carica una stringa composta dalla role e poi dal valore
-
+        plotter.stop()
         if(modello.length%2===0 && modello.length>=2)
         {
             for(var i=0;i<modello.length;i+=2)
                 modP.setProperty(modello[i],modello[i+1])
             //console.log("modello - ",modello)
         }
+        plotter.start()
     }
 
     id: rootPlotReal

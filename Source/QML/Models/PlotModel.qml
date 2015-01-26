@@ -107,7 +107,7 @@ ListModel {
     property bool running: false
     property int updateInterval: 100 //MSEC
     property int samplingFrq: 2000
-    property int pageTime: 50
+    property int pageTime: 30
 
 
     property var strList:[

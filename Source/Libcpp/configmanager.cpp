@@ -32,8 +32,8 @@ void ConfigManager::read()
     QFile f;
     QString name;
     name=m_fileName;
-    if(m_fileName.contains("file://"))
-        name=name.remove("file://");
+    if(m_fileName.contains("file:///"))
+        name=name.remove("file:///");
 
     f.setFileName(name);
     m_plotList.clear();
