@@ -19,6 +19,14 @@ Rectangle{
         savedData=lista.itemAt(number).savedData
     }
 
+    function setPageTime(time)
+    {
+        for(var i=0;i<plotNumber;i++)
+        {
+            lista.itemAt(i).modello=["pageTime",time]
+        }
+    }
+
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)

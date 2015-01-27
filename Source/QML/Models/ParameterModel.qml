@@ -7,7 +7,8 @@ ListModel {
     property real max:100    
     property real val:0
     property real stepSize:0.1
-    property var strList:["label","name","min","max","val","stepSize"]
+    property var values:[0]
+    property var strList:["label","name","min","max","val","stepSize","values"]
 
     function setProperty(role,value)
     {
@@ -19,6 +20,7 @@ ListModel {
         case "max":max=value;break;
         case "min":min=value;break;
         case "val":val=value;break;
+        case "values":values=value;break;
         case "stepSize":stepSize=value;break;
         default:console.log("ParameterModel: Should not be Here!!!",role,value);break;
         }

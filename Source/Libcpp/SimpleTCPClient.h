@@ -22,7 +22,10 @@ public:
     bool connectToHost(QHostAddress __address, int __port);
     bool waitForConnected(int __timeout = 30000){return m_channelTcpSocket->waitForConnected(__timeout);}
     bool disconnectToHost();
-    bool waitForDisconnected(int __timeout = 30000){return m_channelTcpSocket->waitForDisconnected(__timeout);}
+    bool waitForDisconnected(int __timeout = 30000){
+        if(m_channelTcpSocket->state() == QAbstractSocket::UnconnectedState)
+            return true;
+        return m_channelTcpSocket->waitForDisconnected(__timeout);}
 
     QTcpSocket::SocketState getSocketState(){return m_channelTcpSocket->state();}
     QTcpSocket::SocketError getSocketError(){return m_channelTcpSocket->error();}
