@@ -13,25 +13,32 @@ Rectangle {
     property int savedData
     property alias mod: modP    
 
+    property bool running:false
     PlotModel{
         id:modP
     }
 
-    function start() { plotter.start() }
-    function stop() { plotter.stop() }
+    function start() { plotter.start(); running=true}
+    function stop() { plotter.stop(); running=false}
     function saveScreen() { savedData=plotter.saveData()}
     function enableTrack(__index, __en){plotter.enableTrack(__index, __en)}
 
     onModelloChanged:
     {
+        var restart=false
         //questo modello carica una stringa composta dalla role e poi dal valore
+        if(running)
+        {
+            restart=true;
         plotter.stop()
+        }
         if(modello.length%2===0 && modello.length>=2)
         {
             for(var i=0;i<modello.length;i+=2)
                 modP.setProperty(modello[i],modello[i+1])
             //console.log("modello - ",modello)
         }
+        if(restart)
         plotter.start()
     }
 

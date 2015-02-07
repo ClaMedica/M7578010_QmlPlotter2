@@ -188,7 +188,7 @@ void Plot2DAbstarct::setTrackColors( const QVariantList & __colors )
 {
     if(__colors.size()<m_numOfTracks)//mi basta che ogni traccia abbia almeno un colore
         return;
-    qDebug()<<"aggiorno colori";
+    //qDebug()<<"aggiorno colori";
     m_colors =__colors;
     m_dirty_colors = true;
     emit appearanceChanged();
@@ -199,7 +199,7 @@ void Plot2DAbstarct::setTrackColor(const QVariant & __color, uint __index)
 {    
     if(__index<m_maxTracks && __color.toString()!="none")
     {
-        qDebug()<<"Nuovo colore"<<__color;
+        //qDebug()<<"Nuovo colore"<<__color;
         m_colors.replace(__index,__color);
         m_dirty_colors = true;
         emit appearanceChanged();

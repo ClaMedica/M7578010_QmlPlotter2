@@ -69,9 +69,17 @@ Rectangle{
             lista.itemAt(i).start()
             timCheckTcp.start()
         }
-
     }
 
+    function stopAll()
+    {
+        for(var i=0;i<lista.count;i++)
+        {
+            lista.itemAt(i).stop()
+            timCheckTcp.stop()
+        }
+
+    }
     Timer{
         id: timCheckTcp
         interval: 2000

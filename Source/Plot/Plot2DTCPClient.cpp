@@ -53,7 +53,7 @@ void Plot2DTCPClient:: onDataReady()
     QByteArray block;
     QDataStream in(&block, QIODevice::ReadOnly);
     block = m_channelTcpSocket->readAll();
-    qDebug()<<"new pack";
+    //qDebug()<<"new pack";
     qint32 numChan = 0;
     qint32 numBytes = 0;
     qint32 currChan = 0;
@@ -67,16 +67,16 @@ void Plot2DTCPClient:: onDataReady()
     int cntCycles;
 
     in >> numBytes;
-    qDebug()<<"N° bytes: "<<numBytes;
+    //qDebug()<<"N° bytes: "<<numBytes;
     currPos +=sizeof(qint32);
     //Chan number
     in >> numChan;
-    qDebug()<<"N° chan: "<<numChan;
+    //qDebug()<<"N° chan: "<<numChan;
     currPos +=sizeof(qint32);
     if(numChan > m_maxNumChan)
     {
         //numChan = m_maxNumChan;
-        qDebug( "Plot2DTCPClient: ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
+        //qDebug( "Plot2DTCPClient: ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
         SimpleTCPClient::onDataReady();
         return;
     }
@@ -93,7 +93,7 @@ void Plot2DTCPClient:: onDataReady()
         if(currChan < m_maxNumChan && currChan >= 0)
         {
             m_pTcpRx[currChan]++;
-            qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
+            //qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
 
             if(m_pTransform->xScaling() == 0)
                 inc = 0;

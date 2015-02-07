@@ -35,7 +35,7 @@ ListModel {
     property string xALMajFontColor: "white"
     property real xALMajFontSize: 12
     property real xALMajTextDist: 5
-    property bool xALMajTextVisible: false
+    property bool xALMajTextVisible: true
     property real xALMajOpacity: 1.0
     //X Proprietà del testo Minor
     property string xALMinFontFamily: "ubuntu"

@@ -1,34 +1,19 @@
 module MPlotModule
-
 MCursorX 1.0 ../../QmlPlotter2/Source/QML/Tools/MCursorX.qml
-
 MCursorY 1.0 ../../QmlPlotter2/Source/QML/Tools/MCursorY.qml
-
 MMarker 1.0 ../../QmlPlotter2/Source/QML/Tools/MMarker.qml
-
 MPlot2D 1.0 ../../QmlPlotter2/Source/QML/MPlot2D.qml
-
 MPlot2DStack 1.0 ../../QmlPlotter2/Source/QML/MPlot2DStack.qml
-
 MPlot2DRealStack 1.0 ../../QmlPlotter2/Source/QML/MPlot2DRealStack.qml
-
 MXYCursor 1.0 ../../QmlPlotter2/Source/QML/Tools/MXYCursor.qml
-
 MarkerModel 1.0 ../../QmlPlotter2/Source/QML/Models/MarkerModel.qml
-
 PlotModel 1.0 ../../QmlPlotter2/Source/QML/Models/PlotModel.qml
-
 TrackModel 1.0 ../../QmlPlotter2/Source/QML/Models/TrackModel.qml
-
 FrameModel 1.0 ../../QmlPlotter2/Source/QML/Models/FrameModel.qml
-
 ParameterModel 1.0 ../../QmlPlotter2/Source/QML/Models/ParameterModel.qml
-
 MWindow 1.0 ../../QmlPlotter2/Source/QML/Tools/MWindow.qml
-
 MWindowStack 1.0 ../../QmlPlotter2/Source/QML/Tools/MWindowStack.qml
-
 ConfigManager 1.0
-
-plugin QmlPlotter
+#plugin release/QmlPlotter
+plugin debug/QmlPlotterd
 
