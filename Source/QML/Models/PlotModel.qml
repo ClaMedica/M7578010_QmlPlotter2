@@ -106,7 +106,7 @@ ListModel {
     property string serverAddress // server address
     property bool running: false
     property int updateInterval: 100 //MSEC
-    property int samplingFrq: 2000
+    property int samplingFrq: 200
     property int pageTime: 30
 
 

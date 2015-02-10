@@ -3,9 +3,10 @@
 DCursor::DCursor(QQuickItem *parent) :
     QQuickItem(parent)
 {
+    m_npoints=6;
     // Definisco la geometria del mio cursore
-    m_geometry=new QSGGeometry(QSGGeometry::defaultAttributes_Point2D(), 12);
-    m_geometry->setLineWidth(2);
+    m_geometry=new QSGGeometry(QSGGeometry::defaultAttributes_Point2D(), m_npoints);
+    m_geometry->setLineWidth(1);
     m_geometry->setDrawingMode(GL_TRIANGLES);
 
     m_material = new QSGFlatColorMaterial;
@@ -13,15 +14,26 @@ DCursor::DCursor(QQuickItem *parent) :
     m_number=1;
     m_material->setColor(QColor(m_colore));
     m_value=0;
-    m_npoints=3;
+
 
     m_p=new QPointF[m_npoints];
-    m_p[0].setX(20);
-    m_p[0].setY(0);
-    m_p[1].setX(0);
-    m_p[1].setY(10);
-    m_p[2].setX(20);
-    m_p[2].setY(20);
+    m_p[0].setX(20.0);
+    m_p[0].setY(0.0);
+
+    m_p[1].setX(0.0);
+    m_p[1].setY(10.0);
+
+    m_p[2].setX(10.0);
+    m_p[2].setY(10.0);
+
+    m_p[3].setX(10.0);
+    m_p[3].setY(10.0);
+
+    m_p[4].setX(20.0);
+    m_p[4].setY(20.0);
+
+    m_p[5].setX(0.0);
+    m_p[5].setY(10.0);
 
     setFlag(ItemHasContents, true);
 
@@ -113,10 +125,10 @@ QSGNode *DCursor::updatePaintNode(QSGNode *oldNode, QQuickItem::UpdatePaintNodeD
         QPointF pos = m_p[i];
 
         float x = bounds.x() + pos.x();
-        float y = bounds.y() + pos.y();
-
+        float y = bounds.y() + pos.y();        
         vertices[i].set(x, y);
     }
+
     node->markDirty(QSGNode::DirtyGeometry);
 
     return node;
