@@ -551,13 +551,15 @@ void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
 void Plot2DRealTime::pullData()
 {
     float  locPageTime = m_pageTime*1000;
-
+    m_lastSample.clear();
     for(uint i= 0; i < m_maxTracks; i++)
     {
         SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
         if ( pS != NULL)
         {
             pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
+            m_lastSample<<m_pxData[i][m_pDataLenght[i]-1]<<m_pyData[i][m_pDataLenght[i]-1];
+            emit lastSampleChanged();
         }else
         {
             m_pxData[i] = NULL;
@@ -617,7 +619,7 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
                                    m_pDataLenght[i] );
 
             if (m_dirty_colors && ((int)i < m_colors.count()))
-                node->setChannelColor(i, m_colors[i].value<QColor>() );
+                node->setChannelColor(i, m_colors[i].value<QColor>() );            
         }
 
     }

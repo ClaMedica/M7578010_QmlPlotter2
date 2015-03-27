@@ -1,4 +1,5 @@
 #include "configmanager.h"
+#include "ancestry.h"
 #include <QXmlStreamReader>
 #include <QFile>
 #include <QDebug>
@@ -28,119 +29,48 @@ void ConfigManager::setPlotSetting(QVariantList __plotSetting)
 
 void ConfigManager::read()
 {
-    QXmlStreamReader xml;
-    QFile f;
     QString name;
     name=m_fileName;
     if(m_fileName.contains("file:///"))
         name=name.remove("file:///");
 
-    f.setFileName(name);
+    Ancestry configFile;
+
+    configFile.loadFromXML(name);
+    qDebug()<<"Carico file configurazione plot da: "<<name;
+
     m_plotList.clear();
-    int repeat=1;
+
     QVector<QVariant> list;
-    QMap<QString,QVariantList> map;
 
-    list.append("$Plot");
-
-    if(f.open(QIODevice::ReadOnly))
-    {
-        qDebug()<<"Carico file configurazione plot da: "<<name;
-        xml.setDevice(&f);
-        while(!xml.atEnd() &&  !xml.hasError()) {
-            /* Read next element.*/
-            QXmlStreamReader::TokenType token = xml.readNext();
-            /* If token is just StartDocument, we'll go to next.*/
-            if(token == QXmlStreamReader::StartDocument)continue;
-            /* If token is StartElement, we'll see if we can read it.*/
-            if(token == QXmlStreamReader::StartElement) {
-                QString n=xml.name().toString();
-
-                if(n=="Graph"&&map.size()>1)
-                {
-                    QStringList roles=map.keys();
-                    for(int rep=0;rep<repeat;rep++)
-                    {
-                        for(int m=0;m<map.size();m++)
-                        {
-                            list.append(roles[m]);
-                            if(rep!=0 && roles[m]=="name")
-                            {
-                                if(map[roles[m]].size()==1)
-                                {
-                                QVariant nn=map[roles[m]][0];
-                                QString ss=nn.toString();
-                                ss.append("-"+QString::number(rep));
-                                list.append(ss);
-                                }
-                            }
-                            else
-                            {
-                            if(map[roles[m]].size()==1)
-                                list.append(map[roles[m]][0]);
-                            else
-                                list.append(map[roles[m]]);
-                            }
-                        }
-                        list.append("&Plot");
-                        list.append("$Plot");
-                    }
-                    repeat=1;
-                    map.clear();
-                }
-
-                QXmlStreamAttributes attributes=xml.attributes();
-                for(int i=0;i<attributes.length();i++)
-                {
-                    QVariant p,v;
-                    p=xml.attributes().at(i).name().toString();
-                    v=xml.attributes().at(i).value().toString();
-                    if(p=="name")
-                        m_plotList.append(v.toString());
-
-                    if(p=="repeat")
-                    {
-                        repeat=v.toInt();
-                        QString lastName=m_plotList.last();
-                        for(int rep=1;rep<repeat;rep++)
-                            m_plotList.append(lastName+"_"+QString::number(rep));
-
-                    }
-                    else
-                        map[p.toString()].append(v);
-                }
-            }
-        }
-        f.close();
-    }
+    //molto semplice tutti i figli del livello graphs sono i nomi dei plot da fare
+    m_plotList=configFile.child("Graphs")->childrenNames();
     emit plotListChanged();
-    QStringList roles=map.keys();
-    for(int rep=0;rep<repeat;rep++)
-    {
-        for(int m=0;m<map.size();m++)
+
+    //ora bisogna pescare le proprietà: bene nulla di più facile con la funzione getSubAttributes
+
+    foreach (QString plot, m_plotList) {
+        Ancestry *subLev=configFile.child(QStringList()<<"Graphs"<<plot<<"Properties");
+        if(subLev!=NULL)
         {
-            list.append(roles[m]);
-            if(rep!=0 && roles[m]=="name")
-            {
-                if(map[roles[m]].size()==1)
-                {
-                QVariant nn=map[roles[m]][0];
-                QString ss=nn.toString();
-                ss.append("_"+QString::number(rep));
-                list.append(ss);
-                }
-            }
-            else
-            {
-            if(map[roles[m]].size()==1)
-                list.append(map[roles[m]][0]);
-            else
-                list.append(map[roles[m]]);
-            }
+        //dentro a sub lev ho tutte le mie belle proprietà
+        QMap<QString,QString> map=subLev->getSubAttributes();
+        list<<"$Plot";
+        list<<"name";
+        list<<plot;
+        foreach (QString key, map.keys()) {
+            list<<key<<map[key];
         }
-        list.append("&Plot");
-        if(rep<repeat-1)
-            list.append("$Plot");
+        list<<"&Plot";
+        }
+        else
+        {
+            qDebug()<<"file xml corrupted";
+            return;
+        }
     }
+
+    emit plotListChanged();
+
     setPlotSetting(list.toList());
 }

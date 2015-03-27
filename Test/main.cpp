@@ -26,6 +26,7 @@ int main(int argc, char *argv[])
     QtQuick2ApplicationViewer viewer;
     //viewer.addImportPath("/home/luca/Lavoro/ProveQML/UsefulOBJ");
     //viewer.addImportPath("/home/luca/Lavoro/ProgettoDoppler");
+
     viewer.setMainQmlFile(QStringLiteral("../Test/qml/main.qml"));
     viewer.showExpanded();
 

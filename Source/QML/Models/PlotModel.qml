@@ -108,7 +108,7 @@ ListModel {
     property int updateInterval: 100 //MSEC
     property int samplingFrq: 200
     property int pageTime: 30
-
+    property int enableTracking: 0
 
     property var strList:[
         "name",        
@@ -192,7 +192,8 @@ ListModel {
         "running",
         "updateInterval",
         "samplingFrq",
-        "pageTime"
+        "pageTime",
+        "enableTracking"
     ]
 
 
@@ -287,6 +288,7 @@ ListModel {
         case "updateInterval":updateInterval=value;break;
         case "samplingFrq":samplingFrq=value;break;
         case "pageTime":pageTime=value;break;
+        case "enableTracking":enableTracking=value;break;
         default:console.log("PlotModel: Should not be Here!!!",role,value);break;
         }
 

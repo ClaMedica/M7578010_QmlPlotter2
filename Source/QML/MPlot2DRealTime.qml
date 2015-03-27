@@ -12,6 +12,7 @@ Rectangle {
     property var modello:[]
     property int savedData
     property alias mod: modP    
+    property real elapsed:plotter.time
 
     property bool running:false
     PlotModel{
@@ -303,6 +304,24 @@ Rectangle {
 
             serverPort: modP.serverPort // server port
             serverAddress: modP.serverAddress // server address
+            onLastSampleChanged:horMark.value=lastSample[1]
         }
+
+        //cursore Y
+        MCursorY
+        {
+            id:horMark
+            visible: true
+            min:2
+            max:rCenter.height-2
+            lineLength: rCenter.width
+            vMax:plotter.yMax
+            vMin:plotter.yMin
+            colore:"white"
+            anchors.left: rCenter.left
+            remoteControl: true
+        }
+
+
     }
 }

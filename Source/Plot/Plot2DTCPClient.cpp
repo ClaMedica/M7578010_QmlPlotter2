@@ -114,9 +114,9 @@ void Plot2DTCPClient:: onDataReady()
 
             i = 0;
             while( i < numChanData)
-            {
+            {//finchè ho campioni nel canale corrente
                 cntCycles++;
-                in >> sample;
+                in >> sample;//pesco un campione
                 //currPos +=sizeof(qreal);
                 if(m_pTransform != NULL)
                 {
@@ -140,9 +140,9 @@ void Plot2DTCPClient:: onDataReady()
                     currPos += inc*sizeof(qreal);
                 else
                 {
-                    currPos = 8;
+                    currPos = sizeof(qint32)*2;
                     for(int m = 0; m < k+1; m++)
-                        currPos += (8 + m_pDataChanSamplesNum[m]*sizeof(qreal));
+                        currPos += (sizeof(qint32)*2 + m_pDataChanSamplesNum[m]*sizeof(qreal));
                     tinc = numChanData+inc-i;
                 }
                 m_pChan[currChan]->incTime(tinc);
@@ -161,7 +161,6 @@ void Plot2DTCPClient:: onDataReady()
             qDebug( "Plot2DTCPClient: WARNING, packet corrupt --> currChan (%d) out of range", currChan);
         }
     }
-
 
     m_time = m_pChan[0]->time();
     SimpleTCPClient::onDataReady();

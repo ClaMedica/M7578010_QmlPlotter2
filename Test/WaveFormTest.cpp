@@ -15,7 +15,7 @@
 WaveFormTest::WaveFormTest(QObject *parent) :
     QObject(parent)
 {
-    m_pTCPServer = new SimpleTCPChannel(QHostAddress::LocalHost, 2000);
+    m_pTCPServer = new SimpleTCPChannel(QHostAddress::LocalHost, 9000);
     m_frq = 10.0;
     m_period = 0.1;
 

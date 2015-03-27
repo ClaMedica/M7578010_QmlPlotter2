@@ -142,7 +142,7 @@ class Plot2DRealTime : public Plot2DAbstarct
     Q_PROPERTY(qreal time READ time NOTIFY timeChanged())
     Q_PROPERTY( float pageTime READ pageTime WRITE setPageTime NOTIFY pageTimeChanged)
     Q_PROPERTY(QString socketState READ socketState NOTIFY socketStateChanged)
-
+    Q_PROPERTY(QVariantList lastSample READ lastSample NOTIFY lastSampleChanged)
 public:
     Plot2DRealTime(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
     ~Plot2DRealTime();
@@ -168,6 +168,7 @@ public:
     float time(){return m_pTcpClient->time();}
 
     QString socketState(){return m_socketState;}
+    QVariantList lastSample(){return m_lastSample;}
 
     Q_INVOKABLE qulonglong saveData(void);
 
@@ -182,7 +183,7 @@ signals:
     void timeChanged();
     void updateIntervalChanged();
     void socketStateChanged();
-
+    void lastSampleChanged();
 protected Q_SLOTS:
     void pullData();
     void setSocketState();
@@ -198,6 +199,7 @@ protected:
     QTimer *m_pTimer;
     qreal m_pageTime;
     QString m_socketState;
+    QVariantList m_lastSample;
 };
 
 

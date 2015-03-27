@@ -30,6 +30,7 @@ public slots:
 private:
     QString m_fileName;
     QVariantList m_plotSetting;
+    //lista dei plot che devo graficare
     QStringList m_plotList;
 };
 

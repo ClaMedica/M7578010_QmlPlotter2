@@ -22,44 +22,54 @@ Rectangle{
     property bool selected:false
     property real value:0.3
     property bool created:false
+    property bool remoteControl:false
 
     color:"transparent"
 
     height:arrow.height
     width:lineLength+arrow.width+label.width
 
-    function updateValue()
+    MarkerModel{
+        id:modM
+
+    }
+    function updateY(v)
     {
-        root_cursor.value=(vMin-vMax)*((root_cursor.y+arrow.width/2)-min)/(max-min)+vMax
-        if(moving)
-            valPer=(y+arrow.width/2-min)/(max-min)
+        valPer=(v-vMin)/(vMax-vMin)
+        y=(max-min)*valPer-arrow.height/2+min
+        if(modM.visible)
+            visible=(valPer<0 || valPer>1)?false:true
     }
 
-    onYChanged:updateValue()
-    onVMaxChanged: updateValue()
-    onVMinChanged: updateValue()
+    onYChanged:if(!remoteControl)updateY(value)
+    onVMaxChanged: updateY(value)
+    onVMinChanged: updateY(value)
     onValueChanged:
     {
-        if(created==false)
+        if(!created || remoteControl)
         {
-            valPer=root_cursor.value/(vMax-vMin)
-            x=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
+            valPer=value/(vMax-vMin)
+            y=min+(max-min)*(1-valPer)-arrow.height/2
             created=true
+            if(remoteControl)
+                label.opacity=1
         }
     }
 
     Component.onCompleted:
     {
         valPer=value/(vMax-vMin)
-        y=(max-min)*(root_cursor.value-vMin)/(vMax-vMin)-arrow.width/2+min
+        y=min+(max-min)*(1-valPer)-arrow.height/2
         focus=false
         animate()
     }
 
 
 
-    onMaxChanged:y=valPer*(max-min)+min-arrow.width/2
-    onMinChanged:y=valPer*(max-min)+min-arrow.width/2
+    onMaxChanged:y=valPer*(max-min)+min-arrow.height/2
+    onMinChanged:y=valPer*(max-min)+min-arrow.height/2
+    onSelectedChanged: animate()
+    onFocusChanged: selected=focus
 
     function animate()
     {
@@ -136,8 +146,7 @@ Rectangle{
         moving=false;
     }
 
-    onSelectedChanged: animate()
-    onFocusChanged: selected=focus
+
 
     SequentialAnimation{
         id:animOpa
