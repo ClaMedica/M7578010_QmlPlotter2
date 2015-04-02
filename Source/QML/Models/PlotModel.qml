@@ -85,14 +85,17 @@ ListModel {
 
     property bool drawed:false
 
+    //Tracks
     property var tName: ["a","b","c","d"]
     property var tColor: ["red", "green", "blue", "yellow"]
     property var tThick: [1,1,1,1]
+    property int maxTracks: 16
 
+    //Margins
     property real topMargin: 20
     property real bottomMargin: 30
     property real leftMargin: 80
-    property real rightMargin: 100
+    property real rightMargin: 100    
 
     //zoomer
     property real zoomSpeed:300
@@ -106,7 +109,7 @@ ListModel {
     property string serverAddress // server address
     property bool running: false
     property int updateInterval: 100 //MSEC
-    property int samplingFrq: 200
+    property int samplingFrq: 10
     property int pageTime: 30
     property int enableTracking: 0
 
@@ -193,7 +196,8 @@ ListModel {
         "updateInterval",
         "samplingFrq",
         "pageTime",
-        "enableTracking"
+        "enableTracking",
+        "maxTracks"
     ]
 
 
@@ -289,6 +293,7 @@ ListModel {
         case "samplingFrq":samplingFrq=value;break;
         case "pageTime":pageTime=value;break;
         case "enableTracking":enableTracking=value;break;
+        case "maxTracks":maxTracks=value;break;
         default:console.log("PlotModel: Should not be Here!!!",role,value);break;
         }
 

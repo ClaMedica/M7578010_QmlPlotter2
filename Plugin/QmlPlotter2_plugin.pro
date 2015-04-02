@@ -29,7 +29,8 @@ SOURCES += \
     ../Source/Plot/Tools/dcursor.cpp \
     ../../MGlobal/msignal.cpp \
     ../Source/Libcpp/configmanager.cpp \
-    ../../MGlobal/ancestry.cpp
+    ../../MGlobal/ancestry.cpp \
+    ../../MGlobal/global.cpp
 
 
 HEADERS += \
@@ -46,7 +47,8 @@ HEADERS += \
     ../Source/Plot/Tools/dcursor.h \
     ../../MGlobal/msignal.h \
     ../Source/Libcpp/configmanager.h \
-    ../../MGlobal/ancestry.h
+    ../../MGlobal/ancestry.h \
+    ../../MGlobal/global.h
 
 
 OTHER_FILES = qmldir \

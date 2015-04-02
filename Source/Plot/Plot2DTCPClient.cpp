@@ -1,5 +1,6 @@
 #include "Plot2DTCPClient.h"
 
+
 Plot2DTCPClient::Plot2DTCPClient(QHostAddress __address, int __currentPort, int __maxNumChan):
     SimpleTCPClient(__address, __currentPort)
 {
@@ -93,13 +94,13 @@ void Plot2DTCPClient:: onDataReady()
         if(currChan < m_maxNumChan && currChan >= 0)
         {
             m_pTcpRx[currChan]++;
-            //qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
+
 
             if(m_pTransform->xScaling() == 0)
                 inc = 0;
             else
-                inc = (1.f/m_pTransform->xScaling())*m_pChan[currChan]->frq();
-
+                inc = m_pChan[currChan]->frq()/m_pTransform->xScaling();
+            //qDebug()<<inc<<m_pChan[currChan]->frq()<<m_pTransform->xScaling()<<m_pTransform->width()<<m_pTransform->xMax()<<m_pTransform->xMin();
             if(inc >= numChanData)
             {
                 inc = numChanData;// (float)numChanData/2.0;
@@ -121,6 +122,7 @@ void Plot2DTCPClient:: onDataReady()
                 if(m_pTransform != NULL)
                 {
                     m_pCurrX[currChan] = m_pChan[currChan]->time()*m_pTransform->xScaling();
+                    //qDebug()<<m_pCurrX[currChan]<<m_pPrevX[currChan];
                     if(m_pCurrX[currChan] != m_pPrevX[currChan])
                     {
                         m_pChan[currChan]->appendY(sample);
@@ -143,8 +145,10 @@ void Plot2DTCPClient:: onDataReady()
                     currPos = sizeof(qint32)*2;
                     for(int m = 0; m < k+1; m++)
                         currPos += (sizeof(qint32)*2 + m_pDataChanSamplesNum[m]*sizeof(qreal));
-                    tinc = numChanData+inc-i;
+                    tinc = numChanData+inc-i-1;
                 }
+                //qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
+                //qDebug()<<tinc<<inc<<i;
                 m_pChan[currChan]->incTime(tinc);
                 if(inc > 1)
                     if(!in.device()->seek(currPos))
@@ -163,6 +167,7 @@ void Plot2DTCPClient:: onDataReady()
     }
 
     m_time = m_pChan[0]->time();
+    //qDebug()<<m_pChan[0]->time()<<m_pChan[0]->period();
     SimpleTCPClient::onDataReady();
 }
 

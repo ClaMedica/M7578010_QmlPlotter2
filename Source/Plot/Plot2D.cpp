@@ -217,6 +217,17 @@ void Plot2DAbstarct::setLineWidth(QVariantList __width)
     }
 }
 
+void Plot2DAbstarct::setMaxTracks(uint __n)
+{
+    if(__n != m_maxTracks && __n<DEFAULT_MAX_TRACKS)
+    {
+        qDebug()<<"cambio max track da"<<m_maxTracks<<" a "<<__n;
+        m_maxTracks = __n;
+        emit maxTracksChanged();
+        update();
+    }
+}
+
 QVariantList Plot2DAbstarct::trackInfo(QString __infoType,float __parameter,int __index)
 {
     QVariantList list;

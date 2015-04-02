@@ -9,10 +9,12 @@ import "../QML/Models"
 
 Rectangle {
 
+    property string name: modP.name
     property var modello:[]
     property int savedData
     property alias mod: modP    
     property real elapsed:plotter.time
+    property alias markerItems:mark.items
 
     property bool running:false
     PlotModel{
@@ -287,7 +289,7 @@ Rectangle {
             trackColors:modP.tColor
             //trackNames:modP.tName
             lineWidth: modP.tThick
-
+            maxTracks: modP.maxTracks
 
             samplingFrq: modP.samplingFrq
             pageTime: modP.pageTime
@@ -320,6 +322,15 @@ Rectangle {
             colore:"white"
             anchors.left: rCenter.left
             remoteControl: true
+        }
+        //Markers
+        MMarker{
+            id:mark
+            anchors.fill: parent
+            anchors.margins: 2
+            vMax:(plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
+            vMin:(plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+            //onNewMarkerChanged:if(completed)currentObject=newMarker
         }
 
 

@@ -32,7 +32,7 @@ class Plot2DAbstarct : public QQuickItem
 
     Q_PROPERTY( QVariantList trackColors READ trackColors WRITE setTrackColors NOTIFY appearanceChanged)
     Q_PROPERTY( QVariantList lineWidth READ lineWidth WRITE setLineWidth  NOTIFY appearanceChanged)
-    Q_PROPERTY( float maxTracks READ maxTracks)
+    Q_PROPERTY( float maxTracks READ maxTracks WRITE setMaxTracks NOTIFY maxTracksChanged)
 
 public:
     Plot2DAbstarct( uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
@@ -77,7 +77,7 @@ public:
     void setLineWidth(QVariantList __width);
 
     uint maxTracks(){return m_maxTracks;}
-
+    void setMaxTracks(uint __n);
 
 
     Q_INVOKABLE void enableTrack(uint __track, bool __en){if (__track >= m_maxTracks) return;  m_pEnTrack[__track] = __en;}
@@ -89,6 +89,7 @@ signals:
     void appearanceChanged();
     void limitsChanged();
     void plotNameChanged();
+    void maxTracksChanged();
 
 protected:
     virtual QSGNode * updatePaintNode(QSGNode * , UpdatePaintNodeData *){return NULL;}

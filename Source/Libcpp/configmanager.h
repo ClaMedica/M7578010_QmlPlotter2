@@ -26,7 +26,7 @@ signals:
     void plotSettingChanged();
     void plotListChanged();
 public slots:
-    void read();
+    bool read();
 private:
     QString m_fileName;
     QVariantList m_plotSetting;

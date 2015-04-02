@@ -1,6 +1,6 @@
 import QtQuick 2.2
 import MPlotModule 1.0
-
+import "../Models"
 
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
@@ -54,7 +54,7 @@ Rectangle{
                 }
                 if(it[i]==="&Marker")
                 {
-                    //console.log("marker index",markerIndex)
+                    console.log("marker index",markerIndex,l)
                     lista.itemAt(markerIndex).modello=l
                     markerIndex++
                     continue
@@ -71,7 +71,7 @@ Rectangle{
     function popola()
     {
         var mCount=0
-        //console.log("popolaMarker",items)
+        console.log("popolaMarker",items)
 
         var ll=items.length
         for(var i=0;i<ll;i++)

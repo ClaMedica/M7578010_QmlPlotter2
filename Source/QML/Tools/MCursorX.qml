@@ -1,6 +1,6 @@
 import QtQuick 2.2
 import MPlotModule 1.0
-
+import "../Models"
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 

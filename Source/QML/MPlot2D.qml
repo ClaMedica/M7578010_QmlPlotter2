@@ -411,6 +411,7 @@ Rectangle {
             trackColors:modP.tColor
             //trackNames:modP.tName
             lineWidth: modP.tThick
+            maxTracks: modP.maxTracks
 
             xMax: zoomer.xMax
             xMin: zoomer.xMin

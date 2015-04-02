@@ -63,7 +63,7 @@ void Plot2DBaseTransformNode::updateTransform()
 {
     QMatrix4x4 matrix;
 
-    m_xScaling = m_width/ (m_xMax - m_xMin);
+    m_xScaling = m_width  /(m_xMax - m_xMin);
     m_yScaling = m_height /(m_yMax - m_yMin);
 
     m_xOffset = -1.f*m_xMin * m_xScaling;

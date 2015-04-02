@@ -45,7 +45,7 @@ Rectangle {
                 min=tElapsed.elapsed-plot.elapsed
         }
     }
-
+/*
     WaveFormTest{
         id: waveFormTester
         samplingFrq: 2000
@@ -56,7 +56,7 @@ Rectangle {
         waveformSin3: [true, 0.125, 50.0, -50.0, 0.0]
     }
 
-
+*/
 
     MPlot2DRealTime{
         id: plot
@@ -65,17 +65,17 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
 
-        mod.serverPort: 2001//waveFormTester.serverPort // server port
+        mod.serverPort: 9000//waveFormTester.serverPort // server port
         mod.serverAddress:  "127.0.0.1"//waveFormTester.serverAddress // server address
         mod.running: false
         mod.updateInterval: 200 //MSEC
-        mod.samplingFrq: 2000//waveFormTester.samplingFrq
+        mod.samplingFrq: 10//waveFormTester.samplingFrq
         mod.pageTime: 30
 
         mod.xAbsoluteMax: 30//sec
         mod.xAbsoluteMin: 0
-        mod.yAbsoluteMax: 1
-        mod.yAbsoluteMin: -1
+        mod.yAbsoluteMax: 1000
+        mod.yAbsoluteMin: 0
 
     }
 
@@ -107,7 +107,7 @@ Rectangle {
     Text{
 
         id:testo
-        text:tElapsed.elapsed-plot.elapsed+"\nmin: "+tElapsed.min+"\nmax: "+tElapsed.max
+        text:tElapsed.elapsed-plot.elapsed+"\nmin: "+tElapsed.min+"\nmax: "+tElapsed.max+"\n"+plot.width
         font.bold: true
         font.pixelSize: 20
         color: "yellow"

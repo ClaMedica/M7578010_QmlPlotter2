@@ -10,6 +10,7 @@ Rectangle{
 
     property var plotProp:[]
     property int plotNumber
+    property var markers:[]
     property int savedData
     property bool completed:false
 
@@ -27,6 +28,36 @@ Rectangle{
         }
     }
 
+    function separateMarkers(p){
+        if(p.length>0){
+
+            var l=[]
+            var nome
+            for(var i=0;i<p.length;i++){
+                if(p[i]==="$MarkerGroup"){
+                    l=[];
+                    //leggo il nome del plot
+                    i++
+                    nome=p[i]
+                    continue;
+                }
+                if(p[i]==="&MarkerGroup"){
+
+                    for(var j=0;j<plotNumber;j++)
+                    {
+                        //console.log(l,lista.itemAt(j).name,nome)
+                        if(lista.itemAt(j).name===nome)
+                            lista.itemAt(j).markerItems=l
+                    }
+                    continue
+                }
+                //inizio la lettura
+                l[l.length]=p[i]
+            }
+        }
+    }
+
+    onMarkersChanged:   if(completed)separateMarkers(markers)
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)

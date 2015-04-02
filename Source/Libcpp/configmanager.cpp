@@ -1,5 +1,6 @@
 #include "configmanager.h"
 #include "ancestry.h"
+#include "global.h"
 #include <QXmlStreamReader>
 #include <QFile>
 #include <QDebug>
@@ -27,7 +28,7 @@ void ConfigManager::setPlotSetting(QVariantList __plotSetting)
     }
 }
 
-void ConfigManager::read()
+bool ConfigManager::read()
 {
     QString name;
     name=m_fileName;
@@ -36,7 +37,8 @@ void ConfigManager::read()
 
     Ancestry configFile;
 
-    configFile.loadFromXML(name);
+    if(!configFile.loadFromXML(name))
+        return error("ConfigManager::read()","errore nel caricamento file");
     qDebug()<<"Carico file configurazione plot da: "<<name;
 
     m_plotList.clear();
@@ -44,32 +46,57 @@ void ConfigManager::read()
     QVector<QVariant> list;
 
     //molto semplice tutti i figli del livello graphs sono i nomi dei plot da fare
-    m_plotList=configFile.child("Graphs")->childrenNames();
+    m_plotList=configFile.getChild("Graphs")->childrenNames();
     emit plotListChanged();
 
     //ora bisogna pescare le proprietà: bene nulla di più facile con la funzione getSubAttributes
 
     foreach (QString plot, m_plotList) {
-        Ancestry *subLev=configFile.child(QStringList()<<"Graphs"<<plot<<"Properties");
-        if(subLev!=NULL)
+        Ancestry *propertiesChild=configFile.getChild("Properties",QStringList()<<"Graphs"<<plot);
+        if(propertiesChild!=NULL)
         {
-        //dentro a sub lev ho tutte le mie belle proprietà
-        QMap<QString,QString> map=subLev->getSubAttributes();
+        //dentro a propertiesChild ho tutte le mie belle proprietà
+        QMap<QString,QString> map=propertiesChild->getSubAttributes();
+        //qDebug()<<"keys"<<map.keys();
         list<<"$Plot";
         list<<"name";
         list<<plot;
         foreach (QString key, map.keys()) {
             list<<key<<map[key];
         }
+
+        //ben ora che ho messo le proprietà generali del grafico vado a completare le proprietà delle singole tracce
+        //inizio col cercare se c'è scritto qualcosa
+
+        if(configFile.hasLineage(QStringList()<<XML_GRAPHS<<plot<<XML_TRACKS))
+        {
+            Ancestry *trackChild=configFile.getChild(XML_TRACKS,QStringList()<<XML_GRAPHS<<plot);
+            QMap<QString,QVariantList> mapTrack;
+            int nTrack=0;
+            foreach (Ancestry *track, trackChild->getChildren()) {
+               mapTrack["tColor"]<<track->getAttribute(XML_COLOR);
+               mapTrack["tThick"]<<track->getAttribute(XML_THICK);
+               mapTrack["tName"]<<track->name();
+               nTrack++;
+            }
+
+            list<<"maxTracks"<<nTrack;
+            foreach (QString key, mapTrack.keys()) {
+                QVariant v;
+                v=mapTrack[key];
+                list<<key<<v;
+            }
+        }
+
         list<<"&Plot";
         }
         else
         {
-            qDebug()<<"file xml corrupted";
-            return;
+
+            return error("ConfigManager::read()","file XML corrotto");
         }
     }
-
+    qDebug()<<list;
     emit plotListChanged();
 
     setPlotSetting(list.toList());

@@ -74,6 +74,8 @@ OTHER_FILES += \
 DISTFILES += \
     ../Source/QML/Tools/MColorMap.qml \
     ../Source/QML/Tools/MColorStrip.qml \
+    ../Source/QML/Models/ParameterModel.qml \
+    ../Source/QML/Models/TrackModel.qml
 
 
 
