@@ -65,16 +65,16 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
 
-        mod.serverPort: 9000//waveFormTester.serverPort // server port
+        mod.serverPort: 2000//waveFormTester.serverPort // server port
         mod.serverAddress:  "127.0.0.1"//waveFormTester.serverAddress // server address
         mod.running: false
         mod.updateInterval: 200 //MSEC
         mod.samplingFrq: 10//waveFormTester.samplingFrq
         mod.pageTime: 30
 
-        mod.xAbsoluteMax: 30//sec
+        mod.xAbsoluteMax: 10//sec
         mod.xAbsoluteMin: 0
-        mod.yAbsoluteMax: 1000
+        mod.yAbsoluteMax: 50
         mod.yAbsoluteMin: 0
 
     }
