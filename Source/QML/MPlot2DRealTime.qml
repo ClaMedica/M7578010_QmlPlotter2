@@ -322,6 +322,7 @@ Rectangle {
             colore:"white"
             anchors.left: rCenter.left
             remoteControl: true
+            lock:true
         }
         //Markers
         MMarker{

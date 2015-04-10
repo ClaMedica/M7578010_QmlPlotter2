@@ -70,9 +70,10 @@ Rectangle{
         x=(max-min)*valPer-arrow.width/2+min
         if(modM.visible)
             visible=(valPer<0 || valPer>1)?false:true
+        //console.log("mi aggiorno",visible,valPer,x,value)
     }
 
-    visible:false
+
     onMaxChanged:x=valPer*(max-min)+min-arrow.width/2
     onMinChanged:x=valPer*(max-min)+min-arrow.width/2
     function animate()

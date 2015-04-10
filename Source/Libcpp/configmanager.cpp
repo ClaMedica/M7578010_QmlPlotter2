@@ -96,7 +96,7 @@ bool ConfigManager::read()
             return error("ConfigManager::read()","file XML corrotto");
         }
     }
-    qDebug()<<list;
+    //qDebug()<<list;
     emit plotListChanged();
 
     setPlotSetting(list.toList());

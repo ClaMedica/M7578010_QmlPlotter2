@@ -1,6 +1,5 @@
 import QtQuick 2.2
 import MPlotModule 1.0
-import "../Models"
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
@@ -67,8 +66,8 @@ Rectangle{
 
 
 
-    onMaxChanged:y=valPer*(max-min)+min-arrow.height/2
-    onMinChanged:y=valPer*(max-min)+min-arrow.height/2
+    onMaxChanged:y=min+(max-min)*(1-valPer)-arrow.height/2
+    onMinChanged:y=min+(max-min)*(1-valPer)-arrow.height/2
     onSelectedChanged: animate()
     onFocusChanged: selected=focus
 

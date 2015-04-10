@@ -174,8 +174,11 @@ Rectangle{
                 }
                 if(t[i]==="&TrackGroup"){
                     for(var j=0;j<plotNumber;j++)
+                    {
+                        //console.log(lista.itemAt(j).name,nome,l)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).traksToDraw=l
+                    }
                     continue
                 }
                 //inizio la lettura
