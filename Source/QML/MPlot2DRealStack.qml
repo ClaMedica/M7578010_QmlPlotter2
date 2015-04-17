@@ -91,16 +91,7 @@ Rectangle{
         }
     }
 
-    function startAll()
-    {
-        for(var i=0;i<lista.count;i++)
-        {
-            lista.itemAt(i).enableTrack(2, false)
-            lista.itemAt(i).enableTrack(3, false)
-            lista.itemAt(i).start()
-            timCheckTcp.start()
-        }
-    }
+    function startAll(){timCheckTcp.start()}
 
     function stopAll()
     {
@@ -129,6 +120,7 @@ Rectangle{
         for(var i=0;i<plotProp.length;i++)
             if(plotProp[i]==="$Plot")
                 plotNumber++
+        console.log("disegno ",plotNumber," plot")
         modify(plotProp);
     }
 

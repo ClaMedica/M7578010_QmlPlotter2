@@ -191,7 +191,7 @@ Rectangle{
         if(t.length>0){
             var l=[]
             var nome
-            console.log(t)
+            //console.log(t)
             for(var i=0;i<t.length;i++){
                 if(t[i]==="$Limit"){
                     l=[];
@@ -243,7 +243,7 @@ Rectangle{
             y:index*rootPlotStack.height/plotNumber
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
-            onCurrentObjectChanged: curObj=currentObject
+            onCurrentObjectChanged:curObj=currentObject
 
             onCurrentTimeChanged:{
                 if(curTimeSelected&&completed){

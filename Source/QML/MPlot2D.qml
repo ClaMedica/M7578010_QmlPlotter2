@@ -119,7 +119,7 @@ Rectangle {
                 }
                 if(traksToDraw[i]==="&Track")
                 {
-                    console.log("draw this",l)
+                    //console.log("draw this",l)
                     plotter.drawTrack(l);
                     trackIndex++
                     continue
@@ -131,7 +131,7 @@ Rectangle {
 
 
             legend.model=plotter.trackInfo("names")
-            console.log(plotter.trackInfo("colors"))
+            //console.log(plotter.trackInfo("colors"))
             legend.colors=plotter.trackInfo("colors")
             drawed=true
         }

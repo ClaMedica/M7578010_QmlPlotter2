@@ -1,7 +1,8 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
-QT += qml quick
+QT += qml quick widgets
 CONFIG += qt plugin
+DEFINES += QT_MESSAGELOGCONTEXT
 
 TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule

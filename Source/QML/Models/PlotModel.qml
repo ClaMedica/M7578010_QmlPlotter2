@@ -12,14 +12,14 @@ ListModel {
     property real yAbsoluteMax: 1
     property real yAbsoluteMin: -1
 
-    property color gridLineColor: Qt.rgba(1, 1, 1)
+    property color gridLineColor: "blue"
     property real gridLineWidth: 3
-    property color subGridLineColor: Qt.rgba(0.2, 0.2, 0.2)
+    property color subGridLineColor: "red"
     property real subGridLineWidth: 1
-    property real xGridLines: 4
-    property real yGridLines: 9
-    property real xSubGridLines: 1
-    property real ySubGridLines: 4
+    property real xGridLines: 5
+    property real yGridLines: 3
+    property real xSubGridLines: 2
+    property real ySubGridLines: 2
 
     property real xNotchLenght: 5
     property real yNotchLenght: 5
@@ -111,7 +111,7 @@ ListModel {
     property int updateInterval: 100 //MSEC
     property int samplingFrq: 10
     property int pageTime: 30
-    property int enableTracking: 0
+    property int enableTracking: 1
 
     property var strList:[
         "name",        
