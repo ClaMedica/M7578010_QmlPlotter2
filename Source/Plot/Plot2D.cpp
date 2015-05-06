@@ -54,8 +54,8 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
     m_maxTracks =__maxTracks;
     //qDebug()<<m_maxTracks;
 
-    m_pxData = new float*[m_maxTracks];
-    m_pyData = new float*[m_maxTracks];
+    m_pxData = new double*[m_maxTracks];
+    m_pyData = new double*[m_maxTracks];
     m_pDataLenght = new int[m_maxTracks];
     m_pEnTrack = new bool[m_maxTracks];
     m_numOfTracks=0;
@@ -82,9 +82,9 @@ Plot2DAbstarct::~Plot2DAbstarct()
     delete m_pEnTrack;
 }
 
-void Plot2DAbstarct::setXMax( float __f )
+void Plot2DAbstarct::setXMax( double __f )
 {
-    float __nf =  (__f > m_xAbsoluteMax) ? m_xAbsoluteMax : __f;
+    double __nf =  (__f > m_xAbsoluteMax) ? m_xAbsoluteMax : __f;
     if(__nf != m_xMax)
     {
         m_xMax = __nf;
@@ -92,9 +92,9 @@ void Plot2DAbstarct::setXMax( float __f )
     }
 }
 
-void Plot2DAbstarct::setYMax( float __f )
+void Plot2DAbstarct::setYMax( double __f )
 {
-    float __nf = (__f > m_yAbsoluteMax) ? m_yAbsoluteMax : __f;
+    double __nf = (__f > m_yAbsoluteMax) ? m_yAbsoluteMax : __f;
     if(__nf != m_yMax)
     {
         m_yMax = __nf;
@@ -102,9 +102,9 @@ void Plot2DAbstarct::setYMax( float __f )
     }
 }
 
-void Plot2DAbstarct::setXMin( float __f )
+void Plot2DAbstarct::setXMin( double __f )
 {
-    float __nf = (__f < m_xAbsoluteMin) ? m_xAbsoluteMin : __f;
+    double __nf = (__f < m_xAbsoluteMin) ? m_xAbsoluteMin : __f;
     if(__nf != m_xMin)
     {
         m_xMin = __nf;
@@ -112,9 +112,9 @@ void Plot2DAbstarct::setXMin( float __f )
     }
 }
 
-void Plot2DAbstarct::setYMin( float __f )
+void Plot2DAbstarct::setYMin( double __f )
 {
-    float __nf = (__f < m_yAbsoluteMin) ? m_yAbsoluteMin : __f;
+    double __nf = (__f < m_yAbsoluteMin) ? m_yAbsoluteMin : __f;
     if(__nf != m_yMin)
     {
         m_yMin = __nf;
@@ -122,7 +122,7 @@ void Plot2DAbstarct::setYMin( float __f )
     }
 }
 
-void Plot2DAbstarct::setXAbsoluteMax( float __f )
+void Plot2DAbstarct::setXAbsoluteMax( double __f )
 {
     if(__f != m_xAbsoluteMax)
     {
@@ -132,7 +132,7 @@ void Plot2DAbstarct::setXAbsoluteMax( float __f )
     }
 }
 
-void Plot2DAbstarct::setYAbsoluteMax( float __f )
+void Plot2DAbstarct::setYAbsoluteMax( double __f )
 {
     if(__f != m_yAbsoluteMax)
     {
@@ -142,7 +142,7 @@ void Plot2DAbstarct::setYAbsoluteMax( float __f )
     }
 }
 
-void Plot2DAbstarct::setXAbsoluteMin( float __f )
+void Plot2DAbstarct::setXAbsoluteMin( double __f )
 {
     if(__f != m_xAbsoluteMin)
     {
@@ -152,7 +152,7 @@ void Plot2DAbstarct::setXAbsoluteMin( float __f )
     }
 }
 
-void Plot2DAbstarct::setYAbsoluteMin( float __f )
+void Plot2DAbstarct::setYAbsoluteMin( double __f )
 {
     if(__f != m_yAbsoluteMin)
     {
@@ -168,10 +168,10 @@ void Plot2DAbstarct::setZoomR(QVariantList __zoomR)
     {
         m_zoomR = __zoomR;
         calculateMaxMin(
-                    m_zoomR[0].toFloat(),
-                m_zoomR[1].toFloat(),
-                m_zoomR[2].toFloat(),
-                m_zoomR[3].toFloat());
+                    m_zoomR[0].toDouble(),
+                m_zoomR[1].toDouble(),
+                m_zoomR[2].toDouble(),
+                m_zoomR[3].toDouble());
     }
 }
 
@@ -228,7 +228,7 @@ void Plot2DAbstarct::setMaxTracks(uint __n)
     }
 }
 
-QVariantList Plot2DAbstarct::trackInfo(QString __infoType,float __parameter,int __index)
+QVariantList Plot2DAbstarct::trackInfo(QString __infoType,double __parameter,int __index)
 {
     QVariantList list;
 
@@ -258,8 +258,8 @@ QVariantList Plot2DAbstarct::trackInfo(QString __infoType,float __parameter,int 
                         int j=0;
                         do{j++;}while(j<m_pDataLenght[i] && __parameter>m_pxData[i][j]);
                         //ora conosco l'indice calcoliamoci il valore
-                        float perc=(__parameter-m_pxData[i][j-1])/(m_pxData[i][j]-m_pxData[i][j-1]);
-                        float v=m_pyData[i][j-1]+perc*(m_pyData[i][j]-m_pyData[i][j-1]);
+                        double perc=(__parameter-m_pxData[i][j-1])/(m_pxData[i][j]-m_pxData[i][j-1]);
+                        double v=m_pyData[i][j-1]+perc*(m_pyData[i][j]-m_pyData[i][j-1]);
                         list.append(v);
                     }
                 }
@@ -274,8 +274,8 @@ QVariantList Plot2DAbstarct::trackInfo(QString __infoType,float __parameter,int 
                     int j=0;
                     do{j++;}while(j<m_pDataLenght[__index] && __parameter>m_pxData[__index][j]);
                     //ora conosco l'indice calcoliamoci il valore
-                    float perc=(__parameter-m_pxData[__index][j-1])/(m_pxData[__index][j]-m_pxData[__index][j-1]);
-                    float v=m_pyData[__index][j-1]+perc*(m_pyData[__index][j]-m_pyData[__index][j-1]);
+                    double perc=(__parameter-m_pxData[__index][j-1])/(m_pxData[__index][j]-m_pxData[__index][j-1]);
+                    double v=m_pyData[__index][j-1]+perc*(m_pyData[__index][j]-m_pyData[__index][j-1]);
                     list.append(v);
                 }
             }
@@ -290,14 +290,14 @@ void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF 
     QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
 }
 
-void Plot2DAbstarct::calculateMaxMin(float __xOriZ, float __yOriZ, float __wRectZ, float __hRectZ)
+void Plot2DAbstarct::calculateMaxMin(double __xOriZ, double __yOriZ, double __wRectZ, double __hRectZ)
 {
 
 
-    float xMax, xMin;
-    float yMax, yMin;
-    float xSpan = m_transform.xMax() - m_transform.xMin();
-    float ySpan = m_transform.yMax() - m_transform.yMin();
+    double xMax, xMin;
+    double yMax, yMin;
+    double xSpan = m_transform.xMax() - m_transform.xMin();
+    double ySpan = m_transform.yMax() - m_transform.yMin();
 
 
     //        qDebug() <<"m_trasform -> "<<m_transform.xMax()
@@ -413,12 +413,12 @@ void Plot2DRealTime::setServerAddress( QString __address )
     emit serverChanged();
 }
 
-float Plot2DRealTime::samplingFrq()
+double Plot2DRealTime::samplingFrq()
 {
     return m_pTcpClient->sampledSignal(0)->frq();
 }
 
-void Plot2DRealTime::setSamplingFrq(float __frq)
+void Plot2DRealTime::setSamplingFrq(double __frq)
 {
     if(m_pTcpClient->sampledSignal(0)->frq() != __frq)
     {
@@ -430,7 +430,7 @@ void Plot2DRealTime::setSamplingFrq(float __frq)
         emit samplingFrqChanged();
     }
 }
-void Plot2DRealTime::setPageTime(float __pageTime)
+void Plot2DRealTime::setPageTime(double __pageTime)
 {
     if(__pageTime != m_pageTime)
     {
@@ -457,9 +457,9 @@ qulonglong Plot2DRealTime::saveData()
         {
             sig=new MSignal;
 
-            sig->setSize(m_pDataLenght[i]);
+            sig->resize(m_pDataLenght[i]);
             for(int k=0;k<m_pDataLenght[i];k++)
-                sig->setValue(k,m_pyData[i][k]);
+                sig[k]=m_pyData[i][k];
 
             sig->setSamplingFrequency(2000);
             sig->setT0(m_pxData[i][0]);
@@ -561,7 +561,7 @@ void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
 
 void Plot2DRealTime::pullData()
 {
-    float  locPageTime = m_pageTime*1000;
+    double  locPageTime = m_pageTime*1000;
     m_lastSample.clear();
     for(uint i= 0; i < m_maxTracks; i++)
     {
@@ -620,9 +620,9 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
     {
         if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
         {
-            float w=1;
-            if(lineWidth().at(i).toFloat()>0)
-                w=lineWidth().at(i).toFloat();
+            double w=1;
+            if(lineWidth().at(i).toDouble()>0)
+                w=lineWidth().at(i).toDouble();
             node->setChannelLineWidth(i,w);
             node->setChannelData(  i,
                                    m_pxData[i],
@@ -690,10 +690,17 @@ void Plot2DStationary::drawTrack(QVariantList __track, int __index)
         setYAbsoluteMax(__t->maximum());
 
     qDebug()<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+
+    //mi costruisco l'array delle x
+
+    double *xdata=new double[__t->size()];
+    for(int i=0;i<__t->size();i++)
+        xdata[i]=i*__t->getSamplingPeriod();
+
     if(__index!=-1)
-        updateData(__index,__t->pointerX(),__t->pointerY(),__t->getSize());
+        updateData(__index,xdata,__t->data(),__t->size());
     else
-        updateData(m_numOfTracks,__t->pointerX(),__t->pointerY(),__t->getSize());
+        updateData(m_numOfTracks,xdata,__t->data(),__t->size());
     }
 }
 
@@ -711,7 +718,7 @@ void Plot2DStationary::clearGraph()
     update();
 
 }
-void Plot2DStationary::updateData(uint __trackNum, float *__pDataX, float *__pDataY, int __dataLen, bool __update)
+void Plot2DStationary::updateData(uint __trackNum, double *__pDataX, double *__pDataY, int __dataLen, bool __update)
 {
     if(__trackNum >= m_maxTracks)
         return;
@@ -751,9 +758,9 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
     {
         if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
         {
-            float w=1;
-            if(lineWidth().at(i).toFloat()>0)
-                w=lineWidth().at(i).toFloat();
+            double w=1;
+            if(lineWidth().at(i).toDouble()>0)
+                w=lineWidth().at(i).toDouble();
             node->setChannelLineWidth(i,w);
             node->setChannelData(  i,
                                    m_pxData[i],
@@ -797,7 +804,7 @@ PlotGrid2D::~PlotGrid2D()
 {
 }
 
-void PlotGrid2D::setXmax(qreal __max)
+void PlotGrid2D::setXmax(double __max)
 {
     if(__max == m_xMax)
         return;
@@ -806,7 +813,7 @@ void PlotGrid2D::setXmax(qreal __max)
     update();
 }
 
-void PlotGrid2D::setXmin(qreal __min)
+void PlotGrid2D::setXmin(double __min)
 {
     if(__min == m_xMin)
         return;
@@ -815,7 +822,7 @@ void PlotGrid2D::setXmin(qreal __min)
     update();
 }
 
-void PlotGrid2D::setYmax(qreal __max)
+void PlotGrid2D::setYmax(double __max)
 {
     if(__max == m_yMax)
         return;
@@ -824,7 +831,7 @@ void PlotGrid2D::setYmax(qreal __max)
     update();
 }
 
-void PlotGrid2D::setYmin(qreal __min)
+void PlotGrid2D::setYmin(double __min)
 {
     if(__min == m_xMin)
         return;
@@ -851,7 +858,7 @@ void PlotGrid2D::setNumYlines(int __numLines)
     update();
 }
 
-void PlotGrid2D::setLineWidth(qreal __lWidth)
+void PlotGrid2D::setLineWidth(double __lWidth)
 {
     if(__lWidth == m_lineWidth)
         return;
@@ -905,7 +912,7 @@ void PlotGrid2D::setNumYlinesSub(int __numLines)
     update();
 }
 
-void PlotGrid2D::setLineWidthSub(qreal __lWidth)
+void PlotGrid2D::setLineWidthSub(double __lWidth)
 {
     if(__lWidth == m_lineWidthSub)
         return;

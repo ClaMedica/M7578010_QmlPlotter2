@@ -29,11 +29,11 @@ public:
     qreal yOffset(){return m_yOffset;}
     virtual bool stippleEnable(bool , uint){return false;}
     virtual bool setColor( const QColor & ){return false;}
-    virtual bool setLineWidth(float){return false;}
-    virtual void setData( float *, float *, int ){}
-    virtual bool setChannelData( int, float *, float *){return false;}
+    virtual bool setLineWidth(double){return false;}
+    virtual void setData( double *, double *, int ){}
+    virtual bool setChannelData( int, double *, double *){return false;}
     virtual bool setChannelColor( int , const QColor &){return false;}
-    virtual bool setChannelLineWidth(int , float){return false;}
+    virtual bool setChannelLineWidth(int , double){return false;}
 
 protected:
     virtual void updateTransform();
@@ -59,8 +59,8 @@ public:
     XYPlotter(uint __maxTracks = 1);
     ~XYPlotter();
     bool setChannelColor( uint __track, const QColor &__color );
-    void setChannelData(  uint __track, float * __pxData, float * __pyData, int __count );
-    bool setChannelLineWidth( uint __track, float __width);
+    void setChannelData(  uint __track, double * __pxData, double * __pyData, int __count );
+    bool setChannelLineWidth( uint __track, double __width);
     bool stippleEnable( uint __track, bool __en, uint __factor = 3);
 
 protected:
@@ -83,13 +83,13 @@ public:
     bool setLimitsY( qreal __max, qreal __min );
 
     bool setColor( const QColor &__color );
-    bool setLineWidth(float __width);
+    bool setLineWidth(double __width);
     bool stippleEnable(bool __en, uint __factor = 3);
     bool setGridNumXlines(int __num);
     bool setGridNumYlines(int __num);
 
     bool setColorSub( const QColor &__color );
-    bool setLineWidthSub(float __width);
+    bool setLineWidthSub(double __width);
     bool stippleEnableSub(bool __en, uint __factor = 3);
     bool setGridNumXlinesSub(int __num);
     bool setGridNumYlinesSub(int __num);

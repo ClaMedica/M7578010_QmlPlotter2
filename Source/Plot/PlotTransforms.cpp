@@ -108,14 +108,14 @@ bool XYPlotter::setChannelColor(uint __track, const QColor & __color )
     return m_pGeomNode[__track]->setColor(__color);
 }
 
-void XYPlotter::setChannelData( uint __track, float * __pxData, float * __pyData, int __count )
+void XYPlotter::setChannelData( uint __track, double * __pxData, double * __pyData, int __count )
 {
     if(__track >= m_maxTraks)
         return;
     m_pGeomNode[__track]->setData(__pxData, __pyData, __count);
 }
 
-bool XYPlotter::setChannelLineWidth(uint __track, float __width)
+bool XYPlotter::setChannelLineWidth(uint __track, double __width)
 {
     if(__track >= m_maxTraks)
         return false;
@@ -198,7 +198,7 @@ bool XYGridPlotter::setColor( const QColor &__color )
     return (m_pGeomNodeX->setColor(__color) || m_pGeomNodeY->setColor(__color));
 }
 
-bool XYGridPlotter::setLineWidth(float __width)
+bool XYGridPlotter::setLineWidth(double __width)
 {
     return (m_pGeomNodeX->setLineWidth(__width) || m_pGeomNodeY->setLineWidth(__width));
 }
@@ -241,7 +241,7 @@ bool XYGridPlotter::setColorSub( const QColor &__color )
     return (m_pGeomNodeXSub->setColor(__color) || m_pGeomNodeYSub->setColor(__color));
 }
 
-bool XYGridPlotter::setLineWidthSub(float __width)
+bool XYGridPlotter::setLineWidthSub(double __width)
 {
     return (m_pGeomNodeXSub->setLineWidth(__width) || m_pGeomNodeYSub->setLineWidth(__width));
 }
@@ -282,16 +282,16 @@ bool XYGridPlotter::setGridNumYlinesSub(int __num)
 
 void XYGridPlotter::updateData()
 {
-    float pDataXx[MAX_GRID_LINES*2];
-    float pDataXy[MAX_GRID_LINES*2];
-    float pDataYx[MAX_GRID_LINES*2];
-    float pDataYy[MAX_GRID_LINES*2];
-    float dist;
-    float val;
-    float distSub;
-    float valSub;
+    double pDataXx[MAX_GRID_LINES*2];
+    double pDataXy[MAX_GRID_LINES*2];
+    double pDataYx[MAX_GRID_LINES*2];
+    double pDataYy[MAX_GRID_LINES*2];
+    double dist;
+    double val;
+    double distSub;
+    double valSub;
     int k;
-    float pix;
+    double pix;
 
     //------------------ MAIN GRID -------------------------------------------------------
     if((m_numXlines-1) > 0)

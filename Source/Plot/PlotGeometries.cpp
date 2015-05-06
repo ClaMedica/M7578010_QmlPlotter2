@@ -22,7 +22,7 @@ bool LineGeometryBase::setColor( const QColor & __color )
     return true;
 }
 
-bool  LineGeometryBase::setLineWidth(float __width)
+bool  LineGeometryBase::setLineWidth(double __width)
 {
     if(__width <= 0)
         __width = 1;
@@ -63,7 +63,7 @@ PlotNode1D::PlotNode1D() : LineGeometryBase()
     setMaterial(&m_material);
 }
 
-void PlotNode1D::setData( float * __pData, int __count )
+void PlotNode1D::setData( double * __pData, int __count )
 {
     if (m_geometry.vertexCount() != __count)
         m_geometry.allocate(__count);
@@ -71,7 +71,7 @@ void PlotNode1D::setData( float * __pData, int __count )
     QSGGeometry::Point2D *pVertices = m_geometry.vertexDataAsPoint2D();
 
     for (int idx = 0; idx < __count; ++idx)
-        pVertices[idx].set( (float) idx, __pData[idx] );
+        pVertices[idx].set( (double) idx, __pData[idx] );
 
     markDirty(QSGNode::DirtyGeometry);
 }
@@ -89,7 +89,7 @@ PlotNode2D::PlotNode2D() : LineGeometryBase()
     setMaterial(&m_material);
 }
 
-void PlotNode2D::setData( float * __pxData, float * __pyData, int __count )
+void PlotNode2D::setData( double * __pxData, double * __pyData, int __count )
 {
     if (m_geometry.vertexCount() != __count)
         m_geometry.allocate(__count);
@@ -115,7 +115,7 @@ PlotGrid2DGeometry::PlotGrid2DGeometry() : LineGeometryBase()
     setMaterial(&m_material);
 }
 
-void PlotGrid2DGeometry::setData( float * __pxData, float * __pyData, int __count)
+void PlotGrid2DGeometry::setData( double * __pxData, double * __pyData, int __count)
 {
     if (m_geometry.vertexCount() != __count)
         m_geometry.allocate(__count);

@@ -137,7 +137,7 @@ SampledSignalT<T>::SampledSignalT():
 }
 
 template <class T>
-void SampledSignalT<T>::getLastMsec(float &__msec, T *&__pxData, T *&__pyData, int &__count)
+void SampledSignalT<T>::getLastMsec(double &__msec, T *&__pxData, T *&__pyData, int &__count)
 {
     __count = __msec*m_frq;
     if(__count > dataLenght())
@@ -150,7 +150,7 @@ void SampledSignalT<T>::getLastMsec(float &__msec, T *&__pxData, T *&__pyData, i
 }
 
 template <class T>
-void SampledSignalT<T>::getFromToMsec(float &__msecStart, float &__msecEnd,  T *&__pxData, T *&__pyData, int &__count)
+void SampledSignalT<T>::getFromToMsec(double &__msecStart, double &__msecEnd,  T *&__pxData, T *&__pyData, int &__count)
 {
     int countStart, countEnd;
 
@@ -190,7 +190,7 @@ void SampledSignalT<T>::getLastNSamples(int &__n, T *&__pxData, T *&__pyData)
 }
 
 template <class T>
-void SampledSignalT<T>::setFrq(float __frq)
+void SampledSignalT<T>::setFrq(double __frq)
 {
     if(__frq != m_frq)
     {
@@ -201,7 +201,7 @@ void SampledSignalT<T>::setFrq(float __frq)
 }
 
 template <class T>
-void SampledSignalT<T>::setPeriod(float __period)
+void SampledSignalT<T>::setPeriod(double __period)
 {
     if(__period != m_period)
     {

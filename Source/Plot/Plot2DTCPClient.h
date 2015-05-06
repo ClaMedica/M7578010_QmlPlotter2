@@ -22,7 +22,7 @@ public:
 
     void requestData();
 
-    float time(){return m_time;}
+    double time(){return m_time;}
 
 protected slots:
     virtual void onDataReady();
@@ -34,7 +34,7 @@ protected:
     Plot2DBaseTransformNode *m_pTransform;
     long *m_pCurrX;
     long *m_pPrevX;
-    float m_time;
+    double m_time;
     long *m_pTcpRx;
 
 };
