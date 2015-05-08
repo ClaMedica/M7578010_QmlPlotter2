@@ -49,13 +49,14 @@ bool ConfigManager::read()
     QVector<QVariant> list;
 
     //molto semplice tutti i figli del livello graphs sono i nomi dei plot da fare
-    m_plotList=configFile.getChild("Graphs")->childrenNames();
+    m_plotList=configFile.getChild(XML_GRAPHS)->childrenNames();
     emit plotListChanged();
 
     //ora bisogna pescare le proprietà: bene nulla di più facile con la funzione getSubAttributes
 
     foreach (QString plot, m_plotList) {
-        Ancestry *propertiesChild=configFile.getChild("Properties",QStringList()<<"Graphs"<<plot);
+        Ancestry *plotChild=configFile.getChild(XML_GRAPHS)->getChild(plot);
+        Ancestry *propertiesChild=plotChild->getChild(XML_PROPERTIES);
         if(propertiesChild!=NULL)
         {
             //dentro a propertiesChild ho tutte le mie belle proprietà
@@ -70,15 +71,14 @@ bool ConfigManager::read()
 
             //ben ora che ho messo le proprietà generali del grafico vado a completare le proprietà delle singole tracce
             //inizio col cercare se c'è scritto qualcosa
-
-            if(configFile.hasLineage(QStringList()<<XML_GRAPHS<<plot<<XML_TRACKS))
+            Ancestry *trackChild=plotChild->getChild(XML_TRACKS);
+            if(trackChild!=NULL)
             {
-                Ancestry *trackChild=configFile.getChild(XML_TRACKS,QStringList()<<XML_GRAPHS<<plot);
                 QMap<QString,QVariantList> mapTrack;
                 int nTrack=0;
                 foreach (Ancestry *track, trackChild->getChildren()) {
-                    mapTrack["tColor"]<<track->getAttribute(XML_COLOR);
-                    mapTrack["tThick"]<<track->getAttribute(XML_THICK);
+                    mapTrack["tColor"]<<track->getAttribute(ATT_COLOR);
+                    mapTrack["tThick"]<<track->getAttribute(ATT_THICK);
                     mapTrack["tName"]<<track->name();
                     nTrack++;
                 }
