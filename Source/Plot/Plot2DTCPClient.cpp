@@ -54,7 +54,7 @@ void Plot2DTCPClient:: onDataReady()
     QByteArray block;
     QDataStream in(&block, QIODevice::ReadOnly);
     block = m_channelTcpSocket->readAll();
-    //qDebug()<<"new pack";
+
     qint32 numChan = 0;
     qint32 numBytes = 0;
     qint32 currChan = 0;
@@ -64,7 +64,7 @@ void Plot2DTCPClient:: onDataReady()
     int tinc;
     qreal sample;
     int i;
-
+    //QVector<qreal> s;
     int cntCycles;
 
     in >> numBytes;
@@ -77,7 +77,7 @@ void Plot2DTCPClient:: onDataReady()
     if(numChan > m_maxNumChan)
     {
         //numChan = m_maxNumChan;
-        //qDebug( "Plot2DTCPClient: ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
+        qCritical( "ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
         SimpleTCPClient::onDataReady();
         return;
     }
@@ -118,6 +118,7 @@ void Plot2DTCPClient:: onDataReady()
             {//finchè ho campioni nel canale corrente
                 cntCycles++;
                 in >> sample;//pesco un campione
+                //s<<sample;
                 //currPos +=sizeof(qreal);
                 if(m_pTransform != NULL)
                 {
@@ -153,7 +154,7 @@ void Plot2DTCPClient:: onDataReady()
                 if(inc > 1)
                     if(!in.device()->seek(currPos))
                     {
-                        qDebug( "Plot2DTCPClient: ERROR, seek error currPos (%d) out of range", currPos);
+                        qCritical( "seek error currPos (%d) out of range", currPos);
                         break;
                     }
             }
@@ -162,11 +163,12 @@ void Plot2DTCPClient:: onDataReady()
         }
         else
         {
-            qDebug( "Plot2DTCPClient: WARNING, packet corrupt --> currChan (%d) out of range", currChan);
+            qWarning( " packet corrupt --> currChan (%d) out of range", currChan);
         }
     }
 
     m_time = m_pChan[0]->time();
+    //qDebug()<<"new pack on"<<m_hostPort<<s;
     //qDebug()<<m_pChan[0]->time()<<m_pChan[0]->period();
     SimpleTCPClient::onDataReady();
 }

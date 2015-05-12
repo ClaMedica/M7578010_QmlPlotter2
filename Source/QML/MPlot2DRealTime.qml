@@ -21,8 +21,8 @@ Rectangle {
         id:modP
     }
 
-    function start() { plotter.start(); running=true}
-    function stop() { plotter.stop(); running=false}
+    function start() { plotter.start(); running=true;console.log(modP.serverPort,"plot start")}
+    function stop() { plotter.stop(); running=false;console.log(modP.serverPort,"plot stop")}
     function saveScreen() { savedData=plotter.saveData()}
     function enableTrack(__index, __en){plotter.enableTrack(__index, __en)}
 

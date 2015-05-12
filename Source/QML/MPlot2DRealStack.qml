@@ -105,7 +105,7 @@ Rectangle{
     Timer{
         id: timCheckTcp
         interval: 2000
-        repeat: true
+        repeat: false
         onTriggered:  {
             for(var i=0;i<lista.count;i++)
                 lista.itemAt(i).start()
