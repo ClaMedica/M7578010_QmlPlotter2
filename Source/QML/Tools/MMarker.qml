@@ -1,7 +1,6 @@
 import QtQuick 2.2
 import MPlotModule 1.0
 import "../Models"
-
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
@@ -9,97 +8,254 @@ Rectangle{
 
     id:rootMarker
 
-    property var items:[]//["$Mark","popUp","Marker 1","color","green","&Mark"]
+    property var modello:[]
+    property int min:  0
+    property int max:  100
+    property int lineLength: 100
+    property real vMin: 0
+    property real vMax: 1
+    property bool moving: false
+    property real valPer: (x+icon.width/2-min)/(max-min)
+    property bool selected:false
+    property bool enablePopUp: true
+    property real value:0
+    property real realX:x+icon.width/2
 
-    property real max:width
-    property real min:0
-    property real vMax:10
-    property real vMin:0
-    signal update
-    readonly property var markerRoles:element.strList
-    //se ci sono novità su di un marker modifico questa proprietà
-    property var newMarker:[]
+    property bool deselectOnRelease:false
+    property var fullCode:[modM.family,modM.name,modM.code]
 
-    property real markerCount
-    property bool completed:false
+
+    signal modifyMe
+    signal deleteMe
+
     color:"transparent"
 
-    Component.onCompleted:complete.start(10)
-    Timer{id:complete;onTriggered: {completed=true;popola()}}
 
-    function getItem(it,index,field)
+    MarkerModel{id:modM}
+
+    onModelloChanged:
     {
-        var v=it[field+index*nFields]
-        return v
+        //questo modello carica una stringa composta dalla role e poi dal valore
+        //console.log("modello marker",rootMarker.code,"=",modello)
+        if(modello.length%2===0 && modello.length>=2)
+        {
+            for(var i=0;i<modello.length;i+=2)
+                modM.setProperty(modello[i],modello[i+1])
+        }
+        updateX(modM.val);
+        icon.update();
+        //console.log("I'm cursor n°",code," at val:",modM.val," valPer: ",valPer," vis ",visible)
     }
 
-    MarkerModel{id:element}
-
-    function modify(it)
+    Component.onCompleted:
     {
-        //console.log("modify",it)
-        if(it.length>0)
-        {
-            var l=[]
-            var index=0
-            var markerIndex=0
+        focus=false
+        selected=false
+        animate()
+    }
 
-            for(var i=0;i<it.length;i++)
+    height:lineLength+icon.height+label.height
+    width:icon.height
+    onXChanged:value=(vMax-vMin)*((rootMarker.x+icon.width/2)-min)/(max-min)+vMin
+    onVMaxChanged: updateX(value)
+    onVMinChanged: updateX(value)
+
+
+    function updateX(v)
+    {
+        valPer=(v-vMin)/(vMax-vMin)
+        x=(max-min)*valPer-icon.width/2+min
+        if(modM.visible)
+            visible=(valPer<0 || valPer>1)?false:true
+        //console.log("mi aggiorno",visible,valPer,x,value)
+    }
+
+
+    onMaxChanged:x=valPer*(max-min)+min-icon.width/2
+    onMinChanged:x=valPer*(max-min)+min-icon.width/2
+    function animate()
+    {
+        if(selected)
+        {
+            animOpa.start()
+            label.opacity=1
+        }
+        else
+        {
+            animOpa.stop()
+            icon.opacity=1
+            label.opacity=0
+        }
+    }
+
+    function showPopUp(){popTim.interval=1000;popTim.start();}
+    function hidePopUp(){popTim.interval=200;popTim.start();}
+    function timeToText()
+    {
+        var tempo=rootMarker.value.toFixed(2)
+        var ore=Math.floor(tempo/3600)
+        tempo-=ore*3600
+        var min=Math.floor(tempo/60)
+        tempo-=min*60
+        var sec=Math.floor(tempo)
+        return ore+":"+min+":"+sec
+    }
+
+    Rectangle{
+        id:linea
+        height:lineLength
+        width:1
+        anchors.bottom:rootMarker.bottom
+        anchors.horizontalCenter: icon.horizontalCenter
+        color:modM.color
+        opacity: 1
+    }
+
+
+
+    Image{
+        id:icon
+        anchors.bottom:linea.top
+        anchors.left: rootMarker.left
+        source:modM.bmp+"_16"
+        height:16
+        width:16
+        clip:true
+    }
+
+    MouseArea{
+        id:popMouse
+        anchors.fill:icon
+        onEntered: showPopUp()
+        onExited: hidePopUp()
+        hoverEnabled: true
+    }
+
+    MouseArea{
+        id:mouseCursor
+        anchors.fill:icon
+        enabled: !modM.lock
+        drag.target: rootMarker
+        drag.axis: "XAxis"
+        drag.filterChildren: true
+        drag.minimumX: min-icon.width/2
+        drag.maximumX: max-icon.width/2
+        onPressed: {rootMarker.focus=true;moving=true;selected=true}
+        onReleased: {
+            moving=false;
+            valPer=(rootMarker.x+icon.width/2-min)/(max-min)
+            rootMarker.modifyMe()
+            if(deselectOnRelease)
+                selected=false
+        }
+        preventStealing: true
+    }
+
+    function timeW(str)
+    {
+        return str.length*15
+    }
+
+    Rectangle{
+        id:popRect
+        anchors.top:linea.top
+        anchors.left:linea.right
+        border.width: 3
+        border.color: modM.lock?"red":"black"
+        height:2*popRect.border.width+popText.height
+        width:popText.width+2*popRect.border.width
+        opacity:0
+        color:Qt.rgba(255,255,255,0.8)
+        Behavior on width {NumberAnimation { duration: 300 }}
+        Behavior on height {NumberAnimation { duration: 300 }}
+        Behavior on opacity {NumberAnimation { duration: 300 }}
+        clip:true
+
+
+        Text{
+            id:popText
+            color:"black"
+            font.family: "Courier 10 Pitch"
+            font.bold: true
+            font.pixelSize: 20
+            anchors.centerIn: parent
+            height:contentHeight*(Math.round(text.length/10))
+            width:timeW(timeToText())
+            text:timeToText()+"\n"+modM.popUp
+            wrapMode: Text.WrapAnywhere
+            horizontalAlignment : Text.AlignHCenter
+        }
+    }
+
+    Timer{
+        id:popTim
+        interval: 1000
+        onTriggered:
+        {
+            if(enablePopUp && moving==false)
             {
-                if(it[i]==="$Marker")
+                if(interval==200)
                 {
-                    l=[];
-                    index=0;
-                    continue;
+                    popText.text=""
+                    popRect.opacity=0;
                 }
-                if(it[i]==="&Marker")
+                else
                 {
-                    //console.log("marker index",markerIndex,l)
-                    lista.itemAt(markerIndex).modello=l
-                    markerIndex++
-                    continue
+                    popText.text=timeToText()+"\n"+modM.popUp
+                    popRect.opacity=1;
                 }
-                //inizia la lettura
-                l[index]=it[i]
-                index++
             }
         }
     }
 
-    onItemsChanged: popola()
-
-    function popola()
-    {
-        var mCount=0
-        //console.log("popolaMarker",items)
-
-        var ll=items.length
-        for(var i=0;i<ll;i++)
-            if(items[i]==="$Marker")
-                mCount++
-        markerCount=mCount
-        //console.log("popolato con ",markerCount," marker")
-        if(markerCount>0)
-            modify(items)
+    Text{
+        id:label
+        color:"white"
+        font.family: "Courier 10 Pitch"
+        font.bold: true
+        anchors.bottom:icon.top
+        anchors.horizontalCenter: icon.horizontalCenter
+        text:rootMarker.value.toFixed(2)
     }
 
-    Repeater{
-        id:lista
-        model:markerCount
-        anchors.fill:rootMarker
-        delegate:
-            MCursorX{
-            id:cur
-            max: rootMarker.max
-            min: rootMarker.min
-            vMax:rootMarker.vMax
-            vMin:rootMarker.vMin
-            lineLength:rootMarker.height
-            anchors.bottom: lista.bottom
-            //quando cambia il valore di un marker invio queste informazioni sopra
-            onModifyMe: if(completed){newMarker=["code",fullCode,"val",value];}
-            //se ne voglio rimuovere uno invece invio solo il codice
-            onDeleteMe: if(completed){newMarker=["code",fullCode];}
+    Keys.onPressed: {
+        moving=true;
+        switch(event.key)
+        {
+        case Qt.Key_Left:x=x-1;break;
+        case Qt.Key_Right:x=x+1;break;
+        case Qt.Key_Up:y=y-1;break;
+        case Qt.Key_Down:y=y+1;break;
+        case Qt.Key_Escape:rootMarker.focus=false;selected=false;break;
+        case Qt.Key_Delete:rootMarker.visible=false;rootMarker.deleteMe();break;
+        }
+        moving=false;
+    }
+
+    onSelectedChanged: animate()
+    onFocusChanged: selected=focus
+
+    SequentialAnimation{
+        id:animOpa
+        loops: Animation.Infinite
+        NumberAnimation {
+            target: icon
+            property: "opacity"
+            to:0
+            duration: 500
+            easing.type: Easing.InOutSine
+        }
+        NumberAnimation {
+            target: icon
+            property: "opacity"
+            to:1
+            duration: 500
+            easing.type: Easing.InOutSine
         }
     }
+
+
+
+
 }
+

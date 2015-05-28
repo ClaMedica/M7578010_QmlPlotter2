@@ -12,9 +12,9 @@ Rectangle {
     property string name: modP.name
     property var modello:[]
     property int savedData
-    property alias mod: modP    
+    property alias mod: modP
     property real elapsed:plotter.time
-    property alias markerItems:mark.items
+    property alias  markerItems: markerStack.items
 
     property bool running:false
     PlotModel{
@@ -325,8 +325,8 @@ Rectangle {
             lock:true
         }
         //Markers
-        MMarker{
-            id:mark
+        MMarkerStack{
+            id: markerStack
             anchors.fill: parent
             anchors.margins: 2
             vMax:(plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime

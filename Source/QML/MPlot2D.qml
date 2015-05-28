@@ -150,7 +150,7 @@ Rectangle {
 
         MLegend{
             id:legend
-            anchors.fill: parent            
+            anchors.fill: parent
         }
 
     }
@@ -460,7 +460,7 @@ Rectangle {
         }
 
         //Markers
-        MMarker{
+        MMarkerStack{
             id:mark
             anchors.fill: parent
             anchors.margins: 2

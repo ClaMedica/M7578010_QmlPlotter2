@@ -1,31 +1,35 @@
 import QtQuick 2.0
 
 ListModel {
-    property string popUp: "Marker x"
+    property string descr: "Marker x"
+    property string bmp: ""
     property string family: "none"
     property string name: "none"
     property string type: "none"
     property real val:0
-    property real code:0 //codice del marker
+    property real codeID:0 //codice identificativo del singolo marker
+    property string code:"" //codice del tipo di marker
     property int channel:0
     property int lock:0
     property real defCode:0 //codice del definitore a cui è associato
     property string color:"transparent"
     property string key:"none"
     property int visible:1
-    property var strList:["popUp","family","name","color","type","val","code","channel","lock","defCode","key","visible"]
+    property var strList:["descr","bmp","family","name","color","type","val","codeID","code","channel","lock","defCode","key","visible"]
 
     function setProperty(role,value)
     {
         //console.log("propChange",role,value)
         switch(role)
         {
-        case "popUp":popUp=value;break;
+        case "descr":descr=value;break;
+        case "bmp":bmp=value;break;
         case "family":family=value;break;
         case "name":name=value;break;
         case "color":color=value;break;
         case "type":type=value;break;
         case "val":val=value;break;
+        case "codeID":codeID=value;break;
         case "code":code=value;break;
         case "channel":channel=value;break;
         case "lock":lock=value;break;

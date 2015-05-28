@@ -92,3 +92,6 @@ unix {
     INSTALLS += target qmldir
 }
 
+DISTFILES += \
+    ../Source/QML/Tools/MMarkerStack.qml
+

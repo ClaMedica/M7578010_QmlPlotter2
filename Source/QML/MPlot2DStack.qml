@@ -221,7 +221,7 @@ Rectangle{
 
     function timConnect(ind)
     {
-        for(var i=0;i<plotNumber;i++)            
+        for(var i=0;i<plotNumber;i++)
             {
                 lista.itemAt(i).setXmax(lista.itemAt(ind).xMax)
                 lista.itemAt(i).setXmin(lista.itemAt(ind).xMin)
@@ -243,7 +243,7 @@ Rectangle{
             y:index*rootPlotStack.height/plotNumber
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
-            onCurrentObjectChanged:curObj=currentObject
+            onCurrentObjectChanged:if(currentObject.length!==0)curObj=currentObject
 
             onCurrentTimeChanged:{
                 if(curTimeSelected&&completed){
