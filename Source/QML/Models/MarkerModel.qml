@@ -2,7 +2,7 @@ import QtQuick 2.0
 
 ListModel {
     property string descr: "Marker x"
-    property string bmp: ""
+    property string img:""
     property string family: "none"
     property string name: "none"
     property string type: "none"
@@ -15,7 +15,10 @@ ListModel {
     property string color:"transparent"
     property string key:"none"
     property int visible:1
-    property var strList:["descr","bmp","family","name","color","type","val","codeID","code","channel","lock","defCode","key","visible"]
+    property int count:0
+    property int countVisible:0
+    property var strList:["descr","img","family","name","color","type","val","codeID",
+                            "code","channel","lock","defCode","key","visible","count","countVisible"]
 
     function setProperty(role,value)
     {
@@ -23,7 +26,7 @@ ListModel {
         switch(role)
         {
         case "descr":descr=value;break;
-        case "bmp":bmp=value;break;
+        case "img":img=value;break;
         case "family":family=value;break;
         case "name":name=value;break;
         case "color":color=value;break;
@@ -36,6 +39,8 @@ ListModel {
         case "defCode":defCode=value;break;
         case "key":key=value;break;
         case "visible":visible=value;break;
+        case "count":count=value;break;
+        case "countVisible":countVisible=value;break;
         default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
         }
 

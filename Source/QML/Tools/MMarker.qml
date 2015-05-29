@@ -31,7 +31,9 @@ Rectangle{
     color:"transparent"
 
 
-    MarkerModel{id:modM}
+    MarkerModel{id:modM
+    onImgChanged: if(img!=="")icon.source=img+".bmp"
+    }
 
     onModelloChanged:
     {
@@ -117,7 +119,6 @@ Rectangle{
         id:icon
         anchors.bottom:linea.top
         anchors.left: rootMarker.left
-        source:modM.bmp+"_16"
         height:16
         width:16
         clip:true
