@@ -32,7 +32,7 @@ Rectangle{
 
 
     MarkerModel{id:modM
-    onImgChanged: if(img!=="")icon.source=img+".bmp"
+    //onImgChanged: if(img!=="")icon.source=img+".bmp"
     }
 
     onModelloChanged:
@@ -45,7 +45,7 @@ Rectangle{
                 modM.setProperty(modello[i],modello[i+1])
         }
         updateX(modM.val);
-        icon.update();
+
         //console.log("I'm cursor n°",code," at val:",modM.val," valPer: ",valPer," vis ",visible)
     }
 
@@ -76,7 +76,7 @@ Rectangle{
     onMaxChanged:x=valPer*(max-min)+min-icon.width/2
     onMinChanged:x=valPer*(max-min)+min-icon.width/2
     function animate()
-    {
+    {/*
         if(selected)
         {
             animOpa.start()
@@ -88,8 +88,10 @@ Rectangle{
             icon.opacity=1
             label.opacity=0
         }
+        */
     }
 
+    function markerPopUp(){return timeToText()+"\n["+modM.key+"] "+modM.descr+" "+modM.code}
     function showPopUp(){popTim.interval=1000;popTim.start();}
     function hidePopUp(){popTim.interval=200;popTim.start();}
     function timeToText()
@@ -122,6 +124,18 @@ Rectangle{
         height:16
         width:16
         clip:true
+        visible:false
+    }
+
+    Text{
+        id:label
+        color:"white"
+        font.family: "Courier 10 Pitch"
+        font.bold: true
+        anchors.bottom:linea.top
+        anchors.horizontalCenter: icon.horizontalCenter
+        text:modM.code
+        opacity:1
     }
 
     MouseArea{
@@ -180,9 +194,9 @@ Rectangle{
             font.bold: true
             font.pixelSize: 20
             anchors.centerIn: parent
-            height:contentHeight*(Math.round(text.length/10))
-            width:timeW(timeToText())
-            text:timeToText()+"\n"+modM.popUp
+            height:font.pixelSize*5
+            width:font.pixelSize*7
+            text:markerPopUp()
             wrapMode: Text.WrapAnywhere
             horizontalAlignment : Text.AlignHCenter
         }
@@ -202,21 +216,11 @@ Rectangle{
                 }
                 else
                 {
-                    popText.text=timeToText()+"\n"+modM.popUp
+                    popText.text=markerPopUp()
                     popRect.opacity=1;
                 }
             }
         }
-    }
-
-    Text{
-        id:label
-        color:"white"
-        font.family: "Courier 10 Pitch"
-        font.bold: true
-        anchors.bottom:icon.top
-        anchors.horizontalCenter: icon.horizontalCenter
-        text:rootMarker.value.toFixed(2)
     }
 
     Keys.onPressed: {

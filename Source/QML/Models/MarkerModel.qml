@@ -6,19 +6,20 @@ ListModel {
     property string family: "none"
     property string name: "none"
     property string type: "none"
+    property string category: "none"
     property real val:0
-    property real codeID:0 //codice identificativo del singolo marker
-    property string code:"" //codice del tipo di marker
+    property real whoAmI:0 //codice identificativo del singolo marker
+    property string code:"code" //codice del tipo di marker
     property int channel:0
     property int lock:0
     property real defCode:0 //codice del definitore a cui è associato
-    property string color:"transparent"
+    property string color:"red"
     property string key:"none"
     property int visible:1
     property int count:0
     property int countVisible:0
-    property var strList:["descr","img","family","name","color","type","val","codeID",
-                            "code","channel","lock","defCode","key","visible","count","countVisible"]
+    property var strList:["descr","img","family","name","color","type","category","val","code",
+                            "whoAmI","channel","lock","defCode","key","visible","count","countVisible"]
 
     function setProperty(role,value)
     {
@@ -31,9 +32,10 @@ ListModel {
         case "name":name=value;break;
         case "color":color=value;break;
         case "type":type=value;break;
+        case "category":category=value;break;
         case "val":val=value;break;
-        case "codeID":codeID=value;break;
         case "code":code=value;break;
+        case "whoAmI":whoAmI=value;break;
         case "channel":channel=value;break;
         case "lock":lock=value;break;
         case "defCode":defCode=value;break;

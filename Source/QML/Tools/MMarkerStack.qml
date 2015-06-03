@@ -68,7 +68,7 @@ Rectangle{
     function popola()
     {
         var mCount=0
-        //console.log("popolaMarker",items)
+        console.log("Popola Marker",items)
 
         var ll=items.length
         for(var i=0;i<ll;i++)

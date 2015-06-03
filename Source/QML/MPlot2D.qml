@@ -392,15 +392,6 @@ Rectangle {
             numYlinesSub:modP.ySubGridLines
         }
 
-        //analisi a colormap
-        MColorMap{
-            id:map
-            anchors.fill:parent
-            colorMap: rootPlot.colorMap
-            min:Math.abs(plotter.xAbsoluteMin-plotter.xMin)/Math.abs(plotter.xAbsoluteMin-plotter.xAbsoluteMax)
-            max:1-Math.abs(plotter.xAbsoluteMax-plotter.xMax)/Math.abs(plotter.xAbsoluteMin-plotter.xAbsoluteMax)
-        }
-
         //tracce
         Plot2DStationary {
             id: plotter
