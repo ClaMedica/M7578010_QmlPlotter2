@@ -67,8 +67,9 @@ Rectangle{
 
     function popola()
     {
+        if(items.length>0){
         var mCount=0
-        console.log("Popola Marker",items)
+        //console.log("Popola Marker",items)
 
         var ll=items.length
         for(var i=0;i<ll;i++)
@@ -78,6 +79,7 @@ Rectangle{
         //console.log("popolato con ",markerCount," marker")
         if(markerCount>0)
             modify(items)
+        }
     }
 
     Repeater{
