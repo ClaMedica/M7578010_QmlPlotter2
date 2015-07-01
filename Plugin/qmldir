@@ -1,20 +1,29 @@
 module MPlotModule
-MCursorX 1.0             ../../../QmlPlotter2/Source/QML/Tools/MCursorX.qml
-MCursorY 1.0             ../../../QmlPlotter2/Source/QML/Tools/MCursorY.qml
-MMarkerStack 1.0         ../../../QmlPlotter2/Source/QML/Tools/MMarkerStack.qml
-MMarker 1.0              ../../../QmlPlotter2/Source/QML/Tools/MMarker.qml
-MPlot2D 1.0              ../../../QmlPlotter2/Source/QML/MPlot2D.qml
-MPlot2DStack 1.0         ../../../QmlPlotter2/Source/QML/MPlot2DStack.qml
-MPlot2DRealStack 1.0     ../../../QmlPlotter2/Source/QML/MPlot2DRealStack.qml
-MXYCursor 1.0            ../../../QmlPlotter2/Source/QML/Tools/MXYCursor.qml
-MarkerModel 1.0          ../../../QmlPlotter2/Source/QML/Models/MarkerModel.qml
-PlotModel 1.0            ../../../QmlPlotter2/Source/QML/Models/PlotModel.qml
-TrackModel 1.0           ../../../QmlPlotter2/Source/QML/Models/TrackModel.qml
-FrameModel 1.0           ../../../QmlPlotter2/Source/QML/Models/FrameModel.qml
-ParameterModel 1.0       ../../../QmlPlotter2/Source/QML/Models/ParameterModel.qml
-MWindow 1.0              ../../../QmlPlotter2/Source/QML/Tools/MWindow.qml
-MWindowStack 1.0         ../../../QmlPlotter2/Source/QML/Tools/MWindowStack.qml
+#plots
+MPlot2D 1.0              MPlot2D.qml
+MPlot2DStack 1.0         MPlot2DStack.qml
+MPlot2DRealStack 1.0     MPlot2DRealStack.qml
+MPlot2DRealTime 1.0      MPlot2DRealTime.qml
+#Tools
+DHAxes 1.0               Tools/DHAxes.qml
+DVAxes 1.0               Tools/DVAxes.qml
+MColorMap 1.0            Tools/MColorMap.qml
+MColorStrip 1.0          Tools/MColorStrip.qml
+MCursorX 1.0             Tools/MCursorX.qml
+MCursorY 1.0             Tools/MCursorY.qml
+MFrame 1.0               Tools/MFrame.qml
+MFrameStack 1.0          Tools/MFrameStack.qml
+MLegend 1.0              Tools/MLegend.qml
+MMarker 1.0              Tools/MMarker.qml
+MMarkerStack 1.0         Tools/MMarkerStack.qml
+MXYCursor 1.0            Tools/MXYCursor.qml
+MZoomer 1.0              Tools/MZoomer.qml
+#Models
+FrameModel 1.0           Models/FrameModel.qml
+MarkerModel 1.0          Models/MarkerModel.qml
+ParameterModel 1.0       Models/ParameterModel.qml
+PlotModel 1.0            Models/PlotModel.qml
+TrackModel 1.0           Models/TrackModel.qml
+#CPP and plugin
 ConfigManager 1.0
-plugin release/QmlPlotter
-#plugin debug/QmlPlotterd
-
+plugin QmlPlotter
