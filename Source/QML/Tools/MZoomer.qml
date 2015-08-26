@@ -1,9 +1,21 @@
 import QtQuick 2.0
 
 Rectangle {
+    /*
+      Questo oggetto è quello che gestisce lo zoom del singolo plot
+      Il plotter che gli sta a fianco è agganciato alle variabili xMax xMin yMax yMin che dunque sono
+      l'ultimo anello della catena
+      di conseguenza c'è un item preview che è quello che raccoglie tutte le eventuali modifiche prima
+      di trasmetterle all'esterno dopo aver chiamato la check limits
+      */
     id:rootZoom
 
     property var zoomR
+    property real xCen:xMax+xMin
+    property real yCen:0
+    property real xSpa:1000000
+    property real ySpa:1000000
+
     property real xMax
     property real xMin
     property real yMax
@@ -23,46 +35,43 @@ Rectangle {
     signal move
 
     color:"transparent"
-
     state: "idle"
 
+    Item{
+        id:preview
+        property real xMax:10
+        property real xMin:0
+        property real yMax:1
+        property real yMin:-1
 
-    function setZoom(z)
-    {
+    }
+
+    function setZoom(z){
         setZoomAll(z[0],z[1],z[2],z[3])
     }
-
     function setZoomAll(x,X,y,Y){
-        xMin=x
-        xMax=X
-        yMin=y
-        yMax=Y
-
+        preview.xMin=x
+        preview.xMax=X
+        preview.yMin=y
+        preview.yMax=Y
         checkLimits()
-
     }
-
     function setZoomX(x,X){
-        xMin=x
-        xMax=X
-
+        preview.xMin=x
+        preview.xMax=X
         checkLimits()
-
     }
-    function checkLimits()
-    {
-        if(xMin<xAbsoluteMin || xMin>xMax)
+    function checkLimits(){
+        if(preview.xMin<xAbsoluteMin || preview.xMin>preview.xMax)
             xMin=xAbsoluteMin
-        if(xMax>xAbsoluteMax || xMin>xMax)
+        if(preview.xMax>xAbsoluteMax || preview.xMin>preview.xMax)
             xMax=xAbsoluteMax
-        if(yMin<yAbsoluteMin || yMin>yMax)
+        if(preview.yMin<yAbsoluteMin || preview.yMin>preview.yMax)
             yMin=yAbsoluteMin
-        if(yMax>yAbsoluteMax || yMin>yMax)
-            yMax=yAbsoluteMax        
+        if(preview.yMax>yAbsoluteMax || preview.yMin>preview.yMax)
+            yMax=yAbsoluteMax
     }
-
-    function restore()
-    {
+    function restore(){//ripristina lo zoom iniziale senza passare dal via
         xMin=xAbsoluteMin
         xMax=xAbsoluteMax
         yMin=yAbsoluteMin
@@ -70,267 +79,259 @@ Rectangle {
         //console.log(xMin,xMax,yMin,yMax)
     }
 
-    Timer
-    {
+    function doZoom(x,y,magn){
+        //x posizione orizzontale centro dello zoom in pixel
+        //y posizione verticale centro dello zoom in pixel
+        //magn ingrandimento ]-1,1[ compreso con estremi esclusi
+
+
+        var incX=(xMax-xMin)*Math.abs(magn)/2 //incremento unilaterale in a.u.
+        var incY=(yMax-yMin)*Math.abs(magn)/2 //incremento unilaterale in a.u.
+
+
+        var percX=x/rootZoom.width //posizione del centro in %
+        var percY=y/rootZoom.height//posizione del centro in %
+        var dir=magn>0?1:-1;
+        //console.log(inc,d>0?incX:-incX,xMin,xMax,percX)
+
+        switch(rootZoom.state)
+        {
+        case "idle":            //zoom bidirezionale
+            preview.xMin=xMin + d*incX*percX
+            preview.xMax=xMax - d*incX*(1-percX)
+            preview.yMin=yMin + d*incY*(1-percY)
+            preview.yMax=yMax - d*incY*percY
+            break;
+        case "wheeling h":      //zoom orizzontale
+            preview.xMin=xMin+d*incX*percX
+            preview.xMax=xMax-d*incX*(1-percX)
+            break;
+        case "wheeling v":      //zoom verticale
+            preview.yMin=yMin+d*incY*(1-percY)
+            preview.yMax=yMax-d*incY*percY
+            break;
+        }
+        //console.log("before check",dir,inc,xMin,xMax,yMin,yMax)
+        checkLimits()
+        //console.log("after check",xMin,xMax,yMin,yMax)
+    }
+
+    function polarZoom(x,y,spanX,spanY){
+
+    }
+
+    Timer{
         id:timWheel
         interval: 100
         repeat: false
         onTriggered:{
-            //console.log("eseguo")
-            zoomArea.doWheel()
+            var inc=(zoomArea.angle/15)*0.1
+            if(inc>0.9)//limito ad uno zoom in del 90%
+                inc=0.9
+            if(inc<-0.9)//limito ad uno zoom out del -90%
+                inc=-0.9
+            zoomArea.doZoom(zoomArea.mouseX,
+                            zoomArea.mouseY,
+                            inc)
             zoomArea.wheelZoom=0
         }
     }
 
-        MouseArea{
+    MouseArea{
+        property int angle:0
+        id:zoomArea
+        enabled: platform==="android"?false:true
+        anchors.fill:parent
+        hoverEnabled: true
 
-            property int wheelZoom:0
-            property real angle:0
-            id:zoomArea
-
-            anchors.fill:parent
-            hoverEnabled: true
-            function doWheel()
-            {
-                var inc=zoomInc*(Math.log(wheelZoom)+1)
-                if(inc>0.9)
-                    inc=0.9
-                var incX=(xMax-xMin)*inc/2
-                var incY=(yMax-yMin)*inc/2
-
-                var percX=zoomArea.mouseX/rootZoom.width
-                var percY=zoomArea.mouseY/rootZoom.height
-                var dir=zoomArea.angle>0?"in":"out";
-                //console.log(inc,zoomArea.angle>0?incX:-incX,xMin,xMax,percX)
-
-                switch(rootZoom.state)
-                {
-                case "idle":
-                    rootZoom.state="wheeling xy"
-                    if(zoomArea.angle>0)
-                    {
-                        xMin+=percX*incX
-                        xMax-=(1-percX)*incX
-                        yMin+=(1-percY)*incY
-                        yMax-=percY*incY
-                    }
-                    else
-                    {
-                        xMin-=percX*incX
-                        xMax+=(1-percX)*incX
-                        yMin-=(1-percY)*incY
-                        yMax+=percY*incY
-                    }
-                    rootZoom.state="idle"
-                    break;
-                case "wheeling h":
-                    if(zoomArea.angle>0)
-                    {
-                        xMin+=percX*incX
-                        xMax-=(1-percX)*incX
-                    }
-                    else
-                    {
-                        xMin-=percX*incX
-                        xMax+=(1-percX)*incX
-                    }
-                    break;
-                case "wheeling v":
-                    if(zoomArea.angle>0)
-                    {
-                        yMin+=(1-percY)*incY
-                        yMax-=percY*incY
-                    }
-                    else
-                    {
-                        yMin-=(1-percY)*incY
-                        yMax+=percY*incY
-                    }
-                    break;
-                }
-                //console.log("before check",dir,inc,xMin,xMax,yMin,yMax)
-                checkLimits()
-                //console.log("after check",xMin,xMax,yMin,yMax)
-            }
-
-            onWheel:
-            {
-                angle=wheel.angleDelta.y
-                if(wheelZoom===0)
-                {
-                    timWheel.start()
-
-                }
-                wheelZoom++
-
-                //console.log("accumulo")
-            }
-
-            onPressed: {
-                if(rootZoom.state==="idle")
-                {
-                    xClick=zoomArea.mouseX;
-                    yClick=zoomArea.mouseY;
-                    rootZoom.state="moving"
-                }
-                if(rootZoom.state==="zooming")
-                {
-                    xClick=zoomArea.mouseX;
-                    yClick=zoomArea.mouseY;
-                    zoomRect.height=0
-                    zoomRect.width=0
-                    zoomRect.visible=true;
-                }
-                if(rootZoom.state==="moving")
-                {
-                    timMov.start()
-                }
-
-            }
-            onClicked: {
-                rootZoom.clicked();
-                rootZoom.state="idle";
-
-            }
-            onPositionChanged: {
-                if(rootZoom.state==="zooming")
-                {
-
-                    var w=zoomArea.mouseX-xClick
-                    var h=zoomArea.mouseY-yClick
-                    zoomRect.width=Math.abs(w)
-                    zoomRect.height=Math.abs(h)
-                    zoomRect.x=w>0?xClick:zoomArea.mouseX
-                    zoomRect.y=h>0?yClick:zoomArea.mouseY
-
-
-
-                }
-            }
-
-
-            onReleased: {
-                if(rootZoom.state==="zooming"){
-                    rootZoom.zoom();
-                    zoomRect.visible=false
-                    var spanX=(xMax-xMin)
-                    var spanY=(yMax-yMin)
-                    xMin=(zoomRect.x)*spanX/rootZoom.width
-                    xMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
-                    yMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
-                    yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
-
-                    checkLimits()
-
-                }
-                if(rootZoom.state==="moving")
-                    timMov.stop()
-                rootZoom.state="idle"
-            }
+        onWheel:{
+            if(angle===0)
+                timWheel.start()
+            angle=wheel.angleDelta.y
         }
 
-        states: [
-            State {
-                name: "zooming"
-                PropertyChanges{target:zoomArea;cursorShape: Qt.CrossCursor}
-                PropertyChanges{target:rootZoom;dur: 300}
-            },
-            State {
-                name: "moving"
-                PropertyChanges{target:zoomArea;cursorShape: Qt.ClosedHandCursor}
-                PropertyChanges{target:rootZoom;dur: 10}
-            },
-            State {
-                name: "wheeling h"
-                PropertyChanges{target:zoomArea;cursorShape: Qt.SizeHorCursor}
-                PropertyChanges{target:rootZoom;dur: 300}
-            },
-            State {
-                name: "wheeling v"
-                PropertyChanges{target:zoomArea;cursorShape: Qt.SizeVerCursor}
-                PropertyChanges{target:rootZoom;dur: 300}
-            },
-            State {
-                name: "wheeling xy"
-                PropertyChanges{target:zoomArea;cursorShape: Qt.OpenHandCursor}
-                PropertyChanges{target:rootZoom;dur: 300}
-            },
-            State {
-                name: "idle"
-                PropertyChanges{target:zoomArea;cursorShape: Qt.OpenHandCursor}
-                PropertyChanges{target:rootZoom;dur: 300}
-            }
-
-        ]
-
-
-        Timer{
-            id:timMov
-
-            interval: 50
-            onTriggered:
+        onPressed: {
+            if(rootZoom.state==="idle")
             {
-
-                if( xClick!=zoomArea.mouseX || yClick!=zoomArea.mouseY  )
-                {
-
-                    var xx=-(zoomArea.mouseX-xClick)
-                    var yy=-(zoomArea.mouseY-yClick)
-                    var spanX=(xMax-xMin)
-                    var spanY=(yMax-yMin)
-
-                    var x=(xx)*spanX/rootZoom.width
-                    var y=(yy)*spanY/rootZoom.height
-
-                    if(xMin+x>xAbsoluteMin && xMax+x<xAbsoluteMax)
-                    {//tutto ok
-                        xMin+=x
-                        xMax+=x
-                    }
-                    else if(xMin+x<xAbsoluteMin && xMax+x<xAbsoluteMax)
-                    {//tutto ok
-                        xMin=xAbsoluteMin
-                        xMax=xMin+spanX
-                    }
-                    else if(xMin+x>xAbsoluteMin && xMax+x>xAbsoluteMax)
-                    {//tutto ok
-                        xMax=xAbsoluteMax
-                        xMin=xMax-spanX
-                    }
-
-                    if(yMin-y>yAbsoluteMin && yMax-y<yAbsoluteMax)
-                    {//tutto ok
-                        yMin-=y
-                        yMax-=y
-                    }
-                    else if(yMin-y<yAbsoluteMin && yMax-y<yAbsoluteMax)
-                    {//tutto ok
-                        yMin=yAbsoluteMin
-                        yMax=yMin+spanY
-                    }
-                    else if(yMin-y>yAbsoluteMin && yMax-y>yAbsoluteMax)
-                    {//tutto ok
-                        yMax=yAbsoluteMax
-                        yMin=yMax-spanY
-                    }
-
-                    xClick=zoomArea.mouseX
-                    yClick=zoomArea.mouseY
-                }
-
+                xClick=zoomArea.mouseX;
+                yClick=zoomArea.mouseY;
+                rootZoom.state="moving"
                 timMov.start()
             }
+            if(rootZoom.state==="zooming")
+            {
+                xClick=zoomArea.mouseX;
+                yClick=zoomArea.mouseY;
+                zoomRect.height=0
+                zoomRect.width=0
+                zoomRect.visible=true;
+            }
+        }
+        onClicked: {
+            rootZoom.clicked();
+            rootZoom.state="idle";
+
+        }
+        onPositionChanged: {
+            if(rootZoom.state==="zooming")
+            {
+
+                var w=zoomArea.mouseX-xClick
+                var h=zoomArea.mouseY-yClick
+                zoomRect.width=Math.abs(w)
+                zoomRect.height=Math.abs(h)
+                zoomRect.x=w>0?xClick:zoomArea.mouseX
+                zoomRect.y=h>0?yClick:zoomArea.mouseY
+            }
         }
 
-        Rectangle{
-            id:zoomRect
-            color:"transparent"
-            border.width: 2
-            border.color: "white"
-            x:0
-            y:0
-            width:0
-            height:0
-            visible:false
+
+        onReleased: {
+            if(rootZoom.state==="zooming"){
+                rootZoom.zoom();
+                zoomRect.visible=false
+                var spanX=(xMax-xMin)
+                var spanY=(yMax-yMin)
+                xMin=(zoomRect.x)*spanX/rootZoom.width
+                xMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
+                yMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
+                yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
+
+                checkLimits()
+
+            }
+            if(rootZoom.state==="moving")
+                timMov.stop()
+            rootZoom.state="idle"
         }
     }
+
+    states: [
+        State {
+            name: "zooming"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.CrossCursor}
+            PropertyChanges{target:rootZoom;dur: 300}
+        },
+        State {
+            name: "moving"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.ClosedHandCursor}
+            PropertyChanges{target:rootZoom;dur: 10}
+        },
+        State {
+            name: "wheeling h"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.SizeHorCursor}
+            PropertyChanges{target:rootZoom;dur: 300}
+        },
+        State {
+            name: "wheeling v"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.SizeVerCursor}
+            PropertyChanges{target:rootZoom;dur: 300}
+        },
+        State {
+            name: "wheeling xy"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.OpenHandCursor}
+            PropertyChanges{target:rootZoom;dur: 300}
+        },
+        State {
+            name: "idle"
+            PropertyChanges{target:zoomArea;cursorShape: Qt.OpenHandCursor}
+            PropertyChanges{target:rootZoom;dur: 300}
+        }
+
+    ]
+
+
+    Timer{
+        id:timMov
+
+        interval: 50
+        onTriggered:{
+
+            if(xClick!==zoomArea.mouseX || yClick!==zoomArea.mouseY)
+            {
+
+                var xx=-(zoomArea.mouseX-xClick)
+                var yy=-(zoomArea.mouseY-yClick)
+                var spanX=(xMax-xMin)
+                var spanY=(yMax-yMin)
+
+                var x=(xx)*spanX/rootZoom.width
+                var y=(yy)*spanY/rootZoom.height
+
+                if(xMin+x>xAbsoluteMin && xMax+x<xAbsoluteMax)
+                {//tutto ok
+                    xMin+=x
+                    xMax+=x
+                }
+                else if(xMin+x<xAbsoluteMin && xMax+x<xAbsoluteMax)
+                {//tutto ok
+                    xMin=xAbsoluteMin
+                    xMax=xMin+spanX
+                }
+                else if(xMin+x>xAbsoluteMin && xMax+x>xAbsoluteMax)
+                {//tutto ok
+                    xMax=xAbsoluteMax
+                    xMin=xMax-spanX
+                }
+
+                if(yMin-y>yAbsoluteMin && yMax-y<yAbsoluteMax)
+                {//tutto ok
+                    yMin-=y
+                    yMax-=y
+                }
+                else if(yMin-y<yAbsoluteMin && yMax-y<yAbsoluteMax)
+                {//tutto ok
+                    yMin=yAbsoluteMin
+                    yMax=yMin+spanY
+                }
+                else if(yMin-y>yAbsoluteMin && yMax-y>yAbsoluteMax)
+                {//tutto ok
+                    yMax=yAbsoluteMax
+                    yMin=yMax-spanY
+                }
+
+                xClick=zoomArea.mouseX
+                yClick=zoomArea.mouseY
+            }
+
+            timMov.start()
+        }
+    }
+
+    Rectangle{
+        id:zoomRect
+        color:"transparent"
+        border.width: 2
+        border.color: "white"
+        x:0
+        y:0
+        width:0
+        height:0
+        visible:false
+    }
+
+    MultiPointTouchArea{
+        property TouchPoint prev
+
+        //property list previousTouch
+
+        id:zoomTouchArea
+        minimumTouchPoints: 1
+        maximumTouchPoints: 2
+        //enabled: platform==="android"?true:false
+        mouseEnabled: true
+        anchors.fill: parent
+        touchPoints: [
+            TouchPoint { id: p1 },
+            TouchPoint { id: p2 }
+        ]
+        onPressed:{//quando premo
+
+        }
+        onTouchPointsChanged:{//quando muovo
+
+        }
+        onReleased:{//quando lascio
+        }
+    }
+}
