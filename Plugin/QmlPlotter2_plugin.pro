@@ -27,9 +27,9 @@ SOURCES += \
     ../Source/Plot/Plot2DTCPClient.cpp \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
-    ../Source/Plot/Tools/dcursor.cpp \
-    ../../MGlobal/msignal.cpp \
+    ../Source/Plot/Tools/dcursor.cpp \    
     ../Source/Libcpp/configmanager.cpp \
+    ../../MGlobal/msignal.cpp \
     ../../MGlobal/ancestry.cpp \
     ../../MGlobal/global.cpp
 
@@ -45,15 +45,14 @@ HEADERS += \
     ../Source/Plot/Plot2DTCPClient.h \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
-    ../Source/Plot/Tools/dcursor.h \
-    ../../MGlobal/msignal.h \
+    ../Source/Plot/Tools/dcursor.h \    
     ../Source/Libcpp/configmanager.h \
+    ../../MGlobal/msignal.h \
     ../../MGlobal/ancestry.h \
     ../../MGlobal/global.h
 
 
-OTHER_FILES = qmldir \
-    ../Source/QML/MPlot2DRealTime.qml \
+OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/DHAxes.qml \
     ../Source/QML/Tools/DVAxes.qml \
     ../Source/QML/Tools/MCursor.qml \
@@ -79,12 +78,26 @@ OTHER_FILES = qmldir \
 
 android{
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
-    install_items.path = M:\Lavoro\Software\Build\Emulator\MPlotModule
-    install_items.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\*.*
-    install_items.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Models
-    install_items.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Tools
-    install_items.files += M:\Lavoro\Software\QmlPlotter2\Plugin\qmldir
-    INSTALLS += install_items
+#creo la cartella da copiare in giro
+    plugin.path   = M:\Lavoro\Software\Build\Emulator\MPlotModule
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\*.*
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Models
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Tools
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    INSTALLS += plugin
 }
+}
+
+win32{
+    #creo la cartella da copiare in giro
+    plugin.path = M:\Lavoro\Software\Build\CommonPlugin\MPlotModule
+    plugin.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\*.*
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Models
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Tools
+    plugin.files += M:\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    INSTALLS += plugin
+
+
 }
 
