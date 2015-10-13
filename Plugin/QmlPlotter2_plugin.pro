@@ -97,7 +97,12 @@ win32{
     plugin.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Tools
     plugin.files += M:\Lavoro\Software\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
-
-
+    pluginA.path = M:\Lavoro\Software\AcqTool\Resources\MPlotModule
+    pluginA.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
+    pluginA.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\*.*
+    pluginA.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Models
+    pluginA.files += M:\Lavoro\Software\QmlPlotter2\Source\QML\Tools
+    pluginA.files += M:\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    INSTALLS += pluginA
 }
 
