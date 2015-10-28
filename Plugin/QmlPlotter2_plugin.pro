@@ -27,9 +27,9 @@ SOURCES += \
     ../Source/Plot/Plot2DTCPClient.cpp \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
-    ../Source/Plot/Tools/dcursor.cpp \
-    ../../MGlobal/msignal.cpp \
+    ../Source/Plot/Tools/dcursor.cpp \    
     ../Source/Libcpp/configmanager.cpp \
+    ../../MGlobal/msignal.cpp \
     ../../MGlobal/ancestry.cpp \
     ../../MGlobal/global.cpp
 
@@ -45,15 +45,14 @@ HEADERS += \
     ../Source/Plot/Plot2DTCPClient.h \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
-    ../Source/Plot/Tools/dcursor.h \
-    ../../MGlobal/msignal.h \
+    ../Source/Plot/Tools/dcursor.h \    
     ../Source/Libcpp/configmanager.h \
+    ../../MGlobal/msignal.h \
     ../../MGlobal/ancestry.h \
     ../../MGlobal/global.h
 
 
-OTHER_FILES = qmldir \
-    ../Source/QML/MPlot2DRealTime.qml \
+OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/DHAxes.qml \
     ../Source/QML/Tools/DVAxes.qml \
     ../Source/QML/Tools/MCursor.qml \
@@ -74,24 +73,41 @@ OTHER_FILES = qmldir \
     ../Source/QML/Tools/MColorStrip.qml\
     ../Source/QML/Models/TrackModel.qml\
     ../Source/QML/Models/ParameterModel.qml \
-    ../Source/QML/Tools/MLegend.qml
-
-!equals(_PRO_FILE_PWD_, $$OUT_PWD) {
-    copy_qmldir.target = $$OUT_PWD/qmldir
-    copy_qmldir.depends = $$_PRO_FILE_PWD_/qmldir
-    copy_qmldir.commands = $(COPY_FILE) \"$$replace(copy_qmldir.depends, /, $$QMAKE_DIR_SEP)\" \"$$replace(copy_qmldir.target, /, $$QMAKE_DIR_SEP)\"
-    QMAKE_EXTRA_TARGETS += copy_qmldir
-    PRE_TARGETDEPS += $$copy_qmldir.target
-}
-
-qmldir.files = qmldir
-unix {
-    installPath = $$[QT_INSTALL_QML]/$$replace(uri, \\., /)
-    qmldir.path = $$installPath
-    target.path = $$installPath
-    INSTALLS += target qmldir
-}
-
-DISTFILES += \
+    ../Source/QML/Tools/MLegend.qml \
     ../Source/QML/Tools/MMarkerStack.qml
+
+#percorso tecnoideal
+rootPath = M:
+#percorso acer luca
+#rootPath = C:\Users\Mez
+
+android{
+!equals(_PRO_FILE_PWD_, $$OUT_PWD) {
+#creo la cartella da copiare in giro
+    plugin.path   = $${rootPath}\Lavoro\Software\Build\Emulator\MPlotModule
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\*.*
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Models
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Tools
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    INSTALLS += plugin
+}
+}
+
+win32{
+    #creo la cartella da copiare in giro
+    plugin.path = $${rootPath}\Lavoro\Software\Build\CommonPlugin\MPlotModule
+    plugin.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\*.*
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Models
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Tools
+    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    INSTALLS += plugin
+    pluginA.path = $${rootPath}\Lavoro\Software\AcqTool\Resources\MPlotModule
+    pluginA.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
+    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\*.*
+    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Models
+    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Tools
+    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    INSTALLS += pluginA
+}
 
