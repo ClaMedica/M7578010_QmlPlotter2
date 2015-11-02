@@ -1,6 +1,6 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
-QT += qml quick widgets
+QT += qml quick #widgets
 CONFIG += qt plugin
 DEFINES += QT_MESSAGELOGCONTEXT
 
@@ -8,7 +8,7 @@ TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule
 
 INCLUDEPATH +=  Libcpp \
-                ../../MGlobal \                
+                ../../MGlobal \
                 ../Source/Libcpp \
                 ../Source/Plot \
                 ../Source/Plot/Tools \
@@ -27,7 +27,7 @@ SOURCES += \
     ../Source/Plot/Plot2DTCPClient.cpp \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
-    ../Source/Plot/Tools/dcursor.cpp \    
+    ../Source/Plot/Tools/dcursor.cpp \
     ../Source/Libcpp/configmanager.cpp \
     ../../MGlobal/msignal.cpp \
     ../../MGlobal/ancestry.cpp \
@@ -45,7 +45,7 @@ HEADERS += \
     ../Source/Plot/Plot2DTCPClient.h \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
-    ../Source/Plot/Tools/dcursor.h \    
+    ../Source/Plot/Tools/dcursor.h \
     ../Source/Libcpp/configmanager.h \
     ../../MGlobal/msignal.h \
     ../../MGlobal/ancestry.h \
@@ -76,38 +76,57 @@ OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/MLegend.qml \
     ../Source/QML/Tools/MMarkerStack.qml
 
-#percorso tecnoideal
-rootPath = M:
-#percorso acer luca
-#rootPath = C:\Users\Mez
+#unix{
+#percorso macchina virtuale relab
+rootPath = /home/user/prj/medica/Software
 
+    #creo la cartella da copiare in giro
+    plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
+    plugin.files += $${rootPath}\Build\QmlPlotter\release\QmlPlotter.dll
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+    plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
+    INSTALLS += plugin
+    pluginA.path = $${rootPath}\AcqTool\Resources\MPlotModule
+    pluginA.files += $${rootPath}\Build\QmlPlotter\release\QmlPlotter.dll
+    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
+    INSTALLS += pluginA
+#}
 android{
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
 #creo la cartella da copiare in giro
-    plugin.path   = $${rootPath}\Lavoro\Software\Build\Emulator\MPlotModule
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\*.*
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Models
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Tools
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    plugin.path   = $${rootPath}\Build\Emulator\MPlotModule
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+    plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
 }
 }
 
 win32{
+#percorso tecnoideal
+rootPath = M:\Lavoro\Software
+#percorso acer luca
+#rootPath = C:\Users\Mez\Lavoro\Software
     #creo la cartella da copiare in giro
-    plugin.path = $${rootPath}\Lavoro\Software\Build\CommonPlugin\MPlotModule
+    plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
     plugin.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\*.*
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Models
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Tools
-    plugin.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+    plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
-    pluginA.path = $${rootPath}\Lavoro\Software\AcqTool\Resources\MPlotModule
+    pluginA.path = $${rootPath}\AcqTool\Resources\MPlotModule
     pluginA.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
-    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\*.*
-    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Models
-    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Source\QML\Tools
-    pluginA.files += $${rootPath}\Lavoro\Software\QmlPlotter2\Plugin\qmldir
+    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += pluginA
 }
 
