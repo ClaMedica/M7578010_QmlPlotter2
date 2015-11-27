@@ -689,7 +689,7 @@ void Plot2DStationary::drawTrack(QVariantList __track, int __index)
     if(__t->maximum()>m_yAbsoluteMax)
         setYAbsoluteMax(__t->maximum());
 
-    qDebug()<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+    //qDebug()<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
 
     //mi costruisco l'array delle x
 
@@ -736,7 +736,7 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
 {
     //qDebug()<<"update"+m_plotName;
     if (m_dirty_top_node) {
-        qDebug()<<"cancello __oldNode";
+       // qDebug()<<"cancello __oldNode";
         delete __oldNode;
         __oldNode = 0;
         m_dirty_top_node = false;

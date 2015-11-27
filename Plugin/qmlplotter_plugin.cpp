@@ -6,6 +6,7 @@
 #include "dcursor.h"
 #include "SampledSignals.h"
 #include "configmanager.h"
+#include "polygonitem.h"
 
 #include <qqml.h>
 
@@ -22,6 +23,7 @@ void QmlPlotterPlugin::registerTypes(const char *uri)
     qmlRegisterType<Plot2DAbstarct>(uri, 1, 0, "Plot2DAbstract");
     qmlRegisterType<AxisSettings>(uri, 1, 0, "AxisSettings");    
     qmlRegisterType<ConfigManager>(uri,1,0,"ConfigManager");
+    qmlRegisterType<PolygonItem>(uri, 1, 0, "PolygonItem");
 }
 
 

@@ -195,7 +195,13 @@ bool XYGridPlotter::setLimitsY( qreal __max, qreal __min )
 
 bool XYGridPlotter::setColor( const QColor &__color )
 {
-    return (m_pGeomNodeX->setColor(__color) || m_pGeomNodeY->setColor(__color));
+    if (!m_pGeomNodeX->setColor(__color))
+        return false;
+
+    if (!m_pGeomNodeY->setColor(__color))
+        return false;
+
+    return true;
 }
 
 bool XYGridPlotter::setLineWidth(double __width)
@@ -238,7 +244,13 @@ bool XYGridPlotter::setGridNumYlines(int __num)
 
 bool XYGridPlotter::setColorSub( const QColor &__color )
 {
-    return (m_pGeomNodeXSub->setColor(__color) || m_pGeomNodeYSub->setColor(__color));
+    if (!m_pGeomNodeXSub->setColor(__color))
+        return false;
+
+    if (!m_pGeomNodeYSub->setColor(__color))
+        return false;
+
+    return true;
 }
 
 bool XYGridPlotter::setLineWidthSub(double __width)
