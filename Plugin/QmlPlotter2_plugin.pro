@@ -114,7 +114,7 @@ win32{
 #percorso tecnoideal
 #rootPath = M:\Lavoro\Software
 #percorso acer luca
-#rootPath = C:\Users\Mez\Lavoro\Software
+rootPath = C:\Users\Mez\Lavoro\Software
 #percorso Claudia
 rootPath = E:\Piattaforma_70
 
