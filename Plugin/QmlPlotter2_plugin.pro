@@ -76,7 +76,7 @@ OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/MLegend.qml \
     ../Source/QML/Tools/MMarkerStack.qml
 
-#unix{
+unix{
 #percorso macchina virtuale relab
 rootPath = /home/user/prj/medica/Software
 
@@ -95,7 +95,7 @@ rootPath = /home/user/prj/medica/Software
     pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
     pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += pluginA
-#}
+}
 android{
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
 #creo la cartella da copiare in giro
@@ -110,9 +110,9 @@ android{
 
 win32{
 #percorso tecnoideal
-rootPath = M:\Lavoro\Software
+#rootPath = M:\Lavoro\Software
 #percorso acer luca
-#rootPath = C:\Users\Mez\Lavoro\Software
+rootPath = C:\Users\Mez\Lavoro\Software
     #creo la cartella da copiare in giro
     plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
     plugin.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
