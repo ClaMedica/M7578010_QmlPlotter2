@@ -10,10 +10,10 @@ class PolygonItem : public QQuickItem
 {
     Q_OBJECT
     Q_PROPERTY(QString colore READ getColore WRITE setColore)
-    Q_PROPERTY(int npunti READ getNumPunti WRITE setNumPunti)
+    Q_PROPERTY(int npunti READ getNumPunti WRITE setNumPunti NOTIFY numPuntiChanged)
 
-    Q_PROPERTY(QVariantList xpoints WRITE setYpoints)
-    Q_PROPERTY(QVariantList ypoints WRITE setXpoints)
+    Q_PROPERTY(QVariantList xpoints READ getXpoints WRITE setXpoints)
+    Q_PROPERTY(QVariantList ypoints READ getYpoints WRITE setYpoints)
 
 public:
     explicit PolygonItem(QQuickItem *parent = 0);
@@ -22,13 +22,15 @@ public:
     void setColore(QString __colore);
 
     int getNumPunti(){return m_numpoint;}
-    void setNumPunti(int __numP){m_numpoint = __numP;}
+    void setNumPunti(int __numP);
 
     void setXpoints(QVariantList __points);
     void setYpoints(QVariantList __points);
+    QVariantList getXpoints(){}
+    QVariantList getYpoints(){}
 
 signals:
-
+    void numPuntiChanged();
 public slots:
 
 
