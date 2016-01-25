@@ -758,14 +758,16 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
     {
         if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
         {
-            double w=1;
-            if(lineWidth().at(i).toDouble()>0)
-                w=lineWidth().at(i).toDouble();
-            node->setChannelLineWidth(i,w);
             node->setChannelData(  i,
                                    m_pxData[i],
                                    m_pyData[i],
                                    m_pDataLenght[i] );
+
+            double w=1;
+            if(lineWidth().at(i).toDouble()>0)
+                w=lineWidth().at(i).toDouble();
+            node->setChannelLineWidth(i,w);
+
 
             if (m_dirty_colors && ((int)i < m_colors.count()))
                 node->setChannelColor(i, m_colors[i].value<QColor>() );

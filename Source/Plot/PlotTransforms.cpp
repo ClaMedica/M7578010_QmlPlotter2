@@ -206,7 +206,13 @@ bool XYGridPlotter::setColor( const QColor &__color )
 
 bool XYGridPlotter::setLineWidth(double __width)
 {
-    return (m_pGeomNodeX->setLineWidth(__width) || m_pGeomNodeY->setLineWidth(__width));
+    if (!m_pGeomNodeX->setLineWidth(__width) )
+        return false;
+
+    if (!m_pGeomNodeY->setLineWidth(__width) )
+        return false;
+
+    return true;
 }
 
 bool XYGridPlotter::stippleEnable(bool __en, uint __factor)
@@ -255,7 +261,13 @@ bool XYGridPlotter::setColorSub( const QColor &__color )
 
 bool XYGridPlotter::setLineWidthSub(double __width)
 {
-    return (m_pGeomNodeXSub->setLineWidth(__width) || m_pGeomNodeYSub->setLineWidth(__width));
+    if (!m_pGeomNodeXSub->setLineWidth(__width) )
+        return false;
+
+    if (!m_pGeomNodeYSub->setLineWidth(__width) )
+        return false;
+
+    return true;
 }
 
 bool XYGridPlotter::stippleEnableSub(bool __en, uint __factor)
