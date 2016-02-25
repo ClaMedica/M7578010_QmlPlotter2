@@ -260,7 +260,7 @@ QVariantList Plot2DAbstarct::trackInfo(QString __infoType,double __parameter,int
                         //ora conosco l'indice calcoliamoci il valore
                         double perc=(__parameter-m_pxData[i][j-1])/(m_pxData[i][j]-m_pxData[i][j-1]);
                         double v=m_pyData[i][j-1]+perc*(m_pyData[i][j]-m_pyData[i][j-1]);
-                        list.append(v);
+                        list.append(QString::number(v,'f',2));
                     }
                 }
             }
@@ -655,16 +655,16 @@ Plot2DStationary::~Plot2DStationary()
 void Plot2DStationary::drawTrack(QVariantList __track, int __index)
 {
     //ci arriva il pacchetto e noi lo spacchettiamo iniziamo col nome
-    if(__track.contains("popUp"))
+    if(__track.contains("descr"))
     {
-        if(m_trackNames.contains(__track.at(__track.indexOf("popUp")+1).toString()))
+        if(m_trackNames.contains(__track.at(__track.indexOf("descr")+1).toString()))
         {
             qDebug()<<"Track already present with this name";
             return;
         }
         else
         {
-            m_trackNames<<__track.at(__track.indexOf("popUp")+1).toString();
+            m_trackNames<<__track.at(__track.indexOf("descr")+1).toString();
         }
     }
 

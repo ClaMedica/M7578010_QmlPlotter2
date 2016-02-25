@@ -22,7 +22,6 @@ Rectangle{
     property bool enablePopUp: true
     property real value:0
     property real realX:x+icon.width/2
-
     property var valuesY:[]
 
     property bool deselectOnRelease:false
@@ -52,6 +51,8 @@ Rectangle{
 
        // if (modM.type === "Analytical")
             updateY(modM.val);
+
+       rootMarker.visible = modM.visible;
     }
 
     Component.onCompleted:
@@ -105,19 +106,19 @@ Rectangle{
     onMaxChanged:x=valPer*(max-min)+min-icon.width/2
     onMinChanged:x=valPer*(max-min)+min-icon.width/2
     function animate()
-    {/*
-        if(selected)
-        {
-            animOpa.start()
-            label.opacity=1
-        }
-        else
-        {
-            animOpa.stop()
-            icon.opacity=1
-            label.opacity=0
-        }
-        */
+    {
+//        if(selected)
+//        {
+//            animOpa.start()
+//            label.opacity=1
+//        }
+//        else
+//        {
+//            animOpa.stop()
+//            icon.opacity=1
+//            label.opacity=0
+//        }
+
     }
 
     function markerPopUp(){return timeToText()+"\n["+modM.key+"] "+modM.descr+" "+modM.code}
@@ -137,7 +138,7 @@ Rectangle{
     Rectangle{
         id:linea
         height:lineLength
-        width:1
+        width:2
         anchors.bottom:rootMarker.bottom
         anchors.horizontalCenter: icon.horizontalCenter
         color:modM.color
@@ -158,7 +159,7 @@ Rectangle{
 
     Text{
         id:label
-        color:"white"
+        color:"black"
         font.family: "Courier 10 Pitch"
         font.bold: true
         anchors.bottom:linea.top
