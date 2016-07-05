@@ -78,25 +78,27 @@ OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/MLegend.qml \
     ../Source/QML/Tools/MMarkerStack.qml
 
-unix{
+PICOFLOW{
 #percorso macchina virtuale relab
-rootPath = /home/user/prj/medica/Software
+#rootPath = /home/user/prj/medica/Software
+#percorso con cartella condivisa IMX6
+rootPath = /mnt/hgfs/Piattaforma70
 
     #creo la cartella da copiare in giro
-    plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
-    plugin.files += $${rootPath}\Build\QmlPlotter\release\QmlPlotter.dll
+    plugin.path = $${rootPath}\Build-IMX6\CommonPlugin\MPlotModule
+    plugin.files += $${rootPath}\Build-IMX6\QmlPlotter\libQmlPlotter.so
     plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
     plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
     plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
     plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
-    pluginA.path = $${rootPath}\AcqTool\Resources\MPlotModule
-    pluginA.files += $${rootPath}\Build\QmlPlotter\release\QmlPlotter.dll
-    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
-    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Models
-    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
-    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
-    INSTALLS += pluginA
+#    pluginA.path = $${rootPath}\AcqTool\Modules\PicoFlow\MPlotModule
+#    pluginA.files += $${rootPath}\Build-IMX6\QmlPlotter\libQmlPlotter.so
+#    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+#    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+#    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+#    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
+#    INSTALLS += pluginA
 }
 android{
 !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
@@ -112,11 +114,11 @@ android{
 
 win32{
 #percorso tecnoideal
-#rootPath = M:\Lavoro\Software
+rootPath = D:\Software\Piattaforma70
 #percorso acer luca
-rootPath = C:\Users\Mez\Lavoro\Software
+#rootPath = C:\Users\Mez\Lavoro\Software
 #percorso Claudia
-rootPath = E:\Piattaforma_70
+#rootPath = E:\Piattaforma_70
 
     #creo la cartella da copiare in giro
     plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
@@ -134,4 +136,7 @@ rootPath = E:\Piattaforma_70
     pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += pluginA
 }
+
+DISTFILES += \
+    qmldir
 
