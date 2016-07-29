@@ -306,7 +306,19 @@ Rectangle {
 
             serverPort: modP.serverPort // server port
             serverAddress: modP.serverAddress // server address
-            onLastSampleChanged:horMark.value=lastSample[1]
+            onLastSampleChanged:
+            {
+                if(modP.yAutoScale)
+                {
+                    if(lastSample[1]>modP.yAbsoluteMax)
+                        modP.yAbsoluteMax=lastSample[1]
+
+                    if(lastSample[1]<modP.yAbsoluteMin)
+                        modP.yAbsoluteMin=lastSample[1]
+                }
+
+                horMark.value=lastSample[1]
+            }
         }
 
         //cursore Y

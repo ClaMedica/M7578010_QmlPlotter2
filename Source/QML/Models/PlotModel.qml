@@ -61,6 +61,7 @@ ListModel {
     property real yALDecimalsMin: 2
     property string yALDateTimeformatMaj: ""
     property string yALDateTimeformatMin: ""
+    property bool yAutoScale:false
     //Y Proprietà del testo Major
     property string yALMajFontFamily: "ubuntu"
     property string yALMajFontColor: "grey"
@@ -165,6 +166,7 @@ ListModel {
         "yALDecimalsMin",
         "yALDateTimeformatMaj",
         "yALDateTimeformatMin",
+        "yAutoScale",
         "yALMajFontFamily",
         "yALMajFontColor",
         "yALMajFontSize",
@@ -260,6 +262,7 @@ ListModel {
         case "yALDecimalsMin":yALDecimalsMin=value;break;
         case "yALDateTimeformatMaj":yALDateTimeformatMaj=value;break;
         case "yALDateTimeformatMin":yALDateTimeformatMin=value;break;
+        case "yAutoScale":yAutoScale=value;break;
         case "yALMajFontFamily":yALMajFontFamily=value;break;
         case "yALMajFontColor":yALMajFontColor=value;break;
         case "yALMajFontSize":yALMajFontSize=value;break;
