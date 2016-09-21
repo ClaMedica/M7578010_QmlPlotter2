@@ -78,6 +78,24 @@ OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/MLegend.qml \
     ../Source/QML/Tools/MMarkerStack.qml
 
+LINUXDESKTOP{
+#percorso macchina virtuale relab
+#rootPath = /home/user/prj/medica/Software
+#percorso con cartella condivisa IMX6
+#rootPath = /mnt/hgfs/Piattaforma70
+#path giorgio
+rootPath = /home/gio/qt/Piattaforma70
+
+    #creo la cartella da copiare in giro
+    plugin.path = $${rootPath}\Build-Linux\CommonPlugin\MPlotModule
+    plugin.files += $${rootPath}\Build-Linux\QmlPlotter\libQmlPlotter.so
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+    plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
+    INSTALLS += plugin
+}
+
 PICOFLOW{
 #percorso macchina virtuale relab
 #rootPath = /home/user/prj/medica/Software
