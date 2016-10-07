@@ -51,8 +51,8 @@ Rectangle{
 
        // if (modM.type === "Analytical")
             updateY(modM.val);
-
-
+        //e' necessario settare la propietà qui
+        rootMarker.visible = modM.visible;
     }
 
     Component.onCompleted:
