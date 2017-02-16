@@ -24,24 +24,22 @@ ListModel {
         //console.log("propChange",role,value)
         switch(role)
         {
-        case "descr":descr=value;break;
-        case "family":family=value;break;
-        case "name":name=value;break;
-        case "category":category=value;break;
-        case "key":key=value;break;
-        case "num":num=value;break;
-        case "enCh":enCh=value;break;
-        case "xMin":xMin=value;break;
-        case "xMax":xMax=value;break;
-        case "yMin":yMin=value;break;
-        case "yMax":yMax=value;break;
-        case "whoAmI":whoAmI=value;break;
-        case "color":color=value;break;
-        case "resizeable":resizeable=value;break;
-        case "anMarkers":anMarkers=value;break;
-        default:console.log("WindowModel: Should not be Here!!!",role,value);break;
+        case "descr": descr = value; break;
+        case "family": family = value; break;
+        case "name": name = value; break;
+        case "category": category = value; break;
+        case "key": key = value; break;
+        case "num": num = value; break;
+        case "enCh": enCh = value; break;
+        case "xMin": xMin = value; break;
+        case "xMax": xMax = value; break;
+        case "yMin": yMin = value; break;
+        case "yMax": yMax = value; break;
+        case "whoAmI": whoAmI = value; break;
+        case "color": color = value; break;
+        case "resizeable": resizeable = value; break;
+        case "anMarkers": anMarkers = value; break;
+        default: console.log("WindowModel: Should not be Here!!!", role, value); break;
         }
-
     }
-
 }

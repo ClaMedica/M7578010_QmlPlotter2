@@ -11,8 +11,8 @@ LineGeometryBase::LineGeometryBase():
     m_stippleFactor(3),
     m_stippleEn(false)
 {
-
 }
+
 bool LineGeometryBase::setColor( const QColor & __color )
 {
     if(m_material.color() == __color)

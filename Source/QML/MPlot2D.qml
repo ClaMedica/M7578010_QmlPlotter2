@@ -50,10 +50,10 @@ Rectangle {
 
     id: rootPlot
 
-    function setAXmin(x){zoomer.xAbsoluteMin=x;zoomer.checkLimits();zoomer.restore();curTime.value=x}
-    function setAXmax(x){zoomer.xAbsoluteMax=x;zoomer.checkLimits();zoomer.restore();}
-    function setAYmin(y){zoomer.yAbsoluteMin=y;zoomer.checkLimits();zoomer.restore();}
-    function setAYmax(y){zoomer.yAbsoluteMax=y;zoomer.checkLimits();zoomer.restore();}
+    function setAXmin(x) { zoomer.xAbsoluteMin = x; zoomer.checkLimits(); zoomer.restore(); curTime.value = x }
+    function setAXmax(x) { zoomer.xAbsoluteMax = x; zoomer.checkLimits(); zoomer.restore(); }
+    function setAYmin(y) { zoomer.yAbsoluteMin = y; zoomer.checkLimits(); zoomer.restore(); }
+    function setAYmax(y) { zoomer.yAbsoluteMax = y; zoomer.checkLimits(); zoomer.restore(); }
 
     onMovingZoomChanged:
     {
@@ -74,7 +74,6 @@ Rectangle {
     onXMaxChanged:
     {
        // console.log("zzooommmm")
-
     }
 
     function setXmin(x)
@@ -85,23 +84,22 @@ Rectangle {
 
     function setXmax(x)
     {
-         zoomer.xMax=x;
+         zoomer.xMax = x;
         //zoomer.txMax=x;
     }
 
-    PlotModel{
-        id:modP
-        onEnableTimeCursorChanged:curTime.modello=["visible",modP.enableTimeCursor]
+    PlotModel {
+        id: modP
+        onEnableTimeCursorChanged: curTime.modello = ["visible",modP.enableTimeCursor]
     }
 
     //onCurTimeSelectedChanged: console.log(name,curTimeSelected)
-    onCurrentTimeChanged: if(!curTime.selected)curTime.modello=["val",currentTime]
+    onCurrentTimeChanged: if(!curTime.selected) curTime.modello = ["val", currentTime]
 
     onNewLimitsChanged:
     {
-
         //console.log(newLimits)
-        if(newLimits.length===4)
+        if(newLimits.length === 4)
         {//devono esserci esattamente 4 elementi
             setAXmin(newLimits[0])
             setAXmax(newLimits[1])
@@ -114,12 +112,11 @@ Rectangle {
     {
         //questo modello carica una stringa composta dalla role e poi dal valore
 
-        if(modello.length%2===0 && modello.length>=2)
+        if((modello.length % 2) === 0 && modello.length >= 2)
         {
-            console.log("modello - ",modello)
-            for(var i=0;i<modello.length;i+=2)
-                modP.setProperty(modello[i],modello[i+1])
-
+            console.log("modello - ", modello)
+            for(var i = 0; i < modello.length; i += 2)
+                modP.setProperty(modello[i], modello[i + 1])
         }
     }
 
@@ -128,23 +125,23 @@ Rectangle {
     color: modP.backgroundColor
     border.color: modP.borderColor
 
-    onTraksToDrawChanged:{
+    onTraksToDrawChanged: {
 
-        if(traksToDraw.length>0){
+        if(traksToDraw.length > 0) {
             //console.log(name,traksToDraw)
-            var l=[]
-            var index=0
-            var trackIndex=0
+            var l = []
+            var index = 0
+            var trackIndex = 0
 
-            for(var i=0;i<traksToDraw.length;i++)
+            for(var i = 0; i < traksToDraw.length; i++)
             {
-                if(traksToDraw[i]==="$Track")
+                if(traksToDraw[i] === "$Track")
                 {
-                    l=[];
-                    index=0;
+                    l = [];
+                    index = 0;
                     continue;
                 }
-                if(traksToDraw[i]==="&Track")
+                if(traksToDraw[i] === "&Track")
                 {
                     //console.log("draw this",l)
                     plotter.drawTrack(l);
@@ -152,22 +149,20 @@ Rectangle {
                     continue
                 }
                 //inizia la lettura
-                l[index]=traksToDraw[i]
+                l[index] = traksToDraw[i]
                 index++
             }
 
-
-            legend.model=plotter.trackInfo("names")
+            legend.model = plotter.trackInfo("names")
             //console.log(plotter.trackInfo("colors"))
-            legend.colors=plotter.trackInfo("colors")
-            drawed=true
+            legend.colors = plotter.trackInfo("colors")
+            drawed = true
         }
         else
             plotter.clearGraph()
-
     }
 
-    Rectangle{
+    Rectangle {
         id: rRightMargin
         color: "transparent"
         width: modP.rightMargin
@@ -175,14 +170,13 @@ Rectangle {
         anchors.bottom: rootPlot.bottom
         anchors.right: rootPlot.right
 
-        MLegend{
+        MLegend {
             id:legend
             anchors.fill: parent
         }
-
     }
 
-    Rectangle{
+    Rectangle {
         id: rTopMargin
         color: "transparent"
         height: modP.topMargin
@@ -191,7 +185,7 @@ Rectangle {
         anchors.right: rootPlot.right
     }
 
-    Rectangle{
+    Rectangle {
         id: rLeftMargin
         color: "transparent"
         width: modP.leftMargin
@@ -201,7 +195,7 @@ Rectangle {
 
     }
 
-    Rectangle{
+    Rectangle {
         id: rBottomMargin
         color: "transparent"
         height: modP.bottomMargin
@@ -210,7 +204,7 @@ Rectangle {
         anchors.right: rootPlot.right
     }
 
-    Rectangle{
+    Rectangle {
         id:plotTitle
         anchors.bottom: parent.bottom
         anchors.top: parent.top
@@ -235,7 +229,7 @@ Rectangle {
 //        rotation: -90
 //    }
 
-    DVAxes{ //Y AXIS LABELS
+    DVAxes { //Y AXIS LABELS
         id: yAxisLabels
         anchors.bottom: parent.bottom
         anchors.top: parent.top
@@ -279,7 +273,7 @@ Rectangle {
         unitOfMeasureRotation:       modP.yAUOMRotation
     }
 
-    PlotGrid2D{ //Y AXIS NOTECHES
+    PlotGrid2D { //Y AXIS NOTECHES
         id: yAxisNotches
         visible: true
         anchors.top: rTopMargin.bottom
@@ -309,9 +303,7 @@ Rectangle {
         clip: true
     }
 
-
-
-    DHAxes{  //X AXIS LABELS
+    DHAxes {  //X AXIS LABELS
         id: xAxisLabels
         color:"transparent"
         anchors.bottom: rootPlot.bottom
@@ -356,7 +348,7 @@ Rectangle {
         unitOfMeasureRotation:       modP.xAUOMRotation
     }
 
-    PlotGrid2D{ //X AXIS NOTECHES
+    PlotGrid2D { //X AXIS NOTECHES
         id: xAxisNotches
         visible: true
         anchors.top: rCenter.bottom
@@ -385,7 +377,7 @@ Rectangle {
         clip: true
     }
 
-    Rectangle{
+    Rectangle {
         id: rCenter
         color: rootPlot.color
 
@@ -394,7 +386,7 @@ Rectangle {
         anchors.left: rLeftMargin.right
         anchors.right: rRightMargin.left
         //prima la griglia
-        PlotGrid2D{
+        PlotGrid2D {
             id: plotter_grid
             visible: true
             anchors.fill: parent
@@ -461,7 +453,7 @@ Rectangle {
 //        }
 
         //cursore tempo
-        MCursorX{
+        MCursorX {
             id:curTime
             min:2               //margini
             max:rCenter.width-2 //margini
@@ -472,15 +464,15 @@ Rectangle {
             deselectOnRelease: true
             onValueChanged:
             {
-                legend.valori=plotter.trackInfo("values",value)
-                if(curTime.selected)rootPlot.currentTime=value
+                legend.valori = plotter.trackInfo("values",value)
+                if(curTime.selected)
+                    rootPlot.currentTime = value
             }
             modello:["key","Time","popUp","Time"]
-
         }
 
         //zoomer
-        MZoomer{
+        MZoomer {
             property var oldZoom:[]
             id:zoomer
             anchors.fill:parent
@@ -504,7 +496,7 @@ Rectangle {
         }
 
         //analisi a frame
-        MFrameStack{
+        MFrameStack {
             id:fra
             anchors.fill:parent
             xMin:plotter.xMin
@@ -512,18 +504,16 @@ Rectangle {
             yMin:plotter.yMin
             yMax:plotter.yMax
             onZoomThisChanged: {
-                zoomer.oldZoom=zoomThis
+                zoomer.oldZoom = zoomThis
                 zoomer.setZoom(zoomThis)
-                parent.focus=true
+                parent.focus = true
             }
-            onNewFrameChanged: if(completed)currentObject=newFrame
-
-
+            onNewFrameChanged: if(completed)
+                                   currentObject = newFrame
         }
 
-
         //Markers
-        MMarkerStack{
+        MMarkerStack {
             id:mark
             anchors.fill: parent
             anchors.margins: 2
@@ -535,10 +525,7 @@ Rectangle {
             onNewMarkerChanged:if(completed)currentObject=newMarker
         }
 
-
-
         Keys.onPressed: {
-
             switch(event.key)
             {
             case Qt.Key_H:zoomer.state="wheeling h";break;
@@ -551,13 +538,9 @@ Rectangle {
             case Qt.Key_O:horMark.visible=!horMark.visible;break;
             default:console.log("MPlot2D: Key not recognized")
             }
-
         }
         Keys.onReleased: if(zoomer.state!=="zooming")zoomer.state="idle"
-
     }
-
-
 }
 
 

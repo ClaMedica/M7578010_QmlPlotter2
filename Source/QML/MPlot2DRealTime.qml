@@ -17,28 +17,28 @@ Rectangle {
     property alias  markerItems: markerStack.items
 
     property bool running:false
-    PlotModel{
-        id:modP
+    PlotModel {
+        id: modP
     }
 
-    function start() { plotter.start(); running=true;console.log(modP.serverPort,"plot start")}
-    function stop() { plotter.stop(); running=false;console.log(modP.serverPort,"plot stop")}
-    function saveScreen() { savedData=plotter.saveData()}
-    function enableTrack(__index, __en){plotter.enableTrack(__index, __en)}
+    function start() { plotter.start(); running = true; console.log(modP.serverPort, "plot start") }
+    function stop() { plotter.stop(); running = false; console.log(modP.serverPort, "plot stop")}
+    function saveScreen() { savedData  = plotter.saveData()}
+    function enableTrack(__index, __en) { plotter.enableTrack(__index, __en) }
 
     onModelloChanged:
     {
-        var restart=false
+        var restart = false
         //questo modello carica una stringa composta dalla role e poi dal valore
         if(running)
         {
-            restart=true;
-        plotter.stop()
+            restart = true;
+            plotter.stop()
         }
-        if(modello.length%2===0 && modello.length>=2)
+        if((modello.length % 2) === 0 && modello.length >= 2)
         {
-            for(var i=0;i<modello.length;i+=2)
-                modP.setProperty(modello[i],modello[i+1])
+            for(var i = 0; i < modello.length; i += 2)
+                modP.setProperty(modello[i], modello[i+1])
             //console.log("modello - ",modello)
         }
         if(restart)
@@ -51,8 +51,7 @@ Rectangle {
     border.color: mod.borderColor
     border.width: 1
 
-
-    Rectangle{
+    Rectangle {
         id: rRightMargin
         color: "transparent"
         width: modP.rightMargin
@@ -61,7 +60,7 @@ Rectangle {
         anchors.right: rootPlotReal.right
     }
 
-    Rectangle{
+    Rectangle {
         id: rTopMargin
         color: "transparent"
         height: modP.topMargin
@@ -70,17 +69,16 @@ Rectangle {
         anchors.right: rootPlotReal.right
     }
 
-    Rectangle{
+    Rectangle {
         id: rLeftMargin
         color: "transparent"
         width: modP.leftMargin
         anchors.bottom: rootPlotReal.bottom
         anchors.top: rootPlotReal.top
         anchors.left: rootPlotReal.left
-
     }
 
-    Rectangle{
+    Rectangle {
         id: rBottomMargin
         color: "transparent"
         height: modP.bottomMargin
@@ -88,7 +86,7 @@ Rectangle {
         anchors.left: rootPlotReal.left
         anchors.right: rootPlotReal.right
 
-        Label{
+        Label {
             id: lblTcp
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -97,7 +95,7 @@ Rectangle {
         }
     }
 
-    DVAxes{ //Y AXIS LABELS
+    DVAxes { //Y AXIS LABELS
         id: yAxisLabels
         anchors.bottom: parent.bottom
         anchors.top: parent.top
@@ -141,7 +139,7 @@ Rectangle {
         unitOfMeasureRotation:       modP.yAUOMRotation
     }
 
-    PlotGrid2D{ //Y AXIS NOTECHES
+    PlotGrid2D { //Y AXIS NOTECHES
         id: yAxisNotches
         visible: true
         anchors.top: rTopMargin.bottom
@@ -171,7 +169,7 @@ Rectangle {
         clip: true
     }
 
-    DHAxes{  //X AXIS LABELS
+    DHAxes {  //X AXIS LABELS
         id: xAxisLabels
         anchors.bottom: parent.bottom
         anchors.top: xAxisNotches.bottom
@@ -215,7 +213,7 @@ Rectangle {
         unitOfMeasureRotation:       modP.xAUOMRotation
     }
 
-    PlotGrid2D{ //X AXIS NOTECHES
+    PlotGrid2D { //X AXIS NOTECHES
         id: xAxisNotches
         visible: true
         anchors.top: rCenter.bottom
@@ -245,7 +243,7 @@ Rectangle {
         clip: true
     }
 
-    Rectangle{
+    Rectangle {
         id: rCenter
         color: modP.backgroundColor
 
@@ -254,7 +252,7 @@ Rectangle {
         anchors.left: rLeftMargin.right
         anchors.right: rRightMargin.left
 
-        PlotGrid2D{
+        PlotGrid2D {
             id: plotter_grid
             visible: true
             anchors.fill: parent
@@ -310,11 +308,11 @@ Rectangle {
             {
                 if(modP.yAutoScale)
                 {
-                    if(lastSample[1]>modP.yAbsoluteMax)
-                        modP.yAbsoluteMax=lastSample[1]
+                    if(lastSample[1] > modP.yAbsoluteMax)
+                        modP.yAbsoluteMax = lastSample[1]
 
-                    if(lastSample[1]<modP.yAbsoluteMin)
-                        modP.yAbsoluteMin=lastSample[1]
+                    if(lastSample[1] < modP.yAbsoluteMin)
+                        modP.yAbsoluteMin = lastSample[1]
                 }
 
                 horMark.value=lastSample[1]
@@ -337,15 +335,13 @@ Rectangle {
             lock:true
         }
         //Markers
-        MMarkerStack{
+        MMarkerStack {
             id: markerStack
             anchors.fill: parent
             anchors.margins: 2
             vMax:(plotter.time > plotter.pageTime) ? plotter.time : plotter.pageTime
-            vMin:(plotter.time > plotter.pageTime) ? plotter.time - plotter.pageTime : 0
+            vMin:(plotter.time > plotter.pageTime) ? (plotter.time - plotter.pageTime) : 0
             //onNewMarkerChanged:if(completed)currentObject=newMarker
         }
-
-
     }
 }

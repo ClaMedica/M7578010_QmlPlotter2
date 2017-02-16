@@ -21,14 +21,17 @@ AxisSettings::AxisSettings(QObject *__pParent):QObject(__pParent)
     connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
-AxisSettings::AxisSettings(const AxisSettings &__setting):QObject(NULL){
+AxisSettings::AxisSettings(const AxisSettings &__setting):QObject(NULL)
+{
     *this = __setting;
      connect(this,SIGNAL(axisMinChanged()), this, SLOT(updateGridLabels()));
      connect(this,SIGNAL(axisMaxChanged()), this, SLOT(updateGridLabels()));
      connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
-AxisSettings::~AxisSettings(){}
+AxisSettings::~AxisSettings()
+{
+}
 
 void AxisSettings::updateGridLabels()
 {
@@ -80,11 +83,11 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
     if(__pAxis->numMajGridLines <= 0)
         return false;
 
-    distMaj = fabs(__pAxis->min -__pAxis->max)/(__pAxis->numMajGridLines-1);
-    distMin = distMaj/(__pAxis->numMinGridLines+1);
+    distMaj = fabs(__pAxis->min - __pAxis->max) / (__pAxis->numMajGridLines - 1);
+    distMin = distMaj / (__pAxis->numMinGridLines + 1);
     for (i = 0; i < __pAxis->numMajGridLines; i++)
     {
-        majCurr = __pAxis->min + i*distMaj;
+        majCurr = __pAxis->min + i * distMaj;
         __pAxis->majGridLabels.append(printLabel(majCurr, m_axis.axisFormat, m_axis.numberDecimalMaj, m_axis.dateTimeFormatMaj));
         __pAxis->minGridLabels.append("");
 
@@ -103,7 +106,7 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
         QStringList strListCpy =  __pAxis->majGridLabels;
          __pAxis->majGridLabels.clear();
         for(int i = 0; i < strListCpy.length(); i++)
-            __pAxis->majGridLabels.append(strListCpy.at(strListCpy.length()-1-i));
+            __pAxis->majGridLabels.append(strListCpy.at(strListCpy.length() - 1 - i));
 
         strListCpy =  __pAxis->minGridLabels;
          __pAxis->minGridLabels.clear();

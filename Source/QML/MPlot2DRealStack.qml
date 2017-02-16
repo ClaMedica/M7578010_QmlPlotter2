@@ -5,7 +5,7 @@ import "Models"
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
-Rectangle{
+Rectangle {
     id:rootPlotRealStack
 
     property var plotProp:[]
@@ -17,118 +17,122 @@ Rectangle{
     function saveScreen(number)
     {
         lista.itemAt(number).saveScreen()
-        savedData=lista.itemAt(number).savedData
+        savedData = lista.itemAt(number).savedData
     }
 
     function setPageTime(time)
     {
-        for(var i=0;i<plotNumber;i++)
+        for(var i = 0; i < plotNumber; i++)
         {
-            lista.itemAt(i).modello=["pageTime",time]
+            lista.itemAt(i).modello = ["pageTime",time]
         }
     }
 
-    function separateMarkers(p){
-        if(p.length>0){
-
-            var l=[]
+    function separateMarkers(p) {
+        if(p.length > 0) {
+            var l = []
             var nome
-            for(var i=0;i<p.length;i++){
-                if(p[i]==="$MarkerGroup"){
-                    l=[];
+            for(var i = 0; i < p.length; i++) {
+                if(p[i] === "$MarkerGroup"){
+                    l = [];
                     //leggo il nome del plot
                     i++
-                    nome=p[i]
+                    nome = p[i]
                     continue;
                 }
-                if(p[i]==="&MarkerGroup"){
+                if(p[i] === "&MarkerGroup") {
 
-                    for(var j=0;j<plotNumber;j++)
+                    for(var j = 0; j < plotNumber; j++)
                     {
                         //console.log(l,lista.itemAt(j).name,nome)
-                        if(lista.itemAt(j).name===nome)
-                            lista.itemAt(j).markerItems=l
+                        if(lista.itemAt(j).name === nome)
+                            lista.itemAt(j).markerItems = l
                     }
                     continue
                 }
                 //inizio la lettura
-                l[l.length]=p[i]
+                l[l.length] = p[i]
             }
         }
     }
 
-    onMarkersChanged:   if(completed)separateMarkers(markers)
+    onMarkersChanged: if(completed)
+                          separateMarkers(markers)
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)
 
-    Timer{id:goTim;onTriggered: completed=true}
+    Timer {
+        id: goTim;
+        onTriggered: completed = true
+    }
 
     function modify(p)
     {
-        if(p.length>0)
+        if(p.length > 0)
         {
-            var l=[]
-            var plotIndex=0
+            var l = []
+            var plotIndex = 0
 
-            for(var i=0;i<p.length;i++)
+            for(var i = 0; i < p.length; i++)
             {
-                if(p[i]==="$Plot")
+                if(p[i] === "$Plot")
                 {
-                    l=[];
+                    l = [];
                     continue;
                 }
-                if(p[i]==="&Plot")
+                if(p[i] === "&Plot")
                 {
-                    lista.itemAt(plotIndex).modello=l
+                    lista.itemAt(plotIndex).modello = l
                     plotIndex++
                     continue
                 }
                 //inizia la lettura
                 l[l.length]=p[i]
-
             }
         }
     }
 
-    function startAll(){timCheckTcp.start()}
+    function startAll() {
+        timCheckTcp.start()
+    }
 
     function stopAll()
     {
-        for(var i=0;i<lista.count;i++)
+        for(var i = 0; i < lista.count; i++)
         {
             lista.itemAt(i).stop()
             timCheckTcp.stop()
         }
-
     }
-    Timer{
+
+    Timer {
         id: timCheckTcp
         interval: 2000
         repeat: false
-        onTriggered:  {
-            for(var i=0;i<lista.count;i++)
+        onTriggered: {
+            for(var i  =0; i < lista.count; i++)
                 lista.itemAt(i).start()
         }
     }
 
-    onPlotPropChanged: if(completed)popola()
+    onPlotPropChanged: if(completed)
+                           popola()
     function popola()
     {
-
-        plotNumber=0
-        for(var i=0;i<plotProp.length;i++)
-            if(plotProp[i]==="$Plot")
+        plotNumber = 0
+        for(var i = 0; i < plotProp.length; i++)
+            if(plotProp[i] === "$Plot")
                 plotNumber++
-        console.log("disegno ",plotNumber," plot")
+        console.log("disegno ", plotNumber, " plot")
         modify(plotProp);
     }
 
-    Repeater{
+    Repeater {
         id:lista
         anchors.fill:rootPlotRealStack
         model:plotNumber
-        delegate:MPlot2DRealTime{
+        delegate:MPlot2DRealTime {
             id: plot
             clip:true
             y:index*rootPlotRealStack.height/plotNumber
@@ -136,7 +140,6 @@ Rectangle{
             width:rootPlotRealStack.width
         }
     }
-
 }
 
 

@@ -204,10 +204,8 @@ ListModel {
         "maxTracks"
     ]
 
-
-    function setProperty(role,value)
+    function setProperty(role, value)
     {
-
         switch(role)
         {
         case "name":name=value;break;
@@ -301,7 +299,5 @@ ListModel {
         case "maxTracks":maxTracks=value;break;
         default:console.log("PlotModel: Should not be Here!!!",role,value);break;
         }
-
     }
-
 }

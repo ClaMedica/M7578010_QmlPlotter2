@@ -9,7 +9,8 @@ SampledSignalTBufferT<T>::SampledSignalTBufferT(int __size, int __shift)
         m_size = 0;
         m_cnt = 0;
         m_shiftBack = 0;
-    }else
+    }
+    else
     {
         if(__size < 100)
             __size = 100;
@@ -46,12 +47,16 @@ void SampledSignalTBufferT<T>::remove(int __start, int __count)
     if(m_pData == NULL)
         return;
 
-    if(__start < 0) __start = 0;
-    if(__start > m_cnt) __start = m_cnt;
-    if(__count <= 0) return;
-    if (__count > m_cnt) __count = m_cnt;
+    if(__start < 0)
+        __start = 0;
+    if(__start > m_cnt)
+        __start = m_cnt;
+    if(__count <= 0)
+        return;
+    if (__count > m_cnt)
+        __count = m_cnt;
 
-    if(__start + __count >= m_cnt)
+    if((__start + __count) >= m_cnt)
     {
         clear();
         return;
@@ -66,8 +71,8 @@ void SampledSignalTBufferT<T>::append(T *__pData, int __count)
 {
     if(m_pData == NULL)
         return;
-    if(m_cnt + __count > m_size)
-        remove(0, m_size-m_shiftBack-__count);
+    if((m_cnt + __count) > m_size)
+        remove(0, m_size - m_shiftBack - __count);
 
     memcpy(m_pData[m_cnt], __pData, __count * sizeof(T));
     m_cnt += __count;
@@ -80,7 +85,7 @@ void SampledSignalTBufferT<T>::append(T __data)
         return;
 
     if(m_cnt + 1 > m_size)
-         remove(0, m_size-m_shiftBack-1);
+         remove(0, m_size - m_shiftBack - 1);
 
     m_pData[m_cnt++] = __data;
 }
@@ -105,7 +110,6 @@ void SampledSignalTBufferT<T>::alloc(int __size)
         m_size = 0; 			// buffer size annullato
 
     m_shiftBack = __size *0.25;
-
 }
 
 template <class T>
@@ -145,8 +149,8 @@ void SampledSignalT<T>::getLastMsec(double &__msec, T *&__pxData, T *&__pyData, 
         __count = dataLenght();
         __msec = __count*m_period;
     }
-    __pxData = &m_xData.data()[dataLenght() - __count];
-    __pyData = &m_yData.data()[dataLenght() - __count];
+    __pxData = & m_xData.data()[dataLenght() - __count];
+    __pyData = & m_yData.data()[dataLenght() - __count];
 }
 
 template <class T>
@@ -256,7 +260,7 @@ void SampledSignalT<T>::appendY(T __yData)
 
     m_yData.append(__yData);
     m_xData.append(m_time);
-    m_time+=m_period;
+    m_time += m_period;
 }
 
 

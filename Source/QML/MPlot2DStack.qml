@@ -5,7 +5,7 @@ import "Models"
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
 
-Rectangle{
+Rectangle {
     id:rootPlotStack
 
     property var plotProp:[]
@@ -34,24 +34,24 @@ Rectangle{
     Timer{id:goTim;onTriggered: completed=true}
     Timer{id:stackTim;onTriggered: lista.completed=true}
 
-    onTimeMarkerChanged:{
+    onTimeMarkerChanged: {
         //console.log(timeMarker)
         if(completed)
-            for(var i=0;i<lista.count;i++)
-                lista.itemAt(i).currentTime=timeMarker
+            for(var i = 0; i < lista.count; i++)
+                lista.itemAt(i).currentTime = timeMarker
     }
 
-    function setAbsXmax(x){
-        for(var i=0;i<plotNumber;i++)
+    function setAbsXmax(x) {
+        for(var i = 0; i < plotNumber; i++)
             lista.itemAt(i).setAXmax(x)
     }
 
-    function setAbsXmin(x){
-        for(var i=0;i<plotNumber;i++)
+    function setAbsXmin(x) {
+        for(var i = 0; i < plotNumber; i++)
             lista.itemAt(i).setAXmin(x)
     }
 
-    function popola(){
+    function popola() {
         //conto quanti plot devo fare e riempo il repeater di plot vergini
         plotNumber=0
         var pn=0
@@ -64,44 +64,43 @@ Rectangle{
         modify(plotProp);
     }
 
-    function modify(p){
-        if(p.length>0){
-            var l=[]
-            var plotIndex=0
+    function modify(p) {
+        if(p.length>0) {
+            var l = []
+            var plotIndex = 0
 
-            for(var i=0;i<p.length;i++){
-                if(p[i]==="$Plot"){
+            for(var i = 0; i < p.length; i++) {
+                if(p[i] === "$Plot") {
                     //inizio un nuovo gruppo di proprietà
-                    l=[];
+                    l =[];
                     continue;
                 }
-                if(p[i]==="&Plot")                {
+                if(p[i] === "&Plot") {
                     //sono alla fine dunque modifico il modello corrispondente
-                    lista.itemAt(plotIndex).modello=l
+                    lista.itemAt(plotIndex).modello = l
                     plotIndex++
                     continue
                 }
                 //inizia la lettura
-                l[l.length]=p[i]
-
+                l[l.length] = p[i]
             }
         }
     }
 
-    function separateMarkers(p){
-        if(p.length>0){
+    function separateMarkers(p) {
+        if(p.length > 0) {
             //console.log("separate")
             var l=[]
             var nome
-            for(var i=0;i<p.length;i++){
-                if(p[i]==="$MarkerGroup"){
+            for(var i=0;i<p.length;i++) {
+                if(p[i]==="$MarkerGroup") {
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=p[i]
                     continue;
                 }
-                if(p[i]==="&MarkerGroup"){
+                if(p[i]==="&MarkerGroup") {
 
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
@@ -114,19 +113,19 @@ Rectangle{
         }
     }
 
-    function separateColorMaps(m){
-        if(m.length>0){
+    function separateColorMaps(m) {
+        if(m.length>0) {
             var l=[]
             var nome
-            for(var i=0;i<m.length;i++){
-                if(m[i]==="$MapGroup"){
+            for(var i=0;i<m.length;i++) {
+                if(m[i]==="$MapGroup") {
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=m[i]
                     continue;
                 }
-                if(m[i]==="&MapGroup"){
+                if(m[i]==="&MapGroup") {
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).colorMap=l
@@ -138,20 +137,20 @@ Rectangle{
         }
     }
 
-    function separateFrames(p){
+    function separateFrames(p) {
         //console.log(p)
-        if(p.length>0){
+        if(p.length>0) {
             var l=[]
             var nome
-            for(var i=0;i<p.length;i++){
-                if(p[i]==="$DefinerGroup"){
+            for(var i=0;i<p.length;i++) {
+                if(p[i]==="$DefinerGroup") {
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=p[i]
                     continue;
                 }
-                if(p[i]==="&DefinerGroup"){
+                if(p[i]==="&DefinerGroup") {
                     //console.log("group",l)
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
@@ -164,20 +163,20 @@ Rectangle{
         }
     }
 
-    function separateTracks(t){
-        if(t.length>0){
+    function separateTracks(t) {
+        if(t.length>0) {
             var l=[]
             var nome
 
-            for(var i=0;i<t.length;i++){
-                if(t[i]==="$TrackGroup"){
+            for(var i=0;i<t.length;i++) {
+                if(t[i]==="$TrackGroup") {
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=t[i]
                     continue;
                 }
-                if(t[i]==="&TrackGroup"){
+                if(t[i]==="&TrackGroup") {
                     for(var j=0;j<plotNumber;j++)
                     {
                         //console.log(lista.itemAt(j).name,nome,l)
@@ -192,20 +191,20 @@ Rectangle{
         }
     }
 
-    function separateLimits(t){
-        if(t.length>0){
+    function separateLimits(t) {
+        if(t.length>0) {
             var l=[]
             var nome
             //console.log(t)
-            for(var i=0;i<t.length;i++){
-                if(t[i]==="$Limit"){
+            for(var i=0;i<t.length;i++) {
+                if(t[i]==="$Limit") {
                     l=[];
                     //leggo il nome del plot
                     i++
                     nome=t[i]
                     continue;
                 }
-                if(t[i]==="&Limit"){
+                if(t[i]==="&Limit") {
                     for(var j=0;j<plotNumber;j++)
                         if(lista.itemAt(j).name===nome)
                             lista.itemAt(j).newLimits=l
@@ -226,22 +225,20 @@ Rectangle{
 
     function timConnect(ind)
     {
-        for(var i=0;i<plotNumber;i++)
-            {
-                lista.itemAt(i).setXmax(lista.itemAt(ind).xMax)
-                lista.itemAt(i).setXmin(lista.itemAt(ind).xMin)
-            }
-
+        for(var i = 0; i < plotNumber; i++) {
+            lista.itemAt(i).setXmax(lista.itemAt(ind).xMax)
+            lista.itemAt(i).setXmin(lista.itemAt(ind).xMin)
+        }
     }
 
-    Repeater{
+    Repeater {
         id:lista
         property bool completed:false
         property int con:-1
         property int toZoom:0
         anchors.fill:rootPlotStack
         model:plotNumber
-        delegate:MPlot2D{
+        delegate:MPlot2D {
             id: plot
             clip:true
             toZoom: rootPlotStack.toZoom
@@ -257,8 +254,8 @@ Rectangle{
                 //console.log("obj" , curObj)
             }
 
-            onCurrentTimeChanged:{
-                if(curTimeSelected&&completed){
+            onCurrentTimeChanged: {
+                if(curTimeSelected&&completed) {
                     //console.log(timeMarker,currentTime)
                     timeMarker=currentTime
                     for(var i=0;i<lista.count;i++)
@@ -273,6 +270,7 @@ Rectangle{
                 if(lista.completed && timeConnected)
                         timConnect(index)
             }
+
             onXMinChanged:
             {
                 //console.log(index,lista.con++)

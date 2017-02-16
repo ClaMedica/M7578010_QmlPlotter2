@@ -23,7 +23,8 @@ SimpleTCPClient::~SimpleTCPClient()
     delete m_channelTcpSocket;
 }
 
-void SimpleTCPClient::sendData(char* msg, quint32 len){
+void SimpleTCPClient::sendData(char* msg, quint32 len)
+{
     QByteArray block;
     QDataStream out(&block, QIODevice::WriteOnly);
 
@@ -36,12 +37,12 @@ void SimpleTCPClient::sendData(char* msg, quint32 len){
     // with byte order QDataStream::BigEndian neither). By the way all non-Qt clients must
     // be aware that data sent are in network byte order.
     //////////
-    out<<len;
-    for(quint32 i = 0;i<len;i++){
+    out << len;
+    for(quint32 i = 0; i < len;i++) {
         block.append(msg[i]);
     }
 
-    if(m_channelInUse){
+    if(m_channelInUse) {
         m_channelTcpSocket->write(block);
         m_channelTcpSocket->flush();
     }

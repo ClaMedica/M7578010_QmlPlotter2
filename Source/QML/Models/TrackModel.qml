@@ -11,7 +11,7 @@ ListModel {
     property real whoAmI:0//codice della traccia
     property var strList:["descr","family","name","category","pointer","color","whoAmI"]
 
-    function setProperty(role,value)
+    function setProperty(role, value)
     {
         //console.log("propChange",role,value)
         switch(role)
@@ -25,7 +25,5 @@ ListModel {
         case "whoAmI":whoAmI=value;break;
         default:console.log("TrackModel: Should not be Here!!!",role,value);break;
         }
-
     }
-
 }

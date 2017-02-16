@@ -8,7 +8,7 @@ Plot2DTCPClient::Plot2DTCPClient(QHostAddress __address, int __currentPort, int 
         __maxNumChan = 1;
     m_maxNumChan = __maxNumChan;
 
-    m_pChan = new SampledSignal*[m_maxNumChan];
+    m_pChan  = new SampledSignal * [m_maxNumChan];
     m_pCurrX = new long[m_maxNumChan];
     m_pPrevX = new long[m_maxNumChan];
     m_pTcpRx = new long[m_maxNumChan];
@@ -69,11 +69,11 @@ void Plot2DTCPClient:: onDataReady()
 
     in >> numBytes;
     //qDebug()<<"N° bytes: "<<numBytes;
-    currPos +=sizeof(qint32);
+    currPos += sizeof(qint32);
     //Chan number
     in >> numChan;
     //qDebug()<<"N° chan: "<<numChan;
-    currPos +=sizeof(qint32);
+    currPos += sizeof(qint32);
     if(numChan > m_maxNumChan)
     {
         //numChan = m_maxNumChan;
@@ -85,9 +85,9 @@ void Plot2DTCPClient:: onDataReady()
     for(int k = 0; k < numChan; k++)
     {
         in >> currChan;
-        currPos +=sizeof(qint32);
+        currPos += sizeof(qint32);
         in >> numChanData;
-        currPos +=sizeof(qint32);
+        currPos += sizeof(qint32);
         m_pDataChanSamplesNum[k] = numChanData;
 
         cntCycles = 0;
@@ -95,16 +95,16 @@ void Plot2DTCPClient:: onDataReady()
         {
             m_pTcpRx[currChan]++;
 
-
             if(m_pTransform->xScaling() == 0)
                 inc = 0;
             else
-                inc = m_pChan[currChan]->frq()/m_pTransform->xScaling();
+                inc = m_pChan[currChan]->frq() / m_pTransform->xScaling();
             //qDebug()<<inc<<m_pChan[currChan]->frq()<<m_pTransform->xScaling()<<m_pTransform->width()<<m_pTransform->xMax()<<m_pTransform->xMin();
             if(inc >= numChanData)
             {
                 inc = numChanData;// (float)numChanData/2.0;
-            }else if (inc > 1)
+            }
+            else if (inc > 1)
             {
                 int div = numChanData / inc + 1;
                 inc = (float)numChanData/ (float)div;
@@ -122,31 +122,33 @@ void Plot2DTCPClient:: onDataReady()
                 //currPos +=sizeof(qreal);
                 if(m_pTransform != NULL)
                 {
-                    m_pCurrX[currChan] = m_pChan[currChan]->time()*m_pTransform->xScaling();
+                    m_pCurrX[currChan] = m_pChan[currChan]->time() * m_pTransform->xScaling();
                     //qDebug()<<m_pCurrX[currChan]<<m_pPrevX[currChan];
                     if(m_pCurrX[currChan] != m_pPrevX[currChan])
                     {
                         m_pChan[currChan]->appendY(sample);
                         m_pPrevX[currChan] = m_pCurrX[currChan];
                         tinc = inc -1;
-                    }else
+                    }
+                    else
                     {
                        tinc = inc;
                     }
-                }else
+                }
+                else
                 {
                     m_pChan[currChan]->appendY(sample);
                     tinc = 0;
                 }
                 i += inc;
                 if(i < numChanData)
-                    currPos += inc*sizeof(qreal);
+                    currPos += inc * sizeof(qreal);
                 else
                 {
                     currPos = sizeof(qint32)*2;
                     for(int m = 0; m < k+1; m++)
                         currPos += (sizeof(qint32)*2 + m_pDataChanSamplesNum[m]*sizeof(qreal));
-                    tinc = numChanData+inc-i-1;
+                    tinc = numChanData+inc - i - 1;
                 }
                 //qDebug( "Plot2DTCPClient: chan %d, tcp Rx %d, numData %d", currChan,  m_pTcpRx[currChan], numChanData);
                 //qDebug()<<tinc<<inc<<i;
@@ -158,7 +160,6 @@ void Plot2DTCPClient:: onDataReady()
                         break;
                     }
             }
-
             //qDebug( "Plot2DTCPClient: cycles per chan %d" ,cntCycles);
         }
         else

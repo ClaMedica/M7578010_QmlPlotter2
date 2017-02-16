@@ -28,12 +28,11 @@ SOURCES += \
     ../Source/Plot/PlotGeometries.cpp \
     ../Source/Plot/PlotTransforms.cpp \
     ../Source/Plot/Tools/dcursor.cpp \
+    ../Source/Plot/Tools/polygonitem.cpp \
     ../Source/Libcpp/configmanager.cpp \
     ../../MGlobal/msignal.cpp \
     ../../MGlobal/ancestry.cpp \
-    ../../MGlobal/global.cpp \
-    ../Source/Plot/Tools/polygonitem.cpp
-
+    ../../MGlobal/global.cpp
 
 HEADERS += \
     qmlplotter_plugin.h \
@@ -47,12 +46,11 @@ HEADERS += \
     ../Source/Plot/PlotGeometries.h \
     ../Source/Plot/PlotTransforms.h \
     ../Source/Plot/Tools/dcursor.h \
+    ../Source/Plot/Tools/polygonitem.h \
     ../Source/Libcpp/configmanager.h \
     ../../MGlobal/msignal.h \
     ../../MGlobal/ancestry.h \
-    ../../MGlobal/global.h \
-    ../Source/Plot/Tools/polygonitem.h
-
+    ../../MGlobal/global.h
 
 OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/DHAxes.qml \
@@ -78,13 +76,13 @@ OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/MLegend.qml \
     ../Source/QML/Tools/MMarkerStack.qml
 
-LINUXDESKTOP{
+LINUXDESKTOP {
 #percorso macchina virtuale relab
 #rootPath = /home/user/prj/medica/Software
 #percorso con cartella condivisa IMX6
 #rootPath = /mnt/hgfs/Piattaforma70
 #path giorgio
-rootPath = /home/gio/qt/Piattaforma70
+rootPath = /sviluppo/qt/Piattaforma70
 
     #creo la cartella da copiare in giro
     plugin.path = $${rootPath}\Build-Linux\CommonPlugin\MPlotModule
@@ -96,11 +94,11 @@ rootPath = /home/gio/qt/Piattaforma70
     INSTALLS += plugin
 }
 
-PICOFLOW{
+PICOFLOW {
 #percorso macchina virtuale relab
 #rootPath = /home/user/prj/medica/Software
 #percorso con cartella condivisa IMX6
-rootPath = /mnt/hgfs/Piattaforma70
+rootPath = /sviluppo/qt/Piattaforma70
 
     #creo la cartella da copiare in giro
     plugin.path = $${rootPath}\Build-IMX6\CommonPlugin\MPlotModule
@@ -118,19 +116,20 @@ rootPath = /mnt/hgfs/Piattaforma70
 #    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
 #    INSTALLS += pluginA
 }
-android{
-!equals(_PRO_FILE_PWD_, $$OUT_PWD) {
-#creo la cartella da copiare in giro
-    plugin.path   = $${rootPath}\Build\Emulator\MPlotModule
-    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
-    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
-    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
-    plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
-    INSTALLS += plugin
-}
+
+android {
+    !equals(_PRO_FILE_PWD_, $$OUT_PWD) {
+    #creo la cartella da copiare in giro
+        plugin.path   = $${rootPath}\Build\Emulator\MPlotModule
+        plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
+        plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
+        plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
+        plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
+        INSTALLS += plugin
+    }
 }
 
-win32{
+win32 {
 #percorso tecnoideal
 rootPath = D:\Software\Piattaforma70
 #percorso acer luca

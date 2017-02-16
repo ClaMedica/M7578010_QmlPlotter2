@@ -9,7 +9,9 @@ Plot2DBaseTransformNode::Plot2DBaseTransformNode():
     m_xMin(0),
     m_yMax(100),
     m_yMin(0)
-{}
+{
+}
+
 bool Plot2DBaseTransformNode::setSize( qreal __width, qreal __height )
 {
     if (__width == m_width && __height == m_height)
@@ -63,15 +65,15 @@ void Plot2DBaseTransformNode::updateTransform()
 {
     QMatrix4x4 matrix;
 
-    m_xScaling = m_width  /(m_xMax - m_xMin);
-    m_yScaling = m_height /(m_yMax - m_yMin);
+    m_xScaling = m_width  / (m_xMax - m_xMin);
+    m_yScaling = m_height / (m_yMax - m_yMin);
 
-    m_xOffset = -1.f*m_xMin * m_xScaling;
+    m_xOffset = -1.f  * m_xMin * m_xScaling;
     m_yOffset = m_yMax * m_yScaling;
     matrix.translate(m_xOffset,
                      m_yOffset);
     matrix.scale(m_xScaling,
-                 -1.f*m_yScaling); // flip y axis!
+                 -1.f * m_yScaling); // flip y axis!
     setMatrix(matrix);
 }
 
@@ -84,7 +86,7 @@ XYPlotter::XYPlotter(uint __maxTracks):
     if (__maxTracks <= 0)
         __maxTracks = 1;
     m_maxTraks = __maxTracks;
-    m_pGeomNode = new PlotNode2D*[m_maxTraks];
+    m_pGeomNode = new PlotNode2D * [m_maxTraks];
     for(uint i = 0; i < m_maxTraks; i++)
     {
         m_pGeomNode[i] = new PlotNode2D;
@@ -306,10 +308,10 @@ bool XYGridPlotter::setGridNumYlinesSub(int __num)
 
 void XYGridPlotter::updateData()
 {
-    double pDataXx[MAX_GRID_LINES*2];
-    double pDataXy[MAX_GRID_LINES*2];
-    double pDataYx[MAX_GRID_LINES*2];
-    double pDataYy[MAX_GRID_LINES*2];
+    double pDataXx[MAX_GRID_LINES * 2];
+    double pDataXy[MAX_GRID_LINES * 2];
+    double pDataYx[MAX_GRID_LINES * 2];
+    double pDataYy[MAX_GRID_LINES * 2];
     double dist;
     double val;
     double distSub;
@@ -322,9 +324,9 @@ void XYGridPlotter::updateData()
     {
         dist = (m_xMax - m_xMin) / (m_numXlines-1);
         k = 0;
-        for (int i = 0; i< m_numXlines; i++)
+        for (int i = 0; i < m_numXlines; i++)
         {
-            val = dist*i + m_xMin;
+            val = dist * i + m_xMin;
             pDataXx[k] = val;
             pDataXy[k] = m_yMin;
             k++;
@@ -333,19 +335,19 @@ void XYGridPlotter::updateData()
             k++;
         }
         //-- Adjust fist and last lines --
-        pix = m_pGeomNodeX->lineWidth()-1.f == 0.f ? 1.f : m_pGeomNodeX->lineWidth()/2;
-        pDataXx[0] += (pix)/m_xScaling; //add pixels
-        pDataXx[1] += (pix)/m_xScaling; //add pixels
-        pDataXx[m_numXlines*2-1] -= (m_pGeomNodeX->lineWidth()/2.f)/m_xScaling; //add pixels
-        pDataXx[m_numXlines*2-2] -= (m_pGeomNodeX->lineWidth()/2.f)/m_xScaling; //add pixels
+        pix = (m_pGeomNodeX->lineWidth() - 1.f == 0.f) ? 1.f : m_pGeomNodeX->lineWidth() / 2;
+        pDataXx[0] += (pix) / m_xScaling; //add pixels
+        pDataXx[1] += (pix) / m_xScaling; //add pixels
+        pDataXx[m_numXlines*2-1] -= (m_pGeomNodeX->lineWidth()/2.f) / m_xScaling; //add pixels
+        pDataXx[m_numXlines*2-2] -= (m_pGeomNodeX->lineWidth()/2.f) / m_xScaling; //add pixels
         m_pGeomNodeX->setData(pDataXx, pDataXy, m_numXlines*2);
     }
 
     if((m_numYlines-1) > 0)
     {
-        dist = (m_yMax - m_yMin) / (m_numYlines-1);
+        dist = (m_yMax - m_yMin) / (m_numYlines - 1);
         k = 0;
-        for (int i = 0; i< m_numYlines; i++)
+        for (int i = 0; i < m_numYlines; i++)
         {
             val = dist*i + m_yMin;
             pDataYx[k] = m_xMin;
@@ -356,27 +358,26 @@ void XYGridPlotter::updateData()
             k++;
         }
         //-- Adjust fist and last lines --
-        pix = m_pGeomNodeY->lineWidth()-1.f == 0.f ? 1.f : m_pGeomNodeY->lineWidth()/2;
+        pix = (m_pGeomNodeY->lineWidth() - 1.f == 0.f) ? 1.f : m_pGeomNodeY->lineWidth() / 2;
         pDataYy[0] += (pix)/m_yScaling; //add a pixel
         pDataYy[1] += (pix)/m_yScaling; //add a pixel
-        pDataYy[m_numYlines*2-1] -= (m_pGeomNodeY->lineWidth()/2.f)/m_yScaling; //add pixels
-        pDataYy[m_numYlines*2-2] -= (m_pGeomNodeY->lineWidth()/2.f)/m_yScaling; //add pixels
-        m_pGeomNodeY->setData(pDataYx, pDataYy, m_numYlines*2);
+        pDataYy[m_numYlines*2-1] -= (m_pGeomNodeY->lineWidth()/2.f) / m_yScaling; //add pixels
+        pDataYy[m_numYlines*2-2] -= (m_pGeomNodeY->lineWidth()/2.f) / m_yScaling; //add pixels
+        m_pGeomNodeY->setData(pDataYx, pDataYy, m_numYlines * 2);
     }
 
     //------------------ SUB GRID -------------------------------------------------------
     if((m_numXlines-1) > 0 && m_numXlinesSub > 0)
     {
-        dist = (m_xMax - m_xMin) / (m_numXlines-1);
+        dist = (m_xMax - m_xMin) / (m_numXlines - 1);
         k = 0;
-        distSub = dist / (m_numXlinesSub +1);
-        for (int i = 0; i< m_numXlines-1; i++)
+        distSub = dist / (m_numXlinesSub + 1);
+        for (int i = 0; i < m_numXlines - 1; i++)
         {
-
-            val = dist*i + m_xMin;
+            val = dist * i + m_xMin;
             for(int j = 0; j < m_numXlinesSub; j++)
             {
-                valSub = val + distSub*(j+1);
+                valSub = val + distSub * (j + 1);
                 pDataXx[k] = valSub;
                 pDataXy[k] = m_yMin;
                 k++;
@@ -385,18 +386,18 @@ void XYGridPlotter::updateData()
                 k++;
             }
         }
-        m_pGeomNodeXSub->setData(pDataXx, pDataXy, m_numXlinesSub*(m_numXlines-1)*2);
+        m_pGeomNodeXSub->setData(pDataXx, pDataXy, m_numXlinesSub*(m_numXlines-1) * 2);
     }
 
     if((m_numYlines-1) > 0 && m_numYlinesSub > 0)
     {
-        dist = (m_yMax - m_yMin) / (m_numYlines-1);
+        dist = (m_yMax - m_yMin) / (m_numYlines - 1);
         k = 0;
         distSub = dist / (m_numYlinesSub +1);
         for (int i = 0; i< m_numYlines-1; i++)
         {
 
-            val = dist*i + m_yMin;
+            val = dist * i + m_yMin;
             for(int j = 0; j < m_numYlinesSub; j++)
             {
                 valSub = val + distSub*(j+1);

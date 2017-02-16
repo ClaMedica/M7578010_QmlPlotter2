@@ -49,7 +49,5 @@ ListModel {
         case "countVisible":countVisible=value;break;
         default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
         }
-
     }
-
 }
