@@ -52,7 +52,7 @@ QString AxisSettings::printLabel(qreal __val, axis_format_t __format,
             if((__val - (qreal)((int)__val)) == 0.0)
                 label = QString().sprintf("%.0f", __val);
             else
-                label = QString().sprintf("%.2f", __val);
+                label = QString().sprintf("%.1f", __val);
             break;
          case  EFORMAT_TIME:
                 label = QTime(0,0,0).addMSecs(__val*1000).toString(__timeDateFormat);
@@ -64,7 +64,7 @@ QString AxisSettings::printLabel(qreal __val, axis_format_t __format,
             if((__val - (qreal)((int)__val)) == 0.0)
                 label = QString().sprintf("%.0f", __val);
             else
-                label = QString().sprintf("%.2f", __val);
+                label = QString().sprintf("%.1f", __val);
             break;
     }
     return label;
