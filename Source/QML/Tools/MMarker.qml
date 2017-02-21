@@ -179,7 +179,7 @@ Rectangle{
     MouseArea{
         id:mouseCursor
         anchors.fill:icon
-        enabled: !modM.lock
+        enabled: PicoFlow?false:!modM.lock
         drag.target: rootMarker
         drag.axis: "XAxis"
         drag.filterChildren: true

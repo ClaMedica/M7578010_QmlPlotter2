@@ -169,7 +169,7 @@ Rectangle{
         hoverEnabled: true
         onEntered:{sizeRecH.rotation=90;sizeRecH.opacity=1}
         onExited:{sizeRecH.opacity=0}
-        enabled: isTouch? false:modF.resizeable
+        enabled: PicoFlow? false:modF.resizeable
     }
     MouseArea{
         id:rightMove
@@ -186,7 +186,7 @@ Rectangle{
         onExited:{sizeRecH.opacity=0}
         onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
-        enabled: isTouch? false:modF.resizeable
+        enabled: PicoFlow? false:modF.resizeable
     }
 
 //    MouseArea{
