@@ -126,7 +126,7 @@ Rectangle{
         onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
         onDoubleClicked: {
-            if (mouse.button === Qt.LeftButton)
+            if (!isTouch && mouse.button === Qt.LeftButton)
                 zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]
         }
     }
@@ -158,35 +158,35 @@ Rectangle{
         id:leftMove
         property string stato:"idle"
         property real pos:0
-        width: 5
+        width: 10
         anchors.left:parent.left
         anchors.top:parent.top
         anchors.bottom: parent.bottom
         cursorShape: Qt.SizeHorCursor
         onPressed: {stato="changing";pos=mouseX;timRes.start()}
-        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onReleased: {stato="idle";timRes.stop();rootFrame.modifyMe()}
         onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
         onEntered:{sizeRecH.rotation=90;sizeRecH.opacity=1}
         onExited:{sizeRecH.opacity=0}
-        enabled: modF.resizeable
+        enabled: isTouch? false:modF.resizeable
     }
     MouseArea{
         id:rightMove
         property string stato:"idle"
         property real pos:0
-        width: 5
+        width: 10
         anchors.right:parent.right
         anchors.top:parent.top
         anchors.bottom: parent.bottom
         cursorShape: Qt.SizeHorCursor
         onPressed: {stato="changing";pos=mouseX;timRes.start()}
-        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onReleased: {stato="idle";timRes.stop();rootFrame.modifyMe()}
         onEntered:{sizeRecH.rotation=270;sizeRecH.opacity=1}
         onExited:{sizeRecH.opacity=0}
         onPositionChanged: {if(stato==="changing")timRes.start()}
         hoverEnabled: true
-        enabled: modF.resizeable
+        enabled: isTouch? false:modF.resizeable
     }
 
 //    MouseArea{

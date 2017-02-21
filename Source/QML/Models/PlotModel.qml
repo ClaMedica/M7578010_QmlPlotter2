@@ -35,14 +35,14 @@ ListModel {
     //X Proprietà del testo Major
     property string xALMajFontFamily: "ubuntu"
     property string xALMajFontColor: "black"
-    property real xALMajFontSize: 12
+    property real xALMajFontSize: 8
     property real xALMajTextDist: 5
     property bool xALMajTextVisible: true
     property real xALMajOpacity: 1.0
     //X Proprietà del testo Minor
     property string xALMinFontFamily: "ubuntu"
     property color xALMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
-    property real xALMinFontSize: 10
+    property real xALMinFontSize: 6
     property real xALMinTextDist: 2
     property bool xALMinTextVisible: false
     property real xALMinOpacity: 1.0
@@ -56,7 +56,7 @@ ListModel {
     property real xAOpacityUOM: 1.0
     property real xAUOMRotation: 0
     // Y Axis General properties
-    property real yALFormat: AxisSettings.EFORMAT_FLOAT
+    property real yALFormat: AxisSettings.EFORMAT_INT
     property real yALDecimalsMaj: 1
     property real yALDecimalsMin: 2
     property string yALDateTimeformatMaj: ""

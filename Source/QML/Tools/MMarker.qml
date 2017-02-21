@@ -160,9 +160,9 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: "Courier 10 Pitch"
+        font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
         font.bold: true
-        anchors.bottom:linea.top
+        anchors.bottom: linea.top
         anchors.horizontalCenter: icon.horizontalCenter
         text:modM.code
         opacity:1
@@ -203,13 +203,6 @@ Rectangle{
     }
 
 
-
-
-//    function timeW(str)
-//    {
-//        return str.length*15
-//    }
-
     Rectangle{
         id:popRect
         anchors.top:linea.top
@@ -229,7 +222,7 @@ Rectangle{
         Text{
             id:popText
             color:"black"
-            font.family: "Courier 10 Pitch"
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
             font.bold: true
             font.pixelSize: 20
             anchors.centerIn: parent

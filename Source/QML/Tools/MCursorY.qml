@@ -123,7 +123,7 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: "Courier 10 Pitch"
+        font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
         font.bold: true
         anchors.left:arrow.right
         anchors.verticalCenter:root_cursor.verticalCenter
