@@ -705,13 +705,13 @@ void Plot2DStationary::drawTrack(QVariantList __track, int __index)
 
 void Plot2DStationary::clearGraph()
 {
-    //qDebug()<<m_maxTracks;
     for(uint i = 0; i < m_maxTracks; i++)
     {
         m_pxData[i] = NULL;
         m_pyData[i] = NULL;
         m_pDataLenght[i] = 0;
     }
+
     m_numOfTracks = 0;
     update();
 }
@@ -827,9 +827,9 @@ void PlotGrid2D::setYmax(double __max)
 
 void PlotGrid2D::setYmin(double __min)
 {
-    if(__min == m_xMin)
+    if(__min == m_yMin)
         return;
-    m_xMin = __min;
+    m_yMin = __min;
     emit limitsChanged();
     update();
 }

@@ -10,6 +10,7 @@ ListModel {
     property real val:0
     property int nas:10
     property var valuesY:[]
+    property int graph: 0
     property real whoAmI:0 //codice identificativo del singolo marker
     property string code:"code" //codice del tipo di marker
     property int channel:0
@@ -20,7 +21,7 @@ ListModel {
     property int visible:1
     property int count:0
     property int countVisible:0
-    property var strList:["descr","img","family","name","color","type","category","val","nas","valuesY","code",
+    property var strList:["descr","img","family","name","color","type","category","val","nas","valuesY","graph","code",
                             "whoAmI","channel","lock","defCode","key","visible","count","countVisible"]
 
     function setProperty(role,value)
@@ -38,6 +39,7 @@ ListModel {
         case "val":val=value;break;
         case "nas":nas=value;break;
         case "valuesY":valuesY=value;break;
+        case "graph":graph=value;break;
         case "code":code=value;break;
         case "whoAmI":whoAmI=value;break;
         case "channel":channel=value;break;
