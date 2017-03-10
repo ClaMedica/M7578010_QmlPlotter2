@@ -37,7 +37,7 @@ Plot2DTCPClient::~Plot2DTCPClient()
 
 void Plot2DTCPClient::requestData()
 {
-    int chan = 0xFFFFFFFF;
+    int chan = -1;  // 0xFFFFFFFF;
     this->sendData(((char*)(&chan)), (quint32)sizeof(int));
 }
 
