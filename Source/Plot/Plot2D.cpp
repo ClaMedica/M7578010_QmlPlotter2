@@ -571,6 +571,7 @@ void Plot2DRealTime::pullData()
         {
             pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
             m_lastSample<<m_pxData[i][m_pDataLenght[i]-1]<<m_pyData[i][m_pDataLenght[i]-1];
+//            qDebug("ci passa");
             emit lastSampleChanged();
         }
         else
