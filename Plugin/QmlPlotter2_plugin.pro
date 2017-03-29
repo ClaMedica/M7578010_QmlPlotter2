@@ -1,5 +1,8 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
+
+QMAKE_CXXFLAGS += -Wno-psabi
+
 QT += qml quick widgets
 CONFIG += qt plugin
 DEFINES += QT_MESSAGELOGCONTEXT
