@@ -26,8 +26,8 @@ public:
 
     void setXpoints(QVariantList __points);
     void setYpoints(QVariantList __points);
-    QVariantList getXpoints() {}
-    QVariantList getYpoints() {}
+    QVariantList getXpoints() {QVariantList tmp; return tmp;}
+    QVariantList getYpoints() {QVariantList tmp; return tmp;}
 
 signals:
     void numPuntiChanged();
