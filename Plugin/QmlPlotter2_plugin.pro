@@ -1,7 +1,6 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-QMAKE_CXXFLAGS += -Wno-psabi
 
 QT += qml quick widgets
 CONFIG += qt plugin
@@ -98,6 +97,8 @@ rootPath = /sviluppo/qt/Piattaforma70
 }
 
 PICOFLOW {
+QMAKE_CXXFLAGS += -Wno-psabi
+
 #percorso macchina virtuale relab
 #rootPath = /home/user/prj/medica/Software
 #percorso con cartella condivisa IMX6
@@ -134,11 +135,11 @@ android {
 
 win32 {
 #percorso tecnoideal
-rootPath = D:\Software\Piattaforma70
+#rootPath = D:\Software\Piattaforma70
 #percorso acer luca
 #rootPath = C:\Users\Mez\Lavoro\Software
 #percorso Claudia
-#rootPath = E:\Piattaforma_70
+rootPath = E:\Piattaforma70
 
     #creo la cartella da copiare in giro
     plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
