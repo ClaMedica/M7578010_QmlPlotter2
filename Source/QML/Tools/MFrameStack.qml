@@ -9,12 +9,13 @@ Rectangle {
     property real yMax:1
     property var newFrame:[]
     property int frameCount
-
     property var zoomThis
+    property bool completed
+
     id:rootFrameStack
     color:"transparent"
     clip:true
-    property bool completed
+
     Component.onCompleted:complete.start(10)
     Timer{id:complete;onTriggered: {completed=true;popola()}}
 

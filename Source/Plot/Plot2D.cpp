@@ -358,10 +358,6 @@ void Plot2DAbstarct::calculateMaxMin(double __xOriZ, double __yOriZ, double __wR
         m_yMin = yMin;
         emit limitsChanged();
     }
-
-    //        qDebug() <<"span -> "<<xSpan<<ySpan;
-    //        qDebug() <<"nuovi valori ->"<<xMax<<xMin<<yMax<<yMin;
-
 }
 
 //-------------------------------------------------------------------------------------------------------------------
@@ -686,8 +682,8 @@ void Plot2DStationary::drawTrack(QVariantList __track, int __index)
             setXAbsoluteMax(__t->getDuration());
         if(__t->minimum() < m_yAbsoluteMin)
             setYAbsoluteMin(__t->minimum());
-        if(__t->maximum() > m_yAbsoluteMax)
-            setYAbsoluteMax(__t->maximum());
+        if(__t->getSupLim() > m_yAbsoluteMax)
+            setYAbsoluteMax(__t->getSupLim());
 
         //qDebug()<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
 

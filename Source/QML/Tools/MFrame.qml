@@ -109,16 +109,18 @@ Rectangle{
         //onPressed: {stato="changing";posX=mouseX;posY=mouseY;timRes.start()}
         //onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
         acceptedButtons: Qt.LeftButton | Qt.RightButton
+
+        enabled: PicoFlow?false:true
         onPressed: {
-             if (mouse.button === Qt.RightButton)
-             {
-                 clicright.y = mouseY
-                 clicright.x = mouseX
-                 clicright.visible = true
-             }
-             else
-                 if (clicright.visible)
-                     clicright.visible = false
+            if (mouse.button === Qt.RightButton)
+            {
+                clicright.y = mouseY
+                clicright.x = mouseX
+                clicright.visible = true
+            }
+            else
+                if (clicright.visible)
+                    clicright.visible = false
         }
 
         onEntered: sfondo.opacity=true
@@ -189,42 +191,43 @@ Rectangle{
         enabled: PicoFlow? false:modF.resizeable
     }
 
-//    MouseArea{
-//        id:topMove
-//        property string stato:"idle"
-//        property real pos:0
-//        height:5
-//        anchors.left:parent.left
-//        anchors.top:parent.top
-//        anchors.right: parent.right
-//        //cursorShape: Qt.SizeVerCursor
-//        //onPressed: {stato="changing";pos=mouseY;timRes.start()}
-//        //onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-//        onPositionChanged: {if(stato==="changing")timRes.start()}
-//        hoverEnabled: true
-//        onEntered:{sizeRecV.rotation=180;sizeRecV.opacity=1}
-//        onExited:{sizeRecV.opacity=0}
-//        enabled: modF.resizeable
-//    }
-//    MouseArea{
-//        id:bottomMove
-//        property string stato:"idle"
-//        property real pos:0
-//        height: 5
-//        anchors.right:parent.right
-//        anchors.left:parent.left
-//        anchors.bottom: parent.bottom
-//        //cursorShape: Qt.SizeVerCursor
-//        //onPressed: {stato="changing";pos=mouseY;timRes.start()}
-//        //onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-//        onEntered:{sizeRecV.rotation=0;sizeRecV.opacity=1}
-//        onExited:{sizeRecV.opacity=0}
-//        onPositionChanged: {if(stato==="changing")timRes.start()}
-//        hoverEnabled: true
-//        enabled: modF.resizeable
-//    }
+    MouseArea{
+        id:topMove
+        property string stato:"idle"
+        property real pos:0
+        height:5
+        anchors.left:parent.left
+        anchors.top:parent.top
+        anchors.right: parent.right
+        //cursorShape: Qt.SizeVerCursor
+        onPressed: {stato="changing";pos=mouseY;timRes.start()}
+        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onPositionChanged: {if(stato==="changing")timRes.start()}
+        hoverEnabled: true
+        onEntered:{sizeRecV.rotation=180;sizeRecV.opacity=1}
+        onExited:{sizeRecV.opacity=0}
+        enabled: PicoFlow? false:modF.resizeable
+    }
+    MouseArea{
+        id:bottomMove
+        property string stato:"idle"
+        property real pos:0
+        height: 5
+        anchors.right:parent.right
+        anchors.left:parent.left
+        anchors.bottom: parent.bottom
+        //cursorShape: Qt.SizeVerCursor
+        //onPressed: {stato="changing";pos=mouseY;timRes.start()}
+        //onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
+        onEntered:{sizeRecV.rotation=0;sizeRecV.opacity=1}
+        onExited:{sizeRecV.opacity=0}
+        onPositionChanged: {if(stato==="changing")timRes.start()}
+        hoverEnabled: true
+        enabled: PicoFlow? false:modF.resizeable
+    }
 
-    Timer{id:timRes
+    Timer{
+        id:timRes
         interval:50
         onTriggered: {
 
@@ -235,19 +238,19 @@ Rectangle{
             var perc2
             var step2
 
-//            if(allMove.stato==="changing")
-//            {
-//                dist=allMove.mouseX-allMove.posX
-//                dist2=allMove.mouseY-allMove.posY
-//                perc=dist/rec.width
-//                perc2=dist2/rec.height
-//                step=(vMaxX-vMinX)*perc
-//                step2=(vMaxY-vMinY)*perc2
-//                modF.xMin+=step
-//                modF.xMax+=step
-//                modF.yMin-=step2
-//                modF.yMax-=step2
-//            }
+            if(allMove.stato==="changing")
+            {
+                dist=allMove.mouseX-allMove.posX
+                dist2=allMove.mouseY-allMove.posY
+                perc=dist/rec.width
+                perc2=dist2/rec.height
+                step=(vMaxX-vMinX)*perc
+                step2=(vMaxY-vMinY)*perc2
+                modF.xMin+=step
+                modF.xMax+=step
+                modF.yMin-=step2
+                modF.yMax-=step2
+            }
 
             if(leftMove.stato==="changing")
             {
@@ -265,23 +268,23 @@ Rectangle{
                 modF.xMax+=step
             }
 
-//            if(topMove.stato==="changing")
-//            {
-//                dist=topMove.mouseY-topMove.pos
-//                perc=dist/rec.height
-//                step=(vMaxY-vMinY)*perc
-//                modF.yMax-=step
-//            }
+            if(topMove.stato==="changing")
+            {
+                dist=topMove.mouseY-topMove.pos
+                perc=dist/rec.height
+                step=(vMaxY-vMinY)*perc
+                modF.yMax-=step
+            }
 
-//            if(bottomMove.stato==="changing")
-//            {
-//                dist=bottomMove.mouseY-bottomMove.pos
-//                perc=dist/rec.height
-//                step=(vMaxY-vMinY)*perc
-//                modF.yMin-=step
-//            }
+            if(bottomMove.stato==="changing")
+            {
+                dist=bottomMove.mouseY-bottomMove.pos
+                perc=dist/rec.height
+                step=(vMaxY-vMinY)*perc
+                modF.yMin-=step
+            }
 
-        }
+       }
 
     }
 
