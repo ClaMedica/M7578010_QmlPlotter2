@@ -114,11 +114,8 @@ Rectangle {
         //y posizione verticale centro dello zoom in pixel
         //magn ingrandimento ]-1,1[ compreso con estremi esclusi
 
-
-
         var incX=(xMax-xMin)*Math.abs(magnX) //incremento unilaterale in a.u.
         var incY=(yMax-yMin)*Math.abs(magnY) //incremento unilaterale in a.u.
-
 
         var percX=x/rootZoom.width //posizione del centro in %
         var percY=y/rootZoom.height//posizione del centro in %
@@ -171,6 +168,10 @@ Rectangle {
     {
         preview.xMin=xMin + inc
         preview.xMax=xMax - inc
+
+        preview.yMax=yMax - inc
+        //preview.yMin=yMin + inc
+
         checkLimits()
     }
     function zoomMovingBar(perc)

@@ -13,7 +13,7 @@ ListModel {
     property real yAbsoluteMin: -1
 
     property color gridLineColor: "grey"
-    property real gridLineWidth: 3
+    property real gridLineWidth: 1
     property color subGridLineColor: "grey"
     property real subGridLineWidth: 1
     property real xGridLines: 5
