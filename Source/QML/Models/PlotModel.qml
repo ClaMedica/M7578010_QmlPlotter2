@@ -86,6 +86,9 @@ ListModel {
     property real yAOpacityUOM: 1.0
     property real yAUOMRotation: -90
 
+    property string range: ""
+    property real rangeValue: 0
+
     property bool drawed:false
 
     //Tracks
@@ -187,6 +190,8 @@ ListModel {
         "yATextUOMDist",
         "yAOpacityUOM",
         "yAUOMRotation",
+        "Range",
+        "rangeValue",
         "tColors",
         "topMargin",
         "bottomMargin",
@@ -281,6 +286,9 @@ ListModel {
         case "yATextUOMDist":yATextUOMDist=value;break;
         case "yAOpacityUOM":yAOpacityUOM=value;break;
         case "yAUOMRotation":yAUOMRotation=value;break;
+
+        case "Range": range = value; console.log("RANGEVALUE:",value); break;
+        case "rangeValue": rangeValue = value; break;
 
         case "tColors":tColors=value;break;
         case "topMargin":topMargin=value;break;

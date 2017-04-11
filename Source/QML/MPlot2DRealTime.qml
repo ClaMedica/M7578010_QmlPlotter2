@@ -308,8 +308,17 @@ Rectangle {
             {
                 if(modP.yAutoScale)
                 {
-                    if(lastSample[1] > modP.yAbsoluteMax)
-                        modP.yAbsoluteMax = lastSample[1]
+                    while (lastSample[1] > modP.yAbsoluteMax)
+                    {
+                        var valRange = mod.range.split("#")
+                        var numero = valRange[2]*1
+                        var newLimit = mod.yAbsoluteMax + numero
+                        var max = valRange[0]*1
+                        if (newLimit <= max)
+                            modP.yAbsoluteMax = newLimit
+                        else
+                            break;
+                    }
 
                     if(lastSample[1] < modP.yAbsoluteMin)
                         modP.yAbsoluteMin = lastSample[1]
