@@ -54,7 +54,7 @@ Rectangle {
         max:axis.max
         min:axis.min
         gridNumLines: axis.major
-        subGridNumLines: axis.minor
+        subGridNumLines: PicoFlow?0:axis.minor
         axisFormat: axis.format
         numberDecimalMaj: axis.decimalsMaj
         numberDecimalMin: axis.decimalsMin

@@ -287,7 +287,7 @@ ListModel {
         case "yAOpacityUOM":yAOpacityUOM=value;break;
         case "yAUOMRotation":yAUOMRotation=value;break;
 
-        case "Range": range = value; console.log("RANGEVALUE:",value); break;
+        case "Range": range = value; break;
         case "rangeValue": rangeValue = value; break;
 
         case "tColors":tColors=value;break;
