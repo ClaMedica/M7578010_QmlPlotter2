@@ -39,10 +39,10 @@ Rectangle {
         {
             for(var i = 0; i < modello.length; i += 2)
                 modP.setProperty(modello[i], modello[i+1])
-            //console.log("modello - ",modello)
+
         }
         if(restart)
-        plotter.start()
+            plotter.start()
     }
 
     id: rootPlotReal

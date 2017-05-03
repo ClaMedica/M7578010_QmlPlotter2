@@ -21,7 +21,7 @@ void ConfigManager::setFileName(QString __name)
 
 void ConfigManager::setPlotSetting(QVariantList __plotSetting)
 {
-    if(__plotSetting != m_plotSetting && !__plotSetting.isEmpty())
+    if(/*__plotSetting != m_plotSetting && */!__plotSetting.isEmpty())
     {
         m_plotSetting = __plotSetting;
         emit plotSettingChanged();
