@@ -783,7 +783,9 @@ PlotGrid2D::PlotGrid2D( QQuickItem * __pParent) :
     m_lineColor(Qt::white),
     m_lineWidth(1.f),
     m_stippleFactor(4),
-    m_stippleEn(false)
+    m_stippleEn(false),
+    m_stippleFactorSub(4),
+    m_stippleEnSub(false)
 {
     setFlag( QQuickItem::ItemHasContents, true );
     m_dirty_top_node = true;
@@ -924,6 +926,7 @@ void PlotGrid2D::setStippleEnSub(bool __en)
 {
     if(__en == m_stippleEnSub)
         return;
+
     m_stippleEnSub = __en;
     emit appearanceSubChanged();
     update();

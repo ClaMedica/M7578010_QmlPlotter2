@@ -1,6 +1,7 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
+VERSION = 1.0.0
 
 QT += qml quick widgets
 CONFIG += qt plugin
