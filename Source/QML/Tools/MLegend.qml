@@ -6,6 +6,7 @@ Rectangle{
     property var valori:[0,0,0,0]
     property var model
     property var colors
+    property bool valVisible:true
     Repeater{
         model:legend.model
         delegate:
@@ -46,6 +47,7 @@ Rectangle{
                 color:"black"
                 font.pixelSize: 14
                 font.bold: true
+                visible: valVisible
             }
         }
 

@@ -91,8 +91,9 @@ Rectangle{
         }
     }
 
-    function showPopUp(){popTim.interval=1000;popTim.start();}
-    function hidePopUp(){popTim.interval=200;popTim.start();}
+    //function showPopUp(){popTim.interval=200;popTim.start();}
+    //function hidePopUp(){popTim.interval=800;popTim.start();}
+
     function timeToText()
     {
         var tempo=rootCursor.value.toFixed(2)
@@ -127,13 +128,13 @@ Rectangle{
         clip:true
     }
 
-    MouseArea{
-        id:popMouse
-        anchors.fill:arrow
-        onEntered: showPopUp()
-        onExited: hidePopUp()
-        hoverEnabled: true
-    }
+//    MouseArea{
+//        id:popMouse
+//        anchors.fill:arrow
+//        onEntered: showPopUp()
+//        onExited: hidePopUp()
+//        hoverEnabled: true
+//    }
 
     MouseArea{
         id:mouseCursor
@@ -185,32 +186,32 @@ Rectangle{
             anchors.centerIn: parent
             height:contentHeight*(Math.round(text.length/10))
             width:timeW(timeToText())
-            text:timeToText()+"\n"+modM.popUp
+            text:timeToText()//+"\n"+modM.popUp
             wrapMode: Text.WrapAnywhere
             horizontalAlignment : Text.AlignHCenter
         }
     }
 
-    Timer{
-        id:popTim
-        interval: 1000
-        onTriggered:
-        {
-            if(enablePopUp && moving==false)
-            {
-                if(interval==200)
-                {
-                    popText.text=""
-                    popRect.opacity=0;
-                }
-                else
-                {
-                    popText.text=timeToText()+"\n"+modM.popUp
-                    popRect.opacity=1;
-                }
-            }
-        }
-    }
+//    Timer{
+//        id:popTim
+//        interval: 100
+//        onTriggered:
+//        {
+//            if(enablePopUp && moving==false)
+//            {
+//                if(interval==800)
+//                {
+//                    popText.text=""
+//                    popRect.opacity=0;
+//                }
+//                else
+//                {
+//                    popText.text=timeToText()//+"\n"+modM.popUp
+//                    popRect.opacity=1;
+//                }
+//            }
+//        }
+//    }
 
     Text{
         id:label

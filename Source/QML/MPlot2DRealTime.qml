@@ -43,6 +43,8 @@ Rectangle {
         }
         if(restart)
             plotter.start()
+
+        legend.model = modP.tName
     }
 
     id: rootPlotReal
@@ -58,6 +60,12 @@ Rectangle {
         anchors.top: rootPlotReal.top
         anchors.bottom: rootPlotReal.bottom
         anchors.right: rootPlotReal.right
+
+        MLegend {
+            id:legend
+            anchors.fill: parent
+            valVisible: false
+        }
     }
 
     Rectangle {
