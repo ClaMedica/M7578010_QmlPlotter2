@@ -94,13 +94,13 @@ Rectangle {
         anchors.left: rootPlotReal.left
         anchors.right: rootPlotReal.right
 
-        Label {
-            id: lblTcp
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            text: plotter.serverAddress + ":" + plotter.serverPort + "-" + plotter.socketState
-            color: "lightgray"
-        }
+//        Label {
+//            id: lblTcp
+//            anchors.right: parent.right
+//            anchors.bottom: parent.bottom
+//            text: plotter.serverAddress + ":" + plotter.serverPort + "-" + plotter.socketState
+//            color: "lightgray"
+//        }
     }
 
     DVAxes { //Y AXIS LABELS
