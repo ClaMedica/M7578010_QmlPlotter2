@@ -684,7 +684,7 @@ void Plot2DStationary::drawTrack(QVariantList __track, int __index)
         if(__t->getSupLim() > m_yAbsoluteMax)
             setYAbsoluteMax(__t->getSupLim());
 
-        //qDebug()<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
+        //qDebug()<<"TRACCE"<<m_numOfTracks<<__t->getDuration()<<m_xAbsoluteMin<<m_xAbsoluteMax<<m_yAbsoluteMin<<m_yAbsoluteMax;
 
         //mi costruisco l'array delle x
 
@@ -785,7 +785,8 @@ PlotGrid2D::PlotGrid2D( QQuickItem * __pParent) :
     m_stippleFactor(4),
     m_stippleEn(false),
     m_stippleFactorSub(4),
-    m_stippleEnSub(false)
+    m_stippleEnSub(false),
+    m_lineWidthSub(1)
 {
     setFlag( QQuickItem::ItemHasContents, true );
     m_dirty_top_node = true;
@@ -967,6 +968,7 @@ QSGNode * PlotGrid2D::updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData *
 
     node->setColorSub(m_lineColorSub);
     node->setLineWidthSub(m_lineWidthSub);
+
     node->setGridNumXlinesSub(m_numXlinesSub);
     node->setGridNumYlinesSub(m_numYlinesSub);
     node->stippleEnableSub(m_stippleEnSub, m_stippleFactorSub);
