@@ -1,5 +1,6 @@
 import QtQuick 2.2
 import MPlotModule 1.0
+
 Rectangle{
 
     id:root_cursor
@@ -32,10 +33,14 @@ Rectangle{
     function updateY(v)
     {
         valPer=(v-vMin)/(vMax-vMin)
-        y=(max-min)*(1-valPer)-arrow.height/2+min
-        //console.log(v,valPer,height,y)
+        var newy=(max-min)*Math.abs(1-valPer)-arrow.height/2+min
+        if (v >= vMax)
+            newy = min
+        y = newy
+        //console.log(v,valPer,height,y,vMax,vMin,max,min)
         if(modM.visible)
-            visible=(valPer<0 || valPer>1)?false:true
+            visible = true
+
     }
 
     onYChanged:if(!remoteControl)updateY(value)
@@ -56,7 +61,7 @@ Rectangle{
 
     Component.onCompleted:
     {
-        valPer=value-vMin/(vMax-vMin)
+        valPer=(value-vMin)/(vMax-vMin)
         y=(max-min)*valPer-arrow.height/2+min
         focus=false
         animate()
@@ -125,9 +130,10 @@ Rectangle{
         color:"black"
         font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
         font.bold: true
+        font.pixelSize: 20
         anchors.left:arrow.right
         anchors.verticalCenter:root_cursor.verticalCenter
-        text:root_cursor.value.toFixed(2)
+        text:root_cursor.value.toFixed(0)
     }
 
     Keys.onPressed: {
