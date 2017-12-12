@@ -328,8 +328,17 @@ Rectangle {
                             break;
                     }
 
-                    if(lastSample[1] < modP.yAbsoluteMin)
-                        modP.yAbsoluteMin = lastSample[1]
+                    while (lastSample[1] < modP.yAbsoluteMin)
+                    {
+                        var valRangeMin = mod.range.split("#")
+                        var num = valRangeMin[2]*1
+                        var newLimitMin = mod.yAbsoluteMin - num
+                        var min = -valRangeMin[0]*1
+                        if (newLimitMin >= min)
+                            modP.yAbsoluteMin = newLimitMin
+                        else
+                            break;
+                    }
                 }
 
                 horMark.value=lastSample[1]

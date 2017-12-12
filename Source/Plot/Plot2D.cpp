@@ -679,8 +679,8 @@ void Plot2DStationary::drawTrack(QVariantList __track, int __index)
             setXAbsoluteMin(__t->getT0());
         if(__t->getDuration() > m_xAbsoluteMax)
             setXAbsoluteMax(__t->getDuration());
-        if(__t->minimum() < m_yAbsoluteMin)
-            setYAbsoluteMin(__t->minimum());
+        if(__t->getInfLim() < m_yAbsoluteMin)
+            setYAbsoluteMin(__t->getInfLim());
         if(__t->getSupLim() > m_yAbsoluteMax)
             setYAbsoluteMax(__t->getSupLim());
 
