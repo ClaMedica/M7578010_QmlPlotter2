@@ -370,14 +370,14 @@ void Plot2DAbstarct::calculateMaxMin(double __xOriZ, double __yOriZ, double __wR
 Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
     Plot2DAbstarct(__maxTracks, __pParent),
     m_running(false),
-    m_pageTime(30)//sec
+    m_pageTime(60)//sec
 {
     setFlag( QQuickItem::ItemHasContents, true );
 
     m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, __maxTracks);
     m_pTcpClient->setTransform(&m_transform);
     m_pTimer = new QTimer( this );
-    m_pTimer->setInterval( 50 );
+    m_pTimer->setInterval( 100 );
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
     connect(m_pTcpClient, SIGNAL(disconnectFromHost()), this, SLOT(onDisconnectFromHost()));
     connect(m_pTcpClient, SIGNAL(tcpError(QAbstractSocket::SocketError)), this, SLOT(onTcpError(QAbstractSocket::SocketError)));
@@ -558,7 +558,7 @@ void Plot2DRealTime::onTcpError(QAbstractSocket::SocketError __err)
 
 void Plot2DRealTime::pullData()
 {
-    double  locPageTime = m_pageTime * 1000;
+    double  locPageTime = m_pageTime;
     m_lastSample.clear();
     for(uint i = 0; i < m_maxTracks; i++)
     {
@@ -567,6 +567,7 @@ void Plot2DRealTime::pullData()
         {
             pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
             m_lastSample<<m_pxData[i][m_pDataLenght[i]-1]<<m_pyData[i][m_pDataLenght[i]-1];
+            //qDebug()<<"pullData"<<i<<locPageTime<<m_lastSample;
             emit lastSampleChanged();
         }
         else
