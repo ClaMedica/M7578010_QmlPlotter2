@@ -1,4 +1,4 @@
-import QtQuick 2.3
+﻿import QtQuick 2.3
 import MPlotModule 1.0
 
 Rectangle{
@@ -14,7 +14,6 @@ Rectangle{
     property real yMax:modF.yMax
     property real whoAmI:modF.whoAmI
     property var zoomMe
-
     signal modifyMe
     signal deleteMe
 
@@ -105,31 +104,30 @@ Rectangle{
 
         anchors.fill:parent
         propagateComposedEvents: true
-        //cursorShape: Qt.SizeAllCursor
-        //onPressed: {stato="changing";posX=mouseX;posY=mouseY;timRes.start()}
-        //onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-
+        hoverEnabled: true
         enabled: PicoFlow?false:true
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MidButton
         onPressed: {
-            if (mouse.button === Qt.RightButton)
-            {
-                clicright.y = mouseY
-                clicright.x = mouseX
-                clicright.visible = true
-            }
-            else
-                if (clicright.visible)
-                    clicright.visible = false
+             if (mouse.button === Qt.RightButton)
+             {
+                 clicright.y = mouseY
+                 clicright.x = mouseX
+                 clicright.visible = true
+             }
+             else
+                 if (clicright.visible)
+                     clicright.visible = false
+             if (!isTouch && mouse.button === Qt.LeftButton)
+                 mouse.accepted = false
+             if (!isTouch && mouse.button === Qt.MidButton)
+                 mouse.accepted = true
         }
 
         onEntered: sfondo.opacity=true
         onExited: sfondo.opacity=false
-        onPositionChanged: {if(stato==="changing")timRes.start()}
-        hoverEnabled: true
         onDoubleClicked: {
-            if (!isTouch && mouse.button === Qt.LeftButton)
-                zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]
+            if (!isTouch && mouse.button === Qt.MidButton){
+                zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]}
         }
     }
 
@@ -191,67 +189,13 @@ Rectangle{
         enabled: PicoFlow? false:modF.resizeable
     }
 
-    MouseArea{
-        id:topMove
-        property string stato:"idle"
-        property real pos:0
-        height:5
-        anchors.left:parent.left
-        anchors.top:parent.top
-        anchors.right: parent.right
-        //cursorShape: Qt.SizeVerCursor
-        onPressed: {stato="changing";pos=mouseY;timRes.start()}
-        onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-        onPositionChanged: {if(stato==="changing")timRes.start()}
-        hoverEnabled: true
-        onEntered:{sizeRecV.rotation=180;sizeRecV.opacity=1}
-        onExited:{sizeRecV.opacity=0}
-        enabled: PicoFlow? false:modF.resizeable
-    }
-    MouseArea{
-        id:bottomMove
-        property string stato:"idle"
-        property real pos:0
-        height: 5
-        anchors.right:parent.right
-        anchors.left:parent.left
-        anchors.bottom: parent.bottom
-        //cursorShape: Qt.SizeVerCursor
-        //onPressed: {stato="changing";pos=mouseY;timRes.start()}
-        //onReleased:{stato="idle";timRes.stop();rootFrame.modifyMe()}
-        onEntered:{sizeRecV.rotation=0;sizeRecV.opacity=1}
-        onExited:{sizeRecV.opacity=0}
-        onPositionChanged: {if(stato==="changing")timRes.start()}
-        hoverEnabled: true
-        enabled: PicoFlow? false:modF.resizeable
-    }
-
     Timer{
         id:timRes
         interval:50
         onTriggered: {
-
             var dist
             var perc
             var step
-            var dist2
-            var perc2
-            var step2
-
-            if(allMove.stato==="changing")
-            {
-                dist=allMove.mouseX-allMove.posX
-                dist2=allMove.mouseY-allMove.posY
-                perc=dist/rec.width
-                perc2=dist2/rec.height
-                step=(vMaxX-vMinX)*perc
-                step2=(vMaxY-vMinY)*perc2
-                modF.xMin+=step
-                modF.xMax+=step
-                modF.yMin-=step2
-                modF.yMax-=step2
-            }
-
             if(leftMove.stato==="changing")
             {
                 dist=leftMove.mouseX-leftMove.pos
@@ -259,7 +203,6 @@ Rectangle{
                 step=(vMaxX-vMinX)*perc
                 modF.xMin+=step
             }
-
             if(rightMove.stato==="changing")
             {
                 dist=rightMove.mouseX-rightMove.pos
@@ -267,25 +210,7 @@ Rectangle{
                 step=(vMaxX-vMinX)*perc
                 modF.xMax+=step
             }
-
-            if(topMove.stato==="changing")
-            {
-                dist=topMove.mouseY-topMove.pos
-                perc=dist/rec.height
-                step=(vMaxY-vMinY)*perc
-                modF.yMax-=step
-            }
-
-            if(bottomMove.stato==="changing")
-            {
-                dist=bottomMove.mouseY-bottomMove.pos
-                perc=dist/rec.height
-                step=(vMaxY-vMinY)*perc
-                modF.yMin-=step
-            }
-
-       }
-
+        }
     }
 
     radius:10

@@ -1,4 +1,4 @@
-import QtQuick 2.5
+﻿import QtQuick 2.5
 
 Rectangle {
     /*
@@ -168,10 +168,6 @@ Rectangle {
     {
         preview.xMin=xMin + inc
         preview.xMax=xMax - inc
-
-        preview.yMax=yMax - inc
-        //preview.yMin=yMin + inc
-
         checkLimits()
     }
     function zoomMovingBar(perc)
