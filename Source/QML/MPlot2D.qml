@@ -1,4 +1,4 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 import MPlotModule 1.0
 import QtQuick.Controls 1.4
 import "Tools"
@@ -43,11 +43,6 @@ Rectangle {
     //Colormap
     property var colorMap:[]
 
-    //zoom
-    property int toZoom:0
-    property int oldToZoom:0
-    property real movingZoom:0
-
     id: rootPlot
 
     function setAXmin(x) { zoomer.xAbsoluteMin = x; zoomer.checkLimits(); zoomer.restore(); curTime.value = x }
@@ -55,20 +50,19 @@ Rectangle {
     function setAYmin(y) { zoomer.yAbsoluteMin = y; zoomer.checkLimits(); zoomer.restore(); }
     function setAYmax(y) { zoomer.yAbsoluteMax = y; zoomer.checkLimits(); zoomer.restore(); }
 
-    onMovingZoomChanged:
-    {
-        zoomer.state = "idle"
-        zoomer.zoomMovingBar(movingZoom)
-    }
 
-    onToZoomChanged: {
-        zoomer.state = "idle"
-        if (toZoom > oldToZoom)
+    //button:
+    // - zoomIn
+    // - zoomOut
+    // - zoomReset
+    function zoomFromButton(button){
+        if (button === "zoomIn")
             zoomer.zoomButton(0.5)
-        if (toZoom < oldToZoom)
+        if (button === "zoomOut")
             zoomer.zoomButton(-0.5)
-        if (toZoom === 0 && oldToZoom === 0)
+        if (button === "zoomReset"){
             zoomer.restore()
+        }
     }
 
     onXMaxChanged:
@@ -491,9 +485,7 @@ Rectangle {
             yAbsoluteMax: modP.yAbsoluteMax
             yAbsoluteMin: modP.yAbsoluteMin
             zoomInc: modP.zoomSpeed
-            //enableYZoom: false
-
-
+            enableYZoom: false
         }
 
         //analisi a frame

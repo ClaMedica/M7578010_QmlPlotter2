@@ -170,14 +170,6 @@ Rectangle {
         preview.xMax=xMax - inc
         checkLimits()
     }
-    function zoomMovingBar(perc)
-    {
-       // var inc = perc*rootZoom.width
-        var inc = (xMax-xMin)*perc
-        preview.xMin=xMin + inc
-        preview.xMax=xMax + inc
-        checkLimits()
-    }
 
     Timer{
         id:timWheel

@@ -1,4 +1,4 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 import MPlotModule 1.0
 import "Tools"
 import "Models"
@@ -21,10 +21,6 @@ Rectangle {
     property real timeMarker:0
     property var saveMe:[]
     property bool timeConnected:true
-
-    property int toZoom:0
-    property int oldToZoom:0
-    property real movingZoom:0
 
     color:"transparent"
 
@@ -216,6 +212,17 @@ Rectangle {
         }
     }
 
+
+    //button:
+    // - zoomIn
+    // - zoomOut
+    // - zoomReset
+    function zoomFromButton(button){
+        for(var i = 0; i < plotNumber; i++) {
+            lista.itemAt(i).zoomFromButton(button)
+        }
+    }
+
     onPlotPropChanged:  if(completed)popola()
     onMarkersChanged:   if(completed)separateMarkers(markers)
     onFramesChanged:    if(completed)separateFrames(frames)
@@ -235,15 +242,11 @@ Rectangle {
         id:lista
         property bool completed:false
         property int con:-1
-        property int toZoom:0
         anchors.fill:rootPlotStack
         model:plotNumber
         delegate:MPlot2D {
             id: plot
             clip:true
-            toZoom: rootPlotStack.toZoom
-            oldToZoom: rootPlotStack.oldToZoom
-            movingZoom: rootPlotStack.movingZoom
             y:index*rootPlotStack.height/plotNumber
             height:rootPlotStack.height/plotNumber
             width:rootPlotStack.width
