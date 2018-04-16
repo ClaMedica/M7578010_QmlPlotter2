@@ -1,4 +1,4 @@
-import QtQuick 2.2
+﻿import QtQuick 2.2
 import MPlotModule 1.0
 //da decommentare per debug con Test
 //import QuickRealTimeGraph 1.0
@@ -54,7 +54,7 @@ Rectangle {
         max:axis.max
         min:axis.min
         gridNumLines: axis.major
-        subGridNumLines: PicoFlow?0:axis.minor
+        subGridNumLines: 0
         axisFormat: axis.format
         numberDecimalMaj: axis.decimalsMaj
         numberDecimalMin: axis.decimalsMin
