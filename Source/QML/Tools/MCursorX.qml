@@ -69,8 +69,8 @@ Rectangle{
         valPer=(v-vMin)/(vMax-vMin)
         x=(max-min)*valPer-arrow.width/2+min
         if(modM.visible)
-            visible=(valPer<0 || valPer>1)?false:true
-        //console.log("mi aggiorno",visible,valPer,x,value)
+            visible=(valPer<-0.00005 || valPer>1.00005)?false:true
+     //   console.log("mi aggiorno",visible,valPer,x,value)
     }
 
 
