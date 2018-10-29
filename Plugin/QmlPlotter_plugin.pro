@@ -1,0 +1,102 @@
+TEMPLATE = lib
+TARGET = QmlPlotter
+QT += qml quick widgets
+CONFIG += qt plugin
+DEFINES += QT_MESSAGELOGCONTEXT
+
+TARGET = $$qtLibraryTarget($$TARGET)
+uri = MPlotModule
+
+INCLUDEPATH +=  Libcpp \
+                ../../MGlobal \
+                ../Source/Libcpp \
+                ../Source/Plot \
+                ../Source/Plot/Tools \
+                ../Source/QML \
+                ../Source/QML/Models \
+                ../Source/QML/Tools
+
+# Input
+SOURCES += \
+    qmlplotter_plugin.cpp \
+    ../Source/Libcpp/SampledSignals.cpp \
+    ../Source/Libcpp/SimpleTCPChannel.cpp \
+    ../Source/Libcpp/SimpleTCPClient.cpp \
+    ../Source/Plot/AxisSettings.cpp \
+    ../Source/Plot/Plot2D.cpp \
+    ../Source/Plot/Plot2DTCPClient.cpp \
+    ../Source/Plot/PlotGeometries.cpp \
+    ../Source/Plot/PlotTransforms.cpp \
+    ../Source/Plot/Tools/dcursor.cpp \
+    ../Source/Libcpp/configmanager.cpp \
+    ../../MGlobal/msignal.cpp \
+    ../../MGlobal/ancestry.cpp \
+    ../../MGlobal/global.cpp \
+    ../Source/Plot/Tools/polygonitem.cpp
+
+
+HEADERS += \
+    qmlplotter_plugin.h \
+    ../Source/Libcpp/SampledSignals.h \
+    ../Source/Libcpp/SimpleTCPChannel.h \
+    ../Source/Libcpp/SimpleTCPClient.h \
+    ../Source/Libcpp/Vect.h \
+    ../Source/Plot/AxisSettings.h \
+    ../Source/Plot/Plot2D.h \
+    ../Source/Plot/Plot2DTCPClient.h \
+    ../Source/Plot/PlotGeometries.h \
+    ../Source/Plot/PlotTransforms.h \
+    ../Source/Plot/Tools/dcursor.h \
+    ../Source/Libcpp/configmanager.h \
+    ../../MGlobal/msignal.h \
+    ../../MGlobal/ancestry.h \
+    ../../MGlobal/global.h \
+    ../Source/Plot/Tools/polygonitem.h
+
+
+OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
+    ../Source/QML/Tools/DHAxes.qml \
+    ../Source/QML/Tools/DVAxes.qml \
+    ../Source/QML/Tools/MCursor.qml \
+    ../Source/QML/MPlot2D.qml \
+    ../Source/QML/Tools/MXYCursor.qml \
+    ../Source/QML/Tools/MCursorX.qml \
+    ../Source/QML/Tools/MCursorY.qml \
+    ../Source/QML/Tools/MZoomer.qml \
+    ../Source/QML/Tools/MMarker.qml \
+    ../Source/QML/Models/MarkerModel.qml\
+    ../Source/QML/Models/PlotModel.qml\
+    ../Source/QML/MPlot2DStack.qml \
+    ../Source/QML/MPlot2DRealStack.qml \
+    ../Source/QML/Tools/MFrameStack.qml \
+    ../Source/QML/Models/FrameModel.qml \
+    ../Source/QML/Tools/MFrame.qml \
+    ../Source/QML/Tools/MColorMap.qml \
+    ../Source/QML/Tools/MColorStrip.qml\
+    ../Source/QML/Models/TrackModel.qml\
+    ../Source/QML/Models/ParameterModel.qml \
+    ../Source/QML/Tools/MLegend.qml \
+    ../Source/QML/Tools/MMarkerStack.qml
+
+
+#percorso finsoft
+rootPath = /mnt/hgfs/Finsoft
+
+    #creo la cartella da copiare in giro
+    plugin.path = $${rootPath}/Build/MPlotModule
+    plugin.files += $${rootPath}/Build/BuildDesktop/QmlPlotter/libQmlPlotter.so
+    plugin.files += $${rootPath}/QmlPlotter/Source/QML/*.*
+    plugin.files += $${rootPath}/QmlPlotter/Source/QML/Models
+    plugin.files += $${rootPath}/QmlPlotter/Source/QML/Tools
+    plugin.files += $${rootPath}/QmlPlotter/Plugin/qmldir
+    INSTALLS += plugin
+    pluginA.path = $${rootPath}/myprj/Resources/MPlotModule
+    pluginA.files += $${rootPath}/Build/BuildDesktop/QmlPlotter/libQmlPlotter.so
+    pluginA.files += $${rootPath}/QmlPlotter/Source/QML/*.*
+    pluginA.files += $${rootPath}/QmlPlotter/Source/QML/Models
+    pluginA.files += $${rootPath}/QmlPlotter/Source/QML/Tools
+    pluginA.files += $${rootPath}/QmlPlotter/Plugin/qmldir
+    INSTALLS += pluginA
+
+
+
