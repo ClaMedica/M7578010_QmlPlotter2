@@ -41,5 +41,7 @@ ListModel {
         case "anMarkers": anMarkers = value; break;
         default: console.log("WindowModel: Should not be Here!!!", role, value); break;
         }
+
     }
+
 }

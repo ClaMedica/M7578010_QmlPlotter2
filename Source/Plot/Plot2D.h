@@ -173,8 +173,9 @@ public:
 
     Q_INVOKABLE qulonglong saveData(void);
 
-    Q_INVOKABLE void start();
+    Q_INVOKABLE void start(bool __directConnectionToHost);
     Q_INVOKABLE void stop();
+    Q_INVOKABLE void addPoint(int __t, double __y, double __pageTime, double __yMin, double __yMax);
 
 signals:
     void serverChanged();
@@ -185,6 +186,7 @@ signals:
     void updateIntervalChanged();
     void socketStateChanged();
     void lastSampleChanged();
+
 protected Q_SLOTS:
     void pullData();
     void setSocketState();
@@ -192,6 +194,8 @@ protected Q_SLOTS:
     void onTcpError(QAbstractSocket::SocketError);
 
 protected:
+    const static quint32 MAX_DATA_VET = 86400;
+
     virtual QSGNode * updatePaintNode(QSGNode * __oldNode, UpdatePaintNodeData * __updatePaintNodeData);
 
     Plot2DTCPClient *m_pTcpClient;
@@ -214,6 +218,8 @@ class Plot2DStationary : public Plot2DAbstarct
 public:
     Plot2DStationary(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
     ~Plot2DStationary();
+
+
 
 public slots:
     void clearGraph();
@@ -275,6 +281,8 @@ public:
     QColor lineColorSub(){return m_lineColorSub;}
     bool stippleEnSub(){return m_stippleEnSub;}
     uint stippleFactorSub(){return m_stippleFactorSub;}
+
+    Q_INVOKABLE void setRange(double __xMin, double __xMax, double __yMin, double __yMax);
 
 public slots:
     void setXmax(double __max);

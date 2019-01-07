@@ -218,3 +218,5 @@ Rectangle{
     border.color: modF.color
     clip:true
 }
+
+ 

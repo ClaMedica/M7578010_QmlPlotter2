@@ -22,6 +22,7 @@ public:
 
     void requestData();
 
+    void setTime(double timeValue) {m_time = timeValue;}
     double time(){return m_time;}
 
 protected slots:

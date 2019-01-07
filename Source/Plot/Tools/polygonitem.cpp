@@ -81,5 +81,6 @@ QSGNode *PolygonItem::updatePaintNode(QSGNode *oldNode, QQuickItem::UpdatePaintN
 
     node->markDirty(QSGNode::DirtyGeometry);
 
+
     return node;
 }
