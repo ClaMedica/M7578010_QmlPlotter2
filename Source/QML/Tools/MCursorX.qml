@@ -1,4 +1,4 @@
-import QtQuick 2.2
+﻿import QtQuick 2.2
 import MPlotModule 1.0
 import "../Models"
 //da decommentare per debug con Test
@@ -33,7 +33,6 @@ Rectangle{
 
     MarkerModel{
         id:modM
-
     }
 
     onModelloChanged:
@@ -76,6 +75,7 @@ Rectangle{
 
     onMaxChanged:x=valPer*(max-min)+min-arrow.width/2
     onMinChanged:x=valPer*(max-min)+min-arrow.width/2
+
     function animate()
     {
         if(selected)

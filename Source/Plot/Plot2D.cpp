@@ -1,4 +1,4 @@
-/************************************************************************
+﻿/************************************************************************
 *
 * Copyright 2010-2012 Jakob Leben (jakob.leben@gmail.com)
 *
@@ -482,32 +482,37 @@ void Plot2DRealTime::setUpdateInterval( int interval )
 void Plot2DRealTime::setRunning( bool __running )
 {
     if (__running)
-        start();
+        start(true);
     else
         stop();
     emit runningChanged(__running);
 }
 
-void Plot2DRealTime::start()
+void Plot2DRealTime::start(bool __directConnectionToHost)
 {
     if( m_running ) return;
 
-    m_pTcpClient->connectToHost();
-    if(!m_pTcpClient->waitForConnected(1000))
+    if (__directConnectionToHost)
     {
+        m_pTcpClient->connectToHost();
+        if(!m_pTcpClient->waitForConnected(1000))
+        {
+            setSocketState();
+            qDebug( "Plot2D: start(), can NOT connect to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+            //stop();
+            return;
+        }
+
+        qDebug( "Plot2D: start(), connected to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
         setSocketState();
-        qDebug( "Plot2D: start(), can NOT connect to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
-        //stop();
-        return;
     }
 
-    qDebug( "Plot2D: start(), connected to HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
-    setSocketState();
     m_pTimer->start();
     m_running = true;
 
     emit runningChanged(m_running);
 }
+
 
 void Plot2DRealTime::stop()
 {
@@ -523,6 +528,44 @@ void Plot2DRealTime::stop()
 
     emit runningChanged(m_running);
 }
+
+void Plot2DRealTime::addPoint(int __t, qreal __y, qreal __pageTime, qreal __yMin, qreal __yMax)
+{
+    m_pDataLenght[0] = __t + 1;
+
+    if (m_pxData[0] == NULL)
+    {
+        m_pxData[0] = new qreal[MAX_DATA_VET];
+    }
+    if (m_pyData[0] == NULL)
+    {
+        m_pyData[0] = new qreal[MAX_DATA_VET];
+    }
+
+    m_pxData[0][__t] = (qreal)__t;
+    m_pyData[0][__t] = __y;
+
+    m_lastSample.clear();
+    m_lastSample<<(qreal)__t<<__y;
+
+    setYMin(__yMin);
+    setYMax(__yMax);
+    setPageTime(__pageTime);
+
+    m_pTcpClient->setTime(__t);
+
+    if(m_pTcpClient->time() < m_pageTime)
+        m_transform.setLimitsX(m_pageTime, 0.f);
+    else
+        m_transform.setLimitsX(m_pTcpClient->time(), m_pTcpClient->time() - m_pageTime);
+
+    emit pageTimeChanged();
+    emit lastSampleChanged();
+    update();
+    emit timeChanged();
+}
+
+\
 
 void Plot2DRealTime::setSocketState()
 {
@@ -912,6 +955,16 @@ void PlotGrid2D::setLineWidthSub(double __lWidth)
         return;
     m_lineWidthSub = __lWidth;
     emit appearanceSubChanged();
+    update();
+}
+
+void PlotGrid2D::setRange(double __xMin, double __xMax, double __yMin, double __yMax)
+{
+    setXmin(__xMin);
+    setXmax(__xMax);
+    setYmin(__yMin);
+    setYmax(__yMax);
+    emit limitsChanged();
     update();
 }
 

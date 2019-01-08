@@ -1,6 +1,6 @@
 ﻿import QtQuick 2.0
 import MPlotModule 1.0
-import QtQuick.Controls 1.4
+import QtQuick.Controls 2.0
 import "Tools"
 import "Models"
 //da decommentare per debug con Test

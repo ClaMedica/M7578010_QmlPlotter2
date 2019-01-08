@@ -1,10 +1,10 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 import MPlotModule 1.0
 
 ListModel {
     property string name:"Plot 1"
 
-    property color backgroundColor: "whitesmoke"
+    property color backgroundColor:"whitesmoke"
     property color borderColor: "black"
 
     property real xAbsoluteMax: 10

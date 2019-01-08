@@ -1,4 +1,4 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 
 ListModel {
     property string descr: "Marker x"
@@ -10,7 +10,7 @@ ListModel {
     property real val:0
     property int nas:10
     property var valuesY:[]
-    property int graph: 0
+    property int graph:0
     property real whoAmI:0 //codice identificativo del singolo marker
     property string code:"code" //codice del tipo di marker
     property int channel:0

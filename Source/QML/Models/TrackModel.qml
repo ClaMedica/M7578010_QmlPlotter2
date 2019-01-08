@@ -1,4 +1,4 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 
 ListModel {
 
@@ -11,7 +11,7 @@ ListModel {
     property real whoAmI:0//codice della traccia
     property var strList:["descr","family","name","category","pointer","color","whoAmI"]
 
-    function setProperty(role, value)
+    function setProperty(role,value)
     {
         //console.log("propChange",role,value)
         switch(role)
