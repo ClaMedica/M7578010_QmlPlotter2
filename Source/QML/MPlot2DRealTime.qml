@@ -1,4 +1,4 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 import MPlotModule 1.0
 import QtQuick.Controls 1.1
 import "Tools"
@@ -21,7 +21,7 @@ Rectangle {
         id: modP
     }
 
-    function start() { plotter.start(); running = true; console.log(modP.serverPort, "plot start") }
+    function start(__directConnectionToHost) { plotter.start(__directConnectionToHost); running=true; console.log(modP.serverPort,"plot start")}
     function stop() { plotter.stop(); running = false; console.log(modP.serverPort, "plot stop")}
     function saveScreen() { savedData  = plotter.saveData()}
     function enableTrack(__index, __en) { plotter.enableTrack(__index, __en) }

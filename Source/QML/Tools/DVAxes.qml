@@ -54,8 +54,8 @@ Rectangle {
         max:axis.max
         min:axis.min
         gridNumLines: axis.major
-//        subGridNumLines: 0
-        subGridNumLines: axis.minor
+        subGridNumLines: 0
+//        subGridNumLines: axis.minor
         axisFormat: axis.format
         numberDecimalMaj: axis.decimalsMaj
         numberDecimalMin: axis.decimalsMin

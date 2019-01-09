@@ -108,7 +108,7 @@ Rectangle {
         repeat: false
         onTriggered:  {
             for(var i=0;i<lista.count;i++)
-                lista.itemAt(i).start()
+                lista.itemAt(i).start(true)
         }
     }
 
