@@ -11,11 +11,6 @@ Rectangle {
     id:rootZoom
 
     property var zoomR
-    property real xCen:xMax+xMin
-    property real yCen:0
-    property real xSpa:1000000
-    property real ySpa:1000000
-
     property real xMax
     property real xMin
     property real yMax
@@ -31,10 +26,12 @@ Rectangle {
     property real dur:300
     property bool enableXZoom:true
     property bool enableYZoom:true
+    property bool newOpMarker: false
 
     signal clicked
     signal zoom
     signal move
+    signal newOpMarkerPos(real xpos)
 
     color:"transparent"
     state: "idle"
@@ -224,8 +221,16 @@ Rectangle {
             }
         }
         onClicked: {
-            rootZoom.clicked();
-            rootZoom.state="idle";
+            if (newOpMarker) {
+                console.log("inserisco nuovo marker operativo")
+                var pos = (zoomArea.mouseX*xMax)/zoomArea.width
+                newOpMarkerPos(pos)
+                newOpMarker = false
+            }
+            else {
+                rootZoom.clicked();
+                rootZoom.state="idle";
+            }
         }
         onPositionChanged: {
             if(rootZoom.state==="zooming")

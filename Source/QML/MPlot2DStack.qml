@@ -21,6 +21,8 @@ Rectangle {
     property real timeMarker:0
     property var saveMe:[]
     property bool timeConnected:true
+    property bool newOpMarker: false //true se e' stato inserito un nuovo marker operativo
+    property real opMarkerPos: -1 //posizione nuovo marker operativo inserito
 
     color:"transparent"
 
@@ -30,12 +32,12 @@ Rectangle {
     Timer{id:goTim;onTriggered: completed=true}
     Timer{id:stackTim;onTriggered: lista.completed=true}
 
-    onTimeMarkerChanged: {
-        //console.log(timeMarker)
-        if(completed)
-            for(var i = 0; i < lista.count; i++)
-                lista.itemAt(i).currentTime = timeMarker
-    }
+//    onTimeMarkerChanged: {
+//        //console.log(timeMarker)
+//        if(completed)
+//            for(var i = 0; i < lista.count; i++)
+//                lista.itemAt(i).currentTime = timeMarker
+//    }
 
     function setAbsXmax(x) {
         for(var i = 0; i < plotNumber; i++)
@@ -230,6 +232,14 @@ Rectangle {
     onColorMapsChanged: if(completed)separateColorMaps(colorMaps)
     onLimitsChanged:    if(completed)separateLimits(limits)
 
+    onNewOpMarkerChanged: {
+        if (newOpMarker) { //avviso i plot di ascoltare l'evento inserimento marker
+            for(var i = 0; i < plotNumber; i++)
+                lista.itemAt(i).addMarkerOp()
+            newOpMarker = false
+        }
+    }
+
     function timConnect(ind)
     {
         for(var i = 0; i < plotNumber; i++) {
@@ -252,9 +262,13 @@ Rectangle {
             width:rootPlotStack.width
             onCurrentObjectChanged:
             {
-                if(currentObject.length!==0)
+                if(currentObject.length!==0) {
                     curObj=currentObject
-                //console.log("obj" , curObj)
+                    if (currentObject.length === 3) //sto modificando un marker
+                        for(var i=0;i<lista.count;i++){
+                            lista.itemAt(i).markerTochange=curObj
+                        }
+                }
             }
 
             onCurrentTimeChanged: {
@@ -262,8 +276,10 @@ Rectangle {
                     //console.log(timeMarker,currentTime)
                     timeMarker=currentTime
                     for(var i=0;i<lista.count;i++)
-                        if(i!=index)
+                        if(i!=index){
                             lista.itemAt(i).currentTime=timeMarker
+                           //console.log(timeMarker,currentTime, i)
+                        }
                 }
             }
 
@@ -298,6 +314,13 @@ Rectangle {
 //                }
 
 //            }
+
+            onNewOpMarkerPosChanged:
+            {
+               // console.log("posizione nuovo opmarker",newOpMarkerPos)
+                opMarkerPos = newOpMarkerPos
+            }
+
             //onImactiveChanged: {lista.whoLead=index;console.log("I'm active:",imactive,index,lista.whoLead)}
             onSaveTrackChanged: saveMe=[plot.name,saveTrack]
         }

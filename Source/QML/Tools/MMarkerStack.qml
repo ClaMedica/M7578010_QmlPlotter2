@@ -1,4 +1,4 @@
-import QtQuick 2.2
+﻿import QtQuick 2.2
 import MPlotModule 1.0
 import "../Models"
 
@@ -20,7 +20,7 @@ Rectangle{
     signal update
     //se ci sono novità su di un marker modifico questa proprietà
     property var newMarker:[]
-
+    property var markerChanged:[] //un marker operativo ha cambiato posizione in un plot, devo aggiornare la sua posizione
     property real markerCount
     property bool completed:false
     color:"transparent"
@@ -82,6 +82,12 @@ Rectangle{
         }
     }
 
+
+    onMarkerChangedChanged: {
+        for(var i = 0; i < lista.count; i++)
+            if (lista.itemAt(i).whoAmI === markerChanged[0])
+                lista.itemAt(i).updateX(markerChanged[2])
+    }
 
     Repeater{
         id:lista

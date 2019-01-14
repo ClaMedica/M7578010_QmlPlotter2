@@ -28,6 +28,11 @@ Rectangle {
     //c'è il codice dell'oggetto oltre alle proprietà cambiate
     property var currentObject:[]
 
+    //proprieta' che mi dice la posizione x di un nuovo marker operativo aggiunto
+    property real newOpMarkerPos:-1
+    // proprieta' che ha il marker operativo spostato in un altro plot e che deve essere aggiornato in ogni plot
+    property var markerTochange:[]
+
     //markermanager
     property alias markerItems:mark.items
 
@@ -80,6 +85,15 @@ Rectangle {
     {
          zoomer.xMax = x;
         //zoomer.txMax=x;
+    }
+
+    function addMarkerOp()
+    {
+        zoomer.newOpMarker = true
+    }
+
+    onMarkerTochangeChanged: {
+        mark.markerChanged = markerTochange
     }
 
     PlotModel {
@@ -379,6 +393,7 @@ Rectangle {
         anchors.top: rTopMargin.bottom
         anchors.left: rLeftMargin.right
         anchors.right: rRightMargin.left
+
         //prima la griglia
         PlotGrid2D {
             id: plotter_grid
@@ -405,6 +420,7 @@ Rectangle {
             numYlines:   modP.yGridLines
             numXlinesSub:modP.xSubGridLines
             numYlinesSub:modP.ySubGridLines
+
         }
 
         //tracce
@@ -486,6 +502,10 @@ Rectangle {
             yAbsoluteMin: modP.yAbsoluteMin
             zoomInc: modP.zoomSpeed
             enableYZoom: false
+
+            onNewOpMarkerPos: {
+                rootPlot.newOpMarkerPos = xpos
+            }
         }
 
         //analisi a frame
@@ -530,7 +550,7 @@ Rectangle {
             case Qt.Key_S:saveTrack=[xMin,xMax];break;
             case Qt.Key_M:curTime.modello=["val",(zoomer.xMax+zoomer.xMin)/2];break;
             case Qt.Key_O:horMark.visible=!horMark.visible;break;
-            default:console.log("MPlot2D: Key not recognized")
+            default:console.log("MPlot2D: Key not recognized",event.key)
             }
         }
         Keys.onReleased: if(zoomer.state!=="zooming")zoomer.state="idle"
