@@ -68,7 +68,6 @@ Rectangle{
 
     function popola()
     {
-        if(items.length>0){
         var mCount=0
         //console.log("Popola Marker",items)
 
@@ -79,7 +78,6 @@ Rectangle{
         markerCount=mCount
         if(markerCount>0)
             modify(items)
-        }
     }
 
 

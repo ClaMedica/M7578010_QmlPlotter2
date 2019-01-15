@@ -1,4 +1,4 @@
-import QtQuick 2.2
+﻿import QtQuick 2.2
 import MPlotModule 1.0
 import "../Models"
 //da decommentare per debug con Test
@@ -121,7 +121,7 @@ Rectangle{
 
     }
 
-    function markerPopUp(){return timeToText()+"\n["+modM.key+"] "+modM.descr+" "+modM.code}
+    function markerPopUp(){return modM.code+"\n"+timeToText()}
     function showPopUp(){popTim.interval=1000;popTim.start();}
     function hidePopUp(){popTim.interval=200;popTim.start();}
     function timeToText()
@@ -138,7 +138,7 @@ Rectangle{
     Rectangle{
         id:linea
         height:lineLength
-        width:2
+        width:1
         anchors.bottom:rootMarker.bottom
         anchors.horizontalCenter: icon.horizontalCenter
         color:modM.color
@@ -185,19 +185,34 @@ Rectangle{
         drag.filterChildren: true
         drag.minimumX: min-icon.width/2
         drag.maximumX: max-icon.width/2
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         hoverEnabled: true
-        //onEntered: showPopUp()
-        //onExited: hidePopUp()
-        onPressed: {rootMarker.focus=true;moving=true;selected=true}
+        onEntered: showPopUp()
+        onExited: hidePopUp()
+        onPressed: {
+            hidePopUp()
+            if (mouse.button === Qt.RightButton && modM.name === "Operative") {
+                clicright.visible = true
+                delTim.start()
+            }
+            else
+            {
+                rootMarker.focus=true
+                moving=true
+                selected=true
+            }
+        }
         onReleased: {
             moving=false;
-            //if(deselectOnRelease)
+            if(deselectOnRelease)
                 selected=false
         }
         onPositionChanged:{
-            valPer=(rootMarker.x+icon.width/2-min)/(max-min)
-            rootMarker.modifyMe()
-            updateY(value)
+            if (moving){
+                valPer=(rootMarker.x+icon.width/2-min)/(max-min)
+                rootMarker.modifyMe()
+                updateY(value)
+            }
         }
         preventStealing: true
     }
@@ -207,12 +222,12 @@ Rectangle{
         id:popRect
         anchors.top:linea.top
         anchors.left:linea.right
-        border.width: 3
+        border.width: 2
         border.color: modM.lock?"red":"black"
-        height:2*popRect.border.width+popText.height
+        height:popText.height
         width:popText.width+2*popRect.border.width
         opacity:0
-        color:Qt.rgba(255,255,255,0.8)
+        color:"transparent"//Qt.rgba(255,255,255,0.8)
         Behavior on width {NumberAnimation { duration: 300 }}
         Behavior on height {NumberAnimation { duration: 300 }}
         Behavior on opacity {NumberAnimation { duration: 300 }}
@@ -224,10 +239,10 @@ Rectangle{
             color:"black"
             font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
             font.bold: true
-            font.pixelSize: 20
+            font.pixelSize: 15
             anchors.centerIn: parent
-            height:font.pixelSize*5
-            width:font.pixelSize*7
+            height:font.pixelSize*3
+            width:font.pixelSize*6
             text:markerPopUp()
             wrapMode: Text.WrapAnywhere
             horizontalAlignment : Text.AlignHCenter
@@ -239,14 +254,14 @@ Rectangle{
         interval: 1000
         onTriggered:
         {
-            if(enablePopUp && moving==false)
+            if(enablePopUp)
             {
                 if(interval==200)
                 {
                     popText.text=""
                     popRect.opacity=0;
                 }
-                else
+                if (interval !== 200 && moving===false)
                 {
                     popText.text=markerPopUp()
                     popRect.opacity=1;
@@ -291,8 +306,43 @@ Rectangle{
         }
     }
 
+    Rectangle
+    {
+        id:clicright
+        height:testoDel.height
+        width:testoDel.width
+        radius: 7
+        visible: false
+        anchors.top:linea.top
+        anchors.left:linea.right
+        Text{
+            id: testoDel
+            anchors.centerIn: clicright
+            horizontalAlignment : Text.AlignHCenter
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+            //font.bold: true
+            font.pixelSize: 15
+            height:font.pixelSize*2
+            width:font.pixelSize*4
+            color: "blue"
+            text: qsTr("delete")
+        }
+        MouseArea{
+          anchors.fill:parent
+          //delete
+          onClicked: {
+             clicright.visible = false
+             rootMarker.deleteMe()
+          }
+        }
+    }
 
-
+    Timer{
+        id:delTim
+        interval: 2000
+        onTriggered:
+            clicright.visible = false
+    }
 
 }
 
