@@ -309,6 +309,8 @@ Rectangle{
     Rectangle
     {
         id:clicright
+        border.width: 1
+        border.color: "blue"
         height:testoDel.height
         width:testoDel.width
         radius: 7
@@ -317,15 +319,15 @@ Rectangle{
         anchors.left:linea.right
         Text{
             id: testoDel
-            anchors.centerIn: clicright
-            horizontalAlignment : Text.AlignHCenter
             font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
-            //font.bold: true
             font.pixelSize: 15
+            anchors.centerIn: parent
             height:font.pixelSize*2
-            width:font.pixelSize*4
+            width:font.pixelSize*6
             color: "blue"
             text: qsTr("delete")
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
         }
         MouseArea{
           anchors.fill:parent

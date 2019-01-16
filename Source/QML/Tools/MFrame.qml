@@ -113,10 +113,8 @@ Rectangle{
                  clicright.y = mouseY
                  clicright.x = mouseX
                  clicright.visible = true
+                 delTim.start()
              }
-             else
-                 if (clicright.visible)
-                     clicright.visible = false
              if (!isTouch && mouse.button === Qt.LeftButton)
                  mouse.accepted = false
              if (!isTouch && mouse.button === Qt.MidButton)
@@ -134,15 +132,25 @@ Rectangle{
     Rectangle
     {
         id:clicright
-        height: 20
-        width: 50
+        border.width: 1
+        border.color: "blue"
+        height:testoDel.height
+        width:testoDel.width
         radius: 7
         visible: false
+        anchors.top:linea.top
+        anchors.left:linea.right
         Text{
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.verticalCenter: parent.verticalCenter
+            id: testoDel
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+            font.pixelSize: 15
+            anchors.centerIn: parent
+            height:font.pixelSize*2
+            width:font.pixelSize*6
             color: "blue"
             text: qsTr("delete")
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
         }
         MouseArea{
           anchors.fill:parent
@@ -152,6 +160,13 @@ Rectangle{
              rootFrame.deleteMe()
           }
         }
+    }
+
+    Timer{
+        id:delTim
+        interval: 2000
+        onTriggered:
+            clicright.visible = false
     }
 
     MouseArea{
