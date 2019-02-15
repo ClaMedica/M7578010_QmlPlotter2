@@ -72,7 +72,7 @@ void Plot2DTCPClient:: onDataReady()
         QDataStream in(&block, QIODevice::ReadOnly);
 
         in >> numBytes;
-        qDebug()<<"N° bytes: "<<numBytes;
+        //qDebug()<<"N° bytes: "<<numBytes;
 
         if(block.size() < numBytes)
             break;

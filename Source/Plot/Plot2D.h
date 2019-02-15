@@ -173,7 +173,7 @@ public:
 
     Q_INVOKABLE qulonglong saveData(void);
 
-    Q_INVOKABLE void start(bool __directConnectionToHost);
+    Q_INVOKABLE void start(bool __directConnectionToHost = true);
     Q_INVOKABLE void stop();
     Q_INVOKABLE void addPoint(int __t, double __y, double __pageTime, double __yMin, double __yMax);
 
