@@ -138,8 +138,6 @@ Rectangle{
         width:testoDel.width
         radius: 7
         visible: false
-        anchors.top:linea.top
-        anchors.left:linea.right
         Text{
             id: testoDel
             font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
