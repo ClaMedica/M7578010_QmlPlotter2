@@ -48,11 +48,14 @@ Rectangle{
                 modM.setProperty(modello[i],modello[i+1])
         }
         updateX(modM.val);
+        updateY(modM.val);
 
-       // if (modM.type === "Analytical")
-            updateY(modM.val);
         //e' necessario settare la propietà qui
         rootMarker.visible = modM.visible;
+
+        if (modM.type === "Analytical" && PicoFlow)
+            rootMarker.visible = false
+
     }
 
     Component.onCompleted:
@@ -162,6 +165,7 @@ Rectangle{
         color:"black"
         font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
         font.bold: true
+        font.pixelSize: screenH * 0.03
         anchors.bottom: linea.top
         anchors.horizontalCenter: icon.horizontalCenter
         text:modM.code
