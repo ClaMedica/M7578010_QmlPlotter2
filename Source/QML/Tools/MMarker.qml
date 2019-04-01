@@ -49,12 +49,8 @@ Rectangle{
         }
         updateX(modM.val);
         updateY(modM.val);
-
         //e' necessario settare la propietà qui
         rootMarker.visible = modM.visible;
-
-        if (modM.type === "Analytical" && PicoFlow)
-            rootMarker.visible = false
 
     }
 
