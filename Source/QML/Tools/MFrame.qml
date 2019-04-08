@@ -121,7 +121,8 @@ Rectangle{
                  mouse.accepted = true
         }
 
-        onEntered: sfondo.opacity=true
+        onEntered: if (!PicoFlow) sfondo.opacity=true
+
         onExited: sfondo.opacity=false
         onDoubleClicked: {
             if (!isTouch && mouse.button === Qt.MidButton){
