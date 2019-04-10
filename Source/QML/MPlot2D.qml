@@ -538,7 +538,6 @@ Rectangle {
         //Markers
         MMarkerStack {
             id:mark
-            visible: isTouch?false:true
             anchors.fill: parent
             anchors.margins: 2
             vMax:plotter.xMax
