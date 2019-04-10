@@ -32,6 +32,8 @@ Rectangle {
     property real newOpMarkerPos:-1
     // proprieta' che ha il marker operativo spostato in un altro plot e che deve essere aggiornato in ogni plot
     property var markerTochange:[]
+    //proprieta' che mi dice la posizione di un nuovo definitore aggiunto
+    property var newDefinerPos
 
     //markermanager
     property alias markerItems:mark.items
@@ -90,6 +92,11 @@ Rectangle {
     function addMarkerOp()
     {
         zoomer.newOpMarker = true
+    }
+
+    function addDefiner()
+    {
+        zoomer.newDefiner = true
     }
 
     onMarkerTochangeChanged: {
@@ -505,6 +512,9 @@ Rectangle {
 
             onNewOpMarkerPos: {
                 rootPlot.newOpMarkerPos = xpos
+            }
+            onNewDefinerPos: {
+                rootPlot.newDefinerPos = pos
             }
         }
 

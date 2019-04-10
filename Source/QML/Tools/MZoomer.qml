@@ -27,11 +27,13 @@ Rectangle {
     property bool enableXZoom:true
     property bool enableYZoom:true
     property bool newOpMarker: false
+    property bool newDefiner: false
 
     signal clicked
     signal zoom
     signal move
     signal newOpMarkerPos(real xpos)
+    signal newDefinerPos(var pos)
 
     color:"transparent"
     state: "idle"
@@ -188,6 +190,7 @@ Rectangle {
 
     MouseArea{
         property int angle:0
+        property bool drawDefiner: false
         id:zoomArea
         enabled: platform==="android"?false:true
         anchors.fill:parent
@@ -203,7 +206,6 @@ Rectangle {
         }
 
         onPressed: {
-
             if(rootZoom.state==="idle")
             {
                 xClick=zoomArea.mouseX;
@@ -219,6 +221,11 @@ Rectangle {
                 zoomRect.width=0
                 zoomRect.visible=true;
             }
+            if (newDefiner){
+                drawDefiner = true
+                console.log("inserisco nuovo definitore",zoomArea.mouseX, zoomArea.mouseY)
+                rectDef.x = zoomArea.mouseX
+            }
         }
         onClicked: {
             if (newOpMarker) {
@@ -227,11 +234,12 @@ Rectangle {
                 newOpMarkerPos(pos)
                 newOpMarker = false
             }
-            else {
+            else if (!newDefiner) {
                 rootZoom.clicked();
                 rootZoom.state="idle";
             }
         }
+
         onPositionChanged: {
             if(rootZoom.state==="zooming")
             {
@@ -242,10 +250,28 @@ Rectangle {
                 zoomRect.x=w>0?xClick:zoomArea.mouseX
                 zoomRect.y=h>0?yClick:zoomArea.mouseY
             }
+            if (drawDefiner) {
+                rectDef.movingX = zoomArea.mouseX
+                rectDef.visible = true
+            }
         }
-
-
         onReleased: {
+            if (drawDefiner)
+            {
+                drawDefiner = false
+                newDefiner = false
+                var x = rectDef.x*xMax/zoomArea.width
+                var w = x + (rectDef.width*xMax)/zoomArea.width
+                var y = rectDef.y*yMax/zoomArea.height
+                var h = y +  (rectDef.height*yMax)/zoomArea.height
+                var pos = [x,y,w,h]
+                newDefinerPos(pos)
+                //resetto il rettangolo provvisorio
+                rectDef.visible = false
+                rectDef.x = 0
+                rectDef.y = 15
+                rectDef.movingX = 0
+            }
             if(rootZoom.state==="zooming"){
                 rootZoom.zoom();
                 zoomRect.visible=false
@@ -257,12 +283,25 @@ Rectangle {
                 yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
 
                 checkLimits()
-
             }
             if(rootZoom.state==="moving")
                 timMov.stop()
             rootZoom.state="idle"
         }
+    }
+
+    Rectangle {
+        id:rectDef
+        property real movingX: 0
+        x: 0
+        y: 15
+        border.width: 2
+        border.color: "blue"
+        color: "transparent"
+        height: rootZoom.height - y*2
+        width: movingX - x
+        radius: 7
+        visible: false
     }
 
     states: [

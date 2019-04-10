@@ -23,6 +23,8 @@ Rectangle {
     property bool timeConnected:true
     property bool newOpMarker: false //true se e' stato inserito un nuovo marker operativo
     property real opMarkerPos: -1 //posizione nuovo marker operativo inserito
+    property bool newDefiner: false //true se e' stato inserito un nuovo definitore
+    property var definerPos //posizione nuovo defintore
 
     color:"transparent"
 
@@ -239,6 +241,13 @@ Rectangle {
             newOpMarker = false
         }
     }
+    onNewDefinerChanged: {
+        if (newDefiner) { //avviso i plot di ascoltare l'evento inserimento marker
+            for(var i = 0; i < plotNumber; i++)
+                lista.itemAt(i).addDefiner()
+            newDefiner = false
+        }
+    }
 
     function timConnect(ind)
     {
@@ -315,10 +324,14 @@ Rectangle {
 
 //            }
 
+
             onNewOpMarkerPosChanged:
             {
-               // console.log("posizione nuovo opmarker",newOpMarkerPos)
                 opMarkerPos = newOpMarkerPos
+            }
+            onNewDefinerPosChanged:
+            {
+                definerPos = newDefinerPos
             }
 
             //onImactiveChanged: {lista.whoLead=index;console.log("I'm active:",imactive,index,lista.whoLead)}
