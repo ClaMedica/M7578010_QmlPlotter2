@@ -161,7 +161,7 @@ Rectangle{
         color:"black"
         font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
         font.bold: true
-        font.pixelSize: screenH * 0.03
+        font.pixelSize:PicoFlow? screenH * 0.03 : screenH * 0.02
         anchors.bottom: linea.top
         anchors.horizontalCenter: icon.horizontalCenter
         text:modM.code

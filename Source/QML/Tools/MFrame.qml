@@ -1,4 +1,4 @@
-﻿import QtQuick 2.3
+﻿import QtQuick 2.9
 import MPlotModule 1.0
 
 Rectangle{
@@ -121,9 +121,10 @@ Rectangle{
                  mouse.accepted = true
         }
 
-        onEntered: if (!PicoFlow) sfondo.opacity=true
+        onEntered: if (!PicoFlow) sfondo.opacity=1
 
-        onExited: sfondo.opacity=false
+        onExited:  sfondo.opacity=0
+
         onDoubleClicked: {
             if (!isTouch && mouse.button === Qt.MidButton){
                 zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]}
