@@ -1,7 +1,7 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-VERSION = 1.0.0.1
+VERSION = 1.0.0
 CONFIG += skip_target_version_ext
 
 QT += qml quick widgets
@@ -162,4 +162,25 @@ rootPath = E:\Piattaforma70
 
 DISTFILES += \
     qmldir
+
+
+TRANSLATIONS += QmlPlotter.xlf \
+                QmlPlotter_it.xlf
+
+lupdate_only{
+    SOURCES += ../Source/QML/*.qml \
+               ../Source/QML/Tools/*.qml \
+               ../Source/QML/Models/*.qml
+}
+
+
+
+
+
+
+
+
+
+
+
 
