@@ -33,14 +33,14 @@ ListModel {
 //    property string xALDateTimeformatMaj: "hh:mm:ss.zzz"
 //    property string xALDateTimeformatMin: "mm:ss.zzz"
     //X Proprietà del testo Major
-    property string xALMajFontFamily: "ubuntu"
+    property string xALMajFontFamily: "utopia"
     property string xALMajFontColor: "black"
     property real xALMajFontSize: 8
     property real xALMajTextDist: 5
     property bool xALMajTextVisible: true
     property real xALMajOpacity: 1.0
     //X Proprietà del testo Minor
-    property string xALMinFontFamily: "ubuntu"
+    property string xALMinFontFamily: "utopia"
     property color xALMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
     property real xALMinFontSize: 6
     property real xALMinTextDist: 2
@@ -49,7 +49,7 @@ ListModel {
     // X Axis unit of measure
     property string xAUOM: "[hh:mm:ss.zzz]"
     property bool xAUOMVisible: false
-    property string xAFontUOMFamily: "ubuntu"
+    property string xAFontUOMFamily: "utopia"
     property color xAFontUOMColor: Qt.rgba(0.8, 0.8, 0.8)
     property real xAFontUOMSize: 14
     property real xATextUOMDist: 10
@@ -63,14 +63,14 @@ ListModel {
     property string yALDateTimeformatMin: ""
     property bool yAutoScale:false
     //Y Proprietà del testo Major
-    property string yALMajFontFamily: "ubuntu"
+    property string yALMajFontFamily: "utopia"
     property string yALMajFontColor: "grey"
     property real yALMajFontSize: 12
     property real yALMajTextDist: 5
     property bool yALMajTextVisible: true
     property real yALMajOpacity: 1.0
     //Y Proprietà del testo Minor
-    property string yALMinFontFamily: "ubuntu"
+    property string yALMinFontFamily: "utopia"
     property color yALMinFontColor: Qt.rgba(0.5, 0.5, 0.5)
     property real yALMinFontSize: 10
     property real yALMinTextDist: 2
@@ -79,7 +79,7 @@ ListModel {
     // y Axis unit of measure
     property string yAUOM: "[unit]"
     property bool yAUOMVisible: true
-    property string yAFontUOMFamily: "ubuntu"
+    property string yAFontUOMFamily: "utopia"
     property color yAFontUOMColor: "gray"//Qt.rgba(0.8, 0.8, 0.8)
     property real yAFontUOMSize: 10
     property real yATextUOMDist: 5

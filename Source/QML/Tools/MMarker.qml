@@ -159,7 +159,7 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+        font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
         font.bold: true
         font.pixelSize:PicoFlow? screenH * 0.03 : screenH * 0.02
         anchors.bottom: linea.top
@@ -237,7 +237,7 @@ Rectangle{
         Text{
             id:popText
             color:"black"
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
             font.bold: true
             font.pixelSize: 15
             anchors.centerIn: parent
@@ -319,7 +319,7 @@ Rectangle{
         anchors.left:linea.right
         Text{
             id: testoDel
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
             font.pixelSize: 15
             anchors.centerIn: parent
             height:font.pixelSize*2
