@@ -180,7 +180,7 @@ Rectangle{
         Text{
             id:popText
             color:"black"
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
             font.bold: true
             font.pixelSize: 20
             anchors.centerIn: parent
@@ -216,7 +216,7 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+        font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
         font.bold: true
         anchors.bottom:arrow.top
         anchors.horizontalCenter: arrow.horizontalCenter

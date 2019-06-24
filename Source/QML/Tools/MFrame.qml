@@ -142,7 +142,7 @@ Rectangle{
         visible: false
         Text{
             id: testoDel
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
             font.pixelSize: 15
             anchors.centerIn: parent
             height:font.pixelSize*2

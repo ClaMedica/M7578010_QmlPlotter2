@@ -128,7 +128,7 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: (layout !== undefined) ? layout.value("FFamily") : "ubuntu"
+        font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
         font.bold: true
         font.pixelSize: 20
         anchors.left:arrow.right
