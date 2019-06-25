@@ -159,7 +159,18 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
+        font.family:
+        {
+            if (PicoFlow)
+                if (layout !== undefined)
+                    label.font.family = layout.value("FFamily")
+                else
+                    label.font.family ="utopia"
+            else if (layout !== undefined)
+                label.font.family = layout.value("FFamilyW")
+            else
+                label.font.family = "Calibri"
+        }
         font.bold: true
         font.pixelSize:PicoFlow? screenH * 0.03 : screenH * 0.02
         anchors.bottom: linea.top
@@ -237,7 +248,18 @@ Rectangle{
         Text{
             id:popText
             color:"black"
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
+            font.family:
+            {
+                if (PicoFlow)
+                    if (layout !== undefined)
+                        popText.font.family = layout.value("FFamily")
+                    else
+                        popText.font.family ="utopia"
+                else if (layout !== undefined)
+                    popText.font.family = layout.value("FFamilyW")
+                else
+                    popText.font.family = "Calibri"
+            }
             font.bold: true
             font.pixelSize: 15
             anchors.centerIn: parent
@@ -319,7 +341,18 @@ Rectangle{
         anchors.left:linea.right
         Text{
             id: testoDel
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
+            font.family:
+            {
+                if (PicoFlow)
+                    if (layout !== undefined)
+                        testoDel.font.family = layout.value("FFamily")
+                    else
+                        testoDel.font.family ="utopia"
+                else if (layout !== undefined)
+                    testoDel.font.family = layout.value("FFamilyW")
+                else
+                    testoDel.font.family = "Calibri"
+            }
             font.pixelSize: 15
             anchors.centerIn: parent
             height:font.pixelSize*2

@@ -180,7 +180,18 @@ Rectangle{
         Text{
             id:popText
             color:"black"
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
+            font.family:
+            {
+                if (PicoFlow)
+                    if (layout !== undefined)
+                        popText.font.family = layout.value("FFamily")
+                    else
+                        popText.font.family ="utopia"
+                else if (layout !== undefined)
+                    popText.font.family = layout.value("FFamilyW")
+                else
+                    popText.font.family = "Calibri"
+            }
             font.bold: true
             font.pixelSize: 20
             anchors.centerIn: parent
@@ -216,7 +227,18 @@ Rectangle{
     Text{
         id:label
         color:"black"
-        font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
+        font.family:
+        {
+            if (PicoFlow)
+                if (layout !== undefined)
+                    label.font.family = layout.value("FFamily")
+                else
+                    label.font.family ="utopia"
+            else if (layout !== undefined)
+                label.font.family = layout.value("FFamilyW")
+            else
+                label.font.family = "Calibri"
+        }
         font.bold: true
         anchors.bottom:arrow.top
         anchors.horizontalCenter: arrow.horizontalCenter

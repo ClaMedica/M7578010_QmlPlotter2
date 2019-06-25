@@ -142,7 +142,18 @@ Rectangle{
         visible: false
         Text{
             id: testoDel
-            font.family: (layout !== undefined) ? layout.value("FFamily") : "utopia"
+            font.family:
+            {
+                if (PicoFlow)
+                    if (layout !== undefined)
+                        testoDel.font.family = layout.value("FFamily")
+                    else
+                        testoDel.font.family ="utopia"
+                else if (layout !== undefined)
+                    testoDel.font.family = layout.value("FFamilyW")
+                else
+                    testoDel.font.family = "Calibri"
+            }
             font.pixelSize: 15
             anchors.centerIn: parent
             height:font.pixelSize*2
