@@ -18,14 +18,14 @@ Rectangle {
     property string dateTimeformatMin:  "ss.zzz"
 
     //Proprietà del testo Major
-    property string fontMajFamily:     "utopia"
+    property string fontMajFamily:     "Luxi Serif"
     property color  fontMajColor:      "white"
     property int    fontMajSize:       12
     property int    textMajDist:       0
     property bool   textMajVisible
     property real   opacityMaj:        1.0
     //Proprietà del testo Minor
-    property string fontMinFamily:     "utopia"
+    property string fontMinFamily:     "Luxi Serif"
     property color  fontMinColor:      "white"
     property int    fontMinSize:       12
     property int    textMinDist:       10
@@ -35,7 +35,7 @@ Rectangle {
     //Unit of measure
     property string unitOfMeasure:     "[mm:ss.zzz]"
     property bool   unitOfMeasureVisible:    true
-    property string fontUOMFamily:     "utopia"
+    property string fontUOMFamily:     "Luxi Serif"
     property color  fontUOMColor:      "white"
     property int    fontUOMSize:       12
     property int    textUOMDist:       10

@@ -17,14 +17,14 @@ Rectangle {
     property real   max:            10
     property real   min:            0
     //Proprietà del testo Major
-    property string fontMajFamily:     "utopia"
+    property string fontMajFamily:     "Luxi Serif"
     property color  fontMajColor:      "white"
     property int    fontMajSize:       12
     property int    textMajDist:       10
     property bool   textMajVisible:    true
     property real   opacityMaj:        1.0
     //Proprietà del testo Minor
-    property string fontMinFamily:     "utopia"
+    property string fontMinFamily:     "Luxi Serif"
     property color  fontMinColor:      "white"
     property int    fontMinSize:       12
     property int    textMinDist:       10

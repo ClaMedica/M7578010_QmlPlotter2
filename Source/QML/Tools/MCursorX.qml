@@ -186,7 +186,7 @@ Rectangle{
                     if (layout !== undefined)
                         popText.font.family = layout.value("FFamily")
                     else
-                        popText.font.family ="utopia"
+                        popText.font.family ="Luxi Serif"
                 else if (layout !== undefined)
                     popText.font.family = layout.value("FFamilyW")
                 else
@@ -233,7 +233,7 @@ Rectangle{
                 if (layout !== undefined)
                     label.font.family = layout.value("FFamily")
                 else
-                    label.font.family ="utopia"
+                    label.font.family ="Luxi Serif"
             else if (layout !== undefined)
                 label.font.family = layout.value("FFamilyW")
             else

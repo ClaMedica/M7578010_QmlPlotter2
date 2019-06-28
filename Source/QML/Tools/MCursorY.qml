@@ -134,7 +134,7 @@ Rectangle{
                 if (layout !== undefined)
                     label.font.family = layout.value("FFamily")
                 else
-                    label.font.family ="utopia"
+                    label.font.family ="Luxi Serif"
             else if (layout !== undefined)
                 label.font.family = layout.value("FFamilyW")
             else
