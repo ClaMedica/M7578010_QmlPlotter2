@@ -112,7 +112,27 @@ Rectangle {
         }
     }
 
-    onPlotPropChanged: if(completed)popola()
+    Timer {
+        id: retryPopola
+        interval: 100
+        repeat:false
+        onTriggered: {
+            if(completed)
+                popola()
+            else {
+                console.log("RIPROVA")
+                retryPopola.start()
+            }
+        }
+    }
+
+    onPlotPropChanged: {
+        if(completed)
+            popola()
+        else
+            retryPopola.start()
+    }
+
     function popola()
     {
 
