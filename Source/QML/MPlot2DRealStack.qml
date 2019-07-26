@@ -112,37 +112,51 @@ Rectangle {
         }
     }
 
-    Timer {
-        id: retryPopola
-        interval: 100
-        repeat:false
-        onTriggered: {
-            if(completed)
-                popola()
-            else {
-                console.log("RIPROVA")
-                retryPopola.start()
-            }
-        }
-    }
 
     onPlotPropChanged: {
-        if(completed)
+        if(completed){
             popola()
-        else
-            retryPopola.start()
+            console.log("start!");
+            startAll()
+        }
     }
 
     function popola()
     {
-
+        console.log("lughezza prop",plotProp.length)
         plotNumber=0
-        for(var i=0;i<plotProp.length;i++)
-            if(plotProp[i]==="$Plot")
-                plotNumber++
+        var n = 0
+        for(var i=0;i<plotProp.length;i++){
+            if(plotProp[i]==="$Plot"){
+                n++
+                console.log("plot numero", n)
+            }
+        }
         console.log("disegno ",plotNumber," plot")
+        plotNumber = n
+        console.log("disegno finito")
         modify(plotProp);
     }
+    //per generare oops
+//    function popola()
+//    {
+//        console.log("lughezza prop",plotProp.length)
+//        for (var j=0;j<20;j++)
+//        {
+//            plotNumber=0
+//            var n = 0
+//            for(var i=0;i<plotProp.length;i++){
+//                if(plotProp[i]==="$Plot"){
+//                    plotNumber++
+//                    console.log("plot numero", plotNumber)
+//                }
+//            }
+//            console.log("disegno ",plotNumber," plot")
+//        }
+//        //plotNumber = n
+//        console.log("disegno finito")
+//        modify(plotProp);
+//    }
 
     Repeater{
         id:lista

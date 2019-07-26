@@ -32,6 +32,7 @@ Rectangle {
         //questo modello carica una stringa composta dalla role e poi dal valore
         if(running)
         {
+            console.log("restart")
             restart = true;
             plotter.stop()
         }
@@ -41,9 +42,12 @@ Rectangle {
                 modP.setProperty(modello[i], modello[i+1])
 
         }
-        if(restart)
+        if(restart) {
+            console.log("restart dopo")
             plotter.start()
+        }
 
+        console.log("changed",modello.length)
         legend.model = modP.tName
     }
 
@@ -254,6 +258,8 @@ Rectangle {
     Rectangle {
         id: rCenter
         color: modP.backgroundColor
+        property real vminparent: plotter.yMin
+        property real vmaxnparent: plotter.yMax
 
         anchors.bottom: rBottomMargin.top
         anchors.top: rTopMargin.bottom
@@ -354,7 +360,7 @@ Rectangle {
             max:rCenter.height-2
             lineLength: rCenter.width
             vMax:plotter.yMax
-            vMin:plotter.yMin
+            vMin:rCenter.vminparent//plotter.yMin
             colore:"black"
             anchors.left: rCenter.left
             remoteControl: true

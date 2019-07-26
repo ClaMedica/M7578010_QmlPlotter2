@@ -58,6 +58,7 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
     m_pyData = new double*[m_maxTracks];
     m_pDataLenght = new int[m_maxTracks];
     m_pEnTrack = new bool[m_maxTracks];
+
     m_numOfTracks = 0;
     m_debugIt = 0;
     for (uint i = 0; i < m_maxTracks; i++)
@@ -75,10 +76,34 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DAbstarct::~Plot2DAbstarct()
 {
-    delete m_pxData;
-    delete m_pyData;
-    delete m_pDataLenght;
-    delete m_pEnTrack;
+    for (uint i = 0; i < m_maxTracks; i++)
+    {
+        if (m_pxData[i] != NULL) {
+            delete m_pxData[i];
+            m_pxData[i] = NULL;
+        }
+        if (m_pyData[i] != NULL) {
+            delete m_pyData[i];
+            m_pyData[i] = NULL;
+        }
+    }
+    if (m_pxData != NULL) {
+        delete m_pxData;
+        m_pxData = NULL;
+    }
+    if (m_pyData != NULL) {
+        delete m_pyData;
+        m_pyData = NULL;
+    }
+    if (m_pDataLenght != NULL) {
+        delete m_pDataLenght;
+        m_pDataLenght = NULL;
+    }
+    if (m_pEnTrack != NULL) {
+        delete m_pEnTrack;
+        m_pEnTrack = NULL;
+    }
+
 }
 
 void Plot2DAbstarct::setXMax( double __f )
