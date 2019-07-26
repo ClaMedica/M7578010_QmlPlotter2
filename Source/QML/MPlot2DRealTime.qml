@@ -359,7 +359,7 @@ Rectangle {
             min:2
             max:rCenter.height-2
             lineLength: rCenter.width
-            vMax:plotter.yMax
+            vMax:rCenter.vmaxnparent//plotter.yMax
             vMin:rCenter.vminparent//plotter.yMin
             colore:"black"
             anchors.left: rCenter.left
