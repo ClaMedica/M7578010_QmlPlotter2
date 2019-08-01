@@ -96,8 +96,7 @@ XYPlotter::XYPlotter(uint __maxTracks):
 
 XYPlotter::~XYPlotter()
 {
-    qDebug("distruttore XYPlotter");
-    for(uint i = 0; i < m_maxTraks; i++)
+   for(uint i = 0; i < m_maxTraks; i++)
     {
         delete m_pGeomNode[i];
     }
@@ -160,7 +159,6 @@ XYGridPlotter::XYGridPlotter():
 
 XYGridPlotter::~XYGridPlotter()
 {
-    qDebug("distruttore XYGridPlotter");
     delete m_pGeomNodeX;
     delete m_pGeomNodeY;
     delete m_pGeomNodeXSub;

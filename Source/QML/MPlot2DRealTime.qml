@@ -13,7 +13,6 @@ Rectangle {
     property var modello:[]
     property int savedData
     property alias mod: modP
-    property real elapsed:plotter.time
     property alias  markerItems: markerStack.items
 
     property bool running:false
@@ -32,7 +31,6 @@ Rectangle {
         //questo modello carica una stringa composta dalla role e poi dal valore
         if(running)
         {
-            console.log("restart")
             restart = true;
             plotter.stop()
         }
@@ -42,12 +40,10 @@ Rectangle {
                 modP.setProperty(modello[i], modello[i+1])
 
         }
-        if(restart) {
-            console.log("restart dopo")
+        if(restart)
             plotter.start()
-        }
 
-        console.log("changed",modello.length)
+        //console.log("changed",modello.length)
         legend.model = modP.tName
     }
 
@@ -346,7 +342,6 @@ Rectangle {
                             break;
                     }
                 }
-
                 horMark.value=lastSample[1]
             }
         }

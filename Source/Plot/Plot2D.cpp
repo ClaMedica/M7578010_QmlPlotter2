@@ -52,7 +52,7 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
         __maxTracks = 1;
 
     m_maxTracks =__maxTracks;
-    //qDebug()<<m_maxTracks;
+    qDebug()<<"Costruttore tracce"<<m_maxTracks;
 
     m_pxData = new double*[m_maxTracks];
     m_pyData = new double*[m_maxTracks];
@@ -397,12 +397,15 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
     m_running(false),
     m_pageTime(60)//sec
 {
+
+    qDebug("costruttore Plot2REealTime");
     setFlag( QQuickItem::ItemHasContents, true );
 
     m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, __maxTracks);
     m_pTcpClient->setTransform(&m_transform);
     m_pTimer = new QTimer( this );
     m_pTimer->setInterval( 100 );
+
     connect( m_pTimer, SIGNAL( timeout() ), this, SLOT( pullData() ) );
     connect(m_pTcpClient, SIGNAL(disconnectFromHost()), this, SLOT(onDisconnectFromHost()));
     connect(m_pTcpClient, SIGNAL(tcpError(QAbstractSocket::SocketError)), this, SLOT(onTcpError(QAbstractSocket::SocketError)));
@@ -410,7 +413,12 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DRealTime::~Plot2DRealTime()
 {
-    stop();
+   // stop();
+    qDebug("distruttore Plot2REealTime");
+    if (m_pTimer != NULL){
+        delete m_pTimer;
+        m_pTimer = NULL;
+    }
 }
 
 void Plot2DRealTime::setServerPort( int __port )
@@ -853,9 +861,9 @@ PlotGrid2D::PlotGrid2D( QQuickItem * __pParent) :
     m_lineWidth(1.f),
     m_stippleFactor(4),
     m_stippleEn(false),
-    m_stippleFactorSub(4),
-    m_stippleEnSub(false),
-    m_lineWidthSub(1)
+    m_lineWidthSub(1),
+    m_stippleFactorSub(4),    
+    m_stippleEnSub(false)
 {
     setFlag( QQuickItem::ItemHasContents, true );
     m_dirty_top_node = true;

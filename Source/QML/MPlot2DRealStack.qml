@@ -80,6 +80,7 @@ Rectangle {
                 }
                 if(p[i]==="&Plot")
                 {
+                    //console.log("CHANGE MODEL")
                     lista.itemAt(plotIndex).modello=l
                     plotIndex++
                     continue
@@ -98,6 +99,7 @@ Rectangle {
         for(var i=0;i<lista.count;i++)
         {
             lista.itemAt(i).stop()
+            plotNumber=0
             timCheckTcp.stop()
         }
 
@@ -124,39 +126,16 @@ Rectangle {
     function popola()
     {
         console.log("lughezza prop",plotProp.length)
-        plotNumber=0
         var n = 0
         for(var i=0;i<plotProp.length;i++){
             if(plotProp[i]==="$Plot"){
                 n++
-                console.log("plot numero", n)
             }
         }
-        console.log("disegno ",plotNumber," plot")
         plotNumber = n
-        console.log("disegno finito")
+        console.log("disegno finito num plot", plotNumber)
         modify(plotProp);
     }
-    //per generare oops
-//    function popola()
-//    {
-//        console.log("lughezza prop",plotProp.length)
-//        for (var j=0;j<20;j++)
-//        {
-//            plotNumber=0
-//            var n = 0
-//            for(var i=0;i<plotProp.length;i++){
-//                if(plotProp[i]==="$Plot"){
-//                    plotNumber++
-//                    console.log("plot numero", plotNumber)
-//                }
-//            }
-//            console.log("disegno ",plotNumber," plot")
-//        }
-//        //plotNumber = n
-//        console.log("disegno finito")
-//        modify(plotProp);
-//    }
 
     Repeater{
         id:lista
@@ -165,8 +144,8 @@ Rectangle {
         delegate:MPlot2DRealTime{
             id: plot
             clip:true
-            y:index*rootPlotRealStack.height/plotNumber
-            height:rootPlotRealStack.height/plotNumber
+            y:plotNumber === 0 ? 0 : index*rootPlotRealStack.height/plotNumber
+            height:plotNumber === 0 ? 0 : rootPlotRealStack.height/plotNumber
             width:rootPlotRealStack.width
         }
     }

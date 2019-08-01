@@ -21,7 +21,7 @@ Rectangle{
     //se ci sono novità su di un marker modifico questa proprietà
     property var newMarker:[]
     property var markerChanged:[] //un marker operativo ha cambiato posizione in un plot, devo aggiornare la sua posizione
-    property real markerCount
+    property real markerCount:0
     property bool completed:false
     color:"transparent"
 
@@ -75,9 +75,10 @@ Rectangle{
         for(var i=0;i<ll;i++)
             if(items[i]==="$Marker")
                 mCount++
-        markerCount=mCount
-        if(markerCount>0)
+        if(mCount>0) {
+            markerCount=mCount
             modify(items)
+        }
     }
 
 
