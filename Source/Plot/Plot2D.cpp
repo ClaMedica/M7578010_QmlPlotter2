@@ -76,18 +76,7 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DAbstarct::~Plot2DAbstarct()
 {
-    for (uint i = 0; i < m_maxTracks; i++)
-    {
-        if (m_pxData[i] != NULL) {
-            delete m_pxData[i];
-            m_pxData[i] = NULL;
-        }
-        if (m_pyData[i] != NULL) {
-            delete m_pyData[i];
-            m_pyData[i] = NULL;
-        }
-    }
-    if (m_pxData != NULL) {
+   if (m_pxData != NULL) {
         delete m_pxData;
         m_pxData = NULL;
     }
@@ -413,12 +402,8 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DRealTime::~Plot2DRealTime()
 {
-   // stop();
+    stop();
     qDebug("distruttore Plot2REealTime");
-    if (m_pTimer != NULL){
-        delete m_pTimer;
-        m_pTimer = NULL;
-    }
 }
 
 void Plot2DRealTime::setServerPort( int __port )
