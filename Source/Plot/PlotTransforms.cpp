@@ -96,7 +96,7 @@ XYPlotter::XYPlotter(uint __maxTracks):
 
 XYPlotter::~XYPlotter()
 {
-    for(uint i = 0; i < m_maxTraks; i++)
+   for(uint i = 0; i < m_maxTraks; i++)
     {
         delete m_pGeomNode[i];
     }

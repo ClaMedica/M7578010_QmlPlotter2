@@ -148,7 +148,7 @@ Rectangle{
                     if (layout !== undefined)
                         testoDel.font.family = layout.value("FFamily")
                     else
-                        testoDel.font.family ="utopia"
+                        testoDel.font.family ="Luxi Serif"
                 else if (layout !== undefined)
                     testoDel.font.family = layout.value("FFamilyW")
                 else

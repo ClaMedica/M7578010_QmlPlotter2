@@ -80,6 +80,7 @@ Rectangle {
                 }
                 if(p[i]==="&Plot")
                 {
+                    //console.log("CHANGE MODEL")
                     lista.itemAt(plotIndex).modello=l
                     plotIndex++
                     continue
@@ -98,6 +99,7 @@ Rectangle {
         for(var i=0;i<lista.count;i++)
         {
             lista.itemAt(i).stop()
+            plotNumber=0
             timCheckTcp.stop()
         }
 
@@ -112,15 +114,26 @@ Rectangle {
         }
     }
 
-    onPlotPropChanged: if(completed)popola()
+
+    onPlotPropChanged: {
+        if(completed){
+            popola()
+            console.log("start!");
+            startAll()
+        }
+    }
+
     function popola()
     {
-
-        plotNumber=0
-        for(var i=0;i<plotProp.length;i++)
-            if(plotProp[i]==="$Plot")
-                plotNumber++
-        console.log("disegno ",plotNumber," plot")
+        console.log("lughezza prop",plotProp.length)
+        var n = 0
+        for(var i=0;i<plotProp.length;i++){
+            if(plotProp[i]==="$Plot"){
+                n++
+            }
+        }
+        plotNumber = n
+        console.log("disegno finito num plot", plotNumber)
         modify(plotProp);
     }
 
@@ -131,8 +144,8 @@ Rectangle {
         delegate:MPlot2DRealTime{
             id: plot
             clip:true
-            y:index*rootPlotRealStack.height/plotNumber
-            height:rootPlotRealStack.height/plotNumber
+            y:plotNumber === 0 ? 0 : index*rootPlotRealStack.height/plotNumber
+            height:plotNumber === 0 ? 0 : rootPlotRealStack.height/plotNumber
             width:rootPlotRealStack.width
         }
     }

@@ -13,7 +13,6 @@ Rectangle {
     property var modello:[]
     property int savedData
     property alias mod: modP
-    property real elapsed:plotter.time
     property alias  markerItems: markerStack.items
 
     property bool running:false
@@ -44,6 +43,7 @@ Rectangle {
         if(restart)
             plotter.start()
 
+        //console.log("changed",modello.length)
         legend.model = modP.tName
     }
 
@@ -254,6 +254,8 @@ Rectangle {
     Rectangle {
         id: rCenter
         color: modP.backgroundColor
+        property real vminparent: plotter.yMin
+        property real vmaxnparent: plotter.yMax
 
         anchors.bottom: rBottomMargin.top
         anchors.top: rTopMargin.bottom
@@ -340,7 +342,6 @@ Rectangle {
                             break;
                     }
                 }
-
                 horMark.value=lastSample[1]
             }
         }
@@ -353,8 +354,8 @@ Rectangle {
             min:2
             max:rCenter.height-2
             lineLength: rCenter.width
-            vMax:plotter.yMax
-            vMin:plotter.yMin
+            vMax:rCenter.vmaxnparent//plotter.yMax
+            vMin:rCenter.vminparent//plotter.yMin
             colore:"black"
             anchors.left: rCenter.left
             remoteControl: true
