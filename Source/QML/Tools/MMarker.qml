@@ -202,7 +202,7 @@ Rectangle{
         onExited: hidePopUp()
         onPressed: {
             hidePopUp()
-            if (mouse.button === Qt.RightButton && modM.name === "Operative") {
+                if (mouse.button === Qt.RightButton) {
                 clicright.visible = true
                 delTim.start()
             }

@@ -34,6 +34,9 @@ Rectangle {
     property var markerTochange:[]
     //proprieta' che mi dice la posizione di un nuovo definitore aggiunto
     property var newDefinerPos
+    //proprieta' che mi dice la posizione x di un nuovo marker analitico aggiunto
+    property real newAnMarkerPos:-1
+    property var anMarkerChNames:[]
 
     //markermanager
     property alias markerItems:mark.items
@@ -94,9 +97,29 @@ Rectangle {
         zoomer.newOpMarker = true
     }
 
+    function stopAddMarkerOp()
+    {
+        zoomer.newOpMarker = false
+    }
+
     function addDefiner()
     {
         zoomer.newDefiner = true
+    }
+
+    function stopAddDefiner()
+    {
+        zoomer.newDefiner = false
+    }
+
+    function addMarkerAn()
+    {
+        zoomer.newAnMarker = true
+    }
+
+    function stopAddMarkerAn()
+    {
+        zoomer.newAnMarker = false
     }
 
     onMarkerTochangeChanged: {
@@ -515,6 +538,10 @@ Rectangle {
             }
             onNewDefinerPos: {
                 rootPlot.newDefinerPos = pos
+            }
+            onNewAnMarkerPos: {
+                rootPlot.anMarkerChNames = modP.tName
+                rootPlot.newAnMarkerPos = xpos
             }
         }
 

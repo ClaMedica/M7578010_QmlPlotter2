@@ -28,12 +28,14 @@ Rectangle {
     property bool enableYZoom:true
     property bool newOpMarker: false
     property bool newDefiner: false
+    property bool newAnMarker: false
 
     signal clicked
     signal zoom
     signal move
     signal newOpMarkerPos(real xpos)
     signal newDefinerPos(var pos)
+    signal newAnMarkerPos(real xpos)
 
     color:"transparent"
     state: "idle"
@@ -85,7 +87,7 @@ Rectangle {
         xMax=xAbsoluteMax
         yMin=yAbsoluteMin
         yMax=yAbsoluteMax
-        //console.log(xMin,xMax,yMin,yMax)
+        //console.log("restore",xMin,xMax,yMin,yMax)
     }
 
     function fromXtoAU(x){
@@ -206,25 +208,28 @@ Rectangle {
         }
 
         onPressed: {
-            if(rootZoom.state==="idle")
-            {
-                xClick=zoomArea.mouseX;
-                yClick=zoomArea.mouseY;
-                rootZoom.state="moving"
-                timMov.start()
-            }
-            if(rootZoom.state==="zooming")
-            {
-                xClick=zoomArea.mouseX;
-                yClick=zoomArea.mouseY;
-                zoomRect.height=0
-                zoomRect.width=0
-                zoomRect.visible=true;
-            }
             if (newDefiner){
                 drawDefiner = true
                 console.log("inserisco nuovo definitore",zoomArea.mouseX, zoomArea.mouseY)
                 rectDef.x = zoomArea.mouseX
+            }
+            else
+            {
+                if(rootZoom.state==="idle")
+                {
+                    xClick=zoomArea.mouseX;
+                    yClick=zoomArea.mouseY;
+                    rootZoom.state="moving"
+                    timMov.start()
+                }
+                if(rootZoom.state==="zooming")
+                {
+                    xClick=zoomArea.mouseX;
+                    yClick=zoomArea.mouseY;
+                    zoomRect.height=0
+                    zoomRect.width=0
+                    zoomRect.visible=true;
+                }
             }
         }
         onClicked: {
@@ -233,6 +238,12 @@ Rectangle {
                 var pos = (zoomArea.mouseX*xMax)/zoomArea.width
                 newOpMarkerPos(pos)
                 newOpMarker = false
+            }
+            else if (newAnMarker) {
+                var posan = (zoomArea.mouseX*xMax)/zoomArea.width
+                console.log("inserisco nuovo marker analitico",posan)
+                newAnMarkerPos(posan)
+                newAnMarker = false
             }
             else if (!newDefiner) {
                 rootZoom.clicked();
