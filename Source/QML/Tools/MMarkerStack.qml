@@ -75,10 +75,9 @@ Rectangle{
         for(var i=0;i<ll;i++)
             if(items[i]==="$Marker")
                 mCount++
-        if(mCount>0) {
-            markerCount=mCount
+        markerCount=mCount
+        if(mCount>0)
             modify(items)
-        }
     }
 
 
