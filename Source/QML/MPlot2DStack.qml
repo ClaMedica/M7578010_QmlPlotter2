@@ -283,7 +283,7 @@ Rectangle {
             {
                 if(currentObject.length!==0) {
                     curObj=currentObject
-                    if (currentObject.length === 3) //sto modificando un marker
+                    if (currentObject.length === 3) //sto modificando un marker operativo, devo aggiornare la posizione negli altri plot
                         for(var i=0;i<lista.count;i++){
                             lista.itemAt(i).markerTochange=curObj
                         }

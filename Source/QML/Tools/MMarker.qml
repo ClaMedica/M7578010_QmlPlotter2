@@ -22,10 +22,10 @@ Rectangle{
     property bool enablePopUp: true
     property real value:0 //valore in x a cui sta il marker in udm
     property real realX:x+icon.width/2
-    property var valuesY:[]
 
     property bool deselectOnRelease:false
     property real whoAmI:modM.whoAmI
+
 
     signal modifyMe
     signal deleteMe
@@ -41,7 +41,7 @@ Rectangle{
     onModelloChanged:
     {
         //questo modello carica una stringa composta dalla role e poi dal valore
-        //console.log("modello marker",rootMarker.code,"=",modello)
+        //console.log("modello marker"),rootMarker.code,"=",modello)
         if(modello.length%2===0 && modello.length>=2)
         {
             for(var i=0;i<modello.length;i+=2)
@@ -56,15 +56,14 @@ Rectangle{
 
     Component.onCompleted:
     {
-        focus=false
         selected=false
-        animate()
     }
 
 
     height:lineLength+icon.height+label.height
     width:icon.height
-    onXChanged:value=(vMax-vMin)*((rootMarker.x+icon.width/2)-min)/(max-min)+vMin
+    onXChanged: value=(vMax-vMin)*((rootMarker.x+icon.width/2)-min)/(max-min)+vMin
+
     onVMaxChanged: {updateX(value);updateY(value)}
     onVMinChanged: {updateX(value);updateY(value)}
 
@@ -74,10 +73,8 @@ Rectangle{
 
     function updateYZoom()
     {
-        //valPer=(rootMarker.x+icon.width/2-min)/(max-min)
         updateY(value)
         rootMarker.modifyMe()
-
     }
 
     function updateY(xval)
@@ -102,23 +99,9 @@ Rectangle{
     }
 
 
-    onMaxChanged:x=valPer*(max-min)+min-icon.width/2
-    onMinChanged:x=valPer*(max-min)+min-icon.width/2
-    function animate()
-    {
-//        if(selected)
-//        {
-//            animOpa.start()
-//            label.opacity=1
-//        }
-//        else
-//        {
-//            animOpa.stop()
-//            icon.opacity=1
-//            label.opacity=0
-//        }
+    onMaxChanged: x=valPer*(max-min)+min-icon.width/2
 
-    }
+    onMinChanged: x=valPer*(max-min)+min-icon.width/2
 
     function markerPopUp(){return modM.code+"\n"+timeToText()}
     function showPopUp(){popTim.interval=1000;popTim.start();}
@@ -194,15 +177,15 @@ Rectangle{
         drag.target: rootMarker
         drag.axis: "XAxis"
         drag.filterChildren: true
-        drag.minimumX: min-icon.width/2
-        drag.maximumX: max-icon.width/2
+        drag.minimumX: modM.type === "Analytical" ? (max-min)*((modM.limDefMin - vMin)/(vMax-vMin))-icon.width/2+min : min-icon.width/2
+        drag.maximumX: modM.type === "Analytical" ? (max-min)*((modM.limDefMax - vMin)/(vMax-vMin))-icon.width/2+min : max-icon.width/2
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         hoverEnabled: true
         onEntered: showPopUp()
         onExited: hidePopUp()
         onPressed: {
             hidePopUp()
-                if (mouse.button === Qt.RightButton) {
+            if (mouse.button === Qt.RightButton) {
                 clicright.visible = true
                 delTim.start()
             }
@@ -215,14 +198,14 @@ Rectangle{
         }
         onReleased: {
             moving=false;
+            rootMarker.modifyMe()
             if(deselectOnRelease)
                 selected=false
         }
         onPositionChanged:{
-            if (moving){
-                valPer=(rootMarker.x+icon.width/2-min)/(max-min)
-                rootMarker.modifyMe()
-                updateY(value)
+           if (moving){
+               valPer=(rootMarker.x+icon.width/2-min)/(max-min)
+               updateY(value)
             }
         }
         preventStealing: true
@@ -300,33 +283,12 @@ Rectangle{
         case Qt.Key_Right:x=x+1;break;
         case Qt.Key_Up:y=y-1;break;
         case Qt.Key_Down:y=y+1;break;
-        case Qt.Key_Escape:rootMarker.focus=false;selected=false;break;
+        case Qt.Key_Escape:selected=false;break;
         case Qt.Key_Delete:rootMarker.visible=false;rootMarker.deleteMe();break;
         }
         moving=false;
     }
 
-    onSelectedChanged: animate()
-    onFocusChanged: selected=focus
-
-    SequentialAnimation{
-        id:animOpa
-        loops: Animation.Infinite
-        NumberAnimation {
-            target: icon
-            property: "opacity"
-            to:0
-            duration: 500
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            target: icon
-            property: "opacity"
-            to:1
-            duration: 500
-            easing.type: Easing.InOutSine
-        }
-    }
 
     Rectangle
     {
