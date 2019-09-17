@@ -208,6 +208,8 @@ Rectangle {
         }
 
         onPressed: {
+            xClick=zoomArea.mouseX;
+            yClick=zoomArea.mouseY;
             if (newDefiner){
                 drawDefiner = true
                 console.log("inserisco nuovo definitore",zoomArea.mouseX, zoomArea.mouseY)
@@ -217,15 +219,11 @@ Rectangle {
             {
                 if(rootZoom.state==="idle")
                 {
-                    xClick=zoomArea.mouseX;
-                    yClick=zoomArea.mouseY;
                     rootZoom.state="moving"
                     timMov.start()
                 }
                 if(rootZoom.state==="zooming")
                 {
-                    xClick=zoomArea.mouseX;
-                    yClick=zoomArea.mouseY;
                     zoomRect.height=0
                     zoomRect.width=0
                     zoomRect.visible=true;
@@ -235,12 +233,12 @@ Rectangle {
         onClicked: {
             if (newOpMarker) {
                 console.log("inserisco nuovo marker operativo")
-                var pos = (zoomArea.mouseX*xMax)/zoomArea.width
+                var pos = (zoomArea.mouseX*(xMax-xMin)/zoomArea.width) + xMin //(+xMin è necessario nel caso di zoom)
                 newOpMarkerPos(pos)
                 newOpMarker = false
             }
             else if (newAnMarker) {
-                var posan = (zoomArea.mouseX*xMax)/zoomArea.width
+                var posan = (zoomArea.mouseX*(xMax-xMin)/zoomArea.width) + xMin //(+xMin è necessario nel caso di zoom)
                 console.log("inserisco nuovo marker analitico",posan)
                 newAnMarkerPos(posan)
                 newAnMarker = false
@@ -271,10 +269,10 @@ Rectangle {
             {
                 drawDefiner = false
                 newDefiner = false
-                var x = rectDef.x*xMax/zoomArea.width
-                var w = x + (rectDef.width*xMax)/zoomArea.width
-                var y = rectDef.y*yMax/zoomArea.height
-                var h = y +  (rectDef.height*yMax)/zoomArea.height
+                var x = rectDef.x*(xMax-xMin)/zoomArea.width + xMin //(+xMin è necessario nel caso di zoom)
+                var w = x + (rectDef.width*(xMax-xMin))/zoomArea.width
+                var y = rectDef.y*(yMax-yMin)/zoomArea.height + yMin //(+xMin è necessario nel caso di zoom)
+                var h = y +  (rectDef.height*(yMax-yMin))/zoomArea.height
                 var pos = [x,y,w,h]
                 newDefinerPos(pos)
                 //resetto il rettangolo provvisorio
