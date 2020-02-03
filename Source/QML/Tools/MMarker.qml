@@ -92,6 +92,20 @@ Rectangle{
         //console.log("mi aggiorno",visible,valPer,x,value)
     }
 
+    onLimiteDefMaxChanged: {
+        if (value >= limiteDefMax){
+            valPer=(rootMarker.x+icon.width/2-min)/(max-min)
+            updateX(limiteDefMax)
+            rootMarker.modifyMe()
+        }
+    }
+    onLimiteDefMinChanged: {
+        if (value <= limiteDefMin){
+            valPer=(rootMarker.x+icon.width/2-min)/(max-min)
+            updateX(limiteDefMin)
+            rootMarker.modifyMe()
+        }
+    }
 
     onMaxChanged: x=valPer*(max-min)+min-icon.width/2
 
