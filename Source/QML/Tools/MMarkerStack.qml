@@ -23,6 +23,7 @@ Rectangle{
     property var markerChanged:[] //un marker operativo ha cambiato posizione in un plot, devo aggiornare la sua posizione
     property real markerCount:0
     property bool completed:false
+    property var limDefChanged:[] //un definitore ha cambiato i limiti, devo aggiornare i limiti di spostamento dei marker analitici
     color:"transparent"
 
     Component.onCompleted:complete.start(10)
@@ -85,6 +86,17 @@ Rectangle{
         for(var i = 0; i < lista.count; i++)
             if (lista.itemAt(i).whoAmI === markerChanged[0])
                 lista.itemAt(i).updateX(markerChanged[2])
+    }
+
+    onLimDefChangedChanged: {
+        for(var i = 0; i < lista.count; i++) {
+            var pp = lista.itemAt(i).defCode
+            var pp1 =limDefChanged[0]
+            if (lista.itemAt(i).defCode === limDefChanged[0]) {
+                lista.itemAt(i).limiteDefMin = limDefChanged[2]
+                lista.itemAt(i).limiteDefMax = limDefChanged[4]
+            }
+        }
     }
 
     Repeater{

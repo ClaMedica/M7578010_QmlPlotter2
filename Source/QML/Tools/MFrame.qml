@@ -18,6 +18,17 @@ Rectangle{
     signal deleteMe
 
     id:rootFrame
+    color:"transparent"
+    height:rec.height-20
+    width:rec.width*(modF.xMax-modF.xMin)/(vMaxX-vMinX)
+    x:rec.width*(modF.xMin-vMinX)/(vMaxX-vMinX)
+    y:10
+    radius:10
+    border.width: 2
+    border.color: modF.color
+    clip:true
+
+
     Rectangle{
         id:sizeRecH
         rotation:90
@@ -65,15 +76,6 @@ Rectangle{
 
     FrameModel{id:modF}
 
-    //Behavior on opacity {NumberAnimation { duration: 1000 }}
-    focus:true
-
-    color:"transparent"
-    height:rec.height-20
-    width:rec.width*(modF.xMax-modF.xMin)/(vMaxX-vMinX)
-    x:rec.width*(modF.xMin-vMinX)/(vMaxX-vMinX)
-    y:10
-    //---------------------------------------------
     Rectangle{
         id:sfondo
         color:Qt.rgba(0.2,0.2,0.2,0.5)
@@ -117,19 +119,32 @@ Rectangle{
              }
              if (!isTouch && mouse.button === Qt.LeftButton)
                  mouse.accepted = false
+
              if (!isTouch && mouse.button === Qt.MidButton)
                  mouse.accepted = true
         }
 
-        onEntered: if (!PicoFlow) sfondo.opacity=1
-
-        onExited:  sfondo.opacity=0
+        onEntered: {
+            rootFrame.focus=true
+            if (!PicoFlow) sfondo.opacity=1
+        }
+        onExited: {
+            rootFrame.focus=false
+            sfondo.opacity=0
+        }
 
         onDoubleClicked: {
             if (!isTouch && mouse.button === Qt.MidButton){
                 zoomMe=[modF.xMin,modF.xMax,modF.yMin,modF.yMax]}
         }
     }
+
+//    Keys.onPressed: {
+//        switch(event.key)
+//        {
+//        case Qt.Key_Delete:rootFrame.deleteMe();break;
+//        }
+//    }
 
     Rectangle
     {
@@ -239,10 +254,7 @@ Rectangle{
         }
     }
 
-    radius:10
-    border.width: 2
-    border.color: modF.color
-    clip:true
+
 }
 
  

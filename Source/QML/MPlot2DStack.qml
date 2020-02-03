@@ -287,6 +287,11 @@ Rectangle {
                         for(var i=0;i<lista.count;i++){
                             lista.itemAt(i).markerTochange=curObj
                         }
+
+                    if (currentObject.length === 9) //sto modificando un definitore, devo aggiornare i limti del definitore relativi ai marker analitici
+                        for(i=0;i<lista.count;i++){
+                            lista.itemAt(i).newLimitiDef=curObj
+                        }
                 }
             }
 

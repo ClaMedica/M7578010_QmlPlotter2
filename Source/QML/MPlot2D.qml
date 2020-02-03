@@ -37,6 +37,8 @@ Rectangle {
     //proprieta' che mi dice la posizione x di un nuovo marker analitico aggiunto
     property real newAnMarkerPos:-1
     property var anMarkerChNames:[]
+    // proprieta' che ha il deinitore di cui mi interessano i nuovi limiti per gestire gli spostamenti dei marker analitici
+    property var newLimitiDef:[]
 
     //markermanager
     property alias markerItems:mark.items
@@ -54,6 +56,7 @@ Rectangle {
     property var colorMap:[]
 
     id: rootPlot
+    focus: false
 
     function setAXmin(x) { zoomer.xAbsoluteMin = x; zoomer.checkLimits(); zoomer.restore(); curTime.value = x }
     function setAXmax(x) { zoomer.xAbsoluteMax = x; zoomer.checkLimits(); zoomer.restore(); }
@@ -124,6 +127,10 @@ Rectangle {
 
     onMarkerTochangeChanged: {
         mark.markerChanged = markerTochange
+    }
+
+    onNewLimitiDefChanged: {
+        mark.limDefChanged = newLimitiDef
     }
 
     PlotModel {
@@ -517,7 +524,7 @@ Rectangle {
             id:zoomer
             anchors.fill:parent
             anchors.margins: 2
-            onClicked: parent.focus=true
+            //onClicked: parent.focus=true
             state: "idle"
             enabled: rootPlot.enableZoom
 
@@ -545,7 +552,7 @@ Rectangle {
             }
         }
 
-        //analisi a frame
+//        //analisi a frame
         MFrameStack {
             id:fra
             anchors.fill:parent
@@ -556,7 +563,6 @@ Rectangle {
             onZoomThisChanged: {
                 zoomer.oldZoom = zoomThis
                 zoomer.setZoom(zoomThis)
-                parent.focus = true
             }
             onNewFrameChanged: if(completed)
                                    currentObject = newFrame
@@ -565,6 +571,7 @@ Rectangle {
         //Markers
         MMarkerStack {
             id:mark
+            //focus:false
             anchors.fill: parent
             anchors.margins: 2
             vMax:plotter.xMax
@@ -574,23 +581,7 @@ Rectangle {
 
             onNewMarkerChanged:if(completed)currentObject=newMarker
         }
-
-        Keys.onPressed: {
-            switch(event.key)
-            {
-            case Qt.Key_H:zoomer.state="wheeling h";break;
-            case Qt.Key_Z:zoomer.state="zooming";break;
-            case Qt.Key_V:zoomer.state="wheeling v";break;
-            case Qt.Key_E:zoomer.restore();break;
-            case Qt.Key_J:zoomer.setZoomAll(0,25,-3,500);break;
-            case Qt.Key_S:saveTrack=[xMin,xMax];break;
-            case Qt.Key_M:curTime.modello=["val",(zoomer.xMax+zoomer.xMin)/2];break;
-            case Qt.Key_O:horMark.visible=!horMark.visible;break;
-            default:console.log("MPlot2D: Key not recognized",event.key)
-            }
-        }
-        Keys.onReleased: if(zoomer.state!=="zooming")zoomer.state="idle"
-    }
+   }
 }
 
 

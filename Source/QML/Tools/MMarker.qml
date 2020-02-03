@@ -1,8 +1,6 @@
 ﻿import QtQuick 2.2
 import MPlotModule 1.0
 import "../Models"
-//da decommentare per debug con Test
-//import QuickRealTimeGraph 1.0
 
 Rectangle{
 
@@ -22,7 +20,9 @@ Rectangle{
     property bool enablePopUp: true
     property real value:0 //valore in x a cui sta il marker in udm
     property real realX:x+icon.width/2
-
+    property real limiteDefMin: modM.limDefMin
+    property real limiteDefMax: modM.limDefMax
+    property real defCode: modM.defCode
     property bool deselectOnRelease:false
     property real whoAmI:modM.whoAmI
 
@@ -33,6 +33,12 @@ Rectangle{
 
     color:"transparent"
     visible:modM.visible
+    height:lineLength+icon.height+label.height
+    width:icon.height
+    onXChanged: value=(vMax-vMin)*((rootMarker.x+icon.width/2)-min)/(max-min)+vMin
+
+    onVMaxChanged: {updateX(value);updateY(value)}
+    onVMinChanged: {updateX(value);updateY(value)}
 
     MarkerModel{id:modM
     //onImgChanged: if(img!=="")icon.source=img+".bmp"
@@ -58,18 +64,6 @@ Rectangle{
     {
         selected=false
     }
-
-
-    height:lineLength+icon.height+label.height
-    width:icon.height
-    onXChanged: value=(vMax-vMin)*((rootMarker.x+icon.width/2)-min)/(max-min)+vMin
-
-    onVMaxChanged: {updateX(value);updateY(value)}
-    onVMinChanged: {updateX(value);updateY(value)}
-
-    //onYMaxChanged: updateYZoom()
-    //onYMinChanged: updateYZoom()
-
 
     function updateYZoom()
     {
@@ -177,12 +171,18 @@ Rectangle{
         drag.target: rootMarker
         drag.axis: "XAxis"
         drag.filterChildren: true
-        drag.minimumX: modM.type === "Analytical" ? (max-min)*((modM.limDefMin - vMin)/(vMax-vMin))-icon.width/2+min : min-icon.width/2
-        drag.maximumX: modM.type === "Analytical" ? (max-min)*((modM.limDefMax - vMin)/(vMax-vMin))-icon.width/2+min : max-icon.width/2
+        drag.minimumX: modM.type === "Analytical" ? (max-min)*((limiteDefMin - vMin)/(vMax-vMin))-icon.width/2+min : min-icon.width/2
+        drag.maximumX: modM.type === "Analytical" ? (max-min)*((limiteDefMax - vMin)/(vMax-vMin))-icon.width/2+min : max-icon.width/2
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         hoverEnabled: true
-        onEntered: showPopUp()
-        onExited: hidePopUp()
+        onEntered: {
+            rootMarker.focus=true
+            showPopUp()
+        }
+        onExited: {
+            rootMarker.focus=false
+            hidePopUp()
+        }
         onPressed: {
             hidePopUp()
             if (mouse.button === Qt.RightButton) {
@@ -191,7 +191,6 @@ Rectangle{
             }
             else
             {
-                rootMarker.focus=true
                 moving=true
                 selected=true
             }
@@ -276,17 +275,10 @@ Rectangle{
     }
 
     Keys.onPressed: {
-        moving=true;
         switch(event.key)
         {
-        case Qt.Key_Left:x=x-1;break;
-        case Qt.Key_Right:x=x+1;break;
-        case Qt.Key_Up:y=y-1;break;
-        case Qt.Key_Down:y=y+1;break;
-        case Qt.Key_Escape:selected=false;break;
-        case Qt.Key_Delete:rootMarker.visible=false;rootMarker.deleteMe();break;
+        case Qt.Key_Delete:rootMarker.deleteMe();break;
         }
-        moving=false;
     }
 
 
