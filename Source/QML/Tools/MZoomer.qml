@@ -31,7 +31,6 @@ Rectangle {
     property bool newAnMarker: false
 
     signal clicked
-    signal zoom
     signal move
     signal newOpMarkerPos(real xpos)
     signal newDefinerPos(var pos)
@@ -197,7 +196,7 @@ Rectangle {
         enabled: platform==="android"?false:true
         anchors.fill:parent
         hoverEnabled: true
-
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         onWheel:{
             if(angle===0)
                 timWheel.start()
@@ -208,11 +207,13 @@ Rectangle {
         }
 
         onPressed: {
+            if (!isTouch && mouse.button === Qt.RightButton)
+                rootZoom.state="zooming"
             xClick=zoomArea.mouseX;
             yClick=zoomArea.mouseY;
             if (newDefiner){
                 drawDefiner = true
-                console.log("inserisco nuovo definitore",zoomArea.mouseX, zoomArea.mouseY)
+                //console.log("inserisco nuovo definitore",zoomArea.mouseX, zoomArea.mouseY)
                 rectDef.x = zoomArea.mouseX
             }
             else
@@ -282,14 +283,13 @@ Rectangle {
                 rectDef.movingX = 0
             }
             if(rootZoom.state==="zooming"){
-                rootZoom.zoom();
                 zoomRect.visible=false
                 var spanX=(xMax-xMin)
-                var spanY=(yMax-yMin)
-                xMin=(zoomRect.x)*spanX/rootZoom.width
-                xMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
-                yMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
-                yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
+               // var spanY=(yMax-yMin)
+                preview.xMin=(zoomRect.x)*spanX/rootZoom.width
+                preview.xMax=(zoomRect.x+zoomRect.width)*spanX/rootZoom.width
+               // preview.yMin=yMin+(rootZoom.height-(zoomRect.y+zoomRect.height))*spanY/rootZoom.height
+               // preview.yMax=yMax-(zoomRect.y)*spanY/rootZoom.height
 
                 checkLimits()
             }
@@ -409,7 +409,7 @@ Rectangle {
         id:zoomRect
         color:"transparent"
         border.width: 2
-        border.color: "white"
+        border.color: "gray"
         x:0
         y:0
         width:0

@@ -94,7 +94,7 @@ ListModel {
     //Tracks
     property var tName: ["a","b","c","d"]
     property var tColor: ["red", "green", "blue", "yellow"]
-    property var tThick: [1,1,1,1]
+    property var tThick: [3]
     property int maxTracks: 16
 
     //Margins

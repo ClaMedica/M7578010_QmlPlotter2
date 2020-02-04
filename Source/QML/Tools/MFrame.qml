@@ -78,7 +78,7 @@ Rectangle{
 
     Rectangle{
         id:sfondo
-        color:Qt.rgba(0.2,0.2,0.2,0.5)
+        color:Qt.rgba(0.2,0.2,0.2,0.2)
         anchors.top:parent.top
         width:parent.width
         height:parent.height
@@ -87,13 +87,28 @@ Rectangle{
         Behavior on opacity {NumberAnimation { duration: 300 }}
 
         Text{
-            anchors.centerIn: parent
-            height:parent.height-10
-            width:parent.width-10
+            id:testoDef
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
             text:modF.descr
             color:"white"
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
+            font.pixelSize: screenH * 0.015
+
+            MouseArea{
+                anchors.fill:testoDef
+                acceptedButtons: Qt.RightButton
+                onPressed: {
+                     if (!isTouch && mouse.button === Qt.RightButton)
+                     {
+                         clicright.y = testoDef.y
+                         clicright.x = testoDef.x
+                         clicright.visible = true
+                         delTim.start()
+                     }
+                }
+            }
         }
         clip:true
     }
@@ -110,13 +125,9 @@ Rectangle{
         enabled: PicoFlow?false:true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MidButton
         onPressed: {
-             if (mouse.button === Qt.RightButton)
-             {
-                 clicright.y = mouseY
-                 clicright.x = mouseX
-                 clicright.visible = true
-                 delTim.start()
-             }
+             if (!isTouch && mouse.button === Qt.RightButton)
+                 mouse.accepted = false
+
              if (!isTouch && mouse.button === Qt.LeftButton)
                  mouse.accepted = false
 
