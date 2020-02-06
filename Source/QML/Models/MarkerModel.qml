@@ -23,8 +23,9 @@ ListModel {
     property int countVisible:0
     property real limDefMax:100
     property real limDefMin:100
+    property bool enabled:true
     property var strList:["descr","img","family","name","color","type","category","val","nas","valuesY","graph","code",
-                            "whoAmI","channel","lock","defCode","key","visible","count","countVisible","limDefMax","limDefMin"]
+                            "whoAmI","channel","lock","defCode","key","visible","count","countVisible","limDefMax","limDefMin","enabled"]
 
     function setProperty(role,value)
     {
@@ -53,6 +54,7 @@ ListModel {
         case "countVisible":countVisible=value;break;
         case "limDefMax":limDefMax=value;break;
         case "limDefMin":limDefMin=value;break;
+        case "enabled":enabled=value;break;
         default:console.log("MarkerModel: Should not be Here!!!",role,value);break;
         }
     }
