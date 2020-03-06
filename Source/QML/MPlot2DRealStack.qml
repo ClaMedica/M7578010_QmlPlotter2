@@ -1,4 +1,4 @@
-import QtQuick 2.0
+﻿import QtQuick 2.0
 import MPlotModule 1.0
 import "Tools"
 import "Models"
@@ -125,7 +125,7 @@ Rectangle {
 
     function popola()
     {
-        console.log("lughezza prop",plotProp.length)
+       // console.log("lughezza prop",plotProp.length)
         var n = 0
         for(var i=0;i<plotProp.length;i++){
             if(plotProp[i]==="$Plot"){
@@ -133,7 +133,7 @@ Rectangle {
             }
         }
         plotNumber = n
-        console.log("disegno finito num plot", plotNumber)
+     //   console.log("disegno finito num plot", plotNumber)
         modify(plotProp);
     }
 

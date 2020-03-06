@@ -5,7 +5,7 @@
       <trans-unit id="_msg69">
         <source xml:space="preserve">delete</source>
         <target xml:space="preserve"></target>
-        <context-group purpose="location"><context context-type="linenumber">162</context></context-group>
+        <context-group purpose="location"><context context-type="linenumber">188</context></context-group>
       </trans-unit>
     </group>
   </body></file>
@@ -14,7 +14,7 @@
       <trans-unit id="_msg70">
         <source xml:space="preserve">delete</source>
         <target xml:space="preserve"></target>
-        <context-group purpose="location"><context context-type="linenumber">323</context></context-group>
+        <context-group purpose="location"><context context-type="linenumber">329</context></context-group>
       </trans-unit>
     </group>
   </body></file>
