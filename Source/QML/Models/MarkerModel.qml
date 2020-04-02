@@ -22,7 +22,7 @@ ListModel {
     property int count:0
     property int countVisible:0
     property real limDefMax:100
-    property real limDefMin:100
+    property real limDefMin:0
     property bool enabled:true
     property var strList:["descr","img","family","name","color","type","category","val","nas","valuesY","graph","code",
                             "whoAmI","channel","lock","defCode","key","visible","count","countVisible","limDefMax","limDefMin","enabled"]
