@@ -108,6 +108,7 @@ Rectangle{
                          delTim.start()
                      }
                 }
+                preventStealing: true
             }
         }
         clip:true

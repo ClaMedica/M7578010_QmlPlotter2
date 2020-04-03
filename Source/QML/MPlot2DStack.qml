@@ -29,6 +29,10 @@ Rectangle {
     property var anMarkerPos //posizione nuovo marker analitico
     property var anMarkChNames:[]
 
+
+    //copy Plot
+    property var toCopyPlot: []
+
     color:"transparent"
 
     Component.onCompleted:goTim.start(10)
@@ -361,6 +365,10 @@ Rectangle {
                     lista.itemAt(i).stopAddMarkerAn()
             }
 
+            onToCopyPlotChanged: {
+                    rootPlotStack.toCopyPlot = plot.toCopyPlot
+
+            }
             //onImactiveChanged: {lista.whoLead=index;console.log("I'm active:",imactive,index,lista.whoLead)}
             onSaveTrackChanged: saveMe=[plot.name,saveTrack]
         }

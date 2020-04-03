@@ -1,10 +1,9 @@
 ﻿import QtQuick 2.0
 import MPlotModule 1.0
 import QtQuick.Controls 1.4
+import QtQuick.Window 2.2
 import "Tools"
 import "Models"
-//da decommentare per debug con Test
-//import QuickRealTimeGraph 1.0
 
 
 Rectangle {
@@ -51,6 +50,9 @@ Rectangle {
     property bool curTimeSelected:curTime.selected
 
     property var traksToDraw:[]
+
+    //copy Plot
+    property var toCopyPlot: []
 
     //Colormap
     property var colorMap:[]
@@ -218,7 +220,27 @@ Rectangle {
         MLegend {
             id:legend
             anchors.fill: parent
+
+            MouseArea{
+                id: mousePlot
+                anchors.fill: legend
+                acceptedButtons: Qt.LeftButton
+                enabled: !PicoFlow
+                propagateComposedEvents: true
+                onClicked: {
+                    toCopyPlot = [parent.width]
+                    //wScreen : wLegend = xScreen : xLegend
+                    //xScreen = wScreee*xLegend/wLegend
+                }
+            }
         }
+    }
+
+    Timer{
+        id:delTim
+        interval: 1500
+        onTriggered:
+            clicright.visible = false
     }
 
     Rectangle {
@@ -581,7 +603,8 @@ Rectangle {
 
             onNewMarkerChanged:if(completed)currentObject=newMarker
         }
-   }
+
+    }
 }
 
 
