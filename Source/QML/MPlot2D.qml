@@ -229,8 +229,6 @@ Rectangle {
                 propagateComposedEvents: true
                 onClicked: {
                     toCopyPlot = [parent.width]
-                    //wScreen : wLegend = xScreen : xLegend
-                    //xScreen = wScreee*xLegend/wLegend
                 }
             }
         }

@@ -366,8 +366,8 @@ Rectangle {
             }
 
             onToCopyPlotChanged: {
-                    rootPlotStack.toCopyPlot = plot.toCopyPlot
-
+                    if (rootPlotStack.toCopyPlot !== plot.toCopyPlot)
+                        rootPlotStack.toCopyPlot = plot.toCopyPlot
             }
             //onImactiveChanged: {lista.whoLead=index;console.log("I'm active:",imactive,index,lista.whoLead)}
             onSaveTrackChanged: saveMe=[plot.name,saveTrack]
