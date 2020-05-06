@@ -167,7 +167,8 @@ DISTFILES += \
 TRANSLATIONS += QmlPlotter.xlf \
                 QmlPlotter_it.xlf \
                 QmlPlotter_no.xlf \
-                QmlPlotter_pl.xlf
+                QmlPlotter_pl.xlf \
+                QmlPlotter_fr.xlf
 
 lupdate_only{
     SOURCES += ../Source/QML/*.qml \
