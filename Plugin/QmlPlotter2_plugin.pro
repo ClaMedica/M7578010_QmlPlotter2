@@ -12,7 +12,7 @@ TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule
 
 INCLUDEPATH +=  Libcpp \
-                ../../MGlobal \
+                ../../M8078027_MGlobal \
                 ../Source/Libcpp \
                 ../Source/Plot \
                 ../Source/Plot/Tools \
@@ -34,9 +34,9 @@ SOURCES += \
     ../Source/Plot/Tools/dcursor.cpp \
     ../Source/Plot/Tools/polygonitem.cpp \
     ../Source/Libcpp/configmanager.cpp \
-    ../../MGlobal/msignal.cpp \
-    ../../MGlobal/ancestry.cpp \
-    ../../MGlobal/global.cpp
+    ../../M8078027_MGlobal/msignal.cpp \
+    ../../M8078027_MGlobal/ancestry.cpp \
+    ../../M8078027_MGlobal/global.cpp
 
 HEADERS += \
     qmlplotter_plugin.h \
@@ -52,9 +52,9 @@ HEADERS += \
     ../Source/Plot/Tools/dcursor.h \
     ../Source/Plot/Tools/polygonitem.h \
     ../Source/Libcpp/configmanager.h \
-    ../../MGlobal/msignal.h \
-    ../../MGlobal/ancestry.h \
-    ../../MGlobal/global.h
+    ../../M8078027_MGlobal/msignal.h \
+    ../../M8078027_MGlobal/ancestry.h \
+    ../../M8078027_MGlobal/global.h
 
 OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
     ../Source/QML/Tools/DHAxes.qml \
@@ -96,6 +96,8 @@ rootPath = /sviluppo/qt/Piattaforma70
     plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
     plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
+
+DEFINES += nullptr=NULL
 }
 
 PICOFLOW {
@@ -121,6 +123,8 @@ rootPath = /sviluppo/qt/Piattaforma70
 #    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
 #    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
 #    INSTALLS += pluginA
+
+DEFINES += nullptr=NULL
 }
 
 android {
@@ -167,8 +171,8 @@ DISTFILES += \
 TRANSLATIONS += QmlPlotter.xlf \
                 QmlPlotter_it.xlf \
                 QmlPlotter_no.xlf \
-                QmlPlotter_pl.xlf \
-                QmlPlotter_fr.xlf
+                QmlPlotter_fr.xlf \
+                QmlPlotter_pl.xlf
 
 lupdate_only{
     SOURCES += ../Source/QML/*.qml \
