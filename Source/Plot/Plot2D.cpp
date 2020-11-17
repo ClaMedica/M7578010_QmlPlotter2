@@ -275,7 +275,7 @@ QVariantList Plot2DAbstarct::trackInfo(QString __infoType, double __parameter, i
                         //ora conosco l'indice calcoliamoci il valore
                         double perc = (__parameter - m_pxData[i][j - 1]) / (m_pxData[i][j] - m_pxData[i][j - 1]);
                         double v = m_pyData[i][j - 1] + perc * (m_pyData[i][j] - m_pyData[i][j - 1]);
-                        list.append(QString::number(v, 'f', 2));
+                        list.append(QString::number(v, 'f', 0));
                     }
                 }
             }
@@ -782,7 +782,7 @@ void Plot2DStationary::updateData(uint __trackNum, double *__pDataX, double *__p
 
     m_pxData[__trackNum ]= __pDataX;
     m_pyData[__trackNum] = __pDataY;
-    m_pDataLenght[__trackNum] = __dataLen;
+    m_pDataLenght[__trackNum] = __dataLen-1;
     if(__update)
         update();
 }

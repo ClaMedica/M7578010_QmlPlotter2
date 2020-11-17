@@ -1,4 +1,4 @@
-#include "PlotTransforms.h"
+﻿#include "PlotTransforms.h"
 
 Plot2DBaseTransformNode::Plot2DBaseTransformNode():
     m_width(1.0),
@@ -320,6 +320,33 @@ void XYGridPlotter::updateData()
     double pix;
 
     //------------------ MAIN GRID -------------------------------------------------------
+    if (m_numXlines == 0)
+    {
+        k = 0;
+        int nlines = m_xMax - m_xMin;
+        int step = 10;
+        if (nlines > 60) //sopra il  minuto
+            step = 15;
+        if (nlines > 120)
+            step = 60;
+        for (int i = 0; i <= nlines; i++)
+        {
+            int mod = i-((i/step)*step);
+            if (mod == 0 || i == nlines)
+            {
+                val = i + m_xMin;
+                pDataXx[k] = val;
+                pDataXy[k] = m_yMin;
+                k++;
+                pDataXx[k] = val;
+                pDataXy[k] = m_yMax;
+                k++;
+            }
+        }
+
+        m_pGeomNodeX->setData(pDataXx, pDataXy, k);
+    }
+
     if((m_numXlines-1) > 0)
     {
         dist = (m_xMax - m_xMin) / (m_numXlines-1);

@@ -1,4 +1,4 @@
-/**
+﻿/**
   * @file		AxisSettings.h
   * @brief		Graph's axis setting
   *
@@ -36,6 +36,8 @@ class AxisSettings: public QObject
     Q_PROPERTY(QString dateTimeFormatMin READ dateTimeFormatMin WRITE setDateTimeFormatMin NOTIFY axisChanged)
 
     Q_PROPERTY(bool invert READ invert WRITE setInvert NOTIFY axisChanged)
+
+    Q_PROPERTY(bool regolarStep READ regolarStep WRITE setRegolarStep)
 
 
 public:
@@ -95,6 +97,8 @@ public:
     QString dateTimeFormatMin(){return m_axis.dateTimeFormatMin;}
 
     bool invert(){return m_axis.invert;}
+
+    bool regolarStep(){return m_axis.regolarStep;}
 
     AxisSettings & operator= (const AxisSettings &__other)
     {
@@ -171,6 +175,8 @@ public slots:
 
     void setInvert(bool __invert){if(m_axis.invert == __invert)return; m_axis.invert = __invert; emit axisChanged();}
 
+    void setRegolarStep(bool __regStep){m_axis.regolarStep = __regStep;}
+
     /**
      * @brief updateGridLabels, upgrade the axis' labels
      */
@@ -195,6 +201,7 @@ protected:
         QString unitOfMeasure;       /*< Axis's unit of measure*/
 
         bool invert; // so y axis can be printed correctly
+        bool regolarStep;
 
         axis_settings_t()
         {

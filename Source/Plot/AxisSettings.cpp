@@ -1,4 +1,4 @@
-/**
+﻿/**
   * @file		AxisSettings.cpp
   * @brief		Graph's axis setting
   *
@@ -54,12 +54,16 @@ QString AxisSettings::printLabel(qreal __val, axis_format_t __format,
             else
                 label = QString().sprintf("%.1f", __val);
             break;
-         case  EFORMAT_TIME:
-                label = QTime(0,0,0).addMSecs(__val*1000).toString(__timeDateFormat);
+         case  EFORMAT_TIME: {
+                qreal val = qRound(__val);
+                label = QTime(0,0,0).addMSecs(val*1000).toString(__timeDateFormat);
+                break;
+            }
+        case  EFORMAT_DATE:{
+            qreal val = qRound(__val);
+            label = QTime().addSecs(val).toString(__timeDateFormat);
             break;
-         case  EFORMAT_DATE:
-                label = QTime().addSecs(__val).toString(__timeDateFormat);
-            break;
+        }
         default:
             if((__val - (qreal)((int)__val)) == 0.0)
                 label = QString().sprintf("%.0f", __val);
@@ -83,20 +87,33 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
     if(__pAxis->numMajGridLines <= 0)
         return false;
 
-    distMaj = fabs(__pAxis->min - __pAxis->max) / (__pAxis->numMajGridLines - 1);
-    distMin = distMaj / (__pAxis->numMinGridLines + 1);
-    for (i = 0; i < __pAxis->numMajGridLines; i++)
+    if (__pAxis->regolarStep)
     {
-        majCurr = __pAxis->min + i * distMaj;
-        __pAxis->majGridLabels.append(printLabel(majCurr, m_axis.axisFormat, m_axis.numberDecimalMaj, m_axis.dateTimeFormatMaj));
-        __pAxis->minGridLabels.append("");
-
-        if( i < __pAxis->numMajGridLines - 1)
+        int numGridLanes = __pAxis->max;
+        for (i = 0; i <= numGridLanes; i++)
         {
-            for(k = 0; k < __pAxis->numMinGridLines; k++)
+            majCurr = __pAxis->min + i;
+            __pAxis->majGridLabels.append(printLabel(majCurr, m_axis.axisFormat, m_axis.numberDecimalMaj, m_axis.dateTimeFormatMaj));
+            __pAxis->minGridLabels.append("");
+        }
+    }
+    else
+    {
+        distMaj = fabs(__pAxis->min - __pAxis->max) / (__pAxis->numMajGridLines - 1);
+        distMin = distMaj / (__pAxis->numMinGridLines + 1);
+        for (i = 0; i < __pAxis->numMajGridLines; i++)
+        {
+            majCurr = __pAxis->min + i * distMaj;
+            __pAxis->majGridLabels.append(printLabel(majCurr, m_axis.axisFormat, m_axis.numberDecimalMaj, m_axis.dateTimeFormatMaj));
+            __pAxis->minGridLabels.append("");
+
+            if( i < __pAxis->numMajGridLines - 1)
             {
-                minCurr = majCurr+distMin*(k+1);
-                __pAxis->minGridLabels.append(printLabel(minCurr, m_axis.axisFormat, m_axis.numberDecimalMin, m_axis.dateTimeFormatMin));
+                for(k = 0; k < __pAxis->numMinGridLines; k++)
+                {
+                    minCurr = majCurr+distMin*(k+1);
+                    __pAxis->minGridLabels.append(printLabel(minCurr, m_axis.axisFormat, m_axis.numberDecimalMin, m_axis.dateTimeFormatMin));
+                }
             }
         }
     }
