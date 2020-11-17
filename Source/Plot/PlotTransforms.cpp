@@ -328,6 +328,8 @@ void XYGridPlotter::updateData()
         if (nlines > 60) //sopra il  minuto
             step = 15;
         if (nlines > 120)
+            step = 30;
+        if (nlines > 300)
             step = 60;
         for (int i = 0; i <= nlines; i++)
         {
