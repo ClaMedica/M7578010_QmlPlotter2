@@ -334,7 +334,7 @@ void XYGridPlotter::updateData()
         for (int i = 0; i <= nlines; i++)
         {
             int mod = i-((i/step)*step);
-            if (mod == 0 || i == nlines)
+            if (mod == 0 || (step == 10 && mod == step/2) || i == nlines)
             {
                 val = i + m_xMin;
                 pDataXx[k] = val;
