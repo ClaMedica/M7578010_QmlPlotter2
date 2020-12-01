@@ -323,7 +323,7 @@ void XYGridPlotter::updateData()
     if (m_numXlines == 0)
     {
         k = 0;
-        int nlines = m_xMax - m_xMin;
+        double nlines = m_xMax - m_xMin;
         int step = 10;
         if (nlines > 60) //sopra il  minuto
             step = 15;
@@ -331,10 +331,10 @@ void XYGridPlotter::updateData()
             step = 30;
         if (nlines > 300)
             step = 60;
-        for (int i = 0; i <= nlines; i++)
+        for (int i = 0; i < nlines; i++)
         {
             int mod = i-((i/step)*step);
-            if (mod == 0 || (step == 10 && mod == step/2) || i == nlines)
+            if (mod == 0 || (step == 10 && mod == step/2))
             {
                 val = i + m_xMin;
                 pDataXx[k] = val;
@@ -345,6 +345,12 @@ void XYGridPlotter::updateData()
                 k++;
             }
         }
+        pDataXx[k] = nlines;
+        pDataXy[k] = m_yMin;
+        k++;
+        pDataXx[k] = nlines;
+        pDataXy[k] = m_yMax;
+        k++;
 
         m_pGeomNodeX->setData(pDataXx, pDataXy, k);
     }
