@@ -1,176 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:trolltech="urn:trolltech:names:ts:document:1.0">
-  <file original="E:/Piattaforma70/QmlPlotter2/Source/QML/Tools/MFrame.qml" datatype="plaintext" source-language="en" target-language="fr-FR"><body>
+  <file original="E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MFrame.qml" datatype="plaintext" source-language="en" target-language="fr-FR"><body>
     <group restype="x-trolltech-linguist-context" resname="MFrame">
-      <trans-unit id="_msg865" approved="yes">
+      <trans-unit id="_msg106" approved="yes">
         <source xml:space="preserve">delete</source>
         <target xml:space="preserve">supprimer</target>
-        <context-group purpose="location"><context context-type="linenumber">189</context></context-group>
+        <context-group purpose="location"><context context-type="linenumber">207</context></context-group>
       </trans-unit>
     </group>
   </body></file>
-  <file original="E:/Piattaforma70/QmlPlotter2/Source/QML/Tools/MMarker.qml" datatype="plaintext" source-language="en" target-language="fr-FR"><body>
+  <file original="E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MMarker.qml" datatype="plaintext" source-language="en" target-language="fr-FR"><body>
     <group restype="x-trolltech-linguist-context" resname="MMarker">
-      <trans-unit id="_msg866" approved="yes">
+      <trans-unit id="_msg107" approved="yes">
         <source xml:space="preserve">delete</source>
         <target xml:space="preserve">supprimer</target>
         <context-group purpose="location"><context context-type="linenumber">329</context></context-group>
       </trans-unit>
     </group>
   </body></file>
-  <file original="E:/Piattaforma70/MGlobal/ancestry.cpp" datatype="cpp" source-language="en" target-language="fr-FR"><body>
+  <file original="E:/Piattaforma70/M8078027_MGlobal/ancestry.cpp" datatype="cpp" source-language="en" target-language="fr-FR"><body>
     <group restype="x-trolltech-linguist-context" resname="SettingsContext">
-      <trans-unit id="_msg867" approved="yes">
+      <trans-unit id="_msg108" approved="yes">
         <source xml:space="preserve">Configuration</source>
         <target xml:space="preserve">Configuration</target>
         <context-group purpose="location"><context context-type="linenumber">12</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg868" approved="yes">
+      <trans-unit id="_msg109" approved="yes">
         <source xml:space="preserve">Automatic Flow</source>
         <target xml:space="preserve">Débit  automatique</target>
         <context-group purpose="location"><context context-type="linenumber">13</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg869" approved="yes">
+      <trans-unit id="_msg110" approved="yes">
         <source xml:space="preserve">Amplitude</source>
         <target xml:space="preserve">Amplitude</target>
         <context-group purpose="location"><context context-type="linenumber">14</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg870" approved="yes">
+      <trans-unit id="_msg111" approved="yes">
         <source xml:space="preserve">Duration</source>
         <target xml:space="preserve">Durée</target>
         <context-group purpose="location"><context context-type="linenumber">15</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg871" approved="yes">
+      <trans-unit id="_msg112" approved="yes">
         <source xml:space="preserve">Minimum</source>
         <target xml:space="preserve">Minimum</target>
         <context-group purpose="location"><context context-type="linenumber">16</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg872" approved="yes">
+      <trans-unit id="_msg113" approved="yes">
         <source xml:space="preserve">Maximum</source>
         <target xml:space="preserve">Maximum</target>
         <context-group purpose="location"><context context-type="linenumber">17</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg873" approved="yes">
+      <trans-unit id="_msg114" approved="yes">
         <source xml:space="preserve">Channel Type</source>
         <target xml:space="preserve">Type de canal</target>
         <context-group purpose="location"><context context-type="linenumber">18</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg874" approved="yes">
+      <trans-unit id="_msg115" approved="yes">
         <source xml:space="preserve">Number</source>
         <target xml:space="preserve">Nombre</target>
         <context-group purpose="location"><context context-type="linenumber">19</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg875" approved="yes">
+      <trans-unit id="_msg116" approved="yes">
         <source xml:space="preserve">Auto Stops</source>
         <target xml:space="preserve">Arrêts automatiques</target>
         <context-group purpose="location"><context context-type="linenumber">20</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg876" approved="yes">
+      <trans-unit id="_msg117" approved="yes">
         <source xml:space="preserve">Channels Abilitation</source>
         <target xml:space="preserve">Abilitation de Canaux</target>
         <context-group purpose="location"><context context-type="linenumber">21</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg877" approved="yes">
+      <trans-unit id="_msg118" approved="yes">
         <source xml:space="preserve">Channels Prop</source>
         <target xml:space="preserve">canaux Proposés?</target>
         <context-group purpose="location"><context context-type="linenumber">22</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg878" approved="yes">
+      <trans-unit id="_msg119" approved="yes">
         <source xml:space="preserve">thick</source>
         <target xml:space="preserve">épais</target>
         <context-group purpose="location"><context context-type="linenumber">23</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg879" approved="yes">
+      <trans-unit id="_msg120" approved="yes">
         <source xml:space="preserve">color track</source>
         <target xml:space="preserve">couleur de trait</target>
         <context-group purpose="location"><context context-type="linenumber">24</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg880" approved="yes">
+      <trans-unit id="_msg121" approved="yes">
         <source xml:space="preserve">Auto Range</source>
         <target xml:space="preserve">Echelle automatique</target>
         <context-group purpose="location"><context context-type="linenumber">25</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg881" approved="yes">
+      <trans-unit id="_msg122" approved="yes">
         <source xml:space="preserve">Range</source>
         <target xml:space="preserve">Gamme</target>
         <context-group purpose="location"><context context-type="linenumber">26</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg882" approved="yes">
+      <trans-unit id="_msg123" approved="yes">
         <source xml:space="preserve">Settings</source>
         <target xml:space="preserve">Paramètres</target>
         <context-group purpose="location"><context context-type="linenumber">28</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg883" approved="yes">
+      <trans-unit id="_msg124" approved="yes">
         <source xml:space="preserve">Automatic Print</source>
         <target xml:space="preserve">Impression Automatique</target>
         <context-group purpose="location"><context context-type="linenumber">29</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg884" approved="yes">
+      <trans-unit id="_msg125" approved="yes">
         <source xml:space="preserve">Print Landscape Mode</source>
         <target xml:space="preserve">impression Mode paysage</target>
         <context-group purpose="location"><context context-type="linenumber">30</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg885" approved="yes">
+      <trans-unit id="_msg126" approved="yes">
         <source xml:space="preserve">Headers</source>
         <target xml:space="preserve">Logos</target>
         <context-group purpose="location"><context context-type="linenumber">31</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg886" approved="yes">
+      <trans-unit id="_msg127" approved="yes">
         <source xml:space="preserve">Insert first header</source>
         <target xml:space="preserve">Insérer la première en-tête</target>
         <context-group purpose="location"><context context-type="linenumber">32</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg887" approved="yes">
+      <trans-unit id="_msg128" approved="yes">
         <source xml:space="preserve">Insert second header</source>
         <target xml:space="preserve">Insérer la deuxième en-tête</target>
         <context-group purpose="location"><context context-type="linenumber">33</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg888" approved="yes">
+      <trans-unit id="_msg129" approved="yes">
         <source xml:space="preserve">Edit Report</source>
         <target xml:space="preserve">Editer le rapport</target>
         <context-group purpose="location"><context context-type="linenumber">34</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg889" approved="yes">
+      <trans-unit id="_msg130" approved="yes">
         <source xml:space="preserve">Report</source>
         <target xml:space="preserve">Rapport</target>
         <context-group purpose="location"><context context-type="linenumber">35</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg890" approved="yes">
+      <trans-unit id="_msg131" approved="yes">
         <source xml:space="preserve">Layout</source>
         <target xml:space="preserve">Disposition</target>
         <context-group purpose="location"><context context-type="linenumber">37</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg891" approved="yes">
+      <trans-unit id="_msg132" approved="yes">
         <source xml:space="preserve">Windows Layout</source>
         <target xml:space="preserve">Mise en page Windows</target>
         <context-group purpose="location"><context context-type="linenumber">38</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg892" approved="yes">
+      <trans-unit id="_msg133" approved="yes">
         <source xml:space="preserve">Background Color</source>
         <target xml:space="preserve">Couleur de fond</target>
         <context-group purpose="location"><context context-type="linenumber">39</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg893" approved="yes">
+      <trans-unit id="_msg134" approved="yes">
         <source xml:space="preserve">Tables Layout</source>
         <target xml:space="preserve">tableaux de mise en page</target>
         <context-group purpose="location"><context context-type="linenumber">40</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg894" approved="yes">
+      <trans-unit id="_msg135" approved="yes">
         <source xml:space="preserve">Table Header Dim.</source>
         <target xml:space="preserve">Tableau de dimensions d&apos;en têtes</target>
         <context-group purpose="location"><context context-type="linenumber">41</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg895" approved="yes">
+      <trans-unit id="_msg136" approved="yes">
         <source xml:space="preserve">Table Element Dim.</source>
         <target xml:space="preserve">Tableau dimensions d&apos;élément</target>
         <context-group purpose="location"><context context-type="linenumber">42</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg896" approved="yes">
+      <trans-unit id="_msg137" approved="yes">
         <source xml:space="preserve">Table Header Col. 1</source>
         <target xml:space="preserve">Tableau en Tête Col. 1</target>
         <context-group purpose="location"><context context-type="linenumber">43</context></context-group>
       </trans-unit>
-      <trans-unit id="_msg897" approved="yes">
+      <trans-unit id="_msg138" approved="yes">
         <source xml:space="preserve">Table Header Col. 2</source>
         <target xml:space="preserve">Tableau en Tête  Col. 2</target>
         <context-group purpose="location"><context context-type="linenumber">44</context></context-group>
