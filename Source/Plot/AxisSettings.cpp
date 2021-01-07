@@ -89,7 +89,7 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
 
     if (__pAxis->regolarStep)
     {
-        int numGridLanes = __pAxis->max;
+        int numGridLanes = __pAxis->max - __pAxis->min;
         for (i = 0; i <= numGridLanes; i++)
         {
             majCurr = __pAxis->min + i;

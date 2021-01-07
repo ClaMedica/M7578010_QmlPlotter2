@@ -345,10 +345,10 @@ void XYGridPlotter::updateData()
                 k++;
             }
         }
-        pDataXx[k] = nlines;
+        pDataXx[k] = nlines + m_xMin;
         pDataXy[k] = m_yMin;
         k++;
-        pDataXx[k] = nlines;
+        pDataXx[k] = nlines + m_xMin;
         pDataXy[k] = m_yMax;
         k++;
 
