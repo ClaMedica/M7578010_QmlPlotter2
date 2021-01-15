@@ -39,7 +39,6 @@ class AxisSettings: public QObject
 
     Q_PROPERTY(bool regolarStep READ regolarStep WRITE setRegolarStep)
 
-
 public:
 
     enum axis_format_t{
@@ -251,6 +250,9 @@ protected:
     virtual QString printLabel(qreal __val, axis_format_t __format, int, QString __timeDateFormat);
 
     axis_settings_t m_axis;
+
+private:
+    void startConnessioni();
 
 };
 

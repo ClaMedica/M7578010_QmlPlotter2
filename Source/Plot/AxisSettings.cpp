@@ -16,21 +16,24 @@
  ********************************************************************************/
 AxisSettings::AxisSettings(QObject *__pParent):QObject(__pParent)
 {
-    connect(this,SIGNAL(axisMinChanged()), this, SLOT(updateGridLabels()));
-    connect(this,SIGNAL(axisMaxChanged()), this, SLOT(updateGridLabels()));
-    connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
+    startConnessioni();
 }
 
 AxisSettings::AxisSettings(const AxisSettings &__setting):QObject(NULL)
 {
     *this = __setting;
-     connect(this,SIGNAL(axisMinChanged()), this, SLOT(updateGridLabels()));
-     connect(this,SIGNAL(axisMaxChanged()), this, SLOT(updateGridLabels()));
-     connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
+    startConnessioni();
 }
 
 AxisSettings::~AxisSettings()
 {
+}
+
+void AxisSettings::startConnessioni()
+{
+    connect(this,SIGNAL(axisMinChanged()), this, SLOT(updateGridLabels()));
+    connect(this,SIGNAL(axisMaxChanged()), this, SLOT(updateGridLabels()));
+    connect(this,SIGNAL(axisChanged()), this, SLOT(updateGridLabels()));
 }
 
 void AxisSettings::updateGridLabels()
@@ -45,31 +48,31 @@ QString AxisSettings::printLabel(qreal __val, axis_format_t __format,
     QString label;
     switch(__format)
     {
-         case  EFORMAT_INT:
-            label = QString().sprintf("%d", (int)__val);
-            break;
-         case  EFORMAT_FLOAT:
-            if((__val - (qreal)((int)__val)) == 0.0)
-                label = QString().sprintf("%.0f", __val);
-            else
-                label = QString().sprintf("%.1f", __val);
-            break;
-         case  EFORMAT_TIME: {
-                qreal val = qRound(__val);
-                label = QTime(0,0,0).addMSecs(val*1000).toString(__timeDateFormat);
-                break;
-            }
-        case  EFORMAT_DATE:{
-            qreal val = qRound(__val);
-            label = QTime().addSecs(val).toString(__timeDateFormat);
-            break;
-        }
-        default:
-            if((__val - (qreal)((int)__val)) == 0.0)
-                label = QString().sprintf("%.0f", __val);
-            else
-                label = QString().sprintf("%.1f", __val);
-            break;
+    case  EFORMAT_INT:
+        label = QString::number((int)__val);
+        break;
+    case  EFORMAT_FLOAT:
+        if((__val - (qreal)((int)__val)) == 0.0)
+            label = QString::number(__val,'f',0);
+        else
+            label = QString::number(__val,'f',1);
+        break;
+    case  EFORMAT_TIME: {
+        qreal val = qRound(__val);
+        label = QTime(0,0,0).addMSecs(val*1000).toString(__timeDateFormat);
+        break;
+    }
+    case  EFORMAT_DATE:{
+        qreal val = qRound(__val);
+        label = QTime().addSecs(val).toString(__timeDateFormat);
+        break;
+    }
+    default:
+        if((__val - (qreal)((int)__val)) == 0.0)
+            label = QString::number(__val,'f',0);
+        else
+            label = QString::number(__val,'f',1);
+        break;
     }
     return label;
 }
@@ -89,8 +92,17 @@ bool AxisSettings::upgradeLabelsAxis(axis_settings_t *__pAxis)
 
     if (__pAxis->regolarStep)
     {
-        int numGridLanes = __pAxis->max - __pAxis->min;
-        for (i = 0; i <= numGridLanes; i++)
+        int numGridLanes = qRound(__pAxis->max - __pAxis->min);
+
+        int step = 10;
+        if (numGridLanes > 60) //sopra il  minuto
+            step = 15;
+        if (numGridLanes > 120)
+            step = 30;
+        if (numGridLanes > 300)
+            step = 60;
+
+        for (i = 0; i <= numGridLanes; i=i+step)
         {
             majCurr = __pAxis->min + i;
             __pAxis->majGridLabels.append(printLabel(majCurr, m_axis.axisFormat, m_axis.numberDecimalMaj, m_axis.dateTimeFormatMaj));

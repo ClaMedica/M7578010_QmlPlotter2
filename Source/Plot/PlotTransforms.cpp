@@ -324,14 +324,15 @@ void XYGridPlotter::updateData()
     {
         k = 0;
         double nlines = m_xMax - m_xMin;
+        int nlstep  = qRound(nlines);
         int step = 10;
-        if (nlines > 60) //sopra il  minuto
+        if (nlstep > 60) //sopra il  minuto
             step = 15;
-        if (nlines > 120)
+        if (nlstep > 120)
             step = 30;
-        if (nlines > 300)
+        if (nlstep > 300)
             step = 60;
-        for (int i = 0; i < nlines; i++)
+        for (int i = 0; i <= nlstep; i++)
         {
             int mod = i-((i/step)*step);
             if (mod == 0 || (step == 10 && mod == step/2))
