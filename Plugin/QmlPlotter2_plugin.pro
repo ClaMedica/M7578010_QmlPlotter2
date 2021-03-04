@@ -1,7 +1,7 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-VERSION = 1.1.2
+VERSION = 2.0.0
 CONFIG += skip_target_version_ext
 
 QT += qml quick widgets
@@ -11,16 +11,18 @@ DEFINES += QT_MESSAGELOGCONTEXT
 TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule
 
+TRANSLATIONS += QmlPlotter.xlf \
+                QmlPlotter_it.xlf \
+                QmlPlotter_no.xlf \
+                QmlPlotter_fr.xlf \
+                QmlPlotter_pl.xlf
+
 INCLUDEPATH +=  Libcpp \
                 ../../M8078027_MGlobal \
                 ../Source/Libcpp \
                 ../Source/Plot \
-                ../Source/Plot/Tools \
-                ../Source/QML \
-                ../Source/QML/Models \
-                ../Source/QML/Tools
+                ../Source/Plot/Tools
 
-# Input
 SOURCES += \
     qmlplotter_plugin.cpp \
     ../Source/Libcpp/SampledSignals.cpp \
@@ -56,29 +58,93 @@ HEADERS += \
     ../../M8078027_MGlobal/ancestry.h \
     ../../M8078027_MGlobal/global.h
 
-OTHER_FILES = ../Source/QML/MPlot2DRealTime.qml \
-    ../Source/QML/Tools/DHAxes.qml \
-    ../Source/QML/Tools/DVAxes.qml \
-    ../Source/QML/Tools/MCursor.qml \
-    ../Source/QML/MPlot2D.qml \
-    ../Source/QML/Tools/MXYCursor.qml \
-    ../Source/QML/Tools/MCursorX.qml \
-    ../Source/QML/Tools/MCursorY.qml \
-    ../Source/QML/Tools/MZoomer.qml \
-    ../Source/QML/Tools/MMarker.qml \
-    ../Source/QML/Models/MarkerModel.qml\
-    ../Source/QML/Models/PlotModel.qml\
-    ../Source/QML/MPlot2DStack.qml \
-    ../Source/QML/MPlot2DRealStack.qml \
-    ../Source/QML/Tools/MFrameStack.qml \
-    ../Source/QML/Models/FrameModel.qml \
-    ../Source/QML/Tools/MFrame.qml \
-    ../Source/QML/Tools/MColorMap.qml \
-    ../Source/QML/Tools/MColorStrip.qml\
-    ../Source/QML/Models/TrackModel.qml\
-    ../Source/QML/Models/ParameterModel.qml \
-    ../Source/QML/Tools/MLegend.qml \
-    ../Source/QML/Tools/MMarkerStack.qml
+DINAMICO {
+    DISTFILES += \
+        qmldir
+
+    INCLUDEPATH += \
+                    ../Source/QML \
+                    ../Source/QML/Models \
+                    ../Source/QML/Tools
+
+    OTHER_FILES = \
+        ../Source/QML/MPlot2DRealTime.qml \
+        ../Source/QML/Tools/DHAxes.qml \
+        ../Source/QML/Tools/DVAxes.qml \
+        ../Source/QML/Tools/MCursor.qml \
+        ../Source/QML/MPlot2D.qml \
+        ../Source/QML/Tools/MXYCursor.qml \
+        ../Source/QML/Tools/MCursorX.qml \
+        ../Source/QML/Tools/MCursorY.qml \
+        ../Source/QML/Tools/MZoomer.qml \
+        ../Source/QML/Tools/MMarker.qml \
+        ../Source/QML/Models/MarkerModel.qml\
+        ../Source/QML/Models/PlotModel.qml\
+        ../Source/QML/MPlot2DStack.qml \
+        ../Source/QML/MPlot2DRealStack.qml \
+        ../Source/QML/Tools/MFrameStack.qml \
+        ../Source/QML/Models/FrameModel.qml \
+        ../Source/QML/Tools/MFrame.qml \
+        ../Source/QML/Tools/MColorMap.qml \
+        ../Source/QML/Tools/MColorStrip.qml\
+        ../Source/QML/Models/TrackModel.qml\
+        ../Source/QML/Models/ParameterModel.qml \
+        ../Source/QML/Tools/MLegend.qml \
+        ../Source/QML/Tools/MMarkerStack.qml
+
+    lupdate_only{
+        SOURCES += ../Source/QML/*.qml \
+                   ../Source/QML/Tools/*.qml \
+                   ../Source/QML/Models/*.qml
+    }
+}
+
+STATICO {
+    CONFIG += static
+    QMAKE_MOC_OPTIONS += -Muri=$$uri
+
+    URI = $$replace(TARGETPATH, "/", ".")
+    QMAKE_MOC_OPTIONS += -Muri=$$uri
+
+    RESOURCES += ../Source/MPlotModule/qmlplotter.qrc
+
+    DISTFILES += ../Source/MPlotModule/MPlot2D.qml \
+        ../Source/MPlotModule/MPlot2DRealStack.qml \
+        ../Source/MPlotModule/MPlot2DRealTime.qml \
+        ../Source/MPlotModule/MPlot2DStack.qml \
+        ../Source/MPlotModule/Models/FrameModel.qml \
+        ../Source/MPlotModule/Models/MarkerModel.qml \
+        ../Source/MPlotModule/Models/ParameterModel.qml \
+        ../Source/MPlotModule/Models/PlotModel.qml \
+        ../Source/MPlotModule/Models/TrackModel.qml \
+        ../Source/MPlotModule/Tools/DHAxes.qml \
+        ../Source/MPlotModule/Tools/DVAxes.qml \
+        ../Source/MPlotModule/Tools/MColorMap.qml \
+        ../Source/MPlotModule/Tools/MColorStrip.qml \
+        ../Source/MPlotModule/Tools/MCursorX.qml \
+        ../Source/MPlotModule/Tools/MCursorY.qml \
+        ../Source/MPlotModule/Tools/MFrame.qml \
+        ../Source/MPlotModule/Tools/MFrameStack.qml \
+        ../Source/MPlotModule/Tools/MLegend.qml \
+        ../Source/MPlotModule/Tools/MMarker.qml \
+        ../Source/MPlotModule/Tools/MMarkerStack.qml \
+        ../Source/MPlotModule/Tools/MScroolBar.qml \
+        ../Source/MPlotModule/Tools/MXYCursor.qml \
+        ../Source/MPlotModule/Tools/MZoomer.qml \
+        ../Source/MPlotModule/qmldir
+
+    INCLUDEPATH += \
+                    ../Source/MPlotModule \
+                    ../Source/MPlotModule/Models \
+                    ../Source/MPlotModule/Tools
+
+    lupdate_only{
+        SOURCES += ../Source/MPlotModule/*.qml \
+                   ../Source/MPlotModule/Tools/*.qml \
+                   ../Source/MPlotModule/Models/*.qml
+    }
+}
+
 
 LINUXDESKTOP {
 #percorso macchina virtuale relab
@@ -148,13 +214,6 @@ win32 {
 rootPath = E:\Piattaforma70
 
     #creo la cartella da copiare in giro
-    plugin.path = $${rootPath}\Build\CommonPlugin\MPlotModule
-    plugin.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
-    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
-    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Models
-    plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
-    plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
-    INSTALLS += plugin
     pluginA.path = $${rootPath}\AcqTool\Resources\MPlotModule
     pluginA.files += $$shell_path($$OUT_PWD)\release\QmlPlotter.dll
     pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
@@ -164,21 +223,10 @@ rootPath = E:\Piattaforma70
     INSTALLS += pluginA
 }
 
-DISTFILES += \
-    qmldir
 
 
-TRANSLATIONS += QmlPlotter.xlf \
-                QmlPlotter_it.xlf \
-                QmlPlotter_no.xlf \
-                QmlPlotter_fr.xlf \
-                QmlPlotter_pl.xlf
 
-lupdate_only{
-    SOURCES += ../Source/QML/*.qml \
-               ../Source/QML/Tools/*.qml \
-               ../Source/QML/Models/*.qml
-}
+
 
 
 

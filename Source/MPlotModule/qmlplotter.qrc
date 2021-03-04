@@ -1,0 +1,28 @@
+﻿<RCC>
+    <qresource prefix="/MPlotModule">
+        <file>MPlot2D.qml</file>
+        <file>MPlot2DRealStack.qml</file>
+        <file>MPlot2DRealTime.qml</file>
+        <file>MPlot2DStack.qml</file>
+        <file>qmldir</file>
+        <file>Models/FrameModel.qml</file>
+        <file>Models/MarkerModel.qml</file>
+        <file>Models/ParameterModel.qml</file>
+        <file>Models/PlotModel.qml</file>
+        <file>Models/TrackModel.qml</file>
+        <file>Tools/DHAxes.qml</file>
+        <file>Tools/DVAxes.qml</file>
+        <file>Tools/MColorMap.qml</file>
+        <file>Tools/MColorStrip.qml</file>
+        <file>Tools/MCursorX.qml</file>
+        <file>Tools/MCursorY.qml</file>
+        <file>Tools/MFrame.qml</file>
+        <file>Tools/MFrameStack.qml</file>
+        <file>Tools/MLegend.qml</file>
+        <file>Tools/MMarker.qml</file>
+        <file>Tools/MMarkerStack.qml</file>
+        <file>Tools/MScroolBar.qml</file>
+        <file>Tools/MXYCursor.qml</file>
+        <file>Tools/MZoomer.qml</file>
+    </qresource>
+</RCC>
