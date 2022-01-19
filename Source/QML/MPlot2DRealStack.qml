@@ -80,7 +80,7 @@ Rectangle {
                 }
                 if(p[i]==="&Plot")
                 {
-                    //console.log("CHANGE MODEL")
+                    //console.log("CHANGE MODEL",lista.itemAt(plotIndex),plotIndex,l)
                     lista.itemAt(plotIndex).modello=l
                     plotIndex++
                     continue
@@ -96,14 +96,13 @@ Rectangle {
 
     function stopAll()
     {
+        timCheckTcp.stop()
         for(var i=0;i<lista.count;i++)
-        {
             lista.itemAt(i).stop()
-            plotNumber=0
-            timCheckTcp.stop()
-        }
 
+        plotNumber=0
     }
+
     Timer{
         id: timCheckTcp
         interval: 2000
@@ -133,7 +132,7 @@ Rectangle {
             }
         }
         plotNumber = n
-     //   console.log("disegno finito num plot", plotNumber)
+        //console.log("disegno finito num plot", plotNumber)
         modify(plotProp);
     }
 
@@ -141,6 +140,7 @@ Rectangle {
         id:lista
         anchors.fill:rootPlotRealStack
         model:plotNumber
+
         delegate:MPlot2DRealTime{
             id: plot
             clip:true
