@@ -332,6 +332,8 @@ void XYGridPlotter::updateData()
             step = 30;
         if (nlstep > 300)
             step = 60;
+        if (nlstep > 1800) //sopra 30 minuti --> da gestire e controllare
+            step = 600;
         for (int i = 0; i <= nlstep; i++)
         {
             int mod = i-((i/step)*step);
