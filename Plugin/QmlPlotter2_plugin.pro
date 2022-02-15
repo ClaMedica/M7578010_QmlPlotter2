@@ -100,7 +100,6 @@ DINAMICO {
 }
 
 STATICO {
-    CONFIG += static
     QMAKE_MOC_OPTIONS += -Muri=$$uri
 
     URI = $$replace(TARGETPATH, "/", ".")
