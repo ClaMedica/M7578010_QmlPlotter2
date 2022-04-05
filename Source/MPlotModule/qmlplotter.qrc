@@ -24,5 +24,9 @@
         <file>Tools/MScroolBar.qml</file>
         <file>Tools/MXYCursor.qml</file>
         <file>Tools/MZoomer.qml</file>
+        <file>Image/scale-down.png</file>
+        <file>Image/scale-up.png</file>
+        <file>Image/frecciagiu.jpg</file>
+        <file>Image/frecciasu.jpg</file>
     </qresource>
 </RCC>

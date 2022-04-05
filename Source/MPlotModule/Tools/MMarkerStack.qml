@@ -13,6 +13,7 @@ Rectangle{
 
     property real max:width
     property real min:0
+    property int minH:0
     property real vMax:10
     property real vMin:0
     property real yMax:10
@@ -24,6 +25,8 @@ Rectangle{
     property real markerCount:0
     property bool completed:false
     property var limDefChanged:[] //un definitore ha cambiato i limiti, devo aggiornare i limiti di spostamento dei marker analitici
+
+    property int countUpDown: 0
     color:"transparent"
 
     Component.onCompleted:complete.start(10)
@@ -115,6 +118,8 @@ Rectangle{
 
             lineLength:rootMarkerStack.height
             anchors.bottom: lista.bottom
+
+            countUpDown: rootMarkerStack.countUpDown
 
             //quando cambia il valore di un marker invio queste informazioni sopra
             onModifyMe: if(completed){newMarker=[whoAmI,"val",value];}

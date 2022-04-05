@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Image/scale-down.png</file>
+        <file>Image/scale-up.png</file>
+        <file>Image/frecciagiu.jpg</file>
+        <file>Image/frecciasu.jpg</file>
+    </qresource>
+</RCC>
