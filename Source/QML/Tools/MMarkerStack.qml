@@ -13,7 +13,6 @@ Rectangle{
 
     property real max:width
     property real min:0
-    property int minH:0
     property real vMax:10
     property real vMin:0
     property real yMax:10

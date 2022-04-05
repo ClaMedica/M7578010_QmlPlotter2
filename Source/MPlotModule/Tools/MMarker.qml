@@ -83,7 +83,7 @@ Rectangle{
             var valPer=(modM.valuesY[pos])/(yMax - yMin)
             valuey = lineLength*countUpDown/10
             linea.y = rootMarker.height*(1-valPer)+((rootMarker.height-lineLength)*valPer)-valuey
-            linea.height = (lineLength.toFixed(0)*valPer)
+            linea.height = lineLength*valPer
         }
     }
 
