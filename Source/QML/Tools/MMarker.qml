@@ -133,6 +133,7 @@ Rectangle{
         id:linea
         height:lineLength
         width:1
+        anchors.bottom: (modM.type !== "Analytical") ? rootMarker.bottom : undefined
         anchors.horizontalCenter: icon.horizontalCenter
         color:modM.color
         opacity: 1
