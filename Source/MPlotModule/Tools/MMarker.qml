@@ -213,7 +213,7 @@ Rectangle{
         }
         onReleased: {
             moving=false;
-            rootMarker.modifyMe()
+            if (!clicright.visible) rootMarker.modifyMe()
             if(deselectOnRelease)
                 selected=false
         }

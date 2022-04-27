@@ -157,6 +157,7 @@ Rectangle {
         //console.log(newLimits)
         if(newLimits.length === 4)
         {//devono esserci esattamente 4 elementi
+            rRightMarginBottom.posScale = 0;
             setAXmin(newLimits[0])
             setAXmax(newLimits[1])
             setAYmin(newLimits[2])
