@@ -1,7 +1,7 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-VERSION = 2.0.0
+VERSION = 2.0.1
 CONFIG += skip_target_version_ext
 
 QT += qml quick widgets
@@ -15,7 +15,8 @@ TRANSLATIONS += QmlPlotter.xlf \
                 QmlPlotter_it.xlf \
                 QmlPlotter_no.xlf \
                 QmlPlotter_fr.xlf \
-                QmlPlotter_pl.xlf
+                QmlPlotter_pl.xlf \
+                QmlPlotter_pt.xlf
 
 INCLUDEPATH +=  Libcpp \
                 ../../M8078027_MGlobal \
@@ -61,6 +62,8 @@ HEADERS += \
 DINAMICO {
     DISTFILES += \
         qmldir
+
+    RESOURCES +=
 
     INCLUDEPATH += \
                     ../Source/QML \
@@ -221,6 +224,9 @@ rootPath = E:\Piattaforma70
     pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += pluginA
 }
+
+RESOURCES += \
+    plotter.qrc
 
 
 
