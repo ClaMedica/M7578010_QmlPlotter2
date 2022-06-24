@@ -64,8 +64,15 @@ Rectangle {
     property bool firstPlot: false
     property int numPlot: 1
 
+    property int stepMovePlot: -1
+
     id: rootPlot
     focus: false
+
+    Component.onCompleted: {
+//        stepMovePlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
+//        console.log(" STEP PLOT PLOTTER ", stepMovePlot)
+    }
 
     function setAXmin(x) { zoomer.xAbsoluteMin = x; zoomer.restore(); curTime.value = x }
     function setAXmax(x) { zoomer.xAbsoluteMax = x; zoomer.restore(); }
@@ -255,54 +262,58 @@ Rectangle {
         property var btnSize: rootPlot.height*numPlot*0.015
         property var posScale: 0
 
-        Button {
-            id: btnUp
-            anchors.top: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: rRightMarginBottom.btnSize
-            height: rRightMarginBottom.btnSize
-            style: ButtonStyle {
-                background: Image {
-                    source: "qrc:/Image/frecciasu.jpg"
-                    fillMode: Image.Stretch
-                }
-            }
-            onClicked: {
-                if (rRightMarginBottom.posScale < 10) {
-                    rRightMarginBottom.posScale++
-                    var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
-                    zoomer.yAbsoluteMax = yMax - valPlot
-                    zoomer.yAbsoluteMin = yMin - valPlot
-                    zoomer.setZoomX(zoomer.xMin,zoomer.xMax)
-                }
-            }
-        }
-        Button {
-            id: btnDown
-            anchors.top: btnUp.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.topMargin: rRightMarginBottom.btnSize/4
-            width: rRightMarginBottom.btnSize
-            height: rRightMarginBottom.btnSize
-            style: ButtonStyle {
-                background: Image {
-                    source: "qrc:/Image/frecciagiu.jpg"
-                    fillMode: Image.Stretch
-                }
-            }
-            onClicked: {
-                if (rRightMarginBottom.posScale > 0) {
-                    rRightMarginBottom.posScale--
-                    var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
-                    zoomer.yAbsoluteMax = yMax + valPlot
-                    zoomer.yAbsoluteMin = yMin + valPlot
-                    zoomer.setZoomX(zoomer.xMin,zoomer.xMax)
-                }
-            }
-        }
+//        Button {
+//            id: btnUp
+//            anchors.top: parent.top
+//            anchors.horizontalCenter: parent.horizontalCenter
+//            width: rRightMarginBottom.btnSize
+//            height: rRightMarginBottom.btnSize
+//            style: ButtonStyle {
+//                background: Image {
+//                    source: "qrc:/Image/frecciasu.jpg"
+//                    fillMode: Image.Stretch
+//                }
+//            }
+//            onClicked: {
+//                if (rRightMarginBottom.posScale < 10) {
+//                    rRightMarginBottom.posScale++
+//                    var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
+//                    if (stepMovePlot === -1)
+//                        stepMovePlot = valPlot
+//                    zoomer.yAbsoluteMax = yMax - stepMovePlot//valPlot
+//                    zoomer.yAbsoluteMin = yMin - stepMovePlot//valPlot
+//                    zoomer.setZoomX(zoomer.xMin,zoomer.xMax)
+//                }
+//            }
+//        }
+//        Button {
+//            id: btnDown
+//            anchors.top: btnUp.bottom
+//            anchors.horizontalCenter: parent.horizontalCenter
+//            anchors.topMargin: rRightMarginBottom.btnSize/4
+//            width: rRightMarginBottom.btnSize
+//            height: rRightMarginBottom.btnSize
+//            style: ButtonStyle {
+//                background: Image {
+//                    source: "qrc:/Image/frecciagiu.jpg"
+//                    fillMode: Image.Stretch
+//                }
+//            }
+//            onClicked: {
+//                if (rRightMarginBottom.posScale > 0) {
+//                    rRightMarginBottom.posScale--
+//                    var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
+//                    if (stepMovePlot === -1)
+//                        stepMovePlot = valPlot
+//                    zoomer.yAbsoluteMax = yMax + stepMovePlot//valPlot
+//                    zoomer.yAbsoluteMin = yMin + stepMovePlot//valPlot
+//                    zoomer.setZoomX(zoomer.xMin,zoomer.xMax)
+//                }
+//            }
+//        }
         Button {
             id: btnMore
-            anchors.top: btnDown.bottom
+            anchors.top: parent.top
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.topMargin: rRightMarginBottom.btnSize/2
             width: rRightMarginBottom.btnSize
@@ -314,7 +325,10 @@ Rectangle {
                 }
             }
             onClicked: {
-                var newScaleYmax= yMax - zoomer.yAbsoluteMax/10
+                var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
+                if (stepMovePlot === -1)
+                    stepMovePlot = valPlot
+                var newScaleYmax= yMax - stepMovePlot//zoomer.yAbsoluteMax/10
                 var newScaleYmin = (yMin * newScaleYmax)/yMax
                 if (newScaleYmax > 0) {
                     zoomer.yAbsoluteMax = newScaleYmax
@@ -337,7 +351,10 @@ Rectangle {
                 }
             }
             onClicked: {
-                var newScaleYmax= yMax + zoomer.yAbsoluteMax/10
+                var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
+                if (stepMovePlot === -1)
+                    stepMovePlot = valPlot
+                var newScaleYmax= yMax + stepMovePlot//zoomer.yAbsoluteMax/10
                 var newScaleYmin = (yMin * newScaleYmax)/yMax
                 zoomer.yAbsoluteMax = newScaleYmax
                 zoomer.yAbsoluteMin = newScaleYmin
