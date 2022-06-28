@@ -325,10 +325,9 @@ Rectangle {
                 }
             }
             onClicked: {
-                var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
-                if (stepMovePlot === -1)
-                    stepMovePlot = valPlot
-                var newScaleYmax= yMax - stepMovePlot//zoomer.yAbsoluteMax/10
+               if (stepMovePlot === -1)
+                    stepMovePlot = plotter.yAbsoluteMax/10
+                var newScaleYmax= (plotter.yAbsoluteMax/2 - stepMovePlot)*2
                 var newScaleYmin = (yMin * newScaleYmax)/yMax
                 if (newScaleYmax > 0) {
                     zoomer.yAbsoluteMax = newScaleYmax
@@ -351,10 +350,9 @@ Rectangle {
                 }
             }
             onClicked: {
-                var valPlot = (plotter.yAbsoluteMax - plotter.yAbsoluteMin)/10
                 if (stepMovePlot === -1)
-                    stepMovePlot = valPlot
-                var newScaleYmax= yMax + stepMovePlot//zoomer.yAbsoluteMax/10
+                    stepMovePlot = plotter.yAbsoluteMax/10
+                var newScaleYmax= (plotter.yAbsoluteMax/2 + stepMovePlot)*2
                 var newScaleYmin = (yMin * newScaleYmax)/yMax
                 zoomer.yAbsoluteMax = newScaleYmax
                 zoomer.yAbsoluteMin = newScaleYmin
