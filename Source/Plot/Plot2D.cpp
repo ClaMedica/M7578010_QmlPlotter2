@@ -403,6 +403,16 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
 Plot2DRealTime::~Plot2DRealTime()
 {
     stop();
+
+    if (m_pTcpClient != NULL) {
+         delete m_pTcpClient;
+         m_pTcpClient = NULL;
+     }
+    if (m_pTimer != NULL) {
+         delete m_pTimer;
+         m_pTimer = NULL;
+     }
+
     qDebug("distruttore Plot2REealTime");
 }
 
@@ -853,6 +863,7 @@ PlotGrid2D::PlotGrid2D( QQuickItem * __pParent) :
     setFlag( QQuickItem::ItemHasContents, true );
     m_dirty_top_node = true;
     m_dirty_colors = true;
+
 }
 
 PlotGrid2D::~PlotGrid2D()

@@ -25,14 +25,21 @@ Plot2DTCPClient::Plot2DTCPClient(QHostAddress __address, int __currentPort, int 
 
 Plot2DTCPClient::~Plot2DTCPClient()
 {
-    for (int i = 0; i < m_maxNumChan; i++)
+    for (int i = 0; i < m_maxNumChan; i++) {
         delete m_pChan[i];
+        m_pChan[i] = NULL;
+    }
 
     delete m_pChan;
+    m_pChan = NULL;
     delete m_pCurrX;
+    m_pCurrX = NULL;
     delete m_pPrevX;
+    m_pPrevX = NULL;
     delete m_pDataChanSamplesNum;
+    m_pDataChanSamplesNum = NULL;
     delete m_pTcpRx;
+    m_pTcpRx = NULL;
 }
 
 void Plot2DTCPClient::requestData()

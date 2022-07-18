@@ -160,9 +160,13 @@ XYGridPlotter::XYGridPlotter():
 XYGridPlotter::~XYGridPlotter()
 {
     delete m_pGeomNodeX;
+    m_pGeomNodeX = NULL;
     delete m_pGeomNodeY;
+    m_pGeomNodeY = NULL;
     delete m_pGeomNodeXSub;
+    m_pGeomNodeXSub = NULL;
     delete m_pGeomNodeYSub;
+    m_pGeomNodeYSub = NULL;
 }
 
 bool XYGridPlotter::setSize( qreal __width, qreal __height )
