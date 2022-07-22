@@ -9,7 +9,7 @@ Rectangle {
     id:rootPlotRealStack
 
     property var plotProp:[]
-    property int plotNumber
+    property int plotNumber:0
     property var markers:[]
     property int savedData
     property bool completed:false
@@ -60,9 +60,17 @@ Rectangle {
     onMarkersChanged:   if(completed)separateMarkers(markers)
     color:"transparent"
 
-    Component.onCompleted:goTim.start(10)
+    Component.onCompleted:goTim.start()
 
-    Timer{id:goTim;onTriggered: completed=true}
+    Timer {
+        id:goTim
+        repeat: false
+        interval: 10
+        onTriggered: {
+            //console.log("MPLOT completed")
+            completed=true
+        }
+    }
 
     function modify(p)
     {
@@ -124,7 +132,7 @@ Rectangle {
 
     function popola()
     {
-       // console.log("lughezza prop",plotProp.length)
+        //console.log("lughezza prop",plotProp.length)
         var n = 0
         for(var i=0;i<plotProp.length;i++){
             if(plotProp[i]==="$Plot"){
