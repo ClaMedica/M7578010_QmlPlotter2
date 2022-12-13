@@ -1,7 +1,7 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-VERSION = 2.0.2
+VERSION = 2.0.3
 CONFIG += skip_target_version_ext
 
 QT += qml quick widgets
@@ -16,7 +16,9 @@ TRANSLATIONS += QmlPlotter.xlf \
                 QmlPlotter_no.xlf \
                 QmlPlotter_fr.xlf \
                 QmlPlotter_pl.xlf \
-                QmlPlotter_pt.xlf
+                QmlPlotter_pt.xlf \
+                QmlPlotter_es.xlf \
+                QmlPlotter_de.xlf
 
 INCLUDEPATH +=  Libcpp \
                 ../../M8078027_MGlobal \

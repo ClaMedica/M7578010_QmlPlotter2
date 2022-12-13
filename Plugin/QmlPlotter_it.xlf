@@ -15,8 +15,8 @@
       <trans-unit id="_msg39" approved="yes">
         <source xml:space="preserve">delete</source>
         <target xml:space="preserve">elimina</target>
-        <context-group purpose="location"><context context-type="linenumber">329</context></context-group>
-        <context-group purpose="location"><context context-type="sourcefile">E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MMarker.qml</context><context context-type="linenumber">329</context></context-group>
+        <context-group purpose="location"><context context-type="linenumber">331</context></context-group>
+        <context-group purpose="location"><context context-type="sourcefile">E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MMarker.qml</context><context context-type="linenumber">331</context></context-group>
       </trans-unit>
     </group>
   </body></file>
