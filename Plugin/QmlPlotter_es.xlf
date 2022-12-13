@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:trolltech="urn:trolltech:names:ts:document:1.0">
+  <file original="E:/Piattaforma70/M7578010_QmlPlotter2/Source/MPlotModule/Tools/MFrame.qml" datatype="plaintext" source-language="en-US" target-language="es-ES"><body>
+    <group restype="x-trolltech-linguist-context" resname="MFrame">
+      <trans-unit id="_msg326" approved="yes">
+        <source xml:space="preserve">delete</source>
+        <target xml:space="preserve">Eliminar</target>
+        <context-group purpose="location"><context context-type="linenumber">207</context></context-group>
+        <context-group purpose="location"><context context-type="sourcefile">E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MFrame.qml</context><context context-type="linenumber">207</context></context-group>
+      </trans-unit>
+    </group>
+  </body></file>
+  <file original="E:/Piattaforma70/M7578010_QmlPlotter2/Source/MPlotModule/Tools/MMarker.qml" datatype="plaintext" source-language="en-US" target-language="es-ES"><body>
+    <group restype="x-trolltech-linguist-context" resname="MMarker">
+      <trans-unit id="_msg327" approved="yes">
+        <source xml:space="preserve">delete</source>
+        <target xml:space="preserve">Eliminar</target>
+        <context-group purpose="location"><context context-type="linenumber">331</context></context-group>
+        <context-group purpose="location"><context context-type="sourcefile">E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MMarker.qml</context><context context-type="linenumber">331</context></context-group>
+      </trans-unit>
+    </group>
+  </body></file>
+  <file original="E:/Piattaforma70/M8078027_MGlobal/ancestry.cpp" datatype="cpp" source-language="en-US" target-language="es-ES"><body>
+    <group restype="x-trolltech-linguist-context" resname="SettingsContext">
+      <trans-unit id="_msg328" approved="yes">
+        <source xml:space="preserve">Configuration</source>
+        <target xml:space="preserve">Configuración</target>
+        <context-group purpose="location"><context context-type="linenumber">12</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg329" approved="yes">
+        <source xml:space="preserve">Automatic Flow</source>
+        <target xml:space="preserve">Flujo automático</target>
+        <context-group purpose="location"><context context-type="linenumber">13</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg330" approved="yes">
+        <source xml:space="preserve">Amplitude</source>
+        <target xml:space="preserve">Amplitud</target>
+        <context-group purpose="location"><context context-type="linenumber">14</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg331" approved="yes">
+        <source xml:space="preserve">Duration</source>
+        <target xml:space="preserve">Duración</target>
+        <context-group purpose="location"><context context-type="linenumber">15</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg332" approved="yes">
+        <source xml:space="preserve">Minimum</source>
+        <target xml:space="preserve">Mínimo</target>
+        <context-group purpose="location"><context context-type="linenumber">16</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg333" approved="yes">
+        <source xml:space="preserve">Maximum</source>
+        <target xml:space="preserve">Máximo</target>
+        <context-group purpose="location"><context context-type="linenumber">17</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg334" approved="yes">
+        <source xml:space="preserve">Channel Type</source>
+        <target xml:space="preserve">Tipo de canal</target>
+        <context-group purpose="location"><context context-type="linenumber">18</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg335" approved="yes">
+        <source xml:space="preserve">Number</source>
+        <target xml:space="preserve">Número</target>
+        <context-group purpose="location"><context context-type="linenumber">19</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg336" approved="yes">
+        <source xml:space="preserve">Automatic Flow Stop Time</source>
+        <target xml:space="preserve">Hora de parada de flujo automático</target>
+        <context-group purpose="location"><context context-type="linenumber">20</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg337" approved="yes">
+        <source xml:space="preserve">Automatic Flow Start Time</source>
+        <target xml:space="preserve">Hora de inicio de flujo automático</target>
+        <context-group purpose="location"><context context-type="linenumber">21</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg338" approved="yes">
+        <source xml:space="preserve">Channels Abilitation</source>
+        <target xml:space="preserve">Habilitación de canales</target>
+        <context-group purpose="location"><context context-type="linenumber">22</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg339" approved="yes">
+        <source xml:space="preserve">Channels Prop</source>
+        <target xml:space="preserve">Prop. de canales</target>
+        <context-group purpose="location"><context context-type="linenumber">23</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg340" approved="yes">
+        <source xml:space="preserve">thick</source>
+        <target xml:space="preserve">grueso</target>
+        <context-group purpose="location"><context context-type="linenumber">24</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg341" approved="yes">
+        <source xml:space="preserve">color track</source>
+        <target xml:space="preserve">trazo de color</target>
+        <context-group purpose="location"><context context-type="linenumber">25</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg342" approved="yes">
+        <source xml:space="preserve">color background</source>
+        <target xml:space="preserve">fondo de color</target>
+        <context-group purpose="location"><context context-type="linenumber">26</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg343" approved="yes">
+        <source xml:space="preserve">Auto Range</source>
+        <target xml:space="preserve">Rango automático</target>
+        <context-group purpose="location"><context context-type="linenumber">27</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg344" approved="yes">
+        <source xml:space="preserve">Range</source>
+        <target xml:space="preserve">Rango</target>
+        <context-group purpose="location"><context context-type="linenumber">28</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg345" approved="yes">
+        <source xml:space="preserve">Settings</source>
+        <target xml:space="preserve">Ajustes</target>
+        <context-group purpose="location"><context context-type="linenumber">30</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg346" approved="yes">
+        <source xml:space="preserve">Automatic Print</source>
+        <target xml:space="preserve">Impresión automática</target>
+        <context-group purpose="location"><context context-type="linenumber">31</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg347" approved="yes">
+        <source xml:space="preserve">Pediatric</source>
+        <target xml:space="preserve">Pediátrico</target>
+        <context-group purpose="location"><context context-type="linenumber">32</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg348" approved="yes">
+        <source xml:space="preserve">Print Landscape Mode</source>
+        <target xml:space="preserve">Modo de impresión de paisaje</target>
+        <context-group purpose="location"><context context-type="linenumber">33</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg349" approved="yes">
+        <source xml:space="preserve">Headers</source>
+        <target xml:space="preserve">Encabezados</target>
+        <context-group purpose="location"><context context-type="linenumber">34</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg350" approved="yes">
+        <source xml:space="preserve">Insert first header</source>
+        <target xml:space="preserve">Introducir primer encabezado</target>
+        <context-group purpose="location"><context context-type="linenumber">35</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg351" approved="yes">
+        <source xml:space="preserve">Insert second header</source>
+        <target xml:space="preserve">Introducir segundo encabezado</target>
+        <context-group purpose="location"><context context-type="linenumber">36</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg352" approved="yes">
+        <source xml:space="preserve">Edit Report</source>
+        <target xml:space="preserve">Editar informe</target>
+        <context-group purpose="location"><context context-type="linenumber">37</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg353" approved="yes">
+        <source xml:space="preserve">Report</source>
+        <target xml:space="preserve">Informe</target>
+        <context-group purpose="location"><context context-type="linenumber">38</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg354" approved="yes">
+        <source xml:space="preserve">Layout</source>
+        <target xml:space="preserve">Disposición</target>
+        <context-group purpose="location"><context context-type="linenumber">40</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg355" approved="yes">
+        <source xml:space="preserve">Windows Layout</source>
+        <target xml:space="preserve">Disposición de ventanas</target>
+        <context-group purpose="location"><context context-type="linenumber">41</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg356" approved="yes">
+        <source xml:space="preserve">Background Color</source>
+        <target xml:space="preserve">Color de fondo</target>
+        <context-group purpose="location"><context context-type="linenumber">42</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg357" approved="yes">
+        <source xml:space="preserve">Tables Layout</source>
+        <target xml:space="preserve">Disposición de tablas</target>
+        <context-group purpose="location"><context context-type="linenumber">43</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg358" approved="yes">
+        <source xml:space="preserve">Table Header Dim.</source>
+        <target xml:space="preserve">Dim. de encabezado de tabla</target>
+        <context-group purpose="location"><context context-type="linenumber">44</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg359" approved="yes">
+        <source xml:space="preserve">Table Element Dim.</source>
+        <target xml:space="preserve">Dim. de elemento de tabla</target>
+        <context-group purpose="location"><context context-type="linenumber">45</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg360" approved="yes">
+        <source xml:space="preserve">Table Header Col. 1</source>
+        <target xml:space="preserve">Encabezado de tabla col. 1</target>
+        <context-group purpose="location"><context context-type="linenumber">46</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg361" approved="yes">
+        <source xml:space="preserve">Table Header Col. 2</source>
+        <target xml:space="preserve">Encabezado de tabla col. 2</target>
+        <context-group purpose="location"><context context-type="linenumber">47</context></context-group>
+      </trans-unit>
+    </group>
+  </body></file>
+  <file original="Obsolete_PO_entries" datatype="plaintext" source-language="en-US" target-language="es-ES"><body>
+    <group restype="x-trolltech-linguist-context" resname="SettingsContext">
+      <trans-unit id="_msg362" translate="no">
+        <source xml:space="preserve">Auto Stops</source>
+        <target xml:space="preserve"></target>
+      </trans-unit>
+    </group>
+  </body></file>
+</xliff>
