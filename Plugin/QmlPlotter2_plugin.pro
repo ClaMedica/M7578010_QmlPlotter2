@@ -1,7 +1,7 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-VERSION = 2.0.3
+VERSION = 2.0.4
 CONFIG += skip_target_version_ext
 
 QT += qml quick widgets

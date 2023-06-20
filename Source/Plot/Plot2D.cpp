@@ -821,7 +821,7 @@ QSGNode * Plot2DStationary::updatePaintNode(QSGNode * __oldNode, UpdatePaintNode
 
     for(uint i = 0; i < m_maxTracks; i++)
     {
-        if(m_pDataLenght[i]  != 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
+        if(m_pDataLenght[i]  > 0 && m_pxData[i] != NULL && m_pyData[i] != NULL && m_pEnTrack[i])
         {
             node->setChannelData(  i,
                                    m_pxData[i],
