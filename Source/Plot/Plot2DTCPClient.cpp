@@ -30,15 +30,15 @@ Plot2DTCPClient::~Plot2DTCPClient()
         m_pChan[i] = NULL;
     }
 
-    delete m_pChan;
+    delete[] m_pChan;
     m_pChan = NULL;
-    delete m_pCurrX;
+    delete[] m_pCurrX;
     m_pCurrX = NULL;
-    delete m_pPrevX;
+    delete[] m_pPrevX;
     m_pPrevX = NULL;
-    delete m_pDataChanSamplesNum;
+    delete[] m_pDataChanSamplesNum;
     m_pDataChanSamplesNum = NULL;
-    delete m_pTcpRx;
+    delete[] m_pTcpRx;
     m_pTcpRx = NULL;
 }
 
@@ -109,8 +109,9 @@ void Plot2DTCPClient:: onDataReady()
             {
                 m_pTcpRx[currChan]++;
 
-                if(m_pTransform->xScaling() == 0)
-                    inc = 0;
+                // Avoid divisions by zero or dereferencing a missing transform.
+                if(m_pTransform == NULL || m_pTransform->xScaling() == 0)
+                    inc = 1;
                 else
                     inc = m_pChan[currChan]->frq() / m_pTransform->xScaling();
                 //qDebug()<<inc<<m_pChan[currChan]->frq()<<m_pTransform->xScaling()<<m_pTransform->width()<<m_pTransform->xMax()<<m_pTransform->xMin();

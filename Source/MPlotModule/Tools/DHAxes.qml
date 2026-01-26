@@ -21,6 +21,7 @@ Rectangle {
     property string fontMajFamily:     "Luxi Serif"
     property color  fontMajColor:      "white"
     property int    fontMajSize:       12
+    readonly property real fontMajSizeSafe: fontMajSize > 0 ? fontMajSize : 1
     property int    textMajDist:       0
     property bool   textMajVisible
     property real   opacityMaj:        1.0
@@ -28,6 +29,7 @@ Rectangle {
     property string fontMinFamily:     "Luxi Serif"
     property color  fontMinColor:      "white"
     property int    fontMinSize:       12
+    readonly property real fontMinSizeSafe: fontMinSize > 0 ? fontMinSize : 1
     property int    textMinDist:       10
     property bool   textMinVisible
     property real   opacityMin:        1.0
@@ -38,6 +40,7 @@ Rectangle {
     property string fontUOMFamily:     "Luxi Serif"
     property color  fontUOMColor:      "white"
     property int    fontUOMSize:       12
+    readonly property real fontUOMSizeSafe: fontUOMSize > 0 ? fontUOMSize : 1
     property int    textUOMDist:       10
     property real   opacityUOM:        1.0
     property int    unitOfMeasureRotation: 0
@@ -115,7 +118,7 @@ Rectangle {
                         anchors.top:gridSpacer.bottom
                         font.family: fontMajFamily
                         color: fontMajColor
-                        font.pointSize: fontMajSize
+                        font.pointSize: fontMajSizeSafe
                         opacity: opacityMaj
                         text: modelData
                     }
@@ -150,7 +153,7 @@ Rectangle {
                         anchors.top:subGridSpacer.bottom
                         font.family: fontMinFamily
                         color: fontMinColor
-                        font.pointSize: fontMinSize
+                        font.pointSize: fontMinSizeSafe
                         opacity: opacityMin
                         text: modelData//axisLabels.getSubGridLabel(index)
                     }
@@ -165,7 +168,7 @@ Rectangle {
 
             font.family: fontUOMFamily
             color: fontUOMColor
-            font.pointSize: fontUOMSize
+            font.pointSize: fontUOMSizeSafe
             opacity: opacityUOM
             visible: unitOfMeasureVisible
             text: unitOfMeasure

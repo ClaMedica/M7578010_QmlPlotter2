@@ -20,6 +20,7 @@ Rectangle {
     property string fontMajFamily:     "Luxi Serif"
     property color  fontMajColor:      "white"
     property int    fontMajSize:       12
+    readonly property real fontMajSizeSafe: fontMajSize > 0 ? fontMajSize : 1
     property int    textMajDist:       10
     property bool   textMajVisible:    true
     property real   opacityMaj:        1.0
@@ -27,6 +28,7 @@ Rectangle {
     property string fontMinFamily:     "Luxi Serif"
     property color  fontMinColor:      "white"
     property int    fontMinSize:       12
+    readonly property real fontMinSizeSafe: fontMinSize > 0 ? fontMinSize : 1
     property int    textMinDist:       10
     property bool   textMinVisible:    true
     property real   opacityMin:        1.0
@@ -37,6 +39,7 @@ Rectangle {
     property string fontUOMFamily:     "utopia"
     property color  fontUOMColor:      "white"
     property int    fontUOMSize:       12
+    readonly property real fontUOMSizeSafe: fontUOMSize > 0 ? fontUOMSize : 1
     property int    textUOMDist:       5
     property real   opacityUOM:        1.0
     property int    unitOfMeasureRotation: -90
@@ -94,7 +97,7 @@ Rectangle {
                         anchors.right:gridSpacer.left
                         font.family: fontMajFamily
                         color: fontMajColor
-                        font.pointSize: fontMajSize
+                        font.pointSize: fontMajSizeSafe
                         opacity: opacityMaj
                         visible: textMajVisible
                         text: modelData
@@ -129,7 +132,7 @@ Rectangle {
                         anchors.right:subGridSpacer.left
                         font.family: fontMinFamily
                         color: fontMinColor
-                        font.pointSize: fontMinSize
+                        font.pointSize: fontMinSizeSafe
                         opacity: opacityMin
                         visible: textMinVisible
                         text: modelData
@@ -146,7 +149,7 @@ Rectangle {
             anchors.horizontalCenterOffset: -(parent.width/3)
             font.family: fontUOMFamily
             color: fontUOMColor
-            font.pointSize: fontUOMSize
+            font.pointSize: fontUOMSizeSafe
             opacity: opacityUOM
             visible: unitOfMeasureVisible
             text: unitOfMeasure

@@ -15,13 +15,30 @@ Rectangle {
     property alias mod: modP
     property alias  markerItems: markerStack.items
 
-    property bool running:false
+    // Mirror the plotter's running state instead of maintaining a parallel flag
+    // so that failed connections or asynchronous stop() calls do not leave this
+    // component thinking it is running when the plotter is actually idle.
+    property bool running: plotter.running
     PlotModel {
         id: modP
     }
 
-    function start(__directConnectionToHost) { plotter.start(__directConnectionToHost); running=true; console.log(modP.serverPort,"plot start")}
-    function stop() { plotter.stop(); running = false; console.log(modP.serverPort, "plot stop")}
+    function start(__directConnectionToHost) {
+        if (plotter.running)
+            return;
+
+        plotter.start(__directConnectionToHost);
+        console.log(modP.serverPort, "plot start")
+    }
+
+    function stop() {
+        if (!plotter.running)
+            return;
+
+        plotter.stop();
+        console.log(modP.serverPort, "plot stop")
+    }
+
     function saveScreen() { savedData  = plotter.saveData()}
     function enableTrack(__index, __en) { plotter.enableTrack(__index, __en) }
 
@@ -46,6 +63,15 @@ Rectangle {
         //console.log("changed",modello.length)
         legend.model = modP.tName
     }
+
+    Component.onDestruction: {
+        // Ensure TCP connections and buffers are released when the item is
+        // destroyed (e.g. when the stack is rebuilt), otherwise the backing
+        // Plot2DRealTime instances accumulate and can exhaust memory.
+        if (running) plotter.stop()
+        running = false
+    }
+
 
     id: rootPlotReal
 

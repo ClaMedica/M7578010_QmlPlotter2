@@ -213,6 +213,12 @@ ListModel {
         "maxTracks"
     ]
 
+
+    function clampFontSize(value)
+    {
+        return value > 0 ? value : 1;
+    }
+
     function setProperty(role, value)
     {
         switch(role)
@@ -244,14 +250,14 @@ ListModel {
         case "xALDateTimeformatMaj":xALDateTimeformatMaj=value;break;
         case "xALDateTimeformatMin":xALDateTimeformatMin=value;break;
         case "xALMajFontFamily":xALMajFontFamily=value;break;
-        case "xALMajFontColor":xALMajFontColor=value;break;
+        case "xALMajFontColor":xALMajFontColor=clampFontSize(value);break;
         case "xALMajFontSize":xALMajFontSize=value;break;
         case "xALMajTextDist":xALMajTextDist=value;break;
         case "xALMajTextVisible":xALMajTextVisible=value;break;
         case "xALMajOpacity":xALMajOpacity=value;break;
         case "xALMinFontFamily":xALMinFontFamily=value;break;
         case "xALMinFontColor":xALMinFontColor=value;break;
-        case "xALMinFontSize":xALMinFontSize=value;break;
+        case "xALMinFontSize":xALMinFontSize=clampFontSize(value);break;
         case "xALMinTextDist":xALMinTextDist=value;break;
         case "xALMinTextVisible":xALMinTextVisible=value;break;
         case "xALMinOpacity":xALMinOpacity=value;break;
@@ -259,7 +265,7 @@ ListModel {
         case "xAUOMVisible":xAUOMVisible=value;break;
         case "xAFontUOMFamily":xAFontUOMFamily=value;break;
         case "xAFontUOMColor":xAFontUOMColor=value;break;
-        case "xAFontUOMSize":xAFontUOMSize=value;break;
+        case "xAFontUOMSize":xAFontUOMSize=clampFontSize(value);break;
         case "xATextUOMDist":xATextUOMDist=value;break;
         case "xAOpacityUOM":xAOpacityUOM=value;break;
         case "xAUOMRotation":xAUOMRotation=value;break;
@@ -277,13 +283,13 @@ ListModel {
             break;
         case "yALMajFontFamily":yALMajFontFamily=value;break;
         case "yALMajFontColor":yALMajFontColor=value;break;
-        case "yALMajFontSize":yALMajFontSize=value;break;
+        case "yALMajFontSize":yALMajFontSize=clampFontSize(value);break;
         case "yALMajTextDist":yALMajTextDist=value;break;
         case "yALMajTextVisible":yALMajTextVisible=value;break;
         case "yALMajOpacity":yALMajOpacity=value;break;
         case "yALMinFontFamily":yALMinFontFamily=value;break;
         case "yALMinFontColor":yALMinFontColor=value;break;
-        case "yALMinFontSize":yALMinFontSize=value;break;
+        case "yALMinFontSize":yALMinFontSize=clampFontSize(value);break;
         case "yALMinTextDist":yALMinTextDist=value;break;
         case "yALMinTextVisible":yALMinTextVisible=value;break;
         case "yALMinOpacity":yALMinOpacity=value;break;
@@ -291,7 +297,7 @@ ListModel {
         case "yAUOMVisible":yAUOMVisible=value;break;
         case "yAFontUOMFamily":yAFontUOMFamily=value;break;
         case "yAFontUOMColor":yAFontUOMColor=value;break;
-        case "yAFontUOMSize":yAFontUOMSize=value;break;
+        case "yAFontUOMSize":yAFontUOMSize=clampFontSize(value);break;
         case "yATextUOMDist":yATextUOMDist=value;break;
         case "yAOpacityUOM":yAOpacityUOM=value;break;
         case "yAUOMRotation":yAUOMRotation=value;break;

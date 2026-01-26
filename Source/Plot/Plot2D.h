@@ -65,8 +65,6 @@ public:
     QVariantList zoomR(){return m_zoomR;}
     void setZoomR(QVariantList __zoomR);
 
-
-
     QString plotName(){return m_plotName;}
     void setPlotName(QString __name);
 
@@ -94,6 +92,7 @@ signals:
 protected:
     virtual QSGNode * updatePaintNode(QSGNode * , UpdatePaintNodeData *){return NULL;}
     virtual void geometryChanged(const QRectF & __newGeometry, const QRectF & __oldGeometry);
+    void setTrackData(uint __index, double *__pxData, double *__pyData, int __dataLen, bool __ownX = false, bool __ownY = false);
     void calculateMaxMin(double __xOriZ, double __yOriZ, double __wRectZ, double __hRectZ);
 
     uint m_maxTracks;
@@ -101,6 +100,8 @@ protected:
     double **m_pyData;
     int *m_pDataLenght;
     bool *m_pEnTrack;
+    bool *m_pOwnXData;
+    bool *m_pOwnYData;
 
     double m_xMax;
     double m_xMin;

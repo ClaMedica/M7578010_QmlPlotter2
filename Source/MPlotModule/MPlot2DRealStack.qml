@@ -65,7 +65,7 @@ Rectangle {
     Timer {
         id:goTim
         repeat: false
-        interval: 10
+        interval: 100
         onTriggered: {
             //console.log("MPLOT completed")
             completed=true
@@ -109,11 +109,14 @@ Rectangle {
             lista.itemAt(i).stop()
 
         plotNumber=0
+        plotProp = []
+        markers = []
+        plotNumber = 0
     }
 
     Timer{
         id: timCheckTcp
-        interval: 2000
+        interval: 1000
         repeat: false
         onTriggered:  {
             for(var i=0;i<lista.count;i++)
@@ -124,6 +127,7 @@ Rectangle {
 
     onPlotPropChanged: {
         if(completed){
+            stopAll()
             popola()
             console.log("start!");
             startAll()
@@ -135,12 +139,12 @@ Rectangle {
         //console.log("lughezza prop",plotProp.length)
         var n = 0
         for(var i=0;i<plotProp.length;i++){
-            if(plotProp[i]==="$Plot"){
+            if(plotProp[i]==="&Plot"){
                 n++
             }
         }
         plotNumber = n
-        //console.log("disegno finito num plot", plotNumber)
+        console.log("disegno finito num plot", plotNumber)
         modify(plotProp);
     }
 

@@ -44,7 +44,9 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
     m_xAbsoluteMax( 1e10 ),
     m_xAbsoluteMin( -1e10),
     m_yAbsoluteMax( 1e10 ),
-    m_yAbsoluteMin( -1e10 )
+    m_yAbsoluteMin( -1e10 ),
+    m_dirty_colors( -1e10 ),
+    m_dirty_top_node( -1e10 )
 {
     setFlag( QQuickItem::ItemHasContents, true );
 
@@ -58,6 +60,8 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
     m_pyData = new double*[m_maxTracks];
     m_pDataLenght = new int[m_maxTracks];
     m_pEnTrack = new bool[m_maxTracks];
+    m_pOwnXData = new bool[m_maxTracks];
+    m_pOwnYData = new bool[m_maxTracks];
 
     m_numOfTracks = 0;
     m_debugIt = 0;
@@ -67,6 +71,8 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
         m_pxData[i] = NULL;
         m_pyData[i] = NULL;
         m_pDataLenght[i] = 0;
+        m_pOwnXData[i] = false;
+        m_pOwnYData[i] = false;
     }
 
     m_defaultColors << "red" << "lime" << "blue" << "yellow" << "cyan" << "magenta"
@@ -76,21 +82,32 @@ Plot2DAbstarct::Plot2DAbstarct(uint __maxTracks, QQuickItem * __pParent) :
 
 Plot2DAbstarct::~Plot2DAbstarct()
 {
-   if (m_pxData != NULL) {
-        delete m_pxData;
+    for (uint i = 0; i < m_maxTracks; ++i)
+        setTrackData(i, NULL, NULL, 0, false, false);
+
+    if (m_pxData != NULL) {
+        delete[] m_pxData;
         m_pxData = NULL;
     }
     if (m_pyData != NULL) {
-        delete m_pyData;
+        delete[] m_pyData;
         m_pyData = NULL;
     }
     if (m_pDataLenght != NULL) {
-        delete m_pDataLenght;
+        delete[] m_pDataLenght;
         m_pDataLenght = NULL;
     }
     if (m_pEnTrack != NULL) {
-        delete m_pEnTrack;
+        delete[] m_pEnTrack;
         m_pEnTrack = NULL;
+    }
+    if (m_pOwnXData != NULL) {
+        delete[] m_pOwnXData;
+        m_pOwnXData = NULL;
+    }
+    if (m_pOwnYData != NULL) {
+        delete[] m_pOwnYData;
+        m_pOwnYData = NULL;
     }
 
 }
@@ -307,6 +324,24 @@ void Plot2DAbstarct::geometryChanged(const QRectF & __newGeometry, const QRectF 
     QQuickItem::geometryChanged( __newGeometry, __oldGeometry);
 }
 
+void Plot2DAbstarct::setTrackData(uint __index, double *__pxData, double *__pyData, int __dataLen, bool __ownX, bool __ownY)
+{
+    if (__index >= m_maxTracks)
+        return;
+
+    if (m_pOwnXData[__index] && m_pxData[__index] != NULL && m_pxData[__index] != __pxData)
+        delete[] m_pxData[__index];
+
+    if (m_pOwnYData[__index] && m_pyData[__index] != NULL && m_pyData[__index] != __pyData)
+        delete[] m_pyData[__index];
+
+    m_pxData[__index] = __pxData;
+    m_pyData[__index] = __pyData;
+    m_pDataLenght[__index] = __dataLen;
+    m_pOwnXData[__index] = __ownX;
+    m_pOwnYData[__index] = __ownY;
+}
+
 void Plot2DAbstarct::calculateMaxMin(double __xOriZ, double __yOriZ, double __wRectZ, double __hRectZ)
 {
     double xMax, xMin;
@@ -389,7 +424,7 @@ Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
 
     qDebug("costruttore Plot2REealTime");
     setFlag( QQuickItem::ItemHasContents, true );
-
+    m_pTcpClient = nullptr;
     m_pTcpClient = new Plot2DTCPClient(QHostAddress::LocalHost, 2000, __maxTracks);
     m_pTcpClient->setTransform(&m_transform);
     m_pTimer = new QTimer( this );
@@ -541,15 +576,36 @@ void Plot2DRealTime::start(bool __directConnectionToHost)
     emit runningChanged(m_running);
 }
 
-
 void Plot2DRealTime::stop()
 {
+    // Avoid blocking the UI for 30s (Qt default) when the socket refuses to
+    // disconnect. Use a short timeout instead and proceed with teardown even
+    // if the TCP stack does not respond.
     m_pTcpClient->disconnectToHost();
     if(!m_pTcpClient->waitForDisconnected())
+
+    if (m_pTcpClient->getSocketState() != QAbstractSocket::UnconnectedState)
     {
         qDebug("Plot2D: stop(), can NOT disconnected from HOST, ip: %s, port: %d", m_pTcpClient->hostAddress().toString().toUtf8().data(), m_pTcpClient->hostPort());
+        const int kDisconnectTimeoutMs = 500;
+        if(!m_pTcpClient->waitForDisconnected(kDisconnectTimeoutMs))
+        {
+            qWarning("Plot2D: stop(), disconnect timeout after %d ms (ip: %s, port: %d)",
+                     kDisconnectTimeoutMs,
+                     m_pTcpClient->hostAddress().toString().toUtf8().data(),
+                     m_pTcpClient->hostPort());
+        }
     }
     m_pTimer->stop();
+
+    // Release buffered samples to avoid keeping stale data from previous
+    // connections when the plotter is restarted multiple times.
+    for (uint i = 0; i < m_maxTracks; ++i)
+    {
+        SampledSignal *sig = m_pTcpClient->sampledSignal(i);
+        if (sig != NULL)
+            sig->clear();
+    }
 
     setSocketState();
     m_running = false;
@@ -564,10 +620,12 @@ void Plot2DRealTime::addPoint(int __t, qreal __y, qreal __pageTime, qreal __yMin
     if (m_pxData[0] == NULL)
     {
         m_pxData[0] = new qreal[MAX_DATA_VET];
+        m_pOwnXData[0] = true;
     }
     if (m_pyData[0] == NULL)
     {
         m_pyData[0] = new qreal[MAX_DATA_VET];
+        m_pOwnYData[0] = true;
     }
 
     m_pxData[0][__t] = (qreal)__t;
@@ -636,16 +694,19 @@ void Plot2DRealTime::pullData()
         SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
         if ( pS != NULL)
         {
-            pS->getLastMsec(locPageTime, m_pxData[i], m_pyData[i], m_pDataLenght[i]);
-            m_lastSample<<m_pxData[i][m_pDataLenght[i]-1]<<m_pyData[i][m_pDataLenght[i]-1];
+            double *pxData = NULL;
+            double *pyData = NULL;
+            int dataLength = 0;
+            pS->getLastMsec(locPageTime, pxData, pyData, dataLength);
+            setTrackData(i, pxData, pyData, dataLength, false, false);
+            if (dataLength > 0)
+                m_lastSample<<pxData[dataLength-1]<<pyData[dataLength-1];
             //qDebug()<<"pullData"<<i<<locPageTime<<m_lastSample;
             emit lastSampleChanged();
         }
         else
         {
-            m_pxData[i] = NULL;
-            m_pyData[i] = NULL;
-            m_pDataLenght[i] = 0;
+            setTrackData(i, NULL, NULL, 0, false, false);
         }
     }
     setSocketState();
@@ -775,9 +836,7 @@ void Plot2DStationary::clearGraph()
 {
     for(uint i = 0; i < m_maxTracks; i++)
     {
-        m_pxData[i] = NULL;
-        m_pyData[i] = NULL;
-        m_pDataLenght[i] = 0;
+        setTrackData(i, NULL, NULL, 0, false, false);
     }
 
     m_numOfTracks = 0;
@@ -790,9 +849,7 @@ void Plot2DStationary::updateData(uint __trackNum, double *__pDataX, double *__p
         return;
     m_numOfTracks++;
 
-    m_pxData[__trackNum ]= __pDataX;
-    m_pyData[__trackNum] = __pDataY;
-    m_pDataLenght[__trackNum] = __dataLen-1;
+    setTrackData(__trackNum, __pDataX, __pDataY, __dataLen-1, true, false);
     if(__update)
         update();
 }

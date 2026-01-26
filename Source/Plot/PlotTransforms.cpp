@@ -96,11 +96,8 @@ XYPlotter::XYPlotter(uint __maxTracks):
 
 XYPlotter::~XYPlotter()
 {
-   for(uint i = 0; i < m_maxTraks; i++)
-    {
-        delete m_pGeomNode[i];
-    }
-     delete m_pGeomNode;
+    delete[] m_pGeomNode;
+    m_pGeomNode = NULL;
 }
 
 bool XYPlotter::setChannelColor(uint __track, const QColor & __color )
