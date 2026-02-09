@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:trolltech="urn:trolltech:names:ts:document:1.0">
+  <file original="E:/Piattaforma70/M7578010_QmlPlotter2/Source/MPlotModule/Tools/MFrame.qml" datatype="plaintext" source-language="en-GB" target-language="hu-HU"><body>
+    <group restype="x-trolltech-linguist-context" resname="MFrame">
+      <trans-unit id="_msg1" approved="yes">
+        <source xml:space="preserve">delete</source>
+        <target xml:space="preserve">törlés</target>
+        <context-group purpose="location"><context context-type="linenumber">207</context></context-group>
+        <context-group purpose="location"><context context-type="sourcefile">E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MFrame.qml</context><context context-type="linenumber">207</context></context-group>
+      </trans-unit>
+    </group>
+  </body></file>
+  <file original="E:/Piattaforma70/M7578010_QmlPlotter2/Source/MPlotModule/Tools/MMarker.qml" datatype="plaintext" source-language="en-GB" target-language="hu-HU"><body>
+    <group restype="x-trolltech-linguist-context" resname="MMarker">
+      <trans-unit id="_msg2" approved="yes">
+        <source xml:space="preserve">delete</source>
+        <target xml:space="preserve">törlés</target>
+        <context-group purpose="location"><context context-type="linenumber">331</context></context-group>
+        <context-group purpose="location"><context context-type="sourcefile">E:/Piattaforma70/M7578010_QmlPlotter2/Source/QML/Tools/MMarker.qml</context><context context-type="linenumber">331</context></context-group>
+      </trans-unit>
+    </group>
+  </body></file>
+  <file original="E:/Piattaforma70/M8078027_MGlobal/ancestry.cpp" datatype="cpp" source-language="en-GB" target-language="hu-HU"><body>
+    <group restype="x-trolltech-linguist-context" resname="SettingsContext">
+      <trans-unit id="_msg3">
+        <source xml:space="preserve">Configuration</source>
+        <target xml:space="preserve" state="needs-review-translation">Konfiguráció</target>
+        <context-group purpose="location"><context context-type="linenumber">12</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg4">
+        <source xml:space="preserve">Automatic Flow</source>
+        <target xml:space="preserve" state="needs-review-translation">Automatikus áramlás</target>
+        <context-group purpose="location"><context context-type="linenumber">13</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg5">
+        <source xml:space="preserve">Amplitude</source>
+        <target xml:space="preserve" state="needs-review-translation">Amplitúdó</target>
+        <context-group purpose="location"><context context-type="linenumber">14</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg6">
+        <source xml:space="preserve">Duration</source>
+        <target xml:space="preserve" state="needs-review-translation">Időtartam</target>
+        <context-group purpose="location"><context context-type="linenumber">15</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg7">
+        <source xml:space="preserve">Minimum</source>
+        <target xml:space="preserve" state="needs-review-translation">Minimális</target>
+        <context-group purpose="location"><context context-type="linenumber">16</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg8">
+        <source xml:space="preserve">Maximum</source>
+        <target xml:space="preserve" state="needs-review-translation">Maximális</target>
+        <context-group purpose="location"><context context-type="linenumber">17</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg9">
+        <source xml:space="preserve">Channel Type</source>
+        <target xml:space="preserve" state="needs-review-translation">Csatorna típusa</target>
+        <context-group purpose="location"><context context-type="linenumber">18</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg10">
+        <source xml:space="preserve">Number</source>
+        <target xml:space="preserve" state="needs-review-translation">Szám</target>
+        <context-group purpose="location"><context context-type="linenumber">19</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg11">
+        <source xml:space="preserve">Automatic Flow Stop Time</source>
+        <target xml:space="preserve" state="needs-review-translation">Automatikus áramlás leállási idő</target>
+        <context-group purpose="location"><context context-type="linenumber">20</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg12">
+        <source xml:space="preserve">Automatic Flow Start Time</source>
+        <target xml:space="preserve" state="needs-review-translation">Automatikus áramlás indulási idő</target>
+        <context-group purpose="location"><context context-type="linenumber">21</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg13">
+        <source xml:space="preserve">Channels Abilitation</source>
+        <target xml:space="preserve" state="needs-review-translation">Csatornák engedélyezése</target>
+        <context-group purpose="location"><context context-type="linenumber">22</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg14">
+        <source xml:space="preserve">Channels Prop</source>
+        <target xml:space="preserve" state="needs-review-translation">Csatornák kelléke</target>
+        <context-group purpose="location"><context context-type="linenumber">23</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg15">
+        <source xml:space="preserve">thick</source>
+        <target xml:space="preserve" state="needs-review-translation">vastag</target>
+        <context-group purpose="location"><context context-type="linenumber">24</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg16">
+        <source xml:space="preserve">color track</source>
+        <target xml:space="preserve" state="needs-review-translation">színes pálya</target>
+        <context-group purpose="location"><context context-type="linenumber">25</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg17">
+        <source xml:space="preserve">color background</source>
+        <target xml:space="preserve" state="needs-review-translation">színes háttér</target>
+        <context-group purpose="location"><context context-type="linenumber">26</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg18">
+        <source xml:space="preserve">Auto Range</source>
+        <target xml:space="preserve" state="needs-review-translation">Automatikus tartomány</target>
+        <context-group purpose="location"><context context-type="linenumber">27</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg19">
+        <source xml:space="preserve">Range</source>
+        <target xml:space="preserve" state="needs-review-translation">Tartomány</target>
+        <context-group purpose="location"><context context-type="linenumber">28</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg20">
+        <source xml:space="preserve">Settings</source>
+        <target xml:space="preserve" state="needs-review-translation">Beállítások</target>
+        <context-group purpose="location"><context context-type="linenumber">30</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg21">
+        <source xml:space="preserve">Automatic Print</source>
+        <target xml:space="preserve" state="needs-review-translation">Automatikus nyomtatás</target>
+        <context-group purpose="location"><context context-type="linenumber">31</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg22">
+        <source xml:space="preserve">Pediatric</source>
+        <target xml:space="preserve" state="needs-review-translation">Gyermekgyógyászati</target>
+        <context-group purpose="location"><context context-type="linenumber">32</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg23">
+        <source xml:space="preserve">Print Landscape Mode</source>
+        <target xml:space="preserve" state="needs-review-translation">Fekvő mód nyomtatása</target>
+        <context-group purpose="location"><context context-type="linenumber">33</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg24">
+        <source xml:space="preserve">Headers</source>
+        <target xml:space="preserve" state="needs-review-translation">Fejlécek</target>
+        <context-group purpose="location"><context context-type="linenumber">34</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg25">
+        <source xml:space="preserve">Insert first header</source>
+        <target xml:space="preserve" state="needs-review-translation">Első fejléc beszúrása</target>
+        <context-group purpose="location"><context context-type="linenumber">35</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg26">
+        <source xml:space="preserve">Insert second header</source>
+        <target xml:space="preserve" state="needs-review-translation">Második fejléc beszúrása</target>
+        <context-group purpose="location"><context context-type="linenumber">36</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg27">
+        <source xml:space="preserve">Edit Report</source>
+        <target xml:space="preserve" state="needs-review-translation">Jelentés szerkesztése</target>
+        <context-group purpose="location"><context context-type="linenumber">37</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg28">
+        <source xml:space="preserve">Report</source>
+        <target xml:space="preserve" state="needs-review-translation">Jelentés</target>
+        <context-group purpose="location"><context context-type="linenumber">38</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg29">
+        <source xml:space="preserve">Layout</source>
+        <target xml:space="preserve" state="needs-review-translation">Elrendezés</target>
+        <context-group purpose="location"><context context-type="linenumber">40</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg30">
+        <source xml:space="preserve">Windows Layout</source>
+        <target xml:space="preserve" state="needs-review-translation">Windows elrendezés</target>
+        <context-group purpose="location"><context context-type="linenumber">41</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg31">
+        <source xml:space="preserve">Background Color</source>
+        <target xml:space="preserve" state="needs-review-translation">Háttérszín</target>
+        <context-group purpose="location"><context context-type="linenumber">42</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg32">
+        <source xml:space="preserve">Tables Layout</source>
+        <target xml:space="preserve" state="needs-review-translation">Táblázatok elrendezése</target>
+        <context-group purpose="location"><context context-type="linenumber">43</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg33">
+        <source xml:space="preserve">Table Header Dim.</source>
+        <target xml:space="preserve" state="needs-review-translation">Táblázat fejléc mérete</target>
+        <context-group purpose="location"><context context-type="linenumber">44</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg34">
+        <source xml:space="preserve">Table Element Dim.</source>
+        <target xml:space="preserve" state="needs-review-translation">Asztalelem méretei</target>
+        <context-group purpose="location"><context context-type="linenumber">45</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg35">
+        <source xml:space="preserve">Table Header Col. 1</source>
+        <target xml:space="preserve" state="needs-review-translation">Táblázat fejléc 1. oszlop</target>
+        <context-group purpose="location"><context context-type="linenumber">46</context></context-group>
+      </trans-unit>
+      <trans-unit id="_msg36">
+        <source xml:space="preserve">Table Header Col. 2</source>
+        <target xml:space="preserve" state="needs-review-translation">Táblázat fejléc 2. oszlop</target>
+        <context-group purpose="location"><context context-type="linenumber">47</context></context-group>
+      </trans-unit>
+    </group>
+  </body></file>
+  <file original="Obsolete_PO_entries" datatype="plaintext" source-language="en-GB" target-language="hu-HU"><body>
+    <group restype="x-trolltech-linguist-context" resname="SettingsContext">
+      <trans-unit id="_msg37" translate="no">
+        <source xml:space="preserve">Auto Stops</source>
+        <target xml:space="preserve"></target>
+      </trans-unit>
+    </group>
+  </body></file>
+</xliff>

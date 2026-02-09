@@ -18,7 +18,9 @@ TRANSLATIONS += QmlPlotter.xlf \
                 QmlPlotter_pl.xlf \
                 QmlPlotter_pt.xlf \
                 QmlPlotter_es.xlf \
-                QmlPlotter_de.xlf
+                QmlPlotter_de.xlf \
+                QmlPlotter_hu.xlf \
+
 
 INCLUDEPATH +=  Libcpp \
                 ../../M8078027_MGlobal \
