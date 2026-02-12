@@ -81,8 +81,15 @@ void Plot2DTCPClient:: onDataReady()
         in >> numBytes;
         //qDebug()<<"N° bytes: "<<numBytes;
 
-        if(block.size() < numBytes)
+        if (numBytes <= 0)
+        {
+            qWarning("Plot2DTCPClient: invalid packet size %d, dropping buffered data", numBytes);
+            block.clear();
             break;
+        }
+
+        if(block.size() < numBytes)
+            break; 
 
         currPos += sizeof(qint32);
         //Chan number
@@ -91,7 +98,7 @@ void Plot2DTCPClient:: onDataReady()
         currPos += sizeof(qint32);
         if(numChan > m_maxNumChan)
         {
-            qCritical( "ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
+            qWarning( "ERROR, numChan(%d) > m_maxNumChan(%d)", numChan, m_maxNumChan);
             SimpleTCPClient::onDataReady();
             return;
         }
@@ -180,7 +187,15 @@ void Plot2DTCPClient:: onDataReady()
         }
 
         //rimuoviamo roba gia'  processata
-        block.remove(0, numBytes+4);
+        const int packetSize = numBytes + (int)sizeof(qint32);
+        if (packetSize <= 0 || packetSize > block.size())
+        {
+            qWarning("Plot2DTCPClient: packet size out of range (%d), dropping buffered data", packetSize);
+            block.clear();
+            break;
+        }
+
+        block.remove(0, packetSize);
 
         if (block.size() < 4)
             samplesToRead = false;

@@ -108,9 +108,6 @@ Rectangle {
         for(var i=0;i<lista.count;i++)
             lista.itemAt(i).stop()
 
-        plotNumber=0
-        plotProp = []
-        markers = []
         plotNumber = 0
     }
 

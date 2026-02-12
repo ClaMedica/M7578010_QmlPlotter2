@@ -21,6 +21,7 @@ SimpleTCPClient::~SimpleTCPClient()
         m_channelTcpSocket->close();
 
     delete m_channelTcpSocket;
+    m_channelTcpSocket = NULL;
 }
 
 void SimpleTCPClient::sendData(char* msg, quint32 len)

@@ -123,8 +123,8 @@ protected:
     QVariantList m_lineWidth;
     QStringList m_trackNames;
     Plot2DBaseTransformNode m_transform;
-    bool m_dirty_top_node;
     bool m_dirty_colors;
+    bool m_dirty_top_node;
     uchar m_numOfTracks;
 
 };
@@ -148,6 +148,8 @@ class Plot2DRealTime : public Plot2DAbstarct
 public:
     Plot2DRealTime(uint __maxTracks  = DEFAULT_MAX_TRACKS, QQuickItem * __pParent = 0 );
     ~Plot2DRealTime();
+
+    virtual void componentComplete();
 
     int serverPort() const { return m_pTcpClient->hostPort(); }
     void setServerPort( int );
@@ -202,6 +204,10 @@ protected:
     Plot2DTCPClient *m_pTcpClient;
 
     bool m_running;
+    bool m_componentReady;
+    bool m_pendingStart;
+    bool m_pendingDirectStart;
+
     QTimer *m_pTimer;
     double m_pageTime;
     QString m_socketState;

@@ -1,15 +1,17 @@
 TEMPLATE = lib
 TARGET = QmlPlotter
 
-VERSION = 2.0.4
+VERSION = 2.0.5
 CONFIG += skip_target_version_ext
 
 QT += qml quick widgets
 CONFIG += qt plugin
+CONFIG += c++11
 DEFINES += QT_MESSAGELOGCONTEXT
 
 TARGET = $$qtLibraryTarget($$TARGET)
 uri = MPlotModule
+
 
 TRANSLATIONS += QmlPlotter.xlf \
                 QmlPlotter_it.xlf \
@@ -169,7 +171,6 @@ rootPath = /sviluppo/qt/Piattaforma70
     plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
 
-DEFINES += nullptr=NULL
 }
 
 PICOFLOW {
@@ -188,15 +189,7 @@ rootPath = /sviluppo/qt/Piattaforma70
     plugin.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
     plugin.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
     INSTALLS += plugin
-#    pluginA.path = $${rootPath}\AcqTool\Modules\PicoFlow\MPlotModule
-#    pluginA.files += $${rootPath}\Build-IMX6\QmlPlotter\libQmlPlotter.so
-#    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\*.*
-#    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Models
-#    pluginA.files += $${rootPath}\QmlPlotter2\Source\QML\Tools
-#    pluginA.files += $${rootPath}\QmlPlotter2\Plugin\qmldir
-#    INSTALLS += pluginA
 
-DEFINES += nullptr=NULL
 }
 
 android {

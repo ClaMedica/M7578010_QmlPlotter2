@@ -131,14 +131,9 @@ Rectangle{
         font.family:
         {
             if (PicoFlow)
-                if (layout !== undefined)
-                    label.font.family = layout.value("FFamily")
-                else
-                    label.font.family ="Luxi Serif"
-            else if (layout !== undefined)
-                label.font.family = layout.value("FFamilyW")
-            else
-                label.font.family = "Calibri"
+                return (layout !== undefined) ? layout.value("FFamily") : "Luxi Serif"
+
+            return (layout !== undefined) ? layout.value("FFamilyW") : "Calibri"
         }
         font.bold: true
         font.pixelSize: 20

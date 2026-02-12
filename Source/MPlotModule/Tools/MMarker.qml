@@ -155,17 +155,12 @@ Rectangle{
         font.family:
         {
             if (PicoFlow)
-                if (layout !== undefined)
-                    label.font.family = layout.value("FFamily")
-                else
-                    label.font.family ="Luxi Serif"
-            else if (layout !== undefined)
-                label.font.family = layout.value("FFamilyW")
-            else
-                label.font.family = "Calibri"
+                return (layout !== undefined) ? layout.value("FFamily") : "Luxi Serif"
+
+            return (layout !== undefined) ? layout.value("FFamilyW") : "Calibri"
         }
         font.bold: true
-        font.pixelSize:PicoFlow? screenH * 0.03 : screenH * 0.02
+        font.pixelSize:screenH > 0 ? (PicoFlow ? screenH * 0.03 : screenH * 0.02) : 1
         anchors.bottom: linea.top
         anchors.horizontalCenter: icon.horizontalCenter
         text:modM.code
@@ -249,14 +244,9 @@ Rectangle{
             font.family:
             {
                 if (PicoFlow)
-                    if (layout !== undefined)
-                        popText.font.family = layout.value("FFamily")
-                    else
-                        popText.font.family ="Luxi Serif"
-                else if (layout !== undefined)
-                    popText.font.family = layout.value("FFamilyW")
-                else
-                    popText.font.family = "Calibri"
+                    return (layout !== undefined) ? layout.value("FFamily") : "Luxi Serif"
+
+                return (layout !== undefined) ? layout.value("FFamilyW") : "Calibri"
             }
             font.bold: true
             font.pixelSize: 15
@@ -314,14 +304,9 @@ Rectangle{
             font.family:
             {
                 if (PicoFlow)
-                    if (layout !== undefined)
-                        testoDel.font.family = layout.value("FFamily")
-                    else
-                        testoDel.font.family ="Luxi Serif"
-                else if (layout !== undefined)
-                    testoDel.font.family = layout.value("FFamilyW")
-                else
-                    testoDel.font.family = "Calibri"
+                    return (layout !== undefined) ? layout.value("FFamily") : "Luxi Serif"
+
+                return (layout !== undefined) ? layout.value("FFamilyW") : "Calibri"
             }
             font.pixelSize: 15
             anchors.centerIn: parent

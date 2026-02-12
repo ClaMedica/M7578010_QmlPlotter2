@@ -419,6 +419,9 @@ void Plot2DAbstarct::calculateMaxMin(double __xOriZ, double __yOriZ, double __wR
 Plot2DRealTime::Plot2DRealTime( uint __maxTracks, QQuickItem * __pParent) :
     Plot2DAbstarct(__maxTracks, __pParent),
     m_running(false),
+    m_componentReady(false),
+    m_pendingStart(false),
+    m_pendingDirectStart(true),
     m_pageTime(60)//sec
 {
 
@@ -544,15 +547,30 @@ void Plot2DRealTime::setUpdateInterval( int interval )
 
 void Plot2DRealTime::setRunning( bool __running )
 {
+    if (__running == m_running)
+        return;
+
     if (__running)
         start(true);
     else
         stop();
-    emit runningChanged(__running);
+
+    if (m_pendingStart)
+        return;
+
+    if (m_running != __running)
+        emit runningChanged(m_running);
 }
 
 void Plot2DRealTime::start(bool __directConnectionToHost)
 {
+    if (!m_componentReady)
+    {
+        m_pendingStart = true;
+        m_pendingDirectStart = __directConnectionToHost;
+        return;
+    }
+
     if( m_running ) return;
 
     if (__directConnectionToHost)
@@ -574,6 +592,19 @@ void Plot2DRealTime::start(bool __directConnectionToHost)
     m_running = true;
 
     emit runningChanged(m_running);
+}
+
+void Plot2DRealTime::componentComplete()
+{
+    QQuickItem::componentComplete();
+    m_componentReady = true;
+
+    if (m_pendingStart)
+    {
+        bool directStart = m_pendingDirectStart;
+        m_pendingStart = false;
+        start(directStart);
+    }
 }
 
 void Plot2DRealTime::stop()
@@ -689,6 +720,7 @@ void Plot2DRealTime::pullData()
 {
     double  locPageTime = m_pageTime;
     m_lastSample.clear();
+    bool lastSampleUpdated = false;
     for(uint i = 0; i < m_maxTracks; i++)
     {
         SampledSignal *pS  = m_pTcpClient->sampledSignal(i);
@@ -699,16 +731,22 @@ void Plot2DRealTime::pullData()
             int dataLength = 0;
             pS->getLastMsec(locPageTime, pxData, pyData, dataLength);
             setTrackData(i, pxData, pyData, dataLength, false, false);
-            if (dataLength > 0)
+            if (dataLength > 0) {
                 m_lastSample<<pxData[dataLength-1]<<pyData[dataLength-1];
+                lastSampleUpdated = true;
+            }
             //qDebug()<<"pullData"<<i<<locPageTime<<m_lastSample;
-            emit lastSampleChanged();
+
         }
         else
         {
             setTrackData(i, NULL, NULL, 0, false, false);
         }
     }
+
+    if (lastSampleUpdated)
+        emit lastSampleChanged();
+
     setSocketState();
     update();
     emit timeChanged();
@@ -719,6 +757,7 @@ QSGNode * Plot2DRealTime::updatePaintNode(QSGNode * __oldNode,
 {
     if (!m_running) {
         delete __oldNode;
+        __oldNode = 0;
         return 0;
     }
 

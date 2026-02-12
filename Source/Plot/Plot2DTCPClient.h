@@ -13,7 +13,7 @@ public:
     Plot2DTCPClient(QHostAddress __address = QHostAddress::LocalHost, int __currentPort = 2000, int __maxNumChan = 1);
     ~Plot2DTCPClient();
 
-    SampledSignal *sampledSignal(int __chan){if(__chan > m_maxNumChan) return NULL; return m_pChan[__chan];}
+    SampledSignal *sampledSignal(int __chan){if(__chan >= m_maxNumChan) return NULL; return m_pChan[__chan];}
     int maxNumChan(){return m_maxNumChan;}
 
     void setTransform(Plot2DBaseTransformNode *__pTransform){m_pTransform = __pTransform;

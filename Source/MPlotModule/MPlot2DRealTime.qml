@@ -368,7 +368,8 @@ Rectangle {
                             break;
                     }
                 }
-                horMark.value=lastSample[1]
+                if (lastSample[1] !== undefined)
+                    horMark.value=lastSample[1]
             }
         }
 

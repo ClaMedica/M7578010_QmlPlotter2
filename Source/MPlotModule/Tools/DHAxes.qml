@@ -20,7 +20,7 @@ Rectangle {
     //Proprietà del testo Major
     property string fontMajFamily:     "Luxi Serif"
     property color  fontMajColor:      "white"
-    property int    fontMajSize:       12
+    property real   fontMajSize:       12
     readonly property real fontMajSizeSafe: fontMajSize > 0 ? fontMajSize : 1
     property int    textMajDist:       0
     property bool   textMajVisible
@@ -28,7 +28,7 @@ Rectangle {
     //Proprietà del testo Minor
     property string fontMinFamily:     "Luxi Serif"
     property color  fontMinColor:      "white"
-    property int    fontMinSize:       12
+    property real   fontMinSize:       12
     readonly property real fontMinSizeSafe: fontMinSize > 0 ? fontMinSize : 1
     property int    textMinDist:       10
     property bool   textMinVisible
@@ -39,7 +39,7 @@ Rectangle {
     property bool   unitOfMeasureVisible:    true
     property string fontUOMFamily:     "Luxi Serif"
     property color  fontUOMColor:      "white"
-    property int    fontUOMSize:       12
+    property real   fontUOMSize:       12
     readonly property real fontUOMSizeSafe: fontUOMSize > 0 ? fontUOMSize : 1
     property int    textUOMDist:       10
     property real   opacityUOM:        1.0
